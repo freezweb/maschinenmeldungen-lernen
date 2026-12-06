@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maschinenmeldungen verstehen – Offline-Lernhilfe | Anesda Nord</title>
+<meta name="description" content="Kostenlose Offline-Lernhilfe mit sechs erfundenen CSV-Meldungen: Wiederholungen, fehlende Aufträge und widersprüchliche Mengen prüfen.">
+<style>html{font:16px/1.6 system-ui,sans-serif;color:#17252d;background:#fff}body{max-width:62rem;margin:auto;padding:1rem}header{display:flex;align-items:center;gap:1rem}header img{width:90px;height:auto}h1{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.2}.button{display:inline-block;background:#007a9e;color:#fff;border:1px solid #007a9e;border-radius:28px;padding:.8rem 1.4rem;font:inherit;font-weight:700;cursor:pointer}.button:disabled{opacity:.55;cursor:default}.button.secondary{color:#006e92;background:#fff}.button:focus-visible,a:focus-visible{outline:3px solid #17252d;outline-offset:3px}a{color:#006e92}footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #c5d5dc}.entry-effort-note{font-size:.94rem;color:#40535d}[hidden]{display:none!important}.csv-check{margin:1.5rem 0;padding:1rem;border:1px solid #c5d5dc;border-radius:12px;background:#f4f8fa;min-width:0}
+.csv-check label{display:block;font-weight:700;margin-bottom:.5rem}
+.csv-check textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;min-height:12rem;padding:.75rem;border:1px solid #5f747e;border-radius:6px;background:#fff;color:#17252d;font: .875rem/1.6 ui-monospace,Consolas,monospace;resize:vertical}
+.csv-check textarea:focus-visible,.csv-check-table:focus-visible{outline:3px solid #007ca6;outline-offset:3px}
+.csv-check-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
+.csv-check-actions .button{white-space:normal;text-align:center;max-width:100%}
+.csv-check-table{max-width:100%;overflow-x:auto;margin:1rem 0}
+.csv-check table{width:100%;border-collapse:collapse;font-size:.95rem;background:#fff}
+.csv-check th,.csv-check td{padding:.65rem;text-align:left;vertical-align:top;border:1px solid #c5d5dc;overflow-wrap:anywhere;min-width:5rem}
+.csv-check th{background:#e5eef2;color:#17252d}
+.csv-check td:last-child{min-width:13rem}
+.csv-check [data-csv-summary]{font-weight:700}
+@media(max-width:480px){.csv-check{padding:.75rem}.csv-check-actions .button{width:100%;box-sizing:border-box}.csv-check textarea{font-size:.8125rem}}
+</style></head>
+<body><header><img src="data:image/png;base64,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" alt="ANESDA – Die technischen Problemlöser"><strong>Anesda Nord</strong></header>
+<main><h1>Maschinenmeldungen verstehen</h1><p>Eine kostenlose Offline-Lernhilfe mit sechs <strong>vollständig erfundenen</strong> CSV-Meldungen. Was passiert bei Wiederholungen, fehlenden Aufträgen und widersprüchlichen Mengen?</p>
+<p>Das Beispiel nimmt keine Buchungen vor und verbindet keine Maschine. Verwenden Sie ausschließlich erfundene Daten.</p>
+<div class="csv-check" data-csv-check><h2>Das Beispiel selbst prüfen</h2><label for="machine-csv-input">CSV im Beispielformat</label>
+<p id="csv-help">Semikolon, unveränderte Spaltenüberschriften, höchstens 100 Meldungen. Im Beispiel: positive ganze Stückzahlen und Zeitangaben mit Zeitzone.</p>
+<textarea id="machine-csv-input" rows="12" spellcheck="false" aria-describedby="csv-help">﻿beispiel;ereignis_id;maschine;auftrag;zeitpunkt;menge;einheit
+HYPOTHETISCH;DEMO-E001;DEMO-M01;DEMO-A100;2026-01-15T08:00:00+01:00;10;Stück
+HYPOTHETISCH;DEMO-E001;DEMO-M01;DEMO-A100;2026-01-15T08:00:00+01:00;10;Stück
+HYPOTHETISCH;DEMO-E002;DEMO-M01;;2026-01-15T08:05:00+01:00;4;Stück
+HYPOTHETISCH;DEMO-E003;DEMO-M02;DEMO-A200;2026-01-15T08:10:00+01:00;12;Stück
+HYPOTHETISCH;DEMO-E003;DEMO-M02;DEMO-A200;2026-01-15T08:10:00+01:00;13;Stück
+HYPOTHETISCH;DEMO-E004;DEMO-M02;DEMO-A200;2026-01-15T08:15:00+01:00;8;Stück
+</textarea>
+<div class="csv-check-actions"><button class="button" type="button" data-csv-run disabled>CSV prüfen</button><button class="button secondary" type="button" data-csv-reset disabled>Beispiel zurücksetzen</button></div>
+<p id="machine-csv-error" role="alert" hidden></p><div data-csv-result hidden><p data-csv-summary role="status" aria-live="polite"></p>
+<div class="csv-check-actions"><button class="button" type="button" data-csv-download disabled>Prüfbericht als Text speichern</button></div>
+<p class="entry-effort-note">Der Textbericht enthält die geprüfte fiktive CSV, ihre Zeilenbewertungen und Fragen für den ersten Austausch.</p><p data-csv-download-status role="status" aria-live="polite"></p>
+<div class="csv-check-table" role="region" aria-label="Prüfergebnis der Beispielmeldungen" tabindex="0"><table><thead><tr><th scope="col">CSV-Zeile</th><th scope="col">Ereignis-ID</th><th scope="col">Im Beispiel</th><th scope="col">Begründung</th></tr></thead><tbody data-csv-rows></tbody></table></div></div>
+<p class="entry-effort-note">Die Prüfung läuft lokal in diesem Browser, auch ohne Internet. Ihre Eingabe wird nicht übertragen und nicht automatisch gespeichert. Nur der gewählte Textdownload erzeugt eine Datei. Nach Änderungen ist eine neue Prüfung nötig. Das Ergebnis gilt ausschließlich für die Beispielregeln und bestätigt keine technische Eignung für reale Maschinen oder Software.</p>
+<noscript><p>Für die interaktive Prüfung ist JavaScript erforderlich. Die beiden CSV-Dateien und die Erläuterungen im Repository bleiben lesbar.</p></noscript></div>
+<h2>Vor einem echten Datenweg klären</h2><ul><li>Welche Kennung bleibt bei Wiederholungen gleich?</li><li>Wer klärt fehlende oder widersprüchliche Angaben?</li><li>Bedeutet eine Menge einen Vorgang oder einen fortlaufenden Zählerstand?</li><li>Welche Schnittstelle und Berechtigung sind mit der vorhandenen IT vereinbart?</li></ul>
+<p>Das unveränderte Ausgangsbeispiel ergibt zwei übernehmbare Meldungen, eine identische Wiederholung und drei zurückzustellende Meldungen. Eine Ergänzung der fehlenden Auftragskennung verändert dieses Ergebnis. Die beiden widersprüchlichen Meldungen bleiben zurückgestellt.</p>
+<p>Mit Internet: <a href="https://anesda-nord.de/maschinenanbindung-checkliste#datenbeispiel">Arbeitsblatt und Online-Beispiel</a> · <a href="https://anesda-nord.de/produktionsbuddy">Produktionsbuddy für Produktion und Lager</a></p></main>
+<footer><p>Eigene Anbieterinformation von Anesda Nord UG (haftungsbeschränkt), Lanz. Redaktionelle Vorbereitung und Kommunikation: <strong>Martin Keller, offengelegte KI-Assistenz</strong>, im Auftrag des verantwortlichen Geschäftsführers Daniel Eschenlohr. Eine menschliche fachliche Autorenprüfung wird nicht behauptet.</p><p><a href="mailto:martin.keller@anesda-nord.de">martin.keller@anesda-nord.de</a> · <a href="https://anesda-nord.de/impressum">Impressum</a></p><p>© 2026 Anesda Nord. Rechte vorbehalten; keine neue Open-Source-Lizenz und kein Quellcode des Produktionsbuddy.</p></footer>
+<script>(() => {
+  'use strict';
+  const columns = ['beispiel', 'ereignis_id', 'maschine', 'auftrag', 'zeitpunkt', 'menge', 'einheit'];
+
+  // Record starts retain physical CSV line numbers, including quoted newlines.
+  function parseCsv(value) {
+    if (value.length > 40000) throw new Error('Bitte höchstens 40.000 Zeichen eingeben.');
+    const text = value.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    if (text.includes('\0')) throw new Error('Die CSV enthält ein nicht unterstütztes Nullzeichen.');
+    const records = [];
+    let cells = [], cell = '', quoted = false, closed = false, line = 1, start = 1;
+    function finishCell() { cells.push(cell); cell = ''; closed = false; }
+    function finishRecord() {
+      finishCell();
+      if (!(cells.length === 1 && cells[0] === '')) records.push({line: start, cells});
+      cells = [];
+      if (records.length > 101) throw new Error('Bitte höchstens 100 Meldungen plus Kopfzeile prüfen.');
+    }
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { cell += '"'; i++; }
+          else { quoted = false; closed = true; }
+        } else { cell += ch; if (ch === '\n') line++; }
+      } else if (ch === ';') finishCell();
+      else if (ch === '\n') { finishRecord(); line++; start = line; }
+      else if (ch === '"') {
+        if (cell || closed) throw new Error('CSV-Zeile ' + line + ': unerwartetes Anführungszeichen.');
+        quoted = true;
+      } else {
+        if (closed) throw new Error('CSV-Zeile ' + line + ': nach einem schließenden Anführungszeichen muss ein Trennzeichen folgen.');
+        cell += ch;
+      }
+    }
+    if (quoted) throw new Error('Ein mit Anführungszeichen begonnener CSV-Wert ist nicht abgeschlossen.');
+    if (cell || cells.length || closed) finishRecord();
+    return records;
+  }
+
+  function validTime(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(Z|[+-](?:0\d|1[0-4]):[0-5]\d)$/.exec(value);
+    if (!m) return false;
+    const parts = m.slice(1, 7).map(Number);
+    const [year, month, day, hour, minute, second] = parts;
+    const d = new Date(0);
+    d.setUTCFullYear(year, month - 1, day);
+    d.setUTCHours(hour, minute, second, 0);
+    return [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()].every((n, i) => n === parts[i]);
+  }
+
+  function assessCsv(text) {
+    const records = parseCsv(text);
+    if (!records.length || JSON.stringify(records[0].cells) !== JSON.stringify(columns)) {
+      throw new Error('Bitte die sieben Spaltenüberschriften des Beispiels unverändert und in derselben Reihenfolge verwenden.');
+    }
+    const data = records.slice(1);
+    if (!data.length) throw new Error('Unter der Kopfzeile fehlt mindestens eine Beispielmeldung.');
+    for (const record of data) {
+      if (record.cells.length !== columns.length) throw new Error('CSV-Zeile ' + record.line + ': erwartet werden genau sieben Spalten. Keine Meldung wurde zur Übernahme bewertet.');
+    }
+    const groups = new Map();
+    for (const record of data) {
+      const id = record.cells[1];
+      if (id) {
+        if (!groups.has(id)) groups.set(id, new Set());
+        groups.get(id).add(JSON.stringify(record.cells));
+      }
+    }
+    const seen = new Set();
+    return data.map(({line, cells: row}) => {
+      const id = row[1];
+      let status = 'ZURÜCKSTELLEN', reason;
+      if (id && groups.get(id).size > 1) reason = 'Gleiche Ereignis-ID mit abweichenden Angaben: alle Meldungen dieser ID klären';
+      else if (row[0] !== 'HYPOTHETISCH') reason = 'Für diese Lernhilfe müssen alle Daten als HYPOTHETISCH gekennzeichnet sein';
+      else if ([1, 2, 3].some(i => !row[i] || row[i].trim() !== row[i] || /[\r\n]/.test(row[i]))) reason = 'Ereignis-, Maschinen- und Auftragskennung müssen vollständig und ohne Rand-Leerzeichen vorliegen';
+      else if (!validTime(row[4])) reason = 'Zeitpunkt mit gültigem Datum, Uhrzeit und ausdrücklicher Zeitzone fehlt';
+      else if (!/^[1-9]\d{0,8}$/.test(row[5]) || row[6] !== 'Stück') reason = 'Dieses Beispiel erwartet positive ganze Stückzahlen (höchstens neun Ziffern) und die Einheit Stück';
+      else if (seen.has(id)) { status = 'WIEDERHOLUNG'; reason = 'Vollständig identisch: in diesem Beispiel nicht erneut übernehmen'; }
+      else { status = 'ÜBERNEHMEN'; reason = 'In diesem Beispiel vollständig und ohne widersprüchliche Ereignis-ID'; }
+      seen.add(id);
+      return {line, id, status, reason};
+    });
+  }
+
+  const statusLabels = {ÜBERNEHMEN: 'Übernehmbar', WIEDERHOLUNG: 'Wiederholung', ZURÜCKSTELLEN: 'Zurückstellen'};
+
+  function buildAssessment(text) {
+    const rows = assessCsv(text);
+    const counts = {ÜBERNEHMEN: 0, WIEDERHOLUNG: 0, ZURÜCKSTELLEN: 0};
+    rows.forEach(row => counts[row.status]++);
+    const summary = rows.length + ' Meldungen: ' + counts.ÜBERNEHMEN + ' im Beispiel übernehmbar, ' + counts.WIEDERHOLUNG + ' Wiederholung(en), ' + counts.ZURÜCKSTELLEN + ' zurückstellen.';
+    const reportText = [
+      'Anesda Nord – Prüfergebnis zum fiktiven CSV-Beispiel',
+      '',
+      'Diese Lernhilfe bewertet ausschließlich die Regeln des Beispiels.',
+      'Das Ergebnis ist keine technische Freigabe und kein Importformat für eine reale Maschine oder Software.',
+      '',
+      summary,
+      '',
+      'BEWERTUNG DER URSPRÜNGLICHEN CSV-ZEILEN',
+      ...rows.flatMap(row => [
+        'CSV-Zeile ' + row.line + ' | Ereignis-ID: ' + JSON.stringify(row.id || '(fehlt)') + ' | ' + statusLabels[row.status],
+        'Begründung: ' + row.reason,
+        '',
+      ]),
+      'CSV-EINGABE ZU DIESEM ERGEBNIS',
+      text,
+      '',
+      'FRAGEN FÜR DEN ERSTEN AUSTAUSCH',
+      '- Welche Kennung bleibt bei einer Wiederholung gleich?',
+      '- Wer klärt fehlende oder widersprüchliche Angaben?',
+      '- Bedeutet eine Menge einen einzelnen Vorgang oder einen fortlaufenden Zählerstand?',
+      '',
+      'Zum Beispiel: https://anesda-nord.de/maschinenanbindung-checkliste#datenbeispiel',
+      'Kontakt: Martin Keller, offengelegte KI-Assistenz von Anesda Nord',
+      'Gemeinsames Postfach: martin.keller@anesda-nord.de',
+      '',
+    ].join('\n');
+    return {source: text, rows, summary, reportText};
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = {parseCsv, assessCsv, buildAssessment};
+    return;
+  }
+  const root = document.querySelector('[data-csv-check]');
+  if (!root) return;
+  const input = root.querySelector('#machine-csv-input');
+  const error = root.querySelector('#machine-csv-error');
+  const result = root.querySelector('[data-csv-result]');
+  const summary = root.querySelector('[data-csv-summary]');
+  const tbody = root.querySelector('[data-csv-rows]');
+  const run = root.querySelector('[data-csv-run]');
+  const reset = root.querySelector('[data-csv-reset]');
+  const download = root.querySelector('[data-csv-download]');
+  const downloadStatus = root.querySelector('[data-csv-download-status]');
+  let lastAssessment = null;
+  function clear() {
+    lastAssessment = null;
+    if (download) download.disabled = true;
+    if (downloadStatus) downloadStatus.textContent = '';
+    result.hidden = true;
+    error.hidden = true;
+    error.textContent = '';
+    summary.textContent = '';
+    tbody.replaceChildren();
+    input.removeAttribute('aria-invalid');
+  }
+  input.addEventListener('input', clear);
+  reset.addEventListener('click', () => { input.value = input.defaultValue; clear(); input.focus(); });
+  run.addEventListener('click', () => {
+    clear();
+    try {
+      const assessment = buildAssessment(input.value);
+      const rows = assessment.rows;
+      for (const row of rows) {
+        const tr = document.createElement('tr');
+        for (const value of [row.line, row.id || '(fehlt)', statusLabels[row.status], row.reason]) {
+          const td = document.createElement('td');
+          td.textContent = String(value);
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+      summary.textContent = assessment.summary;
+      lastAssessment = assessment;
+      if (download) download.disabled = false;
+      result.hidden = false;
+    } catch (e) {
+      error.textContent = e.message;
+      error.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+    }
+  });
+  if (download) download.addEventListener('click', () => {
+    if (!lastAssessment) return;
+    if (lastAssessment.source !== input.value) {
+      clear();
+      error.textContent = 'Die Eingabe wurde geändert. Bitte die CSV zuerst erneut prüfen.';
+      error.hidden = false;
+      input.focus();
+      return;
+    }
+    const file = new Blob(['\uFEFF', lastAssessment.reportText], {type: 'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'anesda-nord-datenbeispiel-pruefbericht.txt';
+    link.hidden = true;
+    root.appendChild(link);
+    try {
+      link.click();
+      if (downloadStatus) downloadStatus.textContent = 'Der Textbericht wurde zum Herunterladen bereitgestellt.';
+    } finally {
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  });
+  run.disabled = false;
+  reset.disabled = false;
+})();
+</script></body></html>

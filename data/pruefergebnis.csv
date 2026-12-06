@@ -1,0 +1,7 @@
+﻿beispiel;csv_zeile;ereignis_id;ergebnis;begruendung
+HYPOTHETISCH;2;DEMO-E001;ÜBERNEHMEN;In diesem Beispiel vollständig und ohne widersprüchliche Ereignis-ID
+HYPOTHETISCH;3;DEMO-E001;WIEDERHOLUNG;Vollständig identisch: in diesem Beispiel nicht erneut übernehmen
+HYPOTHETISCH;4;DEMO-E002;ZURÜCKSTELLEN;"Auftragskennung fehlt; Zuordnung fachlich klären"
+HYPOTHETISCH;5;DEMO-E003;ZURÜCKSTELLEN;Gleiche Ereignis-ID mit abweichenden Angaben: alle Meldungen dieser ID klären
+HYPOTHETISCH;6;DEMO-E003;ZURÜCKSTELLEN;Gleiche Ereignis-ID mit abweichenden Angaben: alle Meldungen dieser ID klären
+HYPOTHETISCH;7;DEMO-E004;ÜBERNEHMEN;In diesem Beispiel vollständig und ohne widersprüchliche Ereignis-ID

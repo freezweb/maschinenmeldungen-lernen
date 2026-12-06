@@ -1,0 +1,13 @@
+.csv-check{margin:1.5rem 0;padding:1rem;border:1px solid #c5d5dc;border-radius:12px;background:#f4f8fa;min-width:0}
+.csv-check label{display:block;font-weight:700;margin-bottom:.5rem}
+.csv-check textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;min-height:12rem;padding:.75rem;border:1px solid #5f747e;border-radius:6px;background:#fff;color:#17252d;font: .875rem/1.6 ui-monospace,Consolas,monospace;resize:vertical}
+.csv-check textarea:focus-visible,.csv-check-table:focus-visible{outline:3px solid #007ca6;outline-offset:3px}
+.csv-check-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
+.csv-check-actions .button{white-space:normal;text-align:center;max-width:100%}
+.csv-check-table{max-width:100%;overflow-x:auto;margin:1rem 0}
+.csv-check table{width:100%;border-collapse:collapse;font-size:.95rem;background:#fff}
+.csv-check th,.csv-check td{padding:.65rem;text-align:left;vertical-align:top;border:1px solid #c5d5dc;overflow-wrap:anywhere;min-width:5rem}
+.csv-check th{background:#e5eef2;color:#17252d}
+.csv-check td:last-child{min-width:13rem}
+.csv-check [data-csv-summary]{font-weight:700}
+@media(max-width:480px){.csv-check{padding:.75rem}.csv-check-actions .button{width:100%;box-sizing:border-box}.csv-check textarea{font-size:.8125rem}}
