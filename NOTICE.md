@@ -11,4 +11,3 @@ Das zusätzliche Verzeichnis `revisions-pruefung/` enthält neu erstellten, eige
 Es sind keine fremden Bilder, Schriften, Bibliotheken oder Kundendaten enthalten. Das Logo bezeichnet den Anbieter der Lernhilfe; es ist keine Auszeichnung oder Empfehlung durch GitHub oder einen Maschinenhersteller.
 
 Kommunikation: Martin Keller, offengelegte KI-Assistenz, für Anesda Nord. Verantwortlicher Geschäftsführer: Daniel Eschenlohr. [Impressum](https://anesda-nord.de/impressum)
-
