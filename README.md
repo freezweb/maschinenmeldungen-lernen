@@ -6,7 +6,7 @@ Eine kleine Lernhilfe von **Anesda Nord** für Produktionsverantwortliche, vorha
 
 ## Ohne Installation ausprobieren
 
-1. Über **Code → Download ZIP** herunterladen und entpacken.
+1. Das **[Offline-Lernpaket v1.0.0 als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.0.0/Anesda-Nord-CSV-Lernbeispiel-v1.0.0.zip)** und entpacken. Eine Anmeldung ist nicht erforderlich.
 2. `index.html` in einem aktuellen Browser öffnen. Diese eine Datei enthält bereits das Beispiel, die Darstellung, das Logo und die Prüfung; sie funktioniert auch ohne Internetverbindung.
 3. **CSV prüfen** wählen. Dann zum Beispiel die fehlende Auftragskennung ergänzen und erneut prüfen.
 4. Bei Bedarf **Prüfbericht als Text speichern** wählen. Die Datei enthält genau die geprüfte Eingabe, ihre Zeilenbewertungen und Fragen für den ersten Austausch. Nach einer Eingabeänderung ist eine neue Prüfung erforderlich.
@@ -45,6 +45,8 @@ Ein positives Beispielergebnis bestätigt weder technische Eignung noch eine rea
 
 Nur für die Entwicklung der Lernhilfe ist Node.js erforderlich; die Browsernutzung braucht es nicht. Es gibt keine Paketinstallation und keine externen Abhängigkeiten.
 
+Zum Ändern der Lernhilfe das [Quellpaket über Code → Download ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) verwenden. Es enthält zusätzlich Entwicklerdateien und das Konsolenbeispiel. Das oben verlinkte Paket v1.0.0 enthält ausschließlich die ursprüngliche CSV-Lernhilfe für den Browser. [Versionshinweise und Prüfsumme](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.0.0) stehen beim Download.
+
 ```sh
 node --test tests/learning.test.cjs
 node tools/build-offline.cjs
@@ -62,6 +64,6 @@ Bitte keine echten Kunden-, Auftrags-, Maschinen- oder Zugangsdaten in öffentli
 
 ## English overview
 
-This free German learning example explores duplicate, incomplete and conflicting machine-event records using six entirely fictitious CSV messages. Download the ZIP, extract it, and open `index.html` locally. No installation, account, network access or server is needed for the check. A voluntary text report contains the exact assessed input and decisions; editing the input invalidates the previous result.
+This free German learning example explores duplicate, incomplete and conflicting machine-event records using six entirely fictitious CSV messages. Download the [offline package v1.0.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.0.0/Anesda-Nord-CSV-Lernbeispiel-v1.0.0.zip), extract it, and open `index.html` locally. No installation, account, network access or server is needed for the check. A voluntary text report contains the exact assessed input and decisions; editing the input invalidates the previous result.
 
 It is a teaching aid, not an industrial connector, a production approval or a released source package of Produktionsbuddy. Martin Keller is Anesda Nord's disclosed AI communication assistant; Daniel Eschenlohr is the responsible managing director. See [NOTICE.md](NOTICE.md) for the rights boundary. Do not upload real operational data to public issues.
