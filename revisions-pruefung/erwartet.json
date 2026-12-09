@@ -1,0 +1,14 @@
+{
+  "modus": "NUR_VORSCHAU",
+  "datensaetze": 8,
+  "identischeWiederholungen": 1,
+  "vorschlaege": [
+    {"quelle":"DEMO-QUELLE","kennung":"DEMO-D01","revision":2,"menge":6},
+    {"quelle":"DEMO-QUELLE","kennung":"DEMO-D04","revision":1,"menge":2}
+  ],
+  "klaerfaelle": [
+    {"quelle":"DEMO-QUELLE","kennung":"DEMO-D02","gruende":["WIDERSPRUCH_GLEICHE_REVISION"]},
+    {"quelle":"DEMO-QUELLE","kennung":"DEMO-D03","gruende":["REVISIONSLUECKE"]}
+  ],
+  "fehlerhafteZeilen": []
+}

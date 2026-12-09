@@ -31,6 +31,8 @@ Die Regeln und Grenzfälle stehen in [REGELN.md](REGELN.md). Eingabe und festes 
 
 ## Für einen echten Datenweg klären
 
+Ein zusätzliches [ausführbares Konsolenbeispiel](revisions-pruefung/README.md) unterscheidet identische Wiederholungen, ausdrücklich nummerierte Korrekturen und fehlende Revisionen. Es verarbeitet acht erfundene Zeilen und zeigt ausschließlich eine Vorschau; es ist keine reale Schnittstellenanbindung. Die ursprüngliche Browser-Lernhilfe benötigt diese Ergänzung und Node.js nicht.
+
 - Welches konkrete betriebliche Problem soll gelöst werden, und welche Information fehlt heute?
 - Welche Kennung bleibt bei einer Wiederholung gleich? Wie werden Korrekturen erkannt?
 - Bedeutet eine Menge einen Vorgang oder einen fortlaufenden Zählerstand?
