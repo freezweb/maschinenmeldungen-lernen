@@ -57,7 +57,7 @@ node --test tests/listen.test.cjs
 node tools/build-offline.cjs
 ```
 
-Das zweite Kommando erzeugt `index.html` aus den enthaltenen öffentlichen Dateien neu. Es startet keinen Server und veröffentlicht nichts. Es gibt keine Actions-Workflows oder Telemetrie.
+`node tools/build-offline.cjs` erzeugt `index.html` aus den enthaltenen öffentlichen Dateien neu. Die beiden Testaufrufe davor erzeugen diese Datei nicht. Der Build startet keinen Server und veröffentlicht nichts. Es gibt keine Actions-Workflows oder Telemetrie.
 
 ## Anbieter und Kontakt
 
