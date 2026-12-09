@@ -1,0 +1,10 @@
+[
+  {"kennzeichnung":"HYPOTHETISCH","quelle":"DEMO-QUELLE","kennung":"DEMO-D01","revision":1,"menge":5},
+  {"kennzeichnung":"HYPOTHETISCH","quelle":"DEMO-QUELLE","kennung":"DEMO-D01","revision":1,"menge":5},
+  {"kennzeichnung":"HYPOTHETISCH","quelle":"DEMO-QUELLE","kennung":"DEMO-D01","revision":2,"menge":6},
+  {"kennzeichnung":"HYPOTHETISCH","quelle":"DEMO-QUELLE","kennung":"DEMO-D02","revision":1,"menge":4},
+  {"kennzeichnung":"HYPOTHETISCH","quelle":"DEMO-QUELLE","kennung":"DEMO-D02","revision":1,"menge":7},
+  {"kennzeichnung":"HYPOTHETISCH","quelle":"DEMO-QUELLE","kennung":"DEMO-D03","revision":1,"menge":1},
+  {"kennzeichnung":"HYPOTHETISCH","quelle":"DEMO-QUELLE","kennung":"DEMO-D03","revision":3,"menge":2},
+  {"kennzeichnung":"HYPOTHETISCH","quelle":"DEMO-QUELLE","kennung":"DEMO-D04","revision":1,"menge":2}
+]
