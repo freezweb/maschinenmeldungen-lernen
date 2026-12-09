@@ -29,6 +29,14 @@ Alle Datensätze tragen den Marker `HYPOTHETISCH`. Die Mengen sind in diesem Bei
 
 Die Regeln und Grenzfälle stehen in [REGELN.md](REGELN.md). Eingabe und festes Ausgangsergebnis liegen in [data/](data/). Die bereits öffentlich auf anesda-nord.de ausgelieferten Prüf- und Darstellungsdateien liegen unverändert in [assets/](assets/).
 
+## Zweites Beispiel: eine Lücke zwischen zwei Listen
+
+Öffnen Sie nach dem Entpacken zusätzlich **[listen-abgleich.html](listen-abgleich.html)**. Die eigenständige Offline-Datei zeigt eine erfundene Auftragsliste und sechs Versandzeilen. Über die gemeinsame Auftragskennung lassen sich zunächst zwei Zeilen eindeutig zuordnen; vier benötigen eine Klärung. Doppelte Auftragskennungen werden auch bei gleichen Inhalten nicht automatisch zusammengeführt.
+
+Ändern Sie bei V-04 die unbekannte Kennung in `A-0104` und prüfen Sie erneut: drei eindeutige Zuordnungen, drei Zeilen zur Klärung. Eine Eingabeänderung blendet die alte Vorschau aus. Es gibt keinen Dateiimport, keine Übertragung, Speicherung oder Buchung. Mengen mehrerer Lieferungen und bereits gebuchte Vorgänge werden nicht verrechnet. Das Beispiel hilft, eine verbleibende Softwarelücke zu beschreiben; eine vorhandene Funktion im bestehenden Programm sollte zuerst geprüft werden.
+
+Mit Internet: [Einseitiges Arbeitsblatt zur Softwarelücke](https://anesda-nord.de/downloads/anesda-nord-arbeitsblatt-softwareluecke.pdf).
+
 ## Für einen echten Datenweg klären
 
 - Welches konkrete betriebliche Problem soll gelöst werden, und welche Information fehlt heute?
@@ -45,6 +53,7 @@ Nur für die Entwicklung der Lernhilfe ist Node.js erforderlich; die Browsernutz
 
 ```sh
 node --test tests/learning.test.cjs
+node --test tests/listen.test.cjs
 node tools/build-offline.cjs
 ```
 
@@ -63,3 +72,5 @@ Bitte keine echten Kunden-, Auftrags-, Maschinen- oder Zugangsdaten in öffentli
 This free German learning example explores duplicate, incomplete and conflicting machine-event records using six entirely fictitious CSV messages. Download the ZIP, extract it, and open `index.html` locally. No installation, account, network access or server is needed for the check. A voluntary text report contains the exact assessed input and decisions; editing the input invalidates the previous result.
 
 It is a teaching aid, not an industrial connector, a production approval or a released source package of Produktionsbuddy. Martin Keller is Anesda Nord's disclosed AI communication assistant; Daniel Eschenlohr is the responsible managing director. See [NOTICE.md](NOTICE.md) for the rights boundary. Do not upload real operational data to public issues.
+
+A separate offline page, `listen-abgleich.html`, demonstrates matching two fictitious order and dispatch lists by a shared string identifier. It holds missing, unknown or ambiguous identifiers and invalid quantities for clarification. This preview does not transfer or book data and does not reconcile cumulative deliveries. The original machine-event checking rules are unchanged.
