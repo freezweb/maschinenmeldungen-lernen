@@ -2,6 +2,8 @@
 
 Eine konkrete Anfrage beginnt mit dem Ablauf, der heute Schwierigkeiten macht. Dieses **vollständig erfundene Beispiel** zeigt, wie ein kleiner Produktionsbetrieb einen begrenzten Softwarebedarf beschreiben könnte. Es ist keine Kundenreferenz und keine bereits angebotene oder umgesetzte Anbindung.
 
+Eine [druckbare PDF-Fassung](https://anesda-nord.de/downloads/anesda-nord-software-anfragebeispiel.pdf) enthält das vollständige Beispiel auf einer A4-Seite.
+
 ## Beispielanfrage
 
 Wir halten unsere offenen Fertigungsaufträge in einer Excel-Liste fest. Der Versand erfasst seine Vorgänge in einem anderen Programm. Die Auftragsabwicklung vergleicht beide Listen von Hand, um zu erkennen, welche Aufträge vollständig oder teilweise versandt wurden. Bei Rückfragen müssen mehrere Personen nachsehen.
@@ -32,7 +34,7 @@ Ein Dienstleister müsste die verwendeten Programme und Exportmöglichkeiten, Be
 
 Für den ersten Austausch genügen drei Sätze: **Was tun Sie heute von Hand? Welche Information fehlt dabei? Welches konkrete Ergebnis soll die Software liefern?** Unbekannte technische Angaben dürfen zunächst offen bleiben.
 
-Sie können Ihren Ablauf über die [Projektanfrage von Anesda Nord](https://anesda-nord.de/projektanfrage) oder an [martin.keller@anesda-nord.de](mailto:martin.keller@anesda-nord.de) schildern. Bitte beim Erstkontakt keine echten Kundenlisten, Auftragsdateien oder Zugangsdaten senden und solche Daten nicht in öffentliche GitHub-Issues einstellen.
+Sie können Ihren Ablauf über die [Projektanfrage von Anesda Nord](https://anesda-nord.de/projektanfrage?thema=software) oder an [martin.keller@anesda-nord.de](mailto:martin.keller@anesda-nord.de) schildern. Bitte beim Erstkontakt keine echten Kundenlisten, Auftragsdateien oder Zugangsdaten senden und solche Daten nicht in öffentliche GitHub-Issues einstellen.
 
 Zum Ausprobieren gibt es ein separates [interaktives Beispiel mit erfundenen Auftrags- und Versanddaten](https://anesda-nord.de/downloads/anesda-nord-softwareluecke-beispiel.html). Es ersetzt keine Prüfung Ihrer Programme. Die [CSV-Lernhilfe dieses Repositorys](README.md) behandelt dagegen einzelne Maschinenmeldungen.
 
