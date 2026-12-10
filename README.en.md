@@ -1,0 +1,88 @@
+# Understanding machine events and gaps between systems
+
+[Deutsche Anleitung](README.md)
+
+This free learning material from **Anesda Nord** helps production staff, existing IT maintainers and developers discuss a small data handover: what should happen when a record is incomplete, arrives twice or contradicts another record?
+
+All three exercises use **entirely fictitious data**. They produce previews under explicitly chosen teaching rules. They do not connect to a machine, import data into business software, make bookings or demonstrate a working industrial integration. A successful example result is not production approval.
+
+The interfaces, sample fields and detailed rule documents are in German. This guide explains how to start and interpret the supplied results without changing those examples.
+
+## 1. Try six machine-event messages in your browser
+
+1. Download the [complete offline package v1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.1.0/Anesda-Nord-Software-Lernpaket-v1.1.0.zip) and extract it.
+2. Open `index.html` from the extracted folder in a current browser. No installation, account, server or internet connection is needed for this exercise.
+3. Select **CSV prüfen** (check CSV).
+4. Inspect the results, then try filling in the missing order identifier and check again.
+5. Optionally select **Prüfbericht als Text speichern** (save the check report as text). It saves the exact checked input and its assessments. Changing the input invalidates the previous result; run the check again before saving a new report.
+
+The initial six rows give:
+
+| German result | Meaning in this exercise | Initial count |
+| --- | --- | --- |
+| Übernehmbar | Eligible under the teaching rules | 2 rows |
+| Wiederholung | Identical repeat, not counted again | 1 row |
+| Zurückstellen | Hold for clarification | 3 rows |
+
+An identical repeat of `DEMO-E001` is separated from its first occurrence. `DEMO-E002` lacks an order identifier. Both conflicting `DEMO-E003` rows are held, rather than accepting whichever appears first. `DEMO-E004` is eligible under the example rules.
+
+Input is processed locally and is not sent to Anesda Nord or automatically saved. The optional report download creates a file on your computer. External website links are optional and need a network connection. Use only invented data; the `HYPOTHETISCH` marker does not anonymise real records.
+
+See [REGELN.md](REGELN.md) for the German rules. Positive integer quantities and timestamps with a time zone are conventions of this exercise, not a universal manufacturing data format.
+
+## 2. Explore repeats, corrections and missing revisions
+
+The two console exercises require an existing **Node.js** installation. They were checked with Node.js 24.18.0. There are no packages or dependencies to install.
+
+From the root of the extracted package, run:
+
+```sh
+node revisions-pruefung/pruefung.cjs revisions-pruefung/demo.json
+```
+
+The eight fictitious rows produce **two proposals, one identical repeat and two clarification cases**:
+
+- `DEMO-D01`: revision 1 is repeated identically; revision 2 proposes quantity 6 once.
+- `DEMO-D02`: two quantities under the same revision hold the entire identifier.
+- `DEMO-D03`: a missing revision between 1 and 3 holds the entire identifier.
+- `DEMO-D04`: the complete single-revision history proposes quantity 2 once.
+
+The fixed expected output is [revisions-pruefung/erwartet.json](revisions-pruefung/erwartet.json). This exercise assumes a complete history starting at revision 1. It does not keep processing state between runs, add revisions together or authenticate the source. Read the [detailed German explanation](revisions-pruefung/README.md) before changing its rules.
+
+## 3. Compare order and shipment lists
+
+From the same extracted root, run:
+
+```sh
+node auftrags-versand-pruefung/pruefung.cjs
+```
+
+The supplied example gives **one complete order, one partially shipped order and one order requiring clarification**. Two unambiguous shipment events contribute to the calculation, one identical repeat is not added again and two event groups are held.
+
+For the conflicted order, `openQuantity` is `null`: an ambiguous shipment is not evidence that nothing was shipped. `countedShipmentQuantity` shows only the unambiguous quantity counted in this learning run.
+
+Compare the output with [auftrags-versand-pruefung/erwartet.json](auftrags-versand-pruefung/erwartet.json). The [German explanation](auftrags-versand-pruefung/README.md) covers the five cases and the limits. This example interprets shipment quantities as additional quantities for individual events. It does not generally solve cumulative counters, cancellations, returns, interrupted exports or later partial imports.
+
+Both console commands read local files and print previews. They do not change files or contact a server. Re-running them does not prove that a real interface safely handles repeated deliveries.
+
+## Turn a learning question into a bounded software request
+
+The [fictitious request example](ANFRAGEBEISPIEL.md) shows how a small business can describe a gap between order and shipment lists. For an initial discussion, describe:
+
+- What is compared or copied manually today, and what result would help?
+- Which existing programs and data owners are involved?
+- What identifies an event, a repeat and a correction?
+- Who investigates missing identifiers and conflicts, and who may release a result?
+- Which permissions, test cases and acceptance criteria still need agreement?
+
+Use a general description or invented examples. Do not post real customer, order, machine or access data in public issues. Any real integration needs its own agreed rules, permissions, persistent processing state and recovery behaviour.
+
+## Download, rights and authorship
+
+The [v1.1.0 release](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.0) provides the versioned ZIP and its checksum. That ZIP still contains German documentation; the [current source ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) also includes this English guide. The older v1.0.0 download contains only the original browser exercise.
+
+[Anesda Nord UG (haftungsbeschränkt)](https://anesda-nord.de/) in Lanz develops individual applications and interfaces. This repository contains a standalone teaching aid, not Produktionsbuddy source code or customer software. Public availability does not grant a new open-source licence; the existing [rights notice](NOTICE.md) remains in force.
+
+Editorial preparation and communication: **Martin Keller, Anesda Nord's disclosed independent AI assistant, not a natural person**. Responsible managing director: Daniel Eschenlohr. No human technical author review is claimed.
+
+Contact: [martin.keller@anesda-nord.de](mailto:martin.keller@anesda-nord.de) · [Legal notice](https://anesda-nord.de/impressum)

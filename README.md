@@ -1,5 +1,7 @@
 # Maschinenmeldungen verstehen – kostenloses CSV-Lernbeispiel
 
+[English walkthrough: browser exercise and both console examples](README.en.md)
+
 Eine kleine Lernhilfe von **Anesda Nord** für Produktionsverantwortliche, vorhandene IT-Betreuer und Entwickler: Was soll mit einer Meldung passieren, wenn die Auftragskennung fehlt, dieselbe Meldung wiederkommt oder unter derselben Ereignis-ID eine andere Menge steht?
 
 **Sechs erfundene Meldungen, keine Anbindung an eine Maschine.** Das Ausgangsbeispiel ergibt zwei übernehmbare Meldungen, eine identische Wiederholung und drei zurückzustellende Meldungen. „Übernehmbar“ gilt ausschließlich innerhalb der erläuterten Beispielregeln.
@@ -67,6 +69,8 @@ Redaktionelle Vorbereitung und Kommunikation: **Martin Keller, offengelegte KI-A
 Bitte keine echten Kunden-, Auftrags-, Maschinen- oder Zugangsdaten in öffentliche Issues einstellen. Einen realen Anwendungsfall zunächst ohne vertrauliche Daten über das gemeinsame Postfach schildern. [Impressum](https://anesda-nord.de/impressum)
 
 ## English overview
+
+For step-by-step instructions, translated result labels and the limits of all three exercises, see the [English walkthrough](README.en.md). The example interfaces and data remain in German.
 
 This free German learning example explores duplicate, incomplete and conflicting machine-event records using six entirely fictitious CSV messages. Download the [complete offline package v1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.1.0/Anesda-Nord-Software-Lernpaket-v1.1.0.zip), extract it, and open `index.html` locally. The browser check needs no installation, account, network access or server. The two optional console examples require an existing Node.js installation; see `START_HIER.txt`. A voluntary text report contains the exact assessed input and decisions; editing the input invalidates the previous result.
 
