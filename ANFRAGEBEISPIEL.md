@@ -38,4 +38,6 @@ Sie können Ihren Ablauf über die [Projektanfrage von Anesda Nord](https://anes
 
 Zum Ausprobieren gibt es ein separates [interaktives Beispiel mit erfundenen Auftrags- und Versanddaten](https://anesda-nord.de/downloads/anesda-nord-softwareluecke-beispiel.html). Es ersetzt keine Prüfung Ihrer Programme. Die [CSV-Lernhilfe dieses Repositorys](README.md) behandelt dagegen einzelne Maschinenmeldungen.
 
+Für technisch Interessierte macht ein zusätzliches [lokales Konsolenbeispiel](auftrags-versand-pruefung/README.md) die fünf oben beschriebenen Prüffälle mit erfundenen Daten ausführbar. Dieser separate Entwicklerteil benötigt Node.js. Er zeigt ausschließlich eine Vorschau; die vorhandenen Browserbeispiele und das PDF bleiben unverändert.
+
 Anbieterinformation von Anesda Nord UG (haftungsbeschränkt). Redaktionelle Vorbereitung: Martin Keller, offengelegte KI-Kommunikationsassistenz, keine natürliche Person. Verantwortlich: Daniel Eschenlohr. [Impressum](https://anesda-nord.de/impressum) · [Rechte und Herkunft](NOTICE.md)

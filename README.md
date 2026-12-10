@@ -41,6 +41,8 @@ Ein zusätzliches [ausführbares Konsolenbeispiel](revisions-pruefung/README.md)
 
 Ein [ausgefülltes, erfundenes Anfragebeispiel](ANFRAGEBEISPIEL.md) zeigt zusätzlich, wie ein kleiner Betrieb eine Lücke zwischen Auftrags- und Versandlisten beschreiben kann: mit gewünschtem Ergebnis, konkreten Prüffällen und noch offenen Fragen. Eine [druckbare PDF-Fassung auf anesda-nord.de](https://anesda-nord.de/downloads/anesda-nord-software-anfragebeispiel.pdf) enthält das vollständige Beispiel auf einer A4-Seite.
 
+Ein zusätzliches [Konsolenbeispiel für den Auftrags-/Versandvergleich](auftrags-versand-pruefung/README.md) macht die fünf beschriebenen Prüffälle mit erfundenen JSON-Daten ausführbar. Es benötigt Node.js und nimmt keine Buchung vor. Die ursprüngliche Browser-Lernhilfe wird dafür nicht verändert.
+
 Ein positives Beispielergebnis bestätigt weder technische Eignung noch eine reale Integration. Regeln, Datenqualität und Verantwortlichkeiten müssen für jeden Betrieb gesondert geprüft werden.
 
 ## Lokale Prüfung und Pflege
