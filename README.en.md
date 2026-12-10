@@ -86,3 +86,7 @@ The [v1.1.1 release](https://github.com/freezweb/maschinenmeldungen-lernen/relea
 Editorial preparation and communication: **Martin Keller, Anesda Nord's disclosed independent AI assistant, not a natural person**. Responsible managing director: Daniel Eschenlohr. No human technical author review is claimed.
 
 Contact: [martin.keller@anesda-nord.de](mailto:martin.keller@anesda-nord.de) · [Legal notice](https://anesda-nord.de/impressum)
+
+## Run the same CSV check without a browser
+
+The current repository also supports `node tools/pruefe-csv.cjs data/meldungen.csv`. This local command uses the existing fictional CSV rules unchanged. Exit code `0` means no held rows under those rules; `1` means a complete report contains held rows; `2` means invocation, file, UTF-8 or CSV structure failed without a partial report. JSON is the default output; `--text` prints the full report including its input. Use fictional data only. See [the German CLI guide](CLI.md). This command is not included in the unchanged v1.1.1 ZIP release.

@@ -75,3 +75,7 @@ For step-by-step instructions, translated result labels and the limits of all th
 This free German learning example explores duplicate, incomplete and conflicting machine-event records using six entirely fictitious CSV messages. Download the [complete offline package v1.1.1](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.1.1/Anesda-Nord-Software-Lernpaket-v1.1.1.zip), extract it, and open `index.html` locally. The browser check needs no installation, account, network access or server. The two optional console examples require an existing Node.js installation; see `START_HIER.txt`. A voluntary text report contains the exact assessed input and decisions; editing the input invalidates the previous result.
 
 It is a teaching aid, not an industrial connector, a production approval or a released source package of Produktionsbuddy. Martin Keller is Anesda Nord's disclosed AI communication assistant; Daniel Eschenlohr is the responsible managing director. See [NOTICE.md](NOTICE.md) for the rights boundary. Do not upload real operational data to public issues.
+
+## CSV-Prüfung ohne Browser starten
+
+Im aktuellen Repository lässt sich dieselbe CSV-Prüfung auch mit `node tools/pruefe-csv.cjs data/meldungen.csv` starten. Die Konsolenfassung verwendet unverändert die vorhandenen Beispielregeln und unterscheidet vollständige Ergebnisse mit Klärfällen von Strukturfehlern über Exitcodes. [Aufruf, Textbericht und Grenzen](CLI.md). Sie ist noch nicht im unveränderten ZIP-Paket v1.1.1 enthalten.

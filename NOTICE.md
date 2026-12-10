@@ -13,3 +13,5 @@ Dasselbe gilt für den neu erstellten Lerncode, die Tests und erfundenen Daten u
 Es sind keine fremden Bilder, Schriften, Bibliotheken oder Kundendaten enthalten. Das Logo bezeichnet den Anbieter der Lernhilfe; es ist keine Auszeichnung oder Empfehlung durch GitHub oder einen Maschinenhersteller.
 
 Kommunikation: Martin Keller, offengelegte KI-Assistenz, für Anesda Nord. Verantwortlicher Geschäftsführer: Daniel Eschenlohr. [Impressum](https://anesda-nord.de/impressum)
+
+Der zusätzliche Konsolenstarter `tools/pruefe-csv.cjs`, seine Tests und die Anleitung `CLI.md` verwenden dieselben vorhandenen CSV-Beispielregeln. Der vorstehende Rechtevorbehalt gilt unverändert. Die Ergänzung ist keine reale Schnittstelle, kein Maschinenimport und keine neue Open-Source-Lizenz.
