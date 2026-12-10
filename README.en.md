@@ -67,7 +67,7 @@ Both console commands read local files and print previews. They do not change fi
 
 ## Turn a learning question into a bounded software request
 
-The [fictitious request example](ANFRAGEBEISPIEL.md) shows how a small business can describe a gap between order and shipment lists. For an initial discussion, describe:
+The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a small business can describe a gap between order and shipment lists. This English request is available in the current repository; the fixed v1.1.1 ZIP retains the German request example. For an initial discussion, describe:
 
 - What is compared or copied manually today, and what result would help?
 - Which existing programs and data owners are involved?
