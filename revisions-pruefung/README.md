@@ -4,7 +4,7 @@ Eine Datenübergabe muss auch erklären können, warum sie eine Änderung übern
 
 ## Ausprobieren
 
-Für dieses zusätzliche Entwicklerbeispiel wird eine vorhandene Node.js-Installation mit Unterstützung für `node --test` benötigt. Es gibt keine Paketinstallation, Anmeldung oder externen Bibliotheken. Im entpackten Repository ausführen:
+Für dieses zusätzliche Entwicklerbeispiel wird eine vorhandene Node.js-Installation mit Unterstützung für `node --test` benötigt. Es gibt keine Paketinstallation, Anmeldung oder externen Bibliotheken. Im vollständig entpackten [Offline-Lernpaket v1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.1.0/Anesda-Nord-Software-Lernpaket-v1.1.0.zip) ausführen:
 
 ```sh
 node revisions-pruefung/pruefung.cjs revisions-pruefung/demo.json

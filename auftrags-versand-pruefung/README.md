@@ -4,7 +4,7 @@ Dieses kleine Konsolenbeispiel macht die fünf Prüffälle aus dem [Software-Anf
 
 ## Ausprobieren
 
-Für diesen zusätzlichen Entwicklerteil wird eine vorhandene Node.js-Installation mit Unterstützung für `node --test` benötigt; geprüft wurde mit Node.js 24.18.0. Es gibt keine Paketinstallation, Anmeldung oder externen Bibliotheken. Im entpackten [Quellpaket des Repositorys](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) ausführen:
+Für diesen zusätzlichen Entwicklerteil wird eine vorhandene Node.js-Installation mit Unterstützung für `node --test` benötigt; geprüft wurde mit Node.js 24.18.0. Es gibt keine Paketinstallation, Anmeldung oder externen Bibliotheken. Im vollständig entpackten [Offline-Lernpaket v1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.1.0/Anesda-Nord-Software-Lernpaket-v1.1.0.zip) ausführen:
 
 ```sh
 node auftrags-versand-pruefung/pruefung.cjs
@@ -13,7 +13,7 @@ node --test auftrags-versand-pruefung/pruefung.test.cjs
 
 Der erste Aufruf liest die mitgelieferte [demo.json](demo.json) und schreibt ausschließlich eine Vorschau in die Konsole. Die feste [erwartet.json](erwartet.json) hält das erwartete Ergebnis zum Vergleichen fest. Optional lässt sich genau eine eigene **vollständig erfundene** lokale JSON-Datei als Argument angeben.
 
-Das Programm verbindet sich mit keinem Server, verändert keine Dateien und nimmt keine Buchung vor. Es hält keinen Verarbeitungsstand zwischen Aufrufen. Die vorhandene Browser-Lernhilfe im Hauptverzeichnis funktioniert weiterhin ohne Node.js; dieses zusätzliche Beispiel ändert sie nicht. Das separate Offline-Paket v1.0.0 enthält weiterhin nur die ursprüngliche Browser-Lernhilfe.
+Das Programm verbindet sich mit keinem Server, verändert keine Dateien und nimmt keine Buchung vor. Es hält keinen Verarbeitungsstand zwischen Aufrufen. Die vorhandene Browser-Lernhilfe im Hauptverzeichnis funktioniert weiterhin ohne Node.js; dieses zusätzliche Beispiel ändert sie nicht. Das ältere Offline-Paket v1.0.0 enthält weiterhin nur die ursprüngliche Browser-Lernhilfe; v1.1.0 ergänzt die Konsolenbeispiele und alle Quelldateien.
 
 ## Die fünf beschriebenen Fälle
 
