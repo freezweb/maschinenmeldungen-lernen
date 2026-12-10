@@ -39,6 +39,8 @@ Ein zusätzliches [ausführbares Konsolenbeispiel](revisions-pruefung/README.md)
 - Wer klärt fehlende Aufträge und widersprüchliche Angaben? Wer darf etwas freigeben?
 - Welche Schnittstelle, Berechtigung und Rückmeldung sind mit der vorhandenen IT tatsächlich vereinbart?
 
+Ein [ausgefülltes, erfundenes Anfragebeispiel](ANFRAGEBEISPIEL.md) zeigt zusätzlich, wie ein kleiner Betrieb eine Lücke zwischen Auftrags- und Versandlisten beschreiben kann: mit gewünschtem Ergebnis, konkreten Prüffällen und noch offenen Fragen.
+
 Ein positives Beispielergebnis bestätigt weder technische Eignung noch eine reale Integration. Regeln, Datenqualität und Verantwortlichkeiten müssen für jeden Betrieb gesondert geprüft werden.
 
 ## Lokale Prüfung und Pflege
