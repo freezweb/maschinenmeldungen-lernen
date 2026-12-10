@@ -14,4 +14,6 @@ Es sind keine fremden Bilder, Schriften, Bibliotheken oder Kundendaten enthalten
 
 Kommunikation: Martin Keller, offengelegte KI-Assistenz, für Anesda Nord. Verantwortlicher Geschäftsführer: Daniel Eschenlohr. [Impressum](https://anesda-nord.de/impressum)
 
+Der zusätzliche Konsolenstarter `tools/pruefe-csv.cjs`, seine Tests und die Anleitung `CLI.md` verwenden dieselben vorhandenen CSV-Beispielregeln. Der vorstehende Rechtevorbehalt gilt unverändert. Die Ergänzung ist keine reale Schnittstelle, kein Maschinenimport und keine neue Open-Source-Lizenz.
+
 Die zusätzliche Datei `listen-abgleich.html` enthält ein neu erstelltes, vollständig erfundenes Beispiel für die Zuordnung einer Auftrags- und Versandliste. Die vorstehenden Rechte- und Herkunftsgrenzen gelten unverändert auch dafür.
