@@ -1,0 +1,16 @@
+{
+  "kind": "HYPOTHETISCH",
+  "orders": [
+    { "id": "DEMO-A10", "quantity": 10 },
+    { "id": "DEMO-A20", "quantity": 5 },
+    { "id": "DEMO-A30", "quantity": 5 }
+  ],
+  "shipments": [
+    { "id": "DEMO-S10", "orderId": "DEMO-A10", "quantity": 10 },
+    { "id": "DEMO-S20", "orderId": "DEMO-A20", "quantity": 3 },
+    { "id": "DEMO-S20", "orderId": "DEMO-A20", "quantity": 3 },
+    { "id": "DEMO-S30", "orderId": "DEMO-A99", "quantity": 1 },
+    { "id": "DEMO-S40", "orderId": "DEMO-A30", "quantity": 3 },
+    { "id": "DEMO-S40", "orderId": "DEMO-A30", "quantity": 4 }
+  ]
+}

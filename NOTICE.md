@@ -6,6 +6,10 @@ Diese kostenlose Lernhilfe enthält die bereits öffentlich auf anesda-nord.de v
 
 Die öffentliche Bereitstellung enthält keine neue Open-Source-Lizenz. Insbesondere werden Produktionsbuddy, andere Produkte, Kundensoftware und Marken dadurch nicht unter eine freie Softwarelizenz gestellt. Es wird keine Lizenz oder Freigabe fremder Maschinen- oder Softwareschnittstellen erteilt. Gesetzliche Nutzungsrechte und die für öffentliche GitHub-Repositories geltenden Plattformbedingungen bleiben unberührt.
 
+Das zusätzliche Verzeichnis `revisions-pruefung/` enthält neu erstellten, eigenständigen Lerncode, Tests und ausschließlich erfundene JSON-Beispiele. Der vorstehende Rechtevorbehalt gilt unverändert. Es werden keine Quelltexte, Daten oder Schnittstellenfreigaben von Kunden, Produkten oder fremden Anbietern übernommen.
+
+Dasselbe gilt für den neu erstellten Lerncode, die Tests und erfundenen Daten unter `auftrags-versand-pruefung/`. Dieser lokale Auftrags-/Versandvergleich gehört zur eigenständigen Lernhilfe und enthält keine Kunden- oder Produktanbindung.
+
 Es sind keine fremden Bilder, Schriften, Bibliotheken oder Kundendaten enthalten. Das Logo bezeichnet den Anbieter der Lernhilfe; es ist keine Auszeichnung oder Empfehlung durch GitHub oder einen Maschinenhersteller.
 
 Kommunikation: Martin Keller, offengelegte KI-Assistenz, für Anesda Nord. Verantwortlicher Geschäftsführer: Daniel Eschenlohr. [Impressum](https://anesda-nord.de/impressum)

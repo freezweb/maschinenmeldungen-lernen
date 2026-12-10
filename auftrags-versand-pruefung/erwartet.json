@@ -1,0 +1,25 @@
+{
+  "kind": "HYPOTHETISCH",
+  "mode": "fictional_preview",
+  "summary": {
+    "orders": 3,
+    "fullOrders": 1,
+    "partialOrders": 1,
+    "openOrders": 0,
+    "clarificationOrders": 1,
+    "countedEvents": 2,
+    "identicalRepeats": 1,
+    "heldEventGroups": 2
+  },
+  "orders": [
+    { "orderId": "DEMO-A10", "orderedQuantity": 10, "countedShipmentQuantity": 10, "openQuantity": 0, "status": "full", "reasons": [] },
+    { "orderId": "DEMO-A20", "orderedQuantity": 5, "countedShipmentQuantity": 3, "openQuantity": 2, "status": "partial", "reasons": [] },
+    { "orderId": "DEMO-A30", "orderedQuantity": 5, "countedShipmentQuantity": 0, "openQuantity": null, "status": "clarify", "reasons": ["conflicting_event"] }
+  ],
+  "eventGroups": [
+    { "eventId": "DEMO-S10", "status": "counted", "reason": null, "orderIds": ["DEMO-A10"], "inputRows": 1 },
+    { "eventId": "DEMO-S20", "status": "counted", "reason": null, "orderIds": ["DEMO-A20"], "inputRows": 2 },
+    { "eventId": "DEMO-S30", "status": "held", "reason": "unknown_order", "orderIds": ["DEMO-A99"], "inputRows": 1 },
+    { "eventId": "DEMO-S40", "status": "held", "reason": "conflicting_event", "orderIds": ["DEMO-A30"], "inputRows": 2 }
+  ]
+}
