@@ -10,7 +10,7 @@ The interfaces, sample fields and detailed rule documents are in German. This gu
 
 ## 1. Try six machine-event messages in your browser
 
-1. Download the [complete offline package v1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.1.0/Anesda-Nord-Software-Lernpaket-v1.1.0.zip) and extract it.
+1. Download the [complete offline package v1.1.1](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.1.1/Anesda-Nord-Software-Lernpaket-v1.1.1.zip) and extract it.
 2. Open `index.html` from the extracted folder in a current browser. No installation, account, server or internet connection is needed for this exercise.
 3. Select **CSV prüfen** (check CSV).
 4. Inspect the results, then try filling in the missing order identifier and check again.
@@ -79,7 +79,7 @@ Use a general description or invented examples. Do not post real customer, order
 
 ## Download, rights and authorship
 
-The [v1.1.0 release](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.0) provides the versioned ZIP and its checksum. That ZIP still contains German documentation; the [current source ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) also includes this English guide. The older v1.0.0 download contains only the original browser exercise.
+The [v1.1.1 release](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.1) includes this English guide, `START_HERE.txt`, the German documentation and all three existing exercises. `SHA256SUMS.txt` lists the file checksums. The program files and fictitious data are unchanged from v1.1.0; the interfaces remain in German. The [v1.1.0 package](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.0) retains its German documentation, and v1.0.0 retains only the original browser exercise.
 
 [Anesda Nord UG (haftungsbeschränkt)](https://anesda-nord.de/) in Lanz develops individual applications and interfaces. This repository contains a standalone teaching aid, not Produktionsbuddy source code or customer software. Public availability does not grant a new open-source licence; the existing [rights notice](NOTICE.md) remains in force.
 

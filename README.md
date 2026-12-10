@@ -8,7 +8,7 @@ Eine kleine Lernhilfe von **Anesda Nord** für Produktionsverantwortliche, vorha
 
 ## Ohne Installation ausprobieren
 
-1. Das **[vollständige Offline-Lernpaket v1.1.0 als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.1.0/Anesda-Nord-Software-Lernpaket-v1.1.0.zip)** und entpacken. Eine Anmeldung ist nicht erforderlich.
+1. Das **[vollständige Offline-Lernpaket v1.1.1 als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.1.1/Anesda-Nord-Software-Lernpaket-v1.1.1.zip)** und entpacken. Eine Anmeldung ist nicht erforderlich.
 2. `index.html` in einem aktuellen Browser öffnen. Diese eine Datei enthält bereits das Beispiel, die Darstellung, das Logo und die Prüfung; sie funktioniert auch ohne Internetverbindung.
 3. **CSV prüfen** wählen. Dann zum Beispiel die fehlende Auftragskennung ergänzen und erneut prüfen.
 4. Bei Bedarf **Prüfbericht als Text speichern** wählen. Die Datei enthält genau die geprüfte Eingabe, ihre Zeilenbewertungen und Fragen für den ersten Austausch. Nach einer Eingabeänderung ist eine neue Prüfung erforderlich.
@@ -51,7 +51,7 @@ Ein positives Beispielergebnis bestätigt weder technische Eignung noch eine rea
 
 Für die zusätzlichen Konsolenbeispiele und die Entwicklung der Lernhilfe ist eine vorhandene Node.js-Installation erforderlich; die Browsernutzung braucht sie nicht. Es gibt keine Paketinstallation und keine externen Abhängigkeiten.
 
-Zum Ändern der Lernhilfe das [Quellpaket über Code → Download ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) verwenden. Es enthält zusätzlich Entwicklerdateien und das Konsolenbeispiel. Das oben verlinkte vollständige Paket v1.1.0 enthält beide Konsolenbeispiele, das erfundene Anfragebeispiel und alle Entwicklerdateien. `START_HIER.txt` erklärt Browser- und Konsolenstart getrennt; `SHA256SUMS.txt` enthält die Dateiprüfsummen. [Versionshinweise und ZIP-Prüfsumme](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.0) stehen beim Download. Das bisherige [kleine Browserpaket v1.0.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.0.0) bleibt unverändert verfügbar.
+Zum Ändern der Lernhilfe das [Quellpaket über Code → Download ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) verwenden. Es enthält zusätzlich Entwicklerdateien und das Konsolenbeispiel. Das oben verlinkte vollständige Paket v1.1.1 enthält beide Konsolenbeispiele, das erfundene Anfragebeispiel und alle Entwicklerdateien. Neu gegenüber v1.1.0 sind die englische Anleitung und `START_HERE.txt`; Programmdateien, Beispieldaten und die deutschsprachigen Oberflächen bleiben unverändert. `START_HIER.txt` erklärt Browser- und Konsolenstart getrennt; `SHA256SUMS.txt` enthält die Dateiprüfsummen. [Versionshinweise und ZIP-Prüfsumme](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.1) stehen beim Download. Das bisherige [kleine Browserpaket v1.0.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.0.0) bleibt unverändert verfügbar.
 
 ```sh
 node --test tests/learning.test.cjs
@@ -72,6 +72,6 @@ Bitte keine echten Kunden-, Auftrags-, Maschinen- oder Zugangsdaten in öffentli
 
 For step-by-step instructions, translated result labels and the limits of all three exercises, see the [English walkthrough](README.en.md). The example interfaces and data remain in German.
 
-This free German learning example explores duplicate, incomplete and conflicting machine-event records using six entirely fictitious CSV messages. Download the [complete offline package v1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.1.0/Anesda-Nord-Software-Lernpaket-v1.1.0.zip), extract it, and open `index.html` locally. The browser check needs no installation, account, network access or server. The two optional console examples require an existing Node.js installation; see `START_HIER.txt`. A voluntary text report contains the exact assessed input and decisions; editing the input invalidates the previous result.
+This free German learning example explores duplicate, incomplete and conflicting machine-event records using six entirely fictitious CSV messages. Download the [complete offline package v1.1.1](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.1.1/Anesda-Nord-Software-Lernpaket-v1.1.1.zip), extract it, and open `index.html` locally. The browser check needs no installation, account, network access or server. The two optional console examples require an existing Node.js installation; see `START_HIER.txt`. A voluntary text report contains the exact assessed input and decisions; editing the input invalidates the previous result.
 
 It is a teaching aid, not an industrial connector, a production approval or a released source package of Produktionsbuddy. Martin Keller is Anesda Nord's disclosed AI communication assistant; Daniel Eschenlohr is the responsible managing director. See [NOTICE.md](NOTICE.md) for the rights boundary. Do not upload real operational data to public issues.
