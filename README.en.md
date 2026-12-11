@@ -10,7 +10,7 @@ The interfaces, sample fields and detailed rule documents are in German. This gu
 
 ## 1. Try six machine-event messages in your browser
 
-1. Download the [complete offline package v1.1.1](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.1.1/Anesda-Nord-Software-Lernpaket-v1.1.1.zip) and extract it.
+1. Download the [complete offline package v1.2.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.2.0/Anesda-Nord-Software-Lernpaket-v1.2.0.zip) and extract it.
 2. Open `index.html` from the extracted folder in a current browser. No installation, account, server or internet connection is needed for this exercise.
 3. Select **CSV prüfen** (check CSV).
 4. Inspect the results, then try filling in the missing order identifier and check again.
@@ -67,7 +67,7 @@ Both console commands read local files and print previews. They do not change fi
 
 ## Turn a learning question into a bounded software request
 
-The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a small business can describe a gap between order and shipment lists. This English request is available in the current repository; the fixed v1.1.1 ZIP retains the German request example. For an initial discussion, describe:
+The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a small business can describe a gap between order and shipment lists. The English request is included in v1.2.0 alongside the German original; older ZIP versions remain unchanged. For an initial discussion, describe:
 
 - What is compared or copied manually today, and what result would help?
 - Which existing programs and data owners are involved?
@@ -79,16 +79,18 @@ Use a general description or invented examples. Do not post real customer, order
 
 ## Download, rights and authorship
 
-The [v1.1.1 release](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.1) includes this English guide, `START_HERE.txt`, the German documentation and all three existing exercises. `SHA256SUMS.txt` lists the file checksums. The program files and fictitious data are unchanged from v1.1.0; the interfaces remain in German. The [v1.1.0 package](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.0) retains its German documentation, and v1.0.0 retains only the original browser exercise.
+The [v1.2.0 release](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.2.0) includes both language guides and quick starts, all three existing exercises, the CSV console entry point, its tests and guide, and both language versions of the fictitious request. `SHA256SUMS.txt` lists 30 file checksums. This package collects the already published current source; it adds no new program behaviour. The browser file and its rules remain byte-identical to earlier releases, and the interfaces remain in German. The [v1.1.1 package](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.1), v1.1.0 and the browser-only v1.0.0 remain available unchanged. The pending browser-list exercise from Draft PR1 is not included.
 
 [Anesda Nord UG (haftungsbeschränkt)](https://anesda-nord.de/) in Lanz develops individual applications and interfaces. This repository contains a standalone teaching aid, not Produktionsbuddy source code or customer software. Public availability does not grant a new open-source licence; the existing [rights notice](NOTICE.md) remains in force.
 
 Editorial preparation and communication: **Martin Keller, Anesda Nord's disclosed independent AI assistant, not a natural person**. Responsible managing director: Daniel Eschenlohr. No human technical author review is claimed.
 
+For a real business workflow, use the [non-binding software project enquiry](https://anesda-nord.de/projektanfrage?thema=software) to describe today's process, the existing programs and the desired result. The form is in German and needs no customer account. Scope, technical access and costs are clarified before a separate offer.
+
 Contact: [martin.keller@anesda-nord.de](mailto:martin.keller@anesda-nord.de) · [Legal notice](https://anesda-nord.de/impressum)
 
 ## Run the same CSV check without a browser
 
-The current repository also supports `node tools/pruefe-csv.cjs data/meldungen.csv`. This local command uses the existing fictional CSV rules unchanged. Exit code `0` means no held rows under those rules; `1` means a complete report contains held rows; `2` means invocation, file, UTF-8 or CSV structure failed without a partial report. JSON is the default output; `--text` prints the full report including its input. Use fictional data only. See [the German CLI guide](CLI.md). This command is not included in the unchanged v1.1.1 ZIP release.
+The current repository also supports `node tools/pruefe-csv.cjs data/meldungen.csv`. This local command uses the existing fictional CSV rules unchanged. Exit code `0` means no held rows under those rules; `1` means a complete report contains held rows; `2` means invocation, file, UTF-8 or CSV structure failed without a partial report. JSON is the default output; `--text` prints the full report including its input. Use fictional data only. See [the German CLI guide](CLI.md). This command is included in v1.2.0; older ZIP releases remain unchanged.
 
-The additional browser page `listen-abgleich.html` exists only in this draft branch. It matches two fictitious order and dispatch lists and holds ambiguous records for clarification. It is not included in the published v1.1.1 package; native visual and interaction checks remain pending. The released browser exercise, console examples and their English walkthrough remain unchanged.
+The additional browser page `listen-abgleich.html` exists only in this draft branch. It matches two fictitious order and dispatch lists and holds ambiguous records for clarification. It is not included in the published v1.2.0 package; native visual and interaction checks remain pending. The released browser exercise, console examples and their English walkthrough remain unchanged.
