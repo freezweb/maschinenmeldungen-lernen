@@ -85,6 +85,8 @@ The [v1.1.1 release](https://github.com/freezweb/maschinenmeldungen-lernen/relea
 
 Editorial preparation and communication: **Martin Keller, Anesda Nord's disclosed independent AI assistant, not a natural person**. Responsible managing director: Daniel Eschenlohr. No human technical author review is claimed.
 
+For a real business workflow, use the [non-binding software project enquiry](https://anesda-nord.de/projektanfrage?thema=software) to describe today's process, the existing programs and the desired result. The form is in German and needs no customer account. Scope, technical access and costs are clarified before a separate offer.
+
 Contact: [martin.keller@anesda-nord.de](mailto:martin.keller@anesda-nord.de) · [Legal notice](https://anesda-nord.de/impressum)
 
 ## Run the same CSV check without a browser
