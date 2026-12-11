@@ -1,0 +1,24 @@
+{
+  "kind": "HYPOTHETISCH",
+  "chargen": [
+    { "id": "DEMO-ROH-A", "art": "material", "einheit": "kg" },
+    { "id": "DEMO-ROH-B", "art": "material", "einheit": "kg" },
+    { "id": "DEMO-ROH-C", "art": "material", "einheit": "kg" },
+    { "id": "DEMO-MIX-01", "art": "zwischenprodukt", "einheit": "kg" },
+    { "id": "DEMO-TEIL-01", "art": "fertigprodukt", "einheit": "kg" },
+    { "id": "DEMO-TEIL-02", "art": "fertigprodukt", "einheit": "kg" },
+    { "id": "DEMO-NACH-01", "art": "fertigprodukt", "einheit": "kg" },
+    { "id": "DEMO-LIEFER-01", "art": "lieferung", "einheit": "kg" },
+    { "id": "DEMO-LIEFER-02", "art": "lieferung", "einheit": "kg" }
+  ],
+  "vorgaenge": [
+    { "id": "DEMO-V01", "folge": 1, "art": "eingang", "eingang": [], "ausgang": [{ "charge": "DEMO-ROH-A", "menge": "6" }], "ausschuss": "0" },
+    { "id": "DEMO-V02", "folge": 2, "art": "eingang", "eingang": [], "ausgang": [{ "charge": "DEMO-ROH-B", "menge": "4" }], "ausschuss": "0" },
+    { "id": "DEMO-V03", "folge": 3, "art": "eingang", "eingang": [], "ausgang": [{ "charge": "DEMO-ROH-C", "menge": "2" }], "ausschuss": "0" },
+    { "id": "DEMO-V04", "folge": 4, "art": "mischen", "eingang": [{ "charge": "DEMO-ROH-A", "menge": "6" }, { "charge": "DEMO-ROH-B", "menge": "4" }], "ausgang": [{ "charge": "DEMO-MIX-01", "menge": "10" }], "ausschuss": "0" },
+    { "id": "DEMO-V05", "folge": 5, "art": "teilen", "eingang": [{ "charge": "DEMO-MIX-01", "menge": "10" }], "ausgang": [{ "charge": "DEMO-TEIL-01", "menge": "6" }, { "charge": "DEMO-TEIL-02", "menge": "4" }], "ausschuss": "0" },
+    { "id": "DEMO-V06", "folge": 6, "art": "nacharbeiten", "eingang": [{ "charge": "DEMO-TEIL-01", "menge": "6" }, { "charge": "DEMO-ROH-C", "menge": "1" }], "ausgang": [{ "charge": "DEMO-NACH-01", "menge": "6.5" }], "ausschuss": "0.5" },
+    { "id": "DEMO-V07", "folge": 7, "art": "liefern", "eingang": [{ "charge": "DEMO-NACH-01", "menge": "6.5" }], "ausgang": [{ "charge": "DEMO-LIEFER-01", "menge": "6.5" }], "ausschuss": "0" },
+    { "id": "DEMO-V08", "folge": 8, "art": "liefern", "eingang": [{ "charge": "DEMO-TEIL-02", "menge": "4" }], "ausgang": [{ "charge": "DEMO-LIEFER-02", "menge": "4" }], "ausschuss": "0" }
+  ]
+}
