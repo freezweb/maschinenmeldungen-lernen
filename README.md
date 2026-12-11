@@ -49,6 +49,8 @@ Ein zusätzliches [Konsolenbeispiel für den Auftrags-/Versandvergleich](auftrag
 
 Das neue [Konsolenbeispiel zur Chargenrückverfolgung](chargen-pruefung/README.md) verfolgt ausdrücklich angegebene Materialbeziehungen vorwärts und rückwärts: Mischung, Teilung, Nacharbeit und zwei Lieferzweige. Es zeigt auch, warum eine fehlende Verbindung keine gesicherte Aussage über Herkunft oder Verwendung erlaubt. Das Beispiel benötigt Node.js 24 und ist im vollständigen ZIP v1.3.0 sowie im Repository-Quellpaket enthalten. Ältere ZIP-Versionen bleiben unverändert.
 
+Eine zusätzliche [Chargenbilanz mit Mengen und Einheiten](chargenbilanz/README.md) prüft nun im **aktuellen Repository-Quellpaket** auch Wareneingänge, Aufteilen, Mischen, Nacharbeit, Ausschuss und Lieferung. Das erfundene Beispiel bilanziert 12 kg Eingang zu 10,5 kg Lieferung, 0,5 kg Ausschuss und 1 kg rechnerisch unverwendetem Material. Es weist widersprüchliche Mengen, Überverbrauch und vermischte Einheiten zurück, ohne eine Lagerbuchung auszuführen. Diese neue Konsolenergänzung gehört nicht zum unveränderten festen ZIP v1.3.0. Eine richtige Rechnung belegt weder reale Bestände noch vollständige Rückverfolgbarkeit.
+
 Ein positives Beispielergebnis bestätigt weder technische Eignung noch eine reale Integration. Regeln, Datenqualität und Verantwortlichkeiten müssen für jeden Betrieb gesondert geprüft werden.
 
 ## Lokale Prüfung und Pflege

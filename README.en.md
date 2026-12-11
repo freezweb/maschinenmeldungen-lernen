@@ -78,6 +78,16 @@ node chargen-pruefung/pruefung.cjs chargen-pruefung/demo.json DEMO-LIEFER-01 rue
 
 There is no network connection, database, package installation or change to the input file. See the linked guide for the exact schema, graph assumptions, validation limits and exit codes. The batch example is included in v1.3.0; the older v1.2.0 release remains unchanged.
 
+## 5. Check batch movements, amounts and units
+
+The additional [batch movement balance](chargenbilanz/README.md#english-walkthrough) is available in the **current repository source ZIP**, separately from the unchanged v1.3.0 release ZIP. With an existing Node.js 24 installation, run:
+
+```sh
+node chargenbilanz/pruefung.cjs chargenbilanz/demo.json DEMO-ROH-C
+```
+
+The fictional example balances **12 kg receipts = 10.5 kg deliveries + 0.5 kg declared scrap + 1 kg arithmetically unused material**. It checks declared receipts, splitting, mixing, rework, scrap and shipment against explicit sequence numbers. Inconsistent equations, overconsumption, duplicate document IDs and incompatible units reject the whole document. Decimal amounts are exact thousandths; units are not converted. It only prints a preview. Physical stock, completeness, quality and recall decisions remain unproven; the linked bilingual explanation gives the schema and limits.
+
 ## Turn a learning question into a bounded software request
 
 The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a small business can describe a gap between order and shipment lists. The English request is included in v1.3.0 alongside the German original; older ZIP versions remain unchanged. For an initial discussion, describe:
