@@ -4,13 +4,13 @@
 
 This free learning material from **Anesda Nord** helps production staff, existing IT maintainers and developers explore machine-event quality, corrections, order/shipment comparisons and declared batch relationships in both directions. The exercises help frame concrete questions for individual production software and system integration.
 
-The original v1.2.0 package contains three exercises. The current repository adds the batch-relationship example below; it is not included in that unchanged older ZIP. All exercises use **entirely fictitious data**. They produce previews under explicitly chosen teaching rules. They do not connect to a machine, import data into business software, make bookings or demonstrate a working industrial integration. A successful example result is not production approval.
+The complete v1.3.0 package contains all four exercises, including the batch-relationship example below. Older ZIP releases remain unchanged. All exercises use **entirely fictitious data**. They produce previews under explicitly chosen teaching rules. They do not connect to a machine, import data into business software, make bookings or demonstrate a working industrial integration. A successful example result is not production approval.
 
 The interfaces, sample fields and detailed rule documents are in German. This guide explains how to start and interpret the supplied results without changing those examples.
 
 ## 1. Try six machine-event messages in your browser
 
-1. Download the [complete offline package v1.2.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.2.0/Anesda-Nord-Software-Lernpaket-v1.2.0.zip) and extract it.
+1. Download the [complete offline package v1.3.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.3.0/Anesda-Nord-Software-Lernpaket-v1.3.0.zip) and extract it.
 2. Open `index.html` from the extracted folder in a current browser. No installation, account, server or internet connection is needed for this exercise.
 3. Select **CSV prüfen** (check CSV).
 4. Inspect the results, then try filling in the missing order identifier and check again.
@@ -32,7 +32,7 @@ See [REGELN.md](REGELN.md) for the German rules. Positive integer quantities and
 
 ## 2. Explore repeats, corrections and missing revisions
 
-The two console exercises require an existing **Node.js** installation. They were checked with Node.js 24.18.0. There are no packages or dependencies to install.
+The console exercises require an existing **Node.js** installation. They were checked with Node.js 24.18.0. There are no packages or dependencies to install.
 
 From the root of the extracted package, run:
 
@@ -69,18 +69,18 @@ Both console commands read local files and print previews. They do not change fi
 
 The [batch example](chargen-pruefung/README.md) links two raw materials to a mixture, two split branches, rework with a third material, and two deliveries. Forward traversal finds known subsequent uses. Backward traversal finds only the relevant ancestors, without incorrectly including a sibling branch. Empty lists for an isolated node do not prove that the material was unused or safe; every result states that completeness is unproven. Quantities, time, quality, stock, returns and corrections are outside this teaching model.
 
-Use the repository source ZIP and an existing Node.js 24 installation, then run:
+Use the complete v1.3.0 offline ZIP or the repository source ZIP and an existing Node.js 24 installation, then run:
 
 ```sh
 node chargen-pruefung/pruefung.cjs chargen-pruefung/demo.json DEMO-ROH-A vorwaerts
 node chargen-pruefung/pruefung.cjs chargen-pruefung/demo.json DEMO-LIEFER-01 rueckwaerts
 ```
 
-There is no network connection, database, package installation or change to the input file. See the linked guide for the exact schema, graph assumptions, validation limits and exit codes. The unchanged v1.2.0 release does not include this new repository example.
+There is no network connection, database, package installation or change to the input file. See the linked guide for the exact schema, graph assumptions, validation limits and exit codes. The batch example is included in v1.3.0; the older v1.2.0 release remains unchanged.
 
 ## Turn a learning question into a bounded software request
 
-The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a small business can describe a gap between order and shipment lists. The English request is included in v1.2.0 alongside the German original; older ZIP versions remain unchanged. For an initial discussion, describe:
+The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a small business can describe a gap between order and shipment lists. The English request is included in v1.3.0 alongside the German original; older ZIP versions remain unchanged. For an initial discussion, describe:
 
 - What is compared or copied manually today, and what result would help?
 - Which existing programs and data owners are involved?
@@ -92,7 +92,7 @@ Use a general description or invented examples. Do not post real customer, order
 
 ## Download, rights and authorship
 
-The [v1.2.0 release](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.2.0) includes both language guides and quick starts, all three existing exercises, the CSV console entry point, its tests and guide, and both language versions of the fictitious request. `SHA256SUMS.txt` lists 30 file checksums. This package collects the already published current source; it adds no new program behaviour. The browser file and its rules remain byte-identical to earlier releases, and the interfaces remain in German. The [v1.1.1 package](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.1), v1.1.0 and the browser-only v1.0.0 remain available unchanged. The pending browser-list exercise from Draft PR1 is not included.
+The [v1.3.0 release](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.3.0) includes both language guides and quick starts, all four exercises, the CSV console entry point, tests and both language versions of the fictitious request. `SHA256SUMS.txt` lists 34 checksums for 32 source files and two quick starts. The new package includes the already published batch code and tests. The browser file and its rules remain byte-identical to earlier releases; the interfaces remain in German. The [v1.2.0 package](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.2.0), [v1.1.1](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.1), v1.1.0 and browser-only v1.0.0 remain available unchanged. The pending browser-list exercise from Draft PR1 is not included.
 
 [Anesda Nord UG (haftungsbeschränkt)](https://anesda-nord.de/) in Lanz develops individual applications and interfaces. This repository contains a standalone teaching aid, not Produktionsbuddy source code or customer software. Public availability does not grant a new open-source licence; the existing [rights notice](NOTICE.md) remains in force.
 
@@ -104,6 +104,6 @@ Contact: [martin.keller@anesda-nord.de](mailto:martin.keller@anesda-nord.de) · 
 
 ## Run the same CSV check without a browser
 
-The current repository also supports `node tools/pruefe-csv.cjs data/meldungen.csv`. This local command uses the existing fictional CSV rules unchanged. Exit code `0` means no held rows under those rules; `1` means a complete report contains held rows; `2` means invocation, file, UTF-8 or CSV structure failed without a partial report. JSON is the default output; `--text` prints the full report including its input. Use fictional data only. See [the German CLI guide](CLI.md). This command is included in v1.2.0; older ZIP releases remain unchanged.
+The current repository also supports `node tools/pruefe-csv.cjs data/meldungen.csv`. This local command uses the existing fictional CSV rules unchanged. Exit code `0` means no held rows under those rules; `1` means a complete report contains held rows; `2` means invocation, file, UTF-8 or CSV structure failed without a partial report. JSON is the default output; `--text` prints the full report including its input. Use fictional data only. See [the German CLI guide](CLI.md). This command is included in v1.3.0; older ZIP releases remain unchanged.
 
-The additional browser page `listen-abgleich.html` exists only in this draft branch. It matches two fictitious order and dispatch lists and holds ambiguous records for clarification. It is not included in the published v1.2.0 package; native visual and interaction checks remain pending. The released browser exercise, console examples and their English walkthrough remain unchanged.
+The additional browser page `listen-abgleich.html` exists only in this draft branch. It matches two fictitious order and dispatch lists and holds ambiguous records for clarification. It is not included in the published v1.3.0 package; native visual and interaction checks remain pending. The released browser exercise, console examples and their English walkthrough remain unchanged.
