@@ -1,8 +1,8 @@
 # Dasselbe CSV-Beispiel lokal in der Konsole prüfen
 
-Diese Ergänzung startet die vorhandene Prüfung aus `assets/csv-check.js` ohne Browser. Sie enthält keine zweite Prüfregel-Implementierung. Die Browseroberfläche und die feste ZIP-Version v1.1.1 werden dadurch nicht geändert.
+Diese Ergänzung startet die vorhandene Prüfung aus `assets/csv-check.js` ohne Browser. Sie enthält keine zweite Prüfregel-Implementierung. Die Browseroberfläche bleibt unverändert. Der Konsolenstarter ist im vollständigen ZIP-Paket v1.2.0 enthalten; ältere ZIP-Versionen werden nicht geändert.
 
-Benötigt wird eine vorhandene Node.js-Installation. Es gibt keine Paketinstallation, Netzverbindung, Datenbank oder automatische Dateiänderung. Bitte ausschließlich erfundene Beispieldaten verwenden. Die Konsole benötigt den aktuellen Repository-Quellstand; sie ist noch nicht Teil des unveränderten Release-Pakets v1.1.1.
+Benötigt wird eine vorhandene Node.js-Installation. Es gibt keine Paketinstallation, Netzverbindung, Datenbank oder automatische Dateiänderung. Bitte ausschließlich erfundene Beispieldaten verwenden. Die Konsole benötigt den aktuellen Repository-Quellstand oder das vollständige Release-Paket v1.2.0.
 
 Im Hauptverzeichnis des heruntergeladenen Quellpakets:
 
