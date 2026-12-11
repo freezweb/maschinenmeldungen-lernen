@@ -100,6 +100,8 @@ The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a smal
 
 A separate [German two-page production and batch request example (PDF)](https://anesda-nord.de/downloads/anesda-nord-software-anfrage-produktion-chargen.pdf) illustrates orders and work instructions going into production, good/scrap feedback coming back, and material paths towards deliveries and back to their sources. All data is fictional; missing relationships remain visible gaps. This online companion is not part of either the v1.3.0 or v1.4.0 ZIP. It does not demonstrate a working integration or complete traceability.
 
+For your own workflow, use the separate [German fillable production software and batch worksheet (PDF)](https://anesda-nord.de/downloads/anesda-nord-arbeitsblatt-produktionssoftware-ausfuellbar.pdf). Its 13 optional fields help describe data going into and coming out of production, existing systems, material paths, a first implementation step and an acceptance criterion. Fill and save it locally; it does not transmit entries automatically.
+
 Use a general description or invented examples. Do not post real customer, order, machine or access data in public issues. Any real integration needs its own agreed rules, permissions, persistent processing state and recovery behaviour.
 
 ## Download, rights and authorship
