@@ -88,6 +88,8 @@ The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a smal
 - Who investigates missing identifiers and conflicts, and who may release a result?
 - Which permissions, test cases and acceptance criteria still need agreement?
 
+A separate [German two-page production and batch request example (PDF)](https://anesda-nord.de/downloads/anesda-nord-software-anfrage-produktion-chargen.pdf) illustrates orders and work instructions going into production, good/scrap feedback coming back, and material paths towards deliveries and back to their sources. All data is fictional; missing relationships remain visible gaps. This online companion is not part of the unchanged v1.3.0 ZIP. It does not demonstrate a working integration or complete traceability.
+
 Use a general description or invented examples. Do not post real customer, order, machine or access data in public issues. Any real integration needs its own agreed rules, permissions, persistent processing state and recovery behaviour.
 
 ## Download, rights and authorship
