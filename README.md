@@ -1,8 +1,8 @@
-# Maschinenmeldungen verstehen – kostenloses CSV-Lernbeispiel
+# Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
 [English walkthrough: browser exercise and both console examples](README.en.md)
 
-Eine kleine Lernhilfe von **Anesda Nord** für Produktionsverantwortliche, vorhandene IT-Betreuer und Entwickler: Was soll mit einer Meldung passieren, wenn die Auftragskennung fehlt, dieselbe Meldung wiederkommt oder unter derselben Ereignis-ID eine andere Menge steht?
+Lernhilfen von **Anesda Nord** für Produktionsverantwortliche, vorhandene IT-Betreuer und Entwickler: Maschinenmeldungen prüfen, Korrekturen unterscheiden, Auftrags- und Versanddaten vergleichen und angegebene Chargenbeziehungen vorwärts und rückwärts verfolgen. Die Beispiele helfen, Fragen für individuelle Produktionssoftware und Systemanbindungen konkret zu machen.
 
 **Sechs erfundene Meldungen, keine Anbindung an eine Maschine.** Das Ausgangsbeispiel ergibt zwei übernehmbare Meldungen, eine identische Wiederholung und drei zurückzustellende Meldungen. „Übernehmbar“ gilt ausschließlich innerhalb der erläuterten Beispielregeln.
 
@@ -45,6 +45,8 @@ Ein [ausgefülltes, erfundenes Anfragebeispiel](ANFRAGEBEISPIEL.md) zeigt zusät
 
 Ein zusätzliches [Konsolenbeispiel für den Auftrags-/Versandvergleich](auftrags-versand-pruefung/README.md) macht die fünf beschriebenen Prüffälle mit erfundenen JSON-Daten ausführbar. Es benötigt Node.js und nimmt keine Buchung vor. Die ursprüngliche Browser-Lernhilfe wird dafür nicht verändert.
 
+Das neue [Konsolenbeispiel zur Chargenrückverfolgung](chargen-pruefung/README.md) verfolgt ausdrücklich angegebene Materialbeziehungen vorwärts und rückwärts: Mischung, Teilung, Nacharbeit und zwei Lieferzweige. Es zeigt auch, warum eine fehlende Verbindung keine gesicherte Aussage über Herkunft oder Verwendung erlaubt. Das Beispiel benötigt Node.js 24 und ist im Repository-Quellpaket enthalten; das unveränderte ZIP v1.2.0 enthält diese neue Ergänzung noch nicht.
+
 Ein positives Beispielergebnis bestätigt weder technische Eignung noch eine reale Integration. Regeln, Datenqualität und Verantwortlichkeiten müssen für jeden Betrieb gesondert geprüft werden.
 
 ## Lokale Prüfung und Pflege
@@ -72,7 +74,7 @@ Bitte keine echten Kunden-, Auftrags-, Maschinen- oder Zugangsdaten in öffentli
 
 ## English overview
 
-For step-by-step instructions, translated result labels and the limits of all three exercises, see the [English walkthrough](README.en.md). The example interfaces and data remain in German.
+For step-by-step instructions, translated result labels and the limits of the exercises, see the [English walkthrough](README.en.md). The example interfaces and data remain in German.
 
 This free German learning example explores duplicate, incomplete and conflicting machine-event records using six entirely fictitious CSV messages. Download the [complete offline package v1.2.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.2.0/Anesda-Nord-Software-Lernpaket-v1.2.0.zip), extract it, and open `index.html` locally. The browser check needs no installation, account, network access or server. The two optional console examples require an existing Node.js installation; see `START_HIER.txt`. A voluntary text report contains the exact assessed input and decisions; editing the input invalidates the previous result.
 

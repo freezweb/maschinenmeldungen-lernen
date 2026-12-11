@@ -2,9 +2,9 @@
 
 [Deutsche Anleitung](README.md)
 
-This free learning material from **Anesda Nord** helps production staff, existing IT maintainers and developers discuss a small data handover: what should happen when a record is incomplete, arrives twice or contradicts another record?
+This free learning material from **Anesda Nord** helps production staff, existing IT maintainers and developers explore machine-event quality, corrections, order/shipment comparisons and declared batch relationships in both directions. The exercises help frame concrete questions for individual production software and system integration.
 
-All three exercises use **entirely fictitious data**. They produce previews under explicitly chosen teaching rules. They do not connect to a machine, import data into business software, make bookings or demonstrate a working industrial integration. A successful example result is not production approval.
+The original v1.2.0 package contains three exercises. The current repository adds the batch-relationship example below; it is not included in that unchanged older ZIP. All exercises use **entirely fictitious data**. They produce previews under explicitly chosen teaching rules. They do not connect to a machine, import data into business software, make bookings or demonstrate a working industrial integration. A successful example result is not production approval.
 
 The interfaces, sample fields and detailed rule documents are in German. This guide explains how to start and interpret the supplied results without changing those examples.
 
@@ -64,6 +64,19 @@ For the conflicted order, `openQuantity` is `null`: an ambiguous shipment is not
 Compare the output with [auftrags-versand-pruefung/erwartet.json](auftrags-versand-pruefung/erwartet.json). The [German explanation](auftrags-versand-pruefung/README.md) covers the five cases and the limits. This example interprets shipment quantities as additional quantities for individual events. It does not generally solve cumulative counters, cancellations, returns, interrupted exports or later partial imports.
 
 Both console commands read local files and print previews. They do not change files or contact a server. Re-running them does not prove that a real interface safely handles repeated deliveries.
+
+## 4. Trace declared batch relationships in both directions
+
+The [batch example](chargen-pruefung/README.md) links two raw materials to a mixture, two split branches, rework with a third material, and two deliveries. Forward traversal finds known subsequent uses. Backward traversal finds only the relevant ancestors, without incorrectly including a sibling branch. Empty lists for an isolated node do not prove that the material was unused or safe; every result states that completeness is unproven. Quantities, time, quality, stock, returns and corrections are outside this teaching model.
+
+Use the repository source ZIP and an existing Node.js 24 installation, then run:
+
+```sh
+node chargen-pruefung/pruefung.cjs chargen-pruefung/demo.json DEMO-ROH-A vorwaerts
+node chargen-pruefung/pruefung.cjs chargen-pruefung/demo.json DEMO-LIEFER-01 rueckwaerts
+```
+
+There is no network connection, database, package installation or change to the input file. See the linked guide for the exact schema, graph assumptions, validation limits and exit codes. The unchanged v1.2.0 release does not include this new repository example.
 
 ## Turn a learning question into a bounded software request
 

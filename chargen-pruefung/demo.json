@@ -1,0 +1,22 @@
+{
+  "kind": "HYPOTHETISCH",
+  "chargen": [
+    { "id": "DEMO-ROH-A", "art": "material" },
+    { "id": "DEMO-ROH-B", "art": "material" },
+    { "id": "DEMO-ROH-C", "art": "material" },
+    { "id": "DEMO-MIX-01", "art": "zwischenprodukt" },
+    { "id": "DEMO-TEIL-01", "art": "fertigprodukt" },
+    { "id": "DEMO-TEIL-02", "art": "fertigprodukt" },
+    { "id": "DEMO-NACH-01", "art": "fertigprodukt" },
+    { "id": "DEMO-LIEFER-01", "art": "lieferung" },
+    { "id": "DEMO-LIEFER-02", "art": "lieferung" },
+    { "id": "DEMO-OHNE-VERKNUEPFUNG", "art": "fertigprodukt" }
+  ],
+  "vorgaenge": [
+    { "id": "DEMO-V01", "art": "mischen", "eingang": ["DEMO-ROH-A", "DEMO-ROH-B"], "ausgang": ["DEMO-MIX-01"] },
+    { "id": "DEMO-V02", "art": "teilen", "eingang": ["DEMO-MIX-01"], "ausgang": ["DEMO-TEIL-01", "DEMO-TEIL-02"] },
+    { "id": "DEMO-V03", "art": "nacharbeiten", "eingang": ["DEMO-TEIL-01", "DEMO-ROH-C"], "ausgang": ["DEMO-NACH-01"] },
+    { "id": "DEMO-V04", "art": "liefern", "eingang": ["DEMO-NACH-01"], "ausgang": ["DEMO-LIEFER-01"] },
+    { "id": "DEMO-V05", "art": "liefern", "eingang": ["DEMO-TEIL-02"], "ausgang": ["DEMO-LIEFER-02"] }
+  ]
+}
