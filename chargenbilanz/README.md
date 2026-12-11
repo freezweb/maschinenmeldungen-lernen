@@ -2,7 +2,7 @@
 
 Kostenloses Offline-Lernbeispiel von Anesda Nord. Alle Daten sind erfunden. Eine vorhandene Node.js-24-Installation genügt; keine Paketinstallation, Datenbank oder Netzwerkverbindung.
 
-Diese Ergänzung liegt im aktuellen [Repository-Quellpaket](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip). Sie gehört **nicht zum unveränderten festen ZIP v1.3.0**. Die ursprüngliche Browser-Lernhilfe und das separate reine Beziehungsmodell bleiben unverändert.
+Diese Ergänzung liegt im [vollständigen Offline-Paket v1.4.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.4.0/Anesda-Nord-Software-Lernpaket-v1.4.0.zip) und im aktuellen [Repository-Quellpaket](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip). Sie gehört **nicht zum unveränderten festen ZIP v1.3.0**. Die ursprüngliche Browser-Lernhilfe und das separate reine Beziehungsmodell bleiben unverändert.
 
 Im entpackten Hauptverzeichnis ausführen:
 
@@ -48,7 +48,7 @@ Ein ausgeglichener Ausschnitt kann unvollständig oder sachlich falsch sein. Des
 
 ## English walkthrough
 
-Use the **current repository source ZIP**, an existing Node.js 24 installation, and the commands above. This addition is not in the unchanged v1.3.0 release ZIP. It only reads a local fictional JSON file; it does not post inventory or contact a service.
+Use the **complete v1.4.0 package or current repository source ZIP**, an existing Node.js 24 installation, and the commands above. This addition is not in the unchanged v1.3.0 release ZIP. It only reads a local fictional JSON file; it does not post inventory or contact a service.
 
 The hand calculation is **12 kg receipts = 10.5 kg assigned to deliveries + 0.5 kg declared scrap + 1 kg arithmetically unused material C**. `einheiten` groups totals by unit. `chargen_bilanz` lists declared receipts (`angegebener_zugang`), consumption (`angegebener_abgang`) and their arithmetic difference (`rechnerische_differenz`) by batch. A delivery endpoint's difference is its assigned delivered amount, not warehouse stock. The aggregate remainder excludes delivery endpoints.
 
