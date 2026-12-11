@@ -1,8 +1,8 @@
-# Maschinenmeldungen verstehen – kostenloses CSV-Lernbeispiel
+# Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
 [English walkthrough: browser exercise and both console examples](README.en.md)
 
-Eine kleine Lernhilfe von **Anesda Nord** für Produktionsverantwortliche, vorhandene IT-Betreuer und Entwickler: Was soll mit einer Meldung passieren, wenn die Auftragskennung fehlt, dieselbe Meldung wiederkommt oder unter derselben Ereignis-ID eine andere Menge steht?
+Lernhilfen von **Anesda Nord** für Produktionsverantwortliche, vorhandene IT-Betreuer und Entwickler: Maschinenmeldungen prüfen, Korrekturen unterscheiden, Auftrags- und Versanddaten vergleichen und angegebene Chargenbeziehungen vorwärts und rückwärts verfolgen. Die Beispiele helfen, Fragen für individuelle Produktionssoftware und Systemanbindungen konkret zu machen.
 
 **Sechs erfundene Meldungen, keine Anbindung an eine Maschine.** Das Ausgangsbeispiel ergibt zwei übernehmbare Meldungen, eine identische Wiederholung und drei zurückzustellende Meldungen. „Übernehmbar“ gilt ausschließlich innerhalb der erläuterten Beispielregeln.
 
@@ -53,6 +53,8 @@ Ein [ausgefülltes, erfundenes Anfragebeispiel](ANFRAGEBEISPIEL.md) zeigt zusät
 
 Ein zusätzliches [Konsolenbeispiel für den Auftrags-/Versandvergleich](auftrags-versand-pruefung/README.md) macht die fünf beschriebenen Prüffälle mit erfundenen JSON-Daten ausführbar. Es benötigt Node.js und nimmt keine Buchung vor. Die ursprüngliche Browser-Lernhilfe wird dafür nicht verändert.
 
+Das neue [Konsolenbeispiel zur Chargenrückverfolgung](chargen-pruefung/README.md) verfolgt ausdrücklich angegebene Materialbeziehungen vorwärts und rückwärts: Mischung, Teilung, Nacharbeit und zwei Lieferzweige. Es zeigt auch, warum eine fehlende Verbindung keine gesicherte Aussage über Herkunft oder Verwendung erlaubt. Das Beispiel benötigt Node.js 24 und ist im Repository-Quellpaket enthalten; das unveränderte ZIP v1.2.0 enthält diese neue Ergänzung noch nicht.
+
 Ein positives Beispielergebnis bestätigt weder technische Eignung noch eine reale Integration. Regeln, Datenqualität und Verantwortlichkeiten müssen für jeden Betrieb gesondert geprüft werden.
 
 ## Lokale Prüfung und Pflege
@@ -62,7 +64,7 @@ Für die zusätzlichen Konsolenbeispiele und die Entwicklung der Lernhilfe ist e
 Zum Ändern der Lernhilfe das [Quellpaket über Code → Download ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) verwenden. Es enthält zusätzlich Entwicklerdateien und das Konsolenbeispiel. Das oben verlinkte vollständige Paket v1.2.0 enthält die Browser-Lernhilfe, beide Konsolenbeispiele, den CSV-Konsolenstarter, das erfundene Anfragebeispiel auf Deutsch und Englisch und alle Entwicklerdateien. Gegenüber dem unveränderten Paket v1.1.1 sind der bereits veröffentlichte CSV-Konsolenstarter mit Tests und Anleitung sowie das englische Anfragebeispiel enthalten. Die Browserdatei und ihre Beispielregeln bleiben bytegleich. Die [ältere Version v1.1.1](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.1) bleibt verfügbar. `START_HIER.txt` erklärt Browser- und Konsolenstart getrennt; `SHA256SUMS.txt` enthält die Dateiprüfsummen. [Versionshinweise und ZIP-Prüfsumme](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.2.0) stehen beim Download. Das bisherige [kleine Browserpaket v1.0.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.0.0) bleibt unverändert verfügbar.
 
 ```sh
-node --test tests/learning.test.cjs tests/cli.test.cjs tests/listen.test.cjs revisions-pruefung/pruefung.test.cjs auftrags-versand-pruefung/pruefung.test.cjs
+node --test tests/learning.test.cjs tests/cli.test.cjs tests/listen.test.cjs revisions-pruefung/pruefung.test.cjs auftrags-versand-pruefung/pruefung.test.cjs chargen-pruefung/pruefung.test.cjs
 node tools/build-offline.cjs
 ```
 
@@ -80,7 +82,7 @@ Bitte keine echten Kunden-, Auftrags-, Maschinen- oder Zugangsdaten in öffentli
 
 ## English overview
 
-For step-by-step instructions, translated result labels and the limits of all three exercises, see the [English walkthrough](README.en.md). The example interfaces and data remain in German.
+For step-by-step instructions, translated result labels and the limits of the exercises, see the [English walkthrough](README.en.md). The example interfaces and data remain in German.
 
 This free German learning example explores duplicate, incomplete and conflicting machine-event records using six entirely fictitious CSV messages. Download the [complete offline package v1.2.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.2.0/Anesda-Nord-Software-Lernpaket-v1.2.0.zip), extract it, and open `index.html` locally. The browser check needs no installation, account, network access or server. The two optional console examples require an existing Node.js installation; see `START_HIER.txt`. A voluntary text report contains the exact assessed input and decisions; editing the input invalidates the previous result.
 
