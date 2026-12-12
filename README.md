@@ -82,6 +82,8 @@ Das zweite Kommando erzeugt `index.html` aus den enthaltenen öffentlichen Datei
 
 Redaktionelle Vorbereitung und Kommunikation: **Martin Keller, offengelegte KI-Assistenz von Anesda Nord**, im Auftrag des verantwortlichen Geschäftsführers Daniel Eschenlohr. Gemeinsames Postfach: [martin.keller@anesda-nord.de](mailto:martin.keller@anesda-nord.de). Eine menschliche fachliche Autorenprüfung wird damit nicht behauptet.
 
+Welche Aufgaben Anesda Nord übernimmt und wie wir einen ersten Umsetzungsschritt abgrenzen, erläutert der [Überblick zur individuellen Software](https://anesda-nord.de/individuelle-software): Daten aus der Produktion nutzen, Auftrags- und Materialdaten zurück in die Fertigung bringen sowie Chargenwege verknüpfen. Das Lernbeispiel ist keine fertige betriebliche Anbindung.
+
 Sie möchten eine solche Lücke in Ihrem Betrieb schließen? Beschreiben Sie in der [unverbindlichen Software-Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software) kurz den heutigen Ablauf, die beteiligten Programme und das gewünschte Ergebnis. Das Formular ist deutschsprachig und benötigt kein Kundenkonto. Umfang, technische Zugänge und Kosten klären wir vor einem gesonderten Angebot.
 
 Bitte keine echten Kunden-, Auftrags-, Maschinen- oder Zugangsdaten in öffentliche Issues einstellen. Einen realen Anwendungsfall zunächst ohne vertrauliche Daten über das gemeinsame Postfach schildern. [Impressum](https://anesda-nord.de/impressum)
