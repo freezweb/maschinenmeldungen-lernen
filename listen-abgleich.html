@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zwei Listen, eine gemeinsame Kennung | Anesda Nord</title>
+<meta name="description" content="Erfundenes Offline-Lernbeispiel: Auftrags- und Versandliste zuordnen und unklare Zeilen erkennen.">
+<style>
+:root{font:17px/1.6 system-ui,sans-serif;color:#17252d;background:#f5f8fa}*{box-sizing:border-box}
+body{max-width:70rem;margin:auto;padding:clamp(1rem,3vw,2rem)}header{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}a{color:#00617e;text-underline-offset:.18em}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;max-width:21ch}h2{font-size:1.35rem;line-height:1.3}p{max-width:75ch}.intro{font-size:1.12rem}
+.label{font-weight:700;color:#40535d}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.card,.result{background:#fff;border:1px solid #c5d5dc;border-radius:14px;padding:clamp(.8rem,2vw,1.3rem);margin:1rem 0}.card h2{margin-top:0}.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.94rem}caption{text-align:left;font-size:.88rem;color:#40535d;margin-bottom:.6rem}th,td{text-align:left;padding:.65rem .45rem;border-bottom:1px solid #d5e0e5;vertical-align:top}
+input{width:100%;min-width:7rem;max-width:12rem;border:1px solid #607c89;border-radius:5px;padding:.5rem;font:inherit;color:#17252d;background:#fff}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.3rem 0}button{background:#007a9e;color:#fff;border:2px solid #007a9e;border-radius:26px;padding:.75rem 1.15rem;font:inherit;font-weight:700;cursor:pointer}button.secondary{color:#00617e;background:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,.scroll:focus-visible{outline:3px solid #17252d;outline-offset:3px}.ok{color:#145c36;font-weight:700}.hold{color:#874100;font-weight:700}.note{font-size:.92rem;color:#40535d}.result[hidden]{display:none}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #c5d5dc;font-size:.9rem}@media(max-width:780px){.cards{grid-template-columns:1fr}h1{max-width:100%}.card{margin:.5rem 0}}
+</style></head><body>
+<header><strong>Anesda Nord</strong><a href="index.html">Zur Lernhilfe Maschinenmeldungen</a></header><main>
+<p class="label">Kostenlose Offline-Lernhilfe · vollständig erfundene Daten</p><h1>Zwei Listen, eine gemeinsame Kennung</h1>
+<p class="intro">Ein Auftrag steht im Büroprogramm, sein Versand in einer zweiten Liste. Welche Zeilen passen eindeutig zusammen? Und wo braucht es zuerst eine Klärung?</p>
+<p>Dieses Beispiel zeigt einen möglichen ersten Prüfschritt vor einer individuellen Softwareverbindung. Es überträgt nichts an andere Programme und nimmt keine Buchung vor.</p>
+<div class="cards"><section class="card" aria-labelledby="orders-heading"><h2 id="orders-heading">1. Auftragsliste</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Erfundene Auftragsliste"><table><caption>Feste Ausgangsdaten; A-0103 kommt absichtlich zweimal vor.</caption><thead><tr><th scope="col">Auftragskennung</th><th scope="col">Auftragsmenge</th></tr></thead><tbody>
+<tr><td>A-0101</td><td>12 Stück</td></tr><tr><td>A-0102</td><td>4 Stück</td></tr><tr><td>A-0103</td><td>6 Stück</td></tr><tr><td>A-0103</td><td>6 Stück</td></tr><tr><td>A-0104</td><td>3 Stück</td></tr></tbody></table></div>
+<p class="note">Auch gleiche Inhalte machen eine doppelt vergebene Auftragskennung hier nicht eindeutig.</p></section>
+<section class="card" aria-labelledby="dispatch-heading"><h2 id="dispatch-heading">2. Versandliste</h2><div class="scroll" tabindex="0" role="region" aria-label="Erfundene Versandliste mit änderbaren Auftragskennungen"><table><caption>Nur die Auftragskennungen lassen sich für die Übung ändern.</caption><thead><tr><th scope="col">Versand</th><th scope="col">Auftragskennung</th><th scope="col">Menge</th></tr></thead><tbody>
+<tr><td>V-01</td><td><input aria-label="Auftragskennung für V-01" value=" A-0102 " maxlength="40" spellcheck="false"></td><td>4 Stück</td></tr>
+<tr><td>V-02</td><td><input aria-label="Auftragskennung für V-02" value="A-0101" maxlength="40" spellcheck="false"></td><td>5 Stück</td></tr>
+<tr><td>V-03</td><td><input aria-label="Auftragskennung für V-03" value="A-0103" maxlength="40" spellcheck="false"></td><td>1 Stück</td></tr>
+<tr><td>V-04</td><td><input aria-label="Auftragskennung für V-04" value="A-9999" maxlength="40" spellcheck="false"></td><td>1 Stück</td></tr>
+<tr><td>V-05</td><td><input aria-label="Auftragskennung für V-05" value="" maxlength="40" spellcheck="false"></td><td>2 Stück</td></tr>
+<tr><td>V-06</td><td><input aria-label="Auftragskennung für V-06" value="A-0104" maxlength="40" spellcheck="false"></td><td>vier</td></tr></tbody></table></div></section></div>
+<div class="actions"><button id="check" type="button" disabled>Zuordnung prüfen</button><button id="reset" type="button" class="secondary" disabled>Beispiel zurücksetzen</button></div>
+<p id="status" role="status" aria-live="polite">Das Ausgangsbeispiel ergibt zwei eindeutige Zuordnungen und vier Zeilen zur Klärung.</p>
+<section class="result" id="result" aria-labelledby="result-heading" hidden><h2 id="result-heading">3. Vorschau der Zuordnung</h2><div class="scroll" tabindex="0" role="region" aria-label="Ergebnis der Zuordnungsprüfung"><table><thead><tr><th scope="col">Versand</th><th scope="col">Im Beispiel</th><th scope="col">Begründung</th></tr></thead><tbody id="result-rows"></tbody></table></div></section>
+<noscript><p>Für die interaktive Prüfung ist JavaScript erforderlich. Die beiden Listen und die Regeln sind auch ohne JavaScript lesbar.</p></noscript>
+<h2>Eine kleine Änderung ausprobieren</h2><p>Ersetzen Sie bei V-04 die unbekannte Kennung durch <strong>A-0104</strong> und prüfen Sie erneut. Dann sind drei Zeilen eindeutig zugeordnet und drei bleiben zur Klärung. V-03 braucht eine Bereinigung der Auftragsliste; die ausgeschriebene Menge bei V-06 wird nicht automatisch geraten.</p>
+<h2>Die Regeln bleiben sichtbar</h2><ul><li>Nur Leerzeichen am Anfang und Ende der Kennung werden entfernt. Führende Nullen, Groß-/Kleinschreibung und andere Zeichen bleiben erhalten.</li><li>Genau ein Auftrag mit derselben Kennung muss existieren. Kein Treffer oder mehrere Treffer bedeuten Klärungsbedarf.</li><li>Beide Mengen müssen positive ganze Stückzahlen in Ziffern sein. Die einzelne Versandmenge darf die Auftragsmenge nicht überschreiten.</li></ul>
+<p class="note">Das ist nur eine Zuordnungsvorschau für diese sechs Zeilen. Wiederholte Sendungen, Teillieferungen über mehrere Zeilen, Stornierungen, Einheitenumrechnung und bereits gebuchte Mengen werden nicht verrechnet. Die Vorschau bestätigt weder einen vollständigen Auftrag noch die Eignung für einen realen Import.</p>
+<h2>Was wäre im Betrieb der nächste Schritt?</h2><p>Gemeinsam klären: Welche Kennung ist wirklich eindeutig? Wer bereinigt die Quelldaten? Welches bestehende Programm kann Daten bereits austauschen? Erst eine tatsächlich verbleibende Lücke braucht zusätzliche Software.</p>
+<p>Mit Internet: <a href="https://anesda-nord.de/downloads/anesda-nord-arbeitsblatt-softwareluecke.pdf">Arbeitsblatt: eine Softwarelücke konkret beschreiben (PDF)</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Eine individuelle Softwarelücke mit Anesda Nord besprechen</a></p>
+<p class="note">Die Prüfung funktioniert ohne Internet. Es gibt keinen Dateiimport, keine automatische Speicherung und keine Datenübertragung. Verwenden Sie ausschließlich erfundene Kennungen. Erst ein gewählter externer Link öffnet die benannte Website.</p></main>
+<footer><p>Eigene Anbieterinformation von Anesda Nord UG (haftungsbeschränkt), Lanz. Redaktionelle Vorbereitung und Kommunikation: <strong>Martin Keller, offengelegte KI-Assistenz</strong>, im Auftrag des verantwortlichen Geschäftsführers Daniel Eschenlohr. Eine menschliche fachliche Autorenprüfung wird nicht behauptet.</p><p><a href="mailto:martin.keller@anesda-nord.de">martin.keller@anesda-nord.de</a> · <a href="https://anesda-nord.de/impressum">Impressum</a></p><p>© 2026 Anesda Nord. Rechte vorbehalten; keine neue Open-Source-Lizenz.</p></footer>
+<script>
+'use strict';
+const orders=[{key:'A-0101',quantity:'12'},{key:'A-0102',quantity:'4'},{key:'A-0103',quantity:'6'},{key:'A-0103',quantity:'6'},{key:'A-0104',quantity:'3'}];
+const dispatches=[{id:'V-01',key:' A-0102 ',quantity:'4'},{id:'V-02',key:'A-0101',quantity:'5'},{id:'V-03',key:'A-0103',quantity:'1'},{id:'V-04',key:'A-9999',quantity:'1'},{id:'V-05',key:'',quantity:'2'},{id:'V-06',key:'A-0104',quantity:'vier'}];
+function normalizedKey(value){return typeof value==='string'?value.trim():'';}
+function pieces(value){if(typeof value!=='string'||!/^\d+$/.test(value.trim()))return null;const n=Number(value.trim());return Number.isSafeInteger(n)&&n>0?n:null;}
+function assessLists(orderRows,dispatchRows){
+ return dispatchRows.map(row=>{
+  const key=normalizedKey(row.key),held=reason=>({id:row.id,status:'KLÄREN',reason});
+  if(!key)return held('Auftragskennung fehlt.');
+  const matches=orderRows.filter(order=>normalizedKey(order.key)===key);
+  if(!matches.length)return held('Kein Auftrag mit dieser Kennung vorhanden.');
+  if(matches.length!==1)return held(matches.length+' Aufträge mit derselben Kennung; Zuordnung ist mehrdeutig.');
+  const sent=pieces(row.quantity),ordered=pieces(matches[0].quantity);
+  if(sent===null||ordered===null)return held('Versand- oder Auftragsmenge ist keine positive ganze Stückzahl in Ziffern.');
+  if(sent>ordered)return held('Einzelne Versandmenge überschreitet die Auftragsmenge.');
+  return {id:row.id,status:'EINDEUTIG',reason:key+': '+sent+' Stück Versand bei '+ordered+' Stück Auftragsmenge. Nur Zuordnungsvorschau.'};
+ });
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={orders,dispatches,assessLists};
+if(typeof document!=='undefined'){
+ const inputs=Array.from(document.querySelectorAll('input')),status=document.getElementById('status'),result=document.getElementById('result'),rows=document.getElementById('result-rows');
+ inputs.forEach(input=>input.addEventListener('input',()=>{result.hidden=true;rows.replaceChildren();status.textContent='Eingabe geändert. Bitte die Zuordnung erneut prüfen.';}));
+ document.getElementById('check').addEventListener('click',()=>{
+  const assessed=assessLists(orders,dispatches.map((row,i)=>({...row,key:inputs[i].value})));rows.replaceChildren();
+  assessed.forEach(row=>{const tr=document.createElement('tr');[row.id,row.status==='EINDEUTIG'?'Eindeutig zugeordnet':'Klärung nötig',row.reason].forEach((value,i)=>{const td=document.createElement('td');td.textContent=value;if(i===1)td.className=row.status==='EINDEUTIG'?'ok':'hold';tr.append(td);});rows.append(tr);});
+  const matched=assessed.filter(row=>row.status==='EINDEUTIG').length;status.textContent=matched+' eindeutig zugeordnet · '+(assessed.length-matched)+' zur Klärung. Es wurde nichts übertragen oder gebucht.';result.hidden=false;
+ });
+ document.getElementById('reset').addEventListener('click',()=>{inputs.forEach((input,i)=>{input.value=dispatches[i].key;});result.hidden=true;rows.replaceChildren();status.textContent='Beispiel zurückgesetzt. Bitte die Zuordnung erneut prüfen.';});
+ document.getElementById('check').disabled=false;document.getElementById('reset').disabled=false;
+}
+</script></body></html>

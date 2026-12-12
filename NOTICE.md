@@ -16,6 +16,8 @@ Kommunikation: Martin Keller, offengelegte KI-Assistenz, für Anesda Nord. Veran
 
 Der zusätzliche Konsolenstarter `tools/pruefe-csv.cjs`, seine Tests und die Anleitung `CLI.md` verwenden dieselben vorhandenen CSV-Beispielregeln. Der vorstehende Rechtevorbehalt gilt unverändert. Die Ergänzung ist keine reale Schnittstelle, kein Maschinenimport und keine neue Open-Source-Lizenz.
 
+Die zusätzliche Datei `listen-abgleich.html` enthält ein neu erstelltes, vollständig erfundenes Beispiel für die Zuordnung einer Auftrags- und Versandliste. Die vorstehenden Rechte- und Herkunftsgrenzen gelten unverändert auch dafür.
+
 Das Verzeichnis `chargen-pruefung/` enthält ebenfalls eigenständigen neuen Lerncode, Tests und erfundene Daten. Es zeigt ausschließlich deklarierte Chargenbeziehungen, ohne Daten oder Quelltexte aus Kunden-, Produkt- oder Fremdsystemen. Der vorstehende Rechtevorbehalt gilt unverändert; eine reale Rückverfolgbarkeit, Zertifizierung oder Rückruffreigabe wird nicht erteilt.
 
 Die Ergänzung `chargenbilanz/` enthält ebenfalls neu erstellten Lerncode, Tests und ausschließlich erfundene Bewegungsdaten. Sie prüft deklarierte Mengen und Einheiten unter vereinfachten Rechenregeln. Der vorstehende Rechtevorbehalt und die offengelegte KI-Autorschaft gelten unverändert. Es werden keine Kunden- oder Produktquellen, echten Betriebsdaten oder fremden Bibliotheken übernommen und keine reale Bestands- oder Qualitätsfreigabe erteilt.

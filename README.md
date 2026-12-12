@@ -31,6 +31,14 @@ Alle Datensätze tragen den Marker `HYPOTHETISCH`. Die Mengen sind in diesem Bei
 
 Die Regeln und Grenzfälle stehen in [REGELN.md](REGELN.md). Eingabe und festes Ausgangsergebnis liegen in [data/](data/). Die bereits öffentlich auf anesda-nord.de ausgelieferten Prüf- und Darstellungsdateien liegen unverändert in [assets/](assets/).
 
+## Zweites Beispiel: eine Lücke zwischen zwei Listen
+
+Das zusätzliche Browserbeispiel **[listen-abgleich.html](listen-abgleich.html)** ist im aktuellen Quellpaket enthalten. Die eigenständige Offline-Datei zeigt eine erfundene Auftragsliste und sechs Versandzeilen. Über die gemeinsame Auftragskennung lassen sich zunächst zwei Zeilen eindeutig zuordnen; vier benötigen eine Klärung. Doppelte Auftragskennungen werden auch bei gleichen Inhalten nicht automatisch zusammengeführt. Darstellung und Bedienung wurden bei 1440 und 390 Pixel Breite geprüft; die Zuordnungsprüfung funktioniert auch nach Abschalten des Netzwerkzugriffs. Die unveränderten festen Downloads bis einschließlich v1.4.0 enthalten diese zusätzliche Seite noch nicht.
+
+Ändern Sie bei V-04 die unbekannte Kennung in `A-0104` und prüfen Sie erneut: drei eindeutige Zuordnungen, drei Zeilen zur Klärung. Eine Eingabeänderung blendet die alte Vorschau aus. Es gibt keinen Dateiimport, keine Übertragung, Speicherung oder Buchung. Mengen mehrerer Lieferungen und bereits gebuchte Vorgänge werden nicht verrechnet. Das Beispiel hilft, eine verbleibende Softwarelücke zu beschreiben; eine vorhandene Funktion im bestehenden Programm sollte zuerst geprüft werden.
+
+Mit Internet: [Einseitiges Arbeitsblatt zur Softwarelücke](https://anesda-nord.de/downloads/anesda-nord-arbeitsblatt-softwareluecke.pdf).
+
 ## Für einen echten Datenweg klären
 
 Ein zusätzliches [ausführbares Konsolenbeispiel](revisions-pruefung/README.md) unterscheidet identische Wiederholungen, ausdrücklich nummerierte Korrekturen und fehlende Revisionen. Es verarbeitet acht erfundene Zeilen und zeigt ausschließlich eine Vorschau; es ist keine reale Schnittstellenanbindung. Die ursprüngliche Browser-Lernhilfe benötigt diese Ergänzung und Node.js nicht.
@@ -59,10 +67,10 @@ Ein positives Beispielergebnis bestätigt weder technische Eignung noch eine rea
 
 Für die zusätzlichen Konsolenbeispiele und die Entwicklung der Lernhilfe ist eine vorhandene Node.js-Installation erforderlich; die Browsernutzung braucht sie nicht. Es gibt keine Paketinstallation und keine externen Abhängigkeiten.
 
-Zum Ändern der Lernhilfe das [Quellpaket über Code → Download ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) verwenden. Das vollständige Paket v1.4.0 enthält die Browser-Lernhilfe, vier eigenständige Konsolenbeispiele für Revisionen, Auftrags-/Versandvergleich, Chargenbeziehungen und Chargenmengen, den CSV-Konsolenstarter, das erfundene Anfragebeispiel auf Deutsch und Englisch und alle Entwicklerdateien. Gegenüber v1.3.0 ist die bereits veröffentlichte Chargenbilanz mit Code, Tests und zweisprachiger Erklärung nun auch im festen Download enthalten. Die Browserdatei und sämtliche Programm-, Test- und Beispieldaten sind bytegleich zum zuvor geprüften Quellstand. `START_HIER.txt` und `START_HERE.txt` erklären den Start; `SHA256SUMS.txt` enthält 38 Dateiprüfsummen für 36 Quelldateien und zwei Startanleitungen. [Versionshinweise und ZIP-Prüfsumme](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.4.0) stehen beim Download. Die [Version v1.3.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.3.0), [v1.2.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.2.0), [v1.1.1](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.1), v1.1.0 und das kleine Browserpaket v1.0.0 bleiben unverändert verfügbar. Das noch nicht nativ geprüfte Browser-Listenbeispiel aus Draft PR1 ist nicht enthalten.
+Zum Ändern der Lernhilfe das [Quellpaket über Code → Download ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) verwenden. Das vollständige Paket v1.4.0 enthält die Browser-Lernhilfe, vier eigenständige Konsolenbeispiele für Revisionen, Auftrags-/Versandvergleich, Chargenbeziehungen und Chargenmengen, den CSV-Konsolenstarter, das erfundene Anfragebeispiel auf Deutsch und Englisch und alle Entwicklerdateien. Gegenüber v1.3.0 ist die bereits veröffentlichte Chargenbilanz mit Code, Tests und zweisprachiger Erklärung nun auch im festen Download enthalten. Die Browserdatei und sämtliche Programm-, Test- und Beispieldaten sind bytegleich zum zuvor geprüften Quellstand. `START_HIER.txt` und `START_HERE.txt` erklären den Start; `SHA256SUMS.txt` enthält 38 Dateiprüfsummen für 36 Quelldateien und zwei Startanleitungen. [Versionshinweise und ZIP-Prüfsumme](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.4.0) stehen beim Download. Die [Version v1.3.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.3.0), [v1.2.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.2.0), [v1.1.1](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.1), v1.1.0 und das kleine Browserpaket v1.0.0 bleiben unverändert verfügbar. Das zusätzliche Browser-Listenbeispiel ist im aktuellen Quellpaket verfügbar, jedoch nicht in diesem unveränderten festen Download.
 
 ```sh
-node --test tests/learning.test.cjs
+node --test
 node tools/build-offline.cjs
 ```
 
@@ -89,3 +97,5 @@ It is a teaching aid, not an industrial connector, a production approval or a re
 ## CSV-Prüfung ohne Browser starten
 
 Im aktuellen Repository lässt sich dieselbe CSV-Prüfung auch mit `node tools/pruefe-csv.cjs data/meldungen.csv` starten. Die Konsolenfassung verwendet unverändert die vorhandenen Beispielregeln und unterscheidet vollständige Ergebnisse mit Klärfällen von Strukturfehlern über Exitcodes. [Aufruf, Textbericht und Grenzen](CLI.md). Sie ist im ZIP-Paket v1.4.0 enthalten; ältere ZIP-Versionen bleiben unverändert.
+
+Das zusätzliche Listenbeispiel befindet sich im aktuellen Quellpaket; die festen Downloads v1.0.0 bis v1.4.0 bleiben unverändert. Die übrigen Browser- und Konsolenprogramme werden dadurch nicht verändert.
