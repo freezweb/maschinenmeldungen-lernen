@@ -22,6 +22,20 @@ Vorwärts ab `DEMO-ROH-A` sind beide Lieferungen erreichbar. Rückwärts ab `DEM
 
 `DEMO-OHNE-VERKNUEPFUNG` liefert leere Herkunfts- und Verwendungslisten. Das bedeutet **nur, dass keine Beziehung angegeben wurde**. Es bestätigt weder die tatsächliche Herkunft noch die Unbedenklichkeit, Vollständigkeit oder fehlende Verwendung einer Charge. Deshalb trägt jedes erfolgreiche Ergebnis ausdrücklich `vollstaendigkeit: "nicht_bewiesen"`. Auch ein Exitcode 0 ist ausschließlich eine erfolgreiche Berechnung aus der eingegebenen Demo.
 
+## Zwei Abfragen als Bild
+
+Die Bilder verwenden unverändert die zehn erfundenen Chargen und fünf Vorgänge aus `demo.json`. Die hervorgehobenen Knoten entsprechen dem jeweiligen Ergebnis des oben gezeigten Konsolenaufrufs. Die Pfeile zeigen weiterhin den angegebenen Materialweg von Eingang zu Ausgang; für eine Rückwärtsabfrage werden sie nicht umgedreht.
+
+### Vorwärts ab Rohmaterial A
+
+![Vorwärtsabfrage ab DEMO-ROH-A: Beide Lieferzweige sind über die angegebenen Beziehungen erreichbar.](chargenwege-vorwaerts.svg)
+
+### Rückwärts ab Lieferung 01
+
+![Rückwärtsabfrage ab DEMO-LIEFER-01: Rohmaterial A, B und C gehören zur bekannten Herkunft; Teilcharge 02 und Lieferung 02 nicht.](chargenwege-rueckwaerts.svg)
+
+**Grau bedeutet weiterer Kontext, keine Entwarnung.** Auch eine Charge ohne erfasste Verbindung kann tatsächlich verwendet worden sein. Das Beispiel prüft weder Mengen noch Zeitfolge, Qualität oder tatsächliche Rückrufbetroffenheit. Die Bilder ergänzen die Erklärung; sie ersetzen keine Erfassung oder Freigabe. Die festen älteren Downloadpakete bleiben unverändert.
+
 ## Beispielregeln und Grenzen
 
 - Das Dokument enthält exakt `kind`, `chargen` und `vorgaenge`. Der Marker lautet `HYPOTHETISCH`, alle Kennungen beginnen mit `DEMO-`. Das sind Lernkonventionen, keine Anonymisierungsgarantie. Ausschließlich erfundene Daten verwenden und keine Betriebsdaten in öffentliche Issues stellen.
@@ -42,6 +56,8 @@ Anesda Nord entwickelt individuelle Anwendungen und Systemanbindungen für solch
 Redaktionelle Vorbereitung: **Martin Keller, offengelegte KI-Assistenz von Anesda Nord**, im Auftrag des verantwortlichen Geschäftsführers Daniel Eschenlohr. [Rechte und Herkunft](../NOTICE.md).
 
 ## English quick start
+
+The two SVG figures above show the actual forward and backward query results for the unchanged fictional data. Arrows retain the declared input-to-output direction; colours mark the query and its known result. Grey is other context, not a safety conclusion. An isolated node does not prove that the material was unused. The figures add no quantity, quality, stock or recall validation. Older fixed download packages are unchanged.
 
 The commands above trace the declared fictional batch relationships forwards, backwards or both ways. `vorwaerts` means forwards, `rueckwaerts` backwards and `beide` both. Two raw materials are mixed and split; one branch is reworked with a third material before delivery. Backward traversal must not include a sibling branch. An isolated node returns empty lists without proving that it was unused or safe. Every result explicitly states that completeness is unproven.
 

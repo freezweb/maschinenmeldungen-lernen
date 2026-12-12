@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1260" viewBox="0 0 560 1260" role="img" aria-labelledby="title desc">
+<title id="title">Vorwärts ab Rohmaterial A – erfundene Chargenbeziehungen</title>
+<desc id="desc">Beide Lieferzweige sind nach den Angaben erreichbar. Abfrage: DEMO-ROH-A. Farbige Knoten: DEMO-LIEFER-01, DEMO-LIEFER-02, DEMO-MIX-01, DEMO-NACH-01, DEMO-ROH-A, DEMO-TEIL-01, DEMO-TEIL-02. Pfeile zeigen immer die angegebenen Eingangs-Ausgangsbeziehungen, auch bei der Rückwärtsabfrage. Grau ist weiterer Kontext, keine Entwarnung. Die isolierte Charge hat keine erfasste Beziehung. Vollständigkeit unbewiesen; keine Mengen-, Qualitäts- oder Rückrufbewertung.</desc>
+<rect width="560" height="1260" fill="#ffffff"/>
+<g font-family="sans-serif">
+<text x="20" y="36" font-size="29" fill="#14343f" text-anchor="start">Vorwärts ab Rohmaterial A</text>
+<text x="20" y="67" font-size="17" fill="#14343f" text-anchor="start">Beide Lieferzweige sind nach den Angaben erreichbar.</text>
+<text x="20" y="94" font-size="16" fill="#14343f" text-anchor="start">Pfeile: angegebener Materialweg, nicht Abfragerichtung</text>
+<rect x="20" y="116" width="12" height="12" rx="3" fill="#0f766e"/>
+<text x="39" y="128" font-size="14" fill="#14343f" text-anchor="start">Abfrage</text>
+<rect x="176" y="116" width="12" height="12" rx="3" fill="#0369a1"/>
+<text x="195" y="128" font-size="14" fill="#14343f" text-anchor="start">bekannte Beziehung</text>
+<rect x="400" y="116" width="12" height="12" rx="3" fill="#94a3b8"/>
+<text x="419" y="128" font-size="14" fill="#14343f" text-anchor="start">nur Kontext</text>
+<path d="M140 250 L140 280 L250 280 L250 310" fill="none" stroke="#0369a1" stroke-width="3"/>
+<polygon points="250,310 245,300 255,300" fill="#0369a1"/>
+<path d="M420 250 L420 280 L310 280 L310 310" fill="none" stroke="#aab7bf" stroke-width="3" stroke-dasharray="6 5"/>
+<polygon points="310,310 305,300 315,300" fill="#aab7bf"/>
+<path d="M250 390 L250 420 L140 420 L140 450" fill="none" stroke="#0369a1" stroke-width="3"/>
+<polygon points="140,450 135,440 145,440" fill="#0369a1"/>
+<path d="M310 390 L310 420 L420 420 L420 450" fill="none" stroke="#0369a1" stroke-width="3"/>
+<polygon points="420,450 415,440 425,440" fill="#0369a1"/>
+<path d="M140 530 L140 730" fill="none" stroke="#0369a1" stroke-width="3"/>
+<polygon points="140,730 135,720 145,720" fill="#0369a1"/>
+<path d="M300 630 L280 630 L280 770 L260 770" fill="none" stroke="#aab7bf" stroke-width="3" stroke-dasharray="6 5"/>
+<polygon points="260,770 270,765 270,775" fill="#aab7bf"/>
+<path d="M140 810 L140 870" fill="none" stroke="#0369a1" stroke-width="3"/>
+<polygon points="140,870 135,860 145,860" fill="#0369a1"/>
+<path d="M540 490 L552 490 L552 910 L540 910" fill="none" stroke="#0369a1" stroke-width="3"/>
+<polygon points="540,910 550,905 550,915" fill="#0369a1"/>
+<rect x="20" y="170" width="240" height="80" rx="12" fill="#d4f4e9" stroke="#0f766e" stroke-width="3"/>
+<text x="140.0" y="202" font-size="18" fill="#14343f" text-anchor="middle">DEMO-ROH-A</text>
+<text x="140.0" y="230" font-size="16" fill="#14343f" text-anchor="middle">Rohmaterial A · Abfrage</text>
+<rect x="300" y="170" width="240" height="80" rx="12" fill="#f4f6f7" stroke="#aab7bf" stroke-width="2"/>
+<text x="420.0" y="202" font-size="18" fill="#14343f" text-anchor="middle">DEMO-ROH-B</text>
+<text x="420.0" y="230" font-size="16" fill="#14343f" text-anchor="middle">Rohmaterial B</text>
+<rect x="300" y="590" width="240" height="80" rx="12" fill="#f4f6f7" stroke="#aab7bf" stroke-width="2"/>
+<text x="420.0" y="622" font-size="18" fill="#14343f" text-anchor="middle">DEMO-ROH-C</text>
+<text x="420.0" y="650" font-size="16" fill="#14343f" text-anchor="middle">Rohmaterial C</text>
+<rect x="160" y="310" width="240" height="80" rx="12" fill="#e1f1fc" stroke="#0369a1" stroke-width="2"/>
+<text x="280.0" y="342" font-size="18" fill="#14343f" text-anchor="middle">DEMO-MIX-01</text>
+<text x="280.0" y="370" font-size="16" fill="#14343f" text-anchor="middle">aus Mischung</text>
+<rect x="20" y="450" width="240" height="80" rx="12" fill="#e1f1fc" stroke="#0369a1" stroke-width="2"/>
+<text x="140.0" y="482" font-size="18" fill="#14343f" text-anchor="middle">DEMO-TEIL-01</text>
+<text x="140.0" y="510" font-size="16" fill="#14343f" text-anchor="middle">aus Teilung</text>
+<rect x="300" y="450" width="240" height="80" rx="12" fill="#e1f1fc" stroke="#0369a1" stroke-width="2"/>
+<text x="420.0" y="482" font-size="18" fill="#14343f" text-anchor="middle">DEMO-TEIL-02</text>
+<text x="420.0" y="510" font-size="16" fill="#14343f" text-anchor="middle">aus Teilung</text>
+<rect x="20" y="730" width="240" height="80" rx="12" fill="#e1f1fc" stroke="#0369a1" stroke-width="2"/>
+<text x="140.0" y="762" font-size="18" fill="#14343f" text-anchor="middle">DEMO-NACH-01</text>
+<text x="140.0" y="790" font-size="16" fill="#14343f" text-anchor="middle">aus Nacharbeit</text>
+<rect x="20" y="870" width="240" height="80" rx="12" fill="#e1f1fc" stroke="#0369a1" stroke-width="2"/>
+<text x="140.0" y="902" font-size="18" fill="#14343f" text-anchor="middle">DEMO-LIEFER-01</text>
+<text x="140.0" y="930" font-size="16" fill="#14343f" text-anchor="middle">Lieferung 01</text>
+<rect x="300" y="870" width="240" height="80" rx="12" fill="#e1f1fc" stroke="#0369a1" stroke-width="2"/>
+<text x="420.0" y="902" font-size="18" fill="#14343f" text-anchor="middle">DEMO-LIEFER-02</text>
+<text x="420.0" y="930" font-size="16" fill="#14343f" text-anchor="middle">Lieferung 02</text>
+<rect x="20" y="1030" width="520" height="80" rx="12" fill="#f4f6f7" stroke="#aab7bf" stroke-width="2"/>
+<text x="280.0" y="1062" font-size="21" fill="#14343f" text-anchor="middle">DEMO-OHNE-VERKNUEPFUNG</text>
+<text x="280.0" y="1090" font-size="16" fill="#14343f" text-anchor="middle">keine Beziehung erfasst</text>
+<text x="20" y="995" font-size="16" fill="#14343f" text-anchor="start">Keine Verbindung erfasst heißt nicht: ohne Verwendung.</text>
+<text x="20" y="1158" font-size="20" fill="#14343f" text-anchor="start">Vollständigkeit ist nicht bewiesen.</text>
+<text x="20" y="1186" font-size="16" fill="#14343f" text-anchor="start">Keine Mengen-, Qualitäts- oder Rückrufbewertung.</text>
+<text x="20" y="1214" font-size="15" fill="#14343f" text-anchor="start">Erfundene Demo · Anesda Nord · Martin Keller (KI)</text>
+<text x="20" y="1238" font-size="15" fill="#14343f" text-anchor="start">Die vollständigen Regeln stehen in der Anleitung.</text>
+</g>
+</svg>
