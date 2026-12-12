@@ -49,6 +49,8 @@ The eight fictitious rows produce **two proposals, one identical repeat and two 
 
 The fixed expected output is [revisions-pruefung/erwartet.json](revisions-pruefung/erwartet.json). This exercise assumes a complete history starting at revision 1. It does not keep processing state between runs, add revisions together or authenticate the source. Read the [detailed German explanation](revisions-pruefung/README.md) before changing its rules.
 
+The separate [German article about changed production orders](https://anesdanord.mataroa.blog/blog/geanderte-fertigungsauftrage-welcher-stand-gilt-in-der-werkstatt/) distinguishes an approved order version sent to the shop floor from the revision of a returned quantity report. Its fictional workflow separates receipt, approval and implementation, while retaining feedback referring to an older order version. The integration acceptance scenarios in that article are not implemented by this console exercise. This online companion is not added to the unchanged fixed ZIP releases.
+
 ## 3. Compare order and shipment lists
 
 From the same extracted root, run:

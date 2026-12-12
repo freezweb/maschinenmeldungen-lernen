@@ -41,6 +41,8 @@ Mit Internet: [Einseitiges Arbeitsblatt zur Softwarelücke](https://anesda-nord.
 
 ## Für einen echten Datenweg klären
 
+Der deutschsprachige Fachbeitrag [Geänderte Fertigungsaufträge: Welcher Stand gilt in der Werkstatt?](https://anesdanord.mataroa.blog/blog/geanderte-fertigungsauftrage-welcher-stand-gilt-in-der-werkstatt/) trennt den freigegebenen Auftragsstand auf dem Weg in die Fertigung von der Revision einer zurückgemeldeten Menge. Ein erfundener Auftrag zeigt, warum Empfang, Freigabe und Umsetzung unterschiedliche Zustände sind und eine Rückmeldung zu einem älteren Stand erhalten bleiben muss. Die dort beschriebenen Abnahmeszenarien einer echten Anbindung werden durch das folgende Konsolenbeispiel nicht umgesetzt. Der Online-Beitrag ist eine separate Ergänzung; die festen ZIP-Pakete bleiben unverändert.
+
 Ein zusätzliches [ausführbares Konsolenbeispiel](revisions-pruefung/README.md) unterscheidet identische Wiederholungen, ausdrücklich nummerierte Korrekturen und fehlende Revisionen. Es verarbeitet acht erfundene Zeilen und zeigt ausschließlich eine Vorschau; es ist keine reale Schnittstellenanbindung. Die ursprüngliche Browser-Lernhilfe benötigt diese Ergänzung und Node.js nicht.
 
 - Welches konkrete betriebliche Problem soll gelöst werden, und welche Information fehlt heute?

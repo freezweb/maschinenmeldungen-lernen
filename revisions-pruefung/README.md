@@ -38,6 +38,12 @@ Diese Konventionen sind **kein allgemeiner Schnittstellenvertrag**. Im echten Pr
 
 Die Ausgabe ist reproduzierbar, hält aber keinen Stand zwischen Aufrufen. Ein wiederholter Konsolenaufruf beweist deshalb keine gegen Wiederholungen abgesicherte reale API. Dafür wären unter anderem dauerhafter Verarbeitungsstand, Transaktionen, Berechtigungen, Rückmeldungen und Wiederanlaufregeln am konkreten System zu prüfen. Dieses Beispiel implementiert sie nicht.
 
+## Auftragsstand und Meldungsrevision unterscheiden
+
+Der ergänzende Fachbeitrag [Geänderte Fertigungsaufträge: Welcher Stand gilt in der Werkstatt?](https://anesdanord.mataroa.blog/blog/geanderte-fertigungsauftrage-welcher-stand-gilt-in-der-werkstatt/) betrachtet einen anderen Stand: die freigegebene Arbeitsinformation, die aus einem führenden System in die Werkstatt gelangt. Empfang, fachliche Freigabe und tatsächliche Umsetzung werden getrennt; Mengen- und Qualitätsrückmeldungen bleiben ihrem jeweiligen Auftragsstand zugeordnet.
+
+Dieses Konsolenbeispiel prüft dagegen ausschließlich die hier definierten Meldungsrevisionen. Es bildet weder diese Freigabezustände noch die vier Abnahmeszenarien des Artikels ab. Die Begriffe dürfen nicht gleichgesetzt werden. Der deutschsprachige Online-Artikel ist nicht Bestandteil der unveränderten festen ZIP-Pakete.
+
 ## Welche Fragen daraus für einen Auftrag entstehen
 
 1. Welches System führt die Daten, und welche Kennung bleibt bei Wiederholungen stabil?
