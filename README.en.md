@@ -4,13 +4,13 @@
 
 This free learning material from **Anesda Nord** helps production staff, existing IT maintainers and developers explore machine-event quality, corrections, order/shipment comparisons and declared batch relationships in both directions. The exercises help frame concrete questions for individual production software and system integration.
 
-The complete v1.4.0 package contains all five exercises, including the batch movement balance below. Older ZIP releases remain unchanged. All exercises use **entirely fictitious data**. They produce previews under explicitly chosen teaching rules. They do not connect to a machine, import data into business software, make bookings or demonstrate a working industrial integration. A successful example result is not production approval.
+The complete v1.5.0 package contains both browser exercises and all four console examples, including the batch movement balance below. Older ZIP releases remain unchanged. All exercises use **entirely fictitious data**. They produce previews under explicitly chosen teaching rules. They do not connect to a machine, import data into business software, make bookings or demonstrate a working industrial integration. A successful example result is not production approval.
 
 The interfaces, sample fields and detailed rule documents are in German. This guide explains how to start and interpret the supplied results without changing those examples.
 
 ## 1. Try six machine-event messages in your browser
 
-1. Download the [complete offline package v1.4.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.4.0/Anesda-Nord-Software-Lernpaket-v1.4.0.zip) and extract it.
+1. Download the [complete offline package v1.5.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.5.0/Anesda-Nord-Software-Lernpaket-v1.5.0.zip) and extract it.
 2. Open `index.html` from the extracted folder in a current browser. No installation, account, server or internet connection is needed for this exercise.
 3. Select **CSV prüfen** (check CSV).
 4. Inspect the results, then try filling in the missing order identifier and check again.
@@ -88,6 +88,14 @@ node chargenbilanz/pruefung.cjs chargenbilanz/demo.json DEMO-ROH-C
 
 The fictional example balances **12 kg receipts = 10.5 kg deliveries + 0.5 kg declared scrap + 1 kg arithmetically unused material**. It checks declared receipts, splitting, mixing, rework, scrap and shipment against explicit sequence numbers. Inconsistent equations, overconsumption, duplicate document IDs and incompatible units reject the whole document. Decimal amounts are exact thousandths; units are not converted. It only prints a preview. Physical stock, completeness, quality and recall decisions remain unproven; the linked bilingual explanation gives the schema and limits.
 
+## 6. Match two lists in your browser
+
+Open [listen-abgleich.html](listen-abgleich.html) directly, or follow the link from `index.html`. Both files are included in the v1.5.0 ZIP and work locally after the whole package has been extracted. There is no file import, transmission, booking or automatic storage.
+
+The six fictional dispatch rows initially give **two unambiguous matches and four rows to clarify**. In row `V-04`, change the unknown order identifier to `A-0104`, then select **Listen vergleichen**: three matches and three rows to clarify. Changing an input hides the old preview. **Beispiel zurücksetzen** restores the fictional inputs and hides the result. Duplicate order IDs remain ambiguous even when their other values match; this browser example does not calculate shipped or remaining quantities.
+
+The unchanged interface passed visual and interaction checks at 1440 and 390 pixels, including its initial and corrected results, stale-preview removal and reset. The matching exercise also worked after network access was disabled following the initial local preview load; fresh offline document navigation was not part of that earlier test. Two German batch diagrams are also included under `chargen-pruefung/`. Older fixed ZIPs remain unchanged.
+
 ## Turn a learning question into a bounded software request
 
 The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a small business can describe a gap between order and shipment lists. The English request is included in v1.3.0 alongside the German original; older ZIP versions remain unchanged. For an initial discussion, describe:
@@ -98,7 +106,7 @@ The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a smal
 - Who investigates missing identifiers and conflicts, and who may release a result?
 - Which permissions, test cases and acceptance criteria still need agreement?
 
-A separate [German two-page production and batch request example (PDF)](https://anesda-nord.de/downloads/anesda-nord-software-anfrage-produktion-chargen.pdf) illustrates orders and work instructions going into production, good/scrap feedback coming back, and material paths towards deliveries and back to their sources. All data is fictional; missing relationships remain visible gaps. This online companion is not part of either the v1.3.0 or v1.4.0 ZIP. It does not demonstrate a working integration or complete traceability.
+A separate [German two-page production and batch request example (PDF)](https://anesda-nord.de/downloads/anesda-nord-software-anfrage-produktion-chargen.pdf) illustrates orders and work instructions going into production, good/scrap feedback coming back, and material paths towards deliveries and back to their sources. All data is fictional; missing relationships remain visible gaps. This online companion remains a separate download and is not included in the v1.5.0 ZIP either. It does not demonstrate a working integration or complete traceability.
 
 For your own workflow, use the separate [German fillable production software and batch worksheet (PDF)](https://anesda-nord.de/downloads/anesda-nord-arbeitsblatt-produktionssoftware-ausfuellbar.pdf). Its 13 optional fields help describe data going into and coming out of production, existing systems, material paths, a first implementation step and an acceptance criterion. Fill and save it locally; it does not transmit entries automatically.
 
@@ -106,7 +114,7 @@ Use a general description or invented examples. Do not post real customer, order
 
 ## Download, rights and authorship
 
-The [v1.4.0 release](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.4.0) includes both language guides and quick starts, all five exercises, the CSV console entry point, tests and both language versions of the fictitious request. `SHA256SUMS.txt` lists 38 checksums for 36 source files and two quick starts. The package now includes the already published batch movement balance; programs, tests, fixtures and browser file remain byte-identical to the previously verified source. The interfaces remain in German. The [v1.3.0 package](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.3.0), [v1.2.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.2.0), [v1.1.1](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.1.1), v1.1.0 and browser-only v1.0.0 remain available unchanged. The additional browser-list exercise is available in the current source archive, but is not included in this unchanged fixed download.
+The [v1.5.0 release](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.5.0) includes both browser exercises, all four console examples, the CSV console entry point, two batch diagrams, both language guides and quick starts, tests and both language versions of the fictitious request. `SHA256SUMS.txt` lists 42 checksums for 40 source files and two quick starts. The browser-list exercise and diagrams were already published in the repository; this version now makes them available in a fixed complete ZIP. No programs, tests, fixtures, graphics or rights notices are changed relative to the verified current repository source. The interfaces remain in German. All six earlier fixed releases, v1.0.0 through v1.4.0, remain available unchanged.
 
 [Anesda Nord UG (haftungsbeschränkt)](https://anesda-nord.de/) in Lanz develops individual applications and interfaces. This repository contains a standalone teaching aid, not Produktionsbuddy source code or customer software. Public availability does not grant a new open-source licence; the existing [rights notice](NOTICE.md) remains in force.
 
@@ -121,5 +129,3 @@ Contact: [martin.keller@anesda-nord.de](mailto:martin.keller@anesda-nord.de) · 
 ## Run the same CSV check without a browser
 
 The current repository also supports `node tools/pruefe-csv.cjs data/meldungen.csv`. This local command uses the existing fictional CSV rules unchanged. Exit code `0` means no held rows under those rules; `1` means a complete report contains held rows; `2` means invocation, file, UTF-8 or CSV structure failed without a partial report. JSON is the default output; `--text` prints the full report including its input. Use fictional data only. See [the German CLI guide](CLI.md). This command is included in v1.4.0; older ZIP releases remain unchanged.
-
-The additional browser page [listen-abgleich.html](listen-abgleich.html) is included in the current source archive. It matches two fictitious order and dispatch lists and holds ambiguous records for clarification. Visual and interaction checks passed at 1440 and 390 pixels wide, including the two/four initial result, three/three corrected result, stale-preview removal and reset. The matching exercise also worked after network access was disabled. The fixed downloads through v1.4.0 do not include this additional page and remain unchanged. Other published browser and console programs are unchanged.
