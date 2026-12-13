@@ -8,6 +8,10 @@ The complete v1.6.0 package contains three browser exercises and all four consol
 
 The interfaces, sample fields and detailed rule documents are in German. This guide explains how to start and interpret the supplied results without changing those examples.
 
+## Additional browser exercise in the current source: order revisions
+
+The **current source tree** also includes [auftragsstand.html](auftragsstand.html), a separate German-language production-order exercise. Five entirely fictional situations distinguish approval, receipt and confirmed implementation, keep reported quantities with their order revision, and hold conflicting or unassigned messages. No actual remaining quantity, production completion or working integration is demonstrated. This additional page is **not included in the unchanged fixed v1.6.0 ZIP**. To try it locally, extract the [current source ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) and open `auftragsstand.html`. See the [German teaching rules](auftragsstand/README.md).
+
 ## Additional browser exercise: batch paths
 
 The complete v1.6.0 download and the [current source package (ZIP)](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) both contain **[chargenwege.html](chargenwege.html)**. Open it locally after extracting the package; no Node.js installation is needed. It uses the unchanged batch engine and ten fixed fictional nodes. Choose a material or delivery and forwards (`vorwaerts`), backwards (`rueckwaerts`) or both (`beide`). Changing a selection hides the previous result. No files are imported, data transmitted or results stored. An empty list means no relationships were supplied, not that material was unused or safe. Completeness, quantities, chronology, quality and real recall scope are unproven. Fixed ZIP releases up to v1.5.0 remain unchanged and do not contain this new page.

@@ -8,6 +8,8 @@ Lernhilfen von **Anesda Nord** für Produktionsverantwortliche, vorhandene IT-Be
 
 ## Ohne Installation ausprobieren
 
+**Zusätzlich im aktuellen Quellbestand:** [Auftragsstand in der Fertigung](auftragsstand.html) trennt Freigabe, Empfang und Umsetzung und ordnet Mengenrückmeldungen ihrem jeweiligen Auftragsstand zu. Fünf feste, vollständig erfundene Situationen; keine reale Restmengenberechnung oder Produktionsverbindung. [Lernregeln](auftragsstand/README.md). Dieses zusätzliche Beispiel ist **nicht im unveränderten festen ZIP v1.6.0** enthalten. Zum lokalen Ausprobieren den [aktuellen Quellbestand als ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) herunterladen und entpacken; dann `auftragsstand.html` öffnen.
+
 1. Das **[vollständige Offline-Lernpaket v1.6.0 als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.6.0/Anesda-Nord-Software-Lernpaket-v1.6.0.zip)** und entpacken. Eine Anmeldung ist nicht erforderlich.
 2. `index.html` in einem aktuellen Browser öffnen. Diese eine Datei enthält bereits das Beispiel, die Darstellung, das Logo und die Prüfung; sie funktioniert auch ohne Internetverbindung.
 3. **CSV prüfen** wählen. Dann zum Beispiel die fehlende Auftragskennung ergänzen und erneut prüfen.

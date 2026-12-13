@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auftragsstand und Fertigungsrückmeldung | Anesda Nord</title>
+<meta name="description" content="Erfundenes Browserbeispiel: freigegebene Auftragsdaten in die Fertigung und Mengenrückmeldungen zum richtigen Stand zurück.">
+<style>
+:root{font:17px/1.6 system-ui,sans-serif;color:#17252d;background:#f5f8fa}*{box-sizing:border-box}body{max-width:70rem;margin:auto;padding:clamp(1rem,3vw,2rem)}header,nav,.actions{display:flex;gap:1rem;flex-wrap:wrap}header{justify-content:space-between}a{color:#00617e;text-underline-offset:.18em}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;max-width:24ch}h2{font-size:1.35rem;line-height:1.3}p{max-width:76ch}.intro{font-size:1.12rem}.label{font-weight:700;color:#40535d}.panel{background:#fff;border:1px solid #c5d5dc;border-radius:.7rem;padding:clamp(1rem,3vw,1.5rem);margin-block:1.5rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}label{display:block;font-weight:700}select{font:inherit;width:100%;max-width:100%;padding:.65rem .4rem;border:1px solid #6b7f89;border-radius:.3rem;background:white;color:inherit}button{font:inherit;font-weight:700;padding:.65rem 1rem;border:2px solid #00617e;border-radius:.3rem;background:#00617e;color:white;cursor:pointer}.secondary{background:white;color:#00617e}.actions{margin-top:1.2rem}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #17252d;outline-offset:3px}li{margin-block:.35rem;overflow-wrap:anywhere}ul,ol{padding-left:1.35rem}.warning{border-left:4px solid #9c5c00;padding:.6rem 1rem;background:#fff2d6}.status{min-height:1.6em}footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #c5d5dc;font-size:.94rem}[hidden]{display:none!important}@media(max-width:650px){.grid{grid-template-columns:1fr}select{font-size:.92rem}}
+#eingang{overflow-wrap:anywhere}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.facts p{margin:.4rem 0}@media(max-width:650px){.facts{grid-template-columns:1fr}}</style></head><body>
+<header><strong>Anesda Nord · Produktionsdaten verstehen</strong><nav aria-label="Lernbeispiele"><a href="index.html">Maschinenmeldungen</a><a href="chargenwege.html">Chargenwege</a></nav></header>
+<main><p class="label">Kostenloses Browserbeispiel · vollständig erfundene Daten</p>
+<h1>Welcher Auftragsstand gilt in der Fertigung?</h1>
+<p class="intro">Ein Auftrag ändert sich von zehn auf zwölf Stück. Der neue Stand ist freigegeben und am Arbeitsplatz angekommen. Gearbeitet wurde bisher nach dem alten Stand. Wohin gehören die Mengenrückmeldungen?</p>
+<p>Auftrags- und Arbeitsinformationen gehen <strong>in die Fertigung</strong>; Gutmenge, Ausschuss und Bearbeitungsstand kommen <strong>mit ihrem Auftragsbezug zurück</strong>. Das Beispiel trennt Empfang, Freigabe und Umsetzung. Es berechnet keine reale Restmenge.</p>
+<section class="panel" aria-labelledby="auswahl"><h2 id="auswahl">Eine Situation ausprobieren</h2><label for="situation">Erfundener Ablauf</label><select id="situation"><option value="wechsel">Neuer Stand empfangen, alter Stand umgesetzt</option><option value="wiederholung">Dieselbe Mengenmeldung kommt zweimal</option><option value="widerspruch">Dieselbe Meldungskennung nennt zwei Mengen</option><option value="unbekannt">Meldung nennt einen unbekannten Auftragsstand</option><option value="entwurf">Empfangener Entwurf ist noch nicht freigegeben</option></select>
+<div class="actions"><button id="pruefen" disabled type="button">Situation prüfen</button><button id="zuruecksetzen" disabled type="button" class="secondary">Beispiel zurücksetzen</button></div><p id="status" role="status" aria-live="polite">Für die Auswahl ist JavaScript erforderlich.</p><p id="fehler" role="alert" hidden>Auswahl oder Beispiel konnten nicht geprüft werden. Kein Teilergebnis wird angezeigt.</p>
+<div id="ergebnis" hidden><h2>DEMO-A10 · Daten in beide Richtungen</h2><div class="facts"><section><h3>In die Fertigung</h3><p id="freigabe"></p><p id="umsetzung"></p></section><section><h3>Aus der Fertigung</h3><p id="eingang"></p></section></div><h3>Was das Beispiel daraus ableitet</h3><ul id="meldungen"></ul><p id="wechsel" class="warning"></p><p><strong>Keine reale Restmenge oder Fertigmeldung.</strong> Bekannte Meldungen werden je Stand getrennt gezeigt. Zurückgestellte Mengen bedeuten nicht, dass nichts produziert wurde.</p></div><noscript><p>Die Erläuterungen bleiben lesbar; die fünf Situationen benötigen JavaScript.</p></noscript></section>
+<h2>Welche Information fehlt in Ihrem Ablauf?</h2><ol><li>Welches vorhandene Programm führt den Auftrag, die Teile und den freigegebenen Stand?</li><li>Wie gelangt die passende Arbeitsinformation an den Arbeitsplatz oder eine vereinbarte Maschinenschnittstelle?</li><li>Wer bestätigt die Umsetzung eines neuen Stands, und wie werden Restarbeiten nach dem alten Stand behandelt?</li><li>Welche Kennung verbindet jede Mengen-, Qualitäts- und Statusmeldung mit dem tatsächlich verwendeten Stand?</li></ol>
+<p>Diese vier Fragen grenzen eine individuelle Softwarelücke ab. Vorhandene Anwendungen und Betreuung werden einbezogen. Für einen ersten Austausch genügen eine allgemeine Beschreibung oder erfundene Beispieldaten.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software">Unverbindliche Software-Projektanfrage</a> · <a href="mailto:martin.keller@anesda-nord.de">Gemeinsames Martin-Postfach</a></p>
+<details><summary>Beispielregeln und Grenzen</summary><p>Fünf feste Situationen, keine freien Eingaben oder Dateiimporte. Die Berechnung läuft lokal im Browser, ohne automatische Speicherung, Datenübertragung oder Produktionsverbindung. Externe Links benötigen Internet. Freigabe und Umsetzung sind erfundene Vorgaben, keine echten Quittungen oder geprüften Berechtigungen. Die höchste freigegebene Nummer ist eine ausdrücklich gewählte Lernregel. Unbekannte Stände und widersprüchliche Meldungsgruppen werden zurückgestellt; eine identische Wiederholung wird innerhalb dieses vollständigen Beispiels nicht addiert.</p><p>Es fehlen unter anderem reale Quellen, vollständige Historie, Storno, Einheiten, Qualitätsfreigaben, dauerhafter Verarbeitungsstand, Transaktionen und Wiederanlaufregeln. Es gibt keine allgemeine Schnittstellen-, Maschinen-, ERP-, Chargen- oder Sicherheitsfreigabe. Mengen verschiedener Auftragsstände werden nicht zu einem Rest verrechnet.</p></details>
+<p>Weitere Erläuterung: <a href="auftragsstand/README.md">Lernregeln und Entwicklertests</a> · <a href="https://anesdanord.mataroa.blog/blog/geanderte-fertigungsauftrage-welcher-stand-gilt-in-der-werkstatt/">Fachbeitrag zum Auftragsstand</a></p>
+</main><footer><p>Eigene Anbieterinformation von Anesda Nord UG (haftungsbeschränkt), Lanz. Redaktionelle Vorbereitung und Kommunikation: <strong>Martin Keller, offengelegte eigenständige KI-Assistenz und keine natürliche Person</strong>. Verantwortlicher Geschäftsführer: Daniel Eschenlohr. Eine menschliche fachliche Autorenprüfung wird nicht behauptet.</p><p><a href="https://anesda-nord.de/impressum">Impressum</a> · <a href="https://anesda-nord.de/individuelle-software">Individuelle Produktionssoftware</a></p><p>© 2026 Anesda Nord. Rechte vorbehalten; keine neue Open-Source-Lizenz und kein Quellcode des Produktionsbuddy.</p></footer>
+<script>'use strict';
+// © 2026 Anesda Nord UG (haftungsbeschränkt). Siehe ../NOTICE.md.
+// Reine Lernregeln für einen vollständigen erfundenen Verlauf, keine Buchung.
+function pruefeAuftragsstand(input) {
+  if (!input || input.beispiel !== 'HYPOTHETISCH' || input.auftrag !== 'DEMO-A10' ||
+      !Array.isArray(input.staende) || !Array.isArray(input.meldungen) ||
+      input.staende.length < 1 || input.staende.length > 20 || input.meldungen.length > 100) throw Error('Beispieleingabe ungueltig');
+  const keys = (r, expected) => r && typeof r === 'object' && !Array.isArray(r) &&
+    Object.keys(r).sort().join(',') === expected.slice().sort().join(',');
+  const qty = n => Number.isSafeInteger(n) && n >= 0 && n <= 1000000;
+  const revision = n => Number.isSafeInteger(n) && n >= 1 && n <= 10000;
+  const states = new Map();
+  for (const r of input.staende) {
+    if (!keys(r,['revision','soll','freigegeben','empfangen','umgesetzt']) || !revision(r.revision) || !qty(r.soll) ||
+        !['freigegeben','empfangen','umgesetzt'].every(k => typeof r[k] === 'boolean') ||
+        (r.umgesetzt && (!r.empfangen || !r.freigegeben)) || states.has(r.revision)) throw Error('Auftragsstaende ungueltig');
+    states.set(r.revision, r);
+  }
+  const approved = [...states.values()].filter(r => r.freigegeben).sort((a,b) => a.revision-b.revision);
+  const current = approved.at(-1);
+  const groups = new Map();
+  for (const r of input.meldungen) {
+    if (!keys(r,['id','revision','gut','ausschuss']) || typeof r.id !== 'string' ||
+        !/^DEMO-M[0-9]{2}$/.test(r.id) || !revision(r.revision) || !qty(r.gut) || !qty(r.ausschuss)) throw Error('Meldung ungueltig');
+    if (!groups.has(r.id)) groups.set(r.id, []);
+    groups.get(r.id).push(r);
+  }
+  const sums = new Map(); const held = []; let repeats = 0;
+  for (const [id, rows] of [...groups.entries()].sort(([a],[b]) => a.localeCompare(b))) {
+    const r = rows[0];
+    if (rows.some(x => x.revision !== r.revision || x.gut !== r.gut || x.ausschuss !== r.ausschuss)) {
+      held.push({id,grund:'widerspruechliche_meldung'}); continue;
+    }
+    const state = states.get(r.revision);
+    if (!state) { held.push({id,grund:'auftragsstand_unbekannt'}); continue; }
+    if (!state.freigegeben || !state.umgesetzt) { held.push({id,grund:'stand_nicht_freigegeben_oder_umgesetzt'}); continue; }
+    repeats += rows.length-1;
+    if (!sums.has(r.revision)) sums.set(r.revision, {revision:r.revision,gut:0,ausschuss:0,meldungen:0});
+    const sum = sums.get(r.revision); sum.gut+=r.gut; sum.ausschuss+=r.ausschuss; sum.meldungen++;
+  }
+  return {
+    auftrag:input.auftrag,
+    aktueller_freigegebener_stand:current ? {...current} : null,
+    bekannte_rueckmeldungen_je_stand:[...sums.values()].sort((a,b) => a.revision-b.revision),
+    identische_wiederholungen:repeats,
+    klaerfaelle:held,
+    standwechsel_zu_klaeren:!!current && ([...sums.keys()].some(n => n !== current.revision) || !current.umgesetzt),
+    reale_restmengen_und_fertigstatus:'nicht_bestimmt',
+    vollstaendigkeit:'nicht_bewiesen'
+  };
+}
+'use strict';
+// © 2026 Anesda Nord UG (haftungsbeschränkt). Siehe ../NOTICE.md.
+function mountOrderView(document, calculate) {
+ const choose=document.getElementById('situation'), answer=document.getElementById('ergebnis');
+ const status=document.getElementById('status'), list=document.getElementById('meldungen');
+ const base=()=>({beispiel:'HYPOTHETISCH',auftrag:'DEMO-A10',staende:[
+  {revision:1,soll:10,freigegeben:true,empfangen:true,umgesetzt:true},
+  {revision:2,soll:12,freigegeben:true,empfangen:true,umgesetzt:false}],
+  meldungen:[{id:'DEMO-M01',revision:1,gut:4,ausschuss:1}]});
+ const reasons={widerspruechliche_meldung:'Widersprüchliche Angaben unter derselben Meldungskennung. Ganze Gruppe zurückgestellt.',auftragsstand_unbekannt:'Der genannte Auftragsstand ist unbekannt. Keine Zuordnung zum neuesten Stand erfunden.',stand_nicht_freigegeben_oder_umgesetzt:'Der genannte Stand ist nicht freigegeben oder noch nicht umgesetzt. Rückmeldung zur Klärung zurückgestellt.'};
+ function fixture(key) {
+  const x=base();
+  if(key==='wiederholung') x.meldungen.push({...x.meldungen[0]});
+  else if(key==='widerspruch') x.meldungen.push({...x.meldungen[0],gut:5});
+  else if(key==='unbekannt') x.meldungen[0].revision=9;
+  else if(key==='entwurf') {x.staende.push({revision:3,soll:20,freigegeben:false,empfangen:true,umgesetzt:false});x.meldungen[0].revision=3;}
+  else if(key!=='wechsel') throw Error('Auswahl ungueltig');
+  return x;
+ }
+ function clear() {
+  answer.hidden=true;list.replaceChildren();document.getElementById('fehler').hidden=true;
+  status.textContent='Auswahl geändert. Bitte Situation prüfen.';
+ }
+ function add(text) {const li=document.createElement('li');li.textContent=text;list.append(li);}
+ function show() {
+  clear();
+  try {
+   const data=fixture(choose.value), r=calculate(data), current=r.aktueller_freigegebener_stand;
+   document.getElementById('freigabe').textContent=current?'Stand '+current.revision+' · Soll '+current.soll+' Stück · freigegeben':'Kein freigegebener Stand bekannt';
+   document.getElementById('umsetzung').textContent=current?(current.empfangen?'Empfangen':'Nicht empfangen')+' · '+(current.umgesetzt?'Umsetzung im Beispiel bestätigt':'Umsetzung noch nicht bestätigt'):'Keine Aussage zur Umsetzung';
+   document.getElementById('eingang').textContent=data.meldungen.map(m=>m.id+' / Stand '+m.revision+': '+m.gut+' gut, '+m.ausschuss+' Ausschuss').join(' · ');
+   for(const row of r.bekannte_rueckmeldungen_je_stand) add('Stand '+row.revision+': '+row.gut+' gut, '+row.ausschuss+' Ausschuss aus '+row.meldungen+' eindeutiger Meldung. Nicht auf einen anderen Stand umgebucht.');
+   for(const row of r.klaerfaelle) add(row.id+': '+reasons[row.grund]);
+   if(r.identische_wiederholungen) add(r.identische_wiederholungen+' identische Wiederholung nicht erneut addiert.');
+   document.getElementById('wechsel').textContent=r.standwechsel_zu_klaeren?'Standwechsel klären: Empfang ist keine Umsetzung. Rückmeldungen bleiben ihrem angegebenen Stand zugeordnet.':'Keine zusätzliche Standwechselklärung aus diesen Beispielmerkmalen. Das ist keine reale Freigabe.';
+   status.textContent='Erfundenes Beispiel geprüft. Keine reale Restmenge oder Fertigmeldung bestimmt.';
+   answer.hidden=false;
+  } catch {
+   document.getElementById('fehler').hidden=false;status.textContent='Kein Ergebnis erstellt.';
+  }
+ }
+ choose.addEventListener('change',clear);
+ document.getElementById('pruefen').addEventListener('click',show);
+ document.getElementById('zuruecksetzen').addEventListener('click',()=>{choose.value='wechsel';clear();status.textContent='Beispiel zurückgesetzt. Bitte Situation prüfen.';});
+ choose.value='wechsel';clear();status.textContent='Beispiel bereit. Bitte Situation prüfen.';
+ document.getElementById('pruefen').disabled=false;document.getElementById('zuruecksetzen').disabled=false;
+}
+
+mountOrderView(document, pruefeAuftragsstand);</script></body></html>
