@@ -8,6 +8,10 @@ The complete v1.5.0 package contains both browser exercises and all four console
 
 The interfaces, sample fields and detailed rule documents are in German. This guide explains how to start and interpret the supplied results without changing those examples.
 
+## Additional browser exercise: batch paths
+
+The [current source package (ZIP)](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) also contains **[chargenwege.html](chargenwege.html)**. Open it locally after extracting the package; no Node.js installation is needed. It uses the unchanged batch engine and ten fixed fictional nodes. Choose a material or delivery and forwards (`vorwaerts`), backwards (`rueckwaerts`) or both (`beide`). Changing a selection hides the previous result. No files are imported, data transmitted or results stored. An empty list means no relationships were supplied, not that material was unused or safe. Completeness, quantities, chronology, quality and real recall scope are unproven. Fixed ZIP releases up to v1.5.0 remain unchanged and do not contain this new page.
+
 ## 1. Try six machine-event messages in your browser
 
 1. Download the [complete offline package v1.5.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.5.0/Anesda-Nord-Software-Lernpaket-v1.5.0.zip) and extract it.

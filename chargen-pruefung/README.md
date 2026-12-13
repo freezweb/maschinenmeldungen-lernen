@@ -10,6 +10,8 @@ node chargen-pruefung/pruefung.cjs chargen-pruefung/demo.json DEMO-OHNE-VERKNUEP
 
 Die Eingabe wird nur gelesen. Das Programm schreibt JSON auf die Konsole, verändert keine Dateien und nimmt keine Buchung, Freigabe oder Maschinensteuerung vor. Die ursprüngliche Browser-Lernhilfe bleibt unabhängig davon nutzbar.
 
+Ohne Node.js: Die zusätzliche **[Browseransicht](../chargenwege.html)** im aktuellen Quellpaket verwendet dieselbe Prüfung und dieselben festen Daten. Sie läuft nach dem Entpacken lokal, ohne Dateiimport, Netzwerkzugriff oder Speicherung. Die alten festen ZIP-Pakete bis v1.5.0 bleiben unverändert und enthalten diese neue Seite nicht.
+
 ## Die erfundene Kette
 
 1. `DEMO-ROH-A` und `DEMO-ROH-B` werden zu `DEMO-MIX-01` gemischt.

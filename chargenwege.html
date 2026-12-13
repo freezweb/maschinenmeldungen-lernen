@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chargenwege vorwärts und rückwärts | Anesda Nord</title>
+<meta name="description" content="Kostenloses Offline-Lernbeispiel mit erfundenen Chargen: bekannte Materialwege bis zur Lieferung und rückwärts abfragen.">
+<style>
+:root{font:17px/1.6 system-ui,sans-serif;color:#17252d;background:#f5f8fa}*{box-sizing:border-box}body{max-width:70rem;margin:auto;padding:clamp(1rem,3vw,2rem)}header,nav,.actions{display:flex;gap:1rem;flex-wrap:wrap}header{justify-content:space-between}a{color:#00617e;text-underline-offset:.18em}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;max-width:24ch}h2{font-size:1.35rem;line-height:1.3}p{max-width:76ch}.intro{font-size:1.12rem}.label{font-weight:700;color:#40535d}.panel{background:#fff;border:1px solid #c5d5dc;border-radius:.7rem;padding:clamp(1rem,3vw,1.5rem);margin-block:1.5rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}label{display:block;font-weight:700}select{font:inherit;width:100%;max-width:100%;padding:.65rem .4rem;border:1px solid #6b7f89;border-radius:.3rem;background:white;color:inherit}button{font:inherit;font-weight:700;padding:.65rem 1rem;border:2px solid #00617e;border-radius:.3rem;background:#00617e;color:white;cursor:pointer}.secondary{background:white;color:#00617e}.actions{margin-top:1.2rem}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #17252d;outline-offset:3px}li{margin-block:.35rem;overflow-wrap:anywhere}ul,ol{padding-left:1.35rem}.warning{border-left:4px solid #9c5c00;padding:.6rem 1rem;background:#fff2d6}.status{min-height:1.6em}footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #c5d5dc;font-size:.94rem}[hidden]{display:none!important}@media(max-width:650px){.grid{grid-template-columns:1fr}select{font-size:.92rem}}
+</style></head><body>
+<header><strong>Anesda Nord · Produktionsdaten verstehen</strong><nav aria-label="Lernbeispiele"><a href="index.html">Maschinenmeldungen</a><a href="listen-abgleich.html">Zwei Listen</a></nav></header>
+<main><p class="label">Kostenloses Offline-Lernbeispiel · vollständig erfundene Daten</p>
+<h1>Welcher Materialweg gehört zur Lieferung?</h1>
+<p class="intro">Eine Mischung wird geteilt. Ein Teil wird nachgearbeitet, der andere direkt geliefert. Verfolgen Sie die angegebenen Chargenbeziehungen vorwärts oder rückwärts.</p>
+<p>Die Auswahl verwendet zehn feste Beispielchargen und fünf Vorgänge. Es gibt keinen Dateiimport. Die Berechnung läuft lokal im Browser, ohne Übertragung, automatische Speicherung oder Verbindung zur Produktion. Externe Links benötigen Internet.</p>
+<section class="panel" aria-labelledby="auswahl"><h2 id="auswahl">Eine Charge auswählen</h2><div class="grid"><div><label for="charge">Charge oder Lieferung</label><select id="charge"></select></div><div><label for="richtung">Richtung</label><select id="richtung"><option value="vorwaerts">Vorwärts: bekannte Verwendung</option><option value="rueckwaerts">Rückwärts: bekannte Herkunft</option><option value="beide">Beide Richtungen</option></select></div></div>
+<div class="actions"><button id="anzeigen" type="button" disabled>Chargenweg anzeigen</button><button id="zuruecksetzen" type="button" class="secondary" disabled>Beispiel zurücksetzen</button></div><p id="status" class="status" role="status" aria-live="polite">Für die Auswahl ist JavaScript erforderlich.</p><p id="fehler" role="alert" hidden></p>
+<div id="ergebnis" hidden><h2>Bekannte Beziehungen ab <span id="abfrage"></span></h2><p class="warning"><strong>Vollständigkeit nicht bewiesen.</strong> Das Ergebnis enthält nur angegebene Beziehungen. Es ist keine Freigabe und bestimmt keine reale Rückrufbetroffenheit.</p><div class="grid"><section id="herkunft-bereich"><h3>Bekannte Herkunft</h3><ul id="herkunft"></ul></section><section id="verwendung-bereich"><h3>Bekannte Verwendung</h3><ul id="verwendung"></ul></section></div></div>
+<noscript><p>Die Erklärung und Beispielregeln bleiben lesbar. Für die interaktive Auswahl ist JavaScript erforderlich.</p></noscript></section>
+<section><h2>Drei Wege zum Ausprobieren</h2><ol><li><strong>DEMO-ROH-A → vorwärts:</strong> Beide Lieferungen sind über die angegebenen Beziehungen erreichbar.</li><li><strong>DEMO-LIEFER-01 → rückwärts:</strong> Alle drei Rohmaterialien gehören zur bekannten Herkunft. Der zweite Teil und seine Lieferung gehören nicht zu diesem Zweig.</li><li><strong>DEMO-OHNE-VERKNUEPFUNG → beide Richtungen:</strong> Keine Beziehungen angegeben. Das beweist nicht, dass die Charge unbenutzt oder unbedenklich ist.</li></ol></section>
+<details><summary>Die fünf angegebenen Vorgänge</summary><ol><li>Rohmaterial A und B → Mischung 01</li><li>Mischung 01 → Teil 01 und Teil 02</li><li>Teil 01 und Rohmaterial C → Nacharbeit 01</li><li>Nacharbeit 01 → Lieferung 01</li><li>Teil 02 → Lieferung 02</li></ol><p>Alle Eingänge eines Vorgangs werden mit allen seinen Ausgängen verknüpft. Trifft diese Annahme nicht zu, muss der Vorgang fachlich aufgeteilt werden.</p></details>
+<h2>Was für eine echte Nachverfolgung hinzukommen muss</h2><p>Das Beispiel bewertet keine Mengen, Einheiten, Zeitfolge, Bestände, Qualität, Rücknahmen oder Korrekturhistorie. Fehlende Vorgänge werden nicht erkannt oder ergänzt. Ergebnislisten sind nach Kennung sortiert, nicht zeitlich. Unbekannte Referenzen, doppelte Kennungen, mehrere Ursprünge oder Zyklen würden die gesamte Berechnung ablehnen.</p>
+<p>Welche Kennung erhält Material beim Eingang? Wo entstehen Mischungen, Teilungen oder Nacharbeit? Welche Daten sind bereits im vorhandenen Programm erfasst, und welche Verbindung fehlt? Diese Fragen helfen, eine individuelle Softwarelücke mit einem konkreten Prüffall abzugrenzen.</p>
+<p><a href="chargen-pruefung/README.md">Beispielregeln und Konsolenfassung</a> · Mit Internet: <a href="https://anesda-nord.de/individuelle-software">Individuelle Produktionssoftware</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Unverbindliche Software-Projektanfrage</a></p></main>
+<footer><p>Eigene Anbieterinformation von Anesda Nord UG (haftungsbeschränkt), Lanz. Redaktionelle Vorbereitung und Kommunikation: <strong>Martin Keller, offengelegte KI-Assistenz</strong>, im Auftrag des verantwortlichen Geschäftsführers Daniel Eschenlohr. Eine menschliche fachliche Autorenprüfung wird nicht behauptet.</p><p><a href="mailto:martin.keller@anesda-nord.de">martin.keller@anesda-nord.de</a> · <a href="https://anesda-nord.de/impressum">Impressum</a></p><p>© 2026 Anesda Nord. Rechte vorbehalten; keine neue Open-Source-Lizenz und kein Quellcode des Produktionsbuddy.</p></footer>
+<script>'use strict';
+
+// © 2026 Anesda Nord UG (haftungsbeschränkt). Siehe ../NOTICE.md.
+// Eigenständiges Offline-Lernbeispiel; nur ausdrücklich angegebene Beziehungen.
+const MAX_BYTES = 131072;
+const MAX_ROWS = 200;
+const ID = /^DEMO-[A-Z0-9][A-Z0-9-]{0,40}$/;
+const TYPES = new Set(['material', 'zwischenprodukt', 'fertigprodukt', 'lieferung']);
+const ACTIONS = new Set(['mischen', 'teilen', 'verarbeiten', 'nacharbeiten', 'liefern']);
+const DIRECTIONS = new Set(['beide', 'vorwaerts', 'rueckwaerts']);
+const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+
+class Eingabefehler extends Error {
+  constructor(code) { super(code); this.code = code; }
+}
+function requireRule(value, code) {
+  if (!value) throw new Eingabefehler(code);
+}
+function object(value, keys) {
+  requireRule(value && typeof value === 'object' && !Array.isArray(value)
+    && [Object.prototype, null].includes(Object.getPrototypeOf(value))
+    && Object.keys(value).sort().join('|') === [...keys].sort().join('|'), 'struktur_ungueltig');
+}
+function list(value, nonempty = false) {
+  requireRule(Array.isArray(value) && value.length <= MAX_ROWS
+    && (!nonempty || value.length > 0), 'liste_ungueltig');
+}
+function identifier(value) {
+  requireRule(typeof value === 'string' && value === value.trim() && ID.test(value), 'demo_kennung_erforderlich');
+}
+
+function analyse(input, query, direction = 'beide') {
+  object(input, ['kind', 'chargen', 'vorgaenge']);
+  requireRule(input.kind === 'HYPOTHETISCH', 'hypothetisch_marker_erforderlich');
+  requireRule(DIRECTIONS.has(direction), 'richtung_ungueltig');
+  identifier(query);
+  list(input.chargen, true); list(input.vorgaenge);
+  const nodes = new Map();
+  for (const row of input.chargen) {
+    object(row, ['id', 'art']); identifier(row.id);
+    requireRule(TYPES.has(row.art), 'chargenart_ungueltig');
+    requireRule(!nodes.has(row.id), 'doppelte_chargenkennung');
+    nodes.set(row.id, row.art);
+  }
+  requireRule(nodes.has(query), 'unbekannte_abfragekennung');
+  const forward = new Map([...nodes.keys()].map(id => [id, new Set()]));
+  const backward = new Map([...nodes.keys()].map(id => [id, new Set()]));
+  const operationIds = new Set();
+  const producers = new Map();
+  for (const row of input.vorgaenge) {
+    object(row, ['id', 'art', 'eingang', 'ausgang']); identifier(row.id);
+    requireRule(ACTIONS.has(row.art), 'vorgangsart_ungueltig');
+    requireRule(!operationIds.has(row.id) && !nodes.has(row.id), 'doppelte_vorgangskennung');
+    operationIds.add(row.id);
+    list(row.eingang, true); list(row.ausgang, true);
+    for (const refs of [row.eingang, row.ausgang]) {
+      requireRule(new Set(refs).size === refs.length, 'doppelte_verknuepfung');
+      for (const id of refs) {
+        identifier(id); requireRule(nodes.has(id), 'unbekannte_chargenreferenz');
+      }
+    }
+    for (const out of row.ausgang) {
+      requireRule(!producers.has(out), 'mehrdeutiger_ursprung');
+      producers.set(out, row.id);
+      for (const src of row.eingang) {
+        forward.get(src).add(out); backward.get(out).add(src);
+      }
+    }
+  }
+  // Auch Zyklen außerhalb der abgefragten Teilkette verhindern ein Ergebnis.
+  const degrees = new Map([...backward].map(([id, parents]) => [id, parents.size]));
+  const queue = [...degrees].filter(([, n]) => n === 0).map(([id]) => id);
+  let processed = 0;
+  for (let i = 0; i < queue.length; i++) {
+    processed++;
+    for (const next of forward.get(queue[i])) {
+      degrees.set(next, degrees.get(next) - 1);
+      if (degrees.get(next) === 0) queue.push(next);
+    }
+  }
+  requireRule(processed === nodes.size, 'zyklus_in_verknuepfungen');
+
+  function reachable(edges) {
+    const seen = new Set(); const todo = [query];
+    for (let i = 0; i < todo.length; i++) {
+      for (const next of edges.get(todo[i])) {
+        if (!seen.has(next)) { seen.add(next); todo.push(next); }
+      }
+    }
+    return [...seen].sort(compare).map(id => ({ id, art: nodes.get(id) }));
+  }
+  const result = {
+    kind: 'HYPOTHETISCH', modus: 'bekannte_beziehungen',
+    abfrage: { id: query, art: nodes.get(query), richtung: direction },
+    vollstaendigkeit: 'nicht_bewiesen',
+    hinweis: 'Nur angegebene Beziehungen. Fehlende Vorgänge, Mengen, Zeitfolge, Qualität und reale Rückrufbetroffenheit werden nicht bewertet.',
+  };
+  if (direction !== 'vorwaerts') result.bekannte_herkunft = reachable(backward);
+  if (direction !== 'rueckwaerts') result.bekannte_verwendung = reachable(forward);
+  return result;
+}
+
+'use strict';
+// © 2026 Anesda Nord UG (haftungsbeschränkt). Siehe ../NOTICE.md.
+function mountLotView(document, fixture, calculate) {
+  const query = document.getElementById('charge');
+  const direction = document.getElementById('richtung');
+  const result = document.getElementById('ergebnis');
+  const status = document.getElementById('status');
+  const error = document.getElementById('fehler');
+  const labels = { material: 'Material', zwischenprodukt: 'Zwischenprodukt', fertigprodukt: 'Fertigprodukt', lieferung: 'Lieferung' };
+  for (const row of fixture.chargen) {
+    const option = document.createElement('option');
+    option.value = row.id;
+    option.textContent = row.id + ' · ' + labels[row.art];
+    query.append(option);
+  }
+  function invalidate() {
+    result.hidden = true;
+    error.hidden = true;
+    status.textContent = 'Auswahl geändert. Bitte Chargenweg anzeigen.';
+    document.getElementById('herkunft').replaceChildren();
+    document.getElementById('verwendung').replaceChildren();
+  }
+  function renderRows(id, rows) {
+    const container = document.getElementById(id);
+    container.replaceChildren();
+    for (const row of rows) {
+      const item = document.createElement('li');
+      item.textContent = row.id + ' · ' + labels[row.art];
+      container.append(item);
+    }
+    if (!rows.length) {
+      const item = document.createElement('li');
+      item.textContent = 'Keine Beziehung angegeben. Das belegt weder eine fehlende Herkunft noch eine fehlende Verwendung.';
+      container.append(item);
+    }
+  }
+  function run() {
+    invalidate();
+    try {
+      const answer = calculate(fixture, query.value, direction.value);
+      const origins = answer.bekannte_herkunft;
+      const uses = answer.bekannte_verwendung;
+      document.getElementById('herkunft-bereich').hidden = !origins;
+      document.getElementById('verwendung-bereich').hidden = !uses;
+      if (origins) renderRows('herkunft', origins);
+      if (uses) renderRows('verwendung', uses);
+      document.getElementById('abfrage').textContent = answer.abfrage.id;
+      status.textContent = 'Auswahl berechnet. Vollständigkeit nicht bewiesen.';
+      result.hidden = false;
+    } catch {
+      status.textContent = 'Kein Ergebnis erstellt.';
+      error.textContent = 'Die Auswahl oder die Beispielbeziehungen konnten nicht geprüft werden. Es wird kein Teilergebnis angezeigt.';
+      error.hidden = false;
+    }
+  }
+  function reset() {
+    query.value = 'DEMO-ROH-A'; direction.value = 'vorwaerts';
+    invalidate(); status.textContent = 'Beispiel bereit. Bitte Chargenweg anzeigen.';
+  }
+  query.addEventListener('change', invalidate);
+  direction.addEventListener('change', invalidate);
+  document.getElementById('anzeigen').addEventListener('click', run);
+  document.getElementById('zuruecksetzen').addEventListener('click', reset);
+  reset();
+  document.getElementById('anzeigen').disabled = false;
+  document.getElementById('zuruecksetzen').disabled = false;
+}
+
+mountLotView(document, {"kind":"HYPOTHETISCH","chargen":[{"id":"DEMO-ROH-A","art":"material"},{"id":"DEMO-ROH-B","art":"material"},{"id":"DEMO-ROH-C","art":"material"},{"id":"DEMO-MIX-01","art":"zwischenprodukt"},{"id":"DEMO-TEIL-01","art":"fertigprodukt"},{"id":"DEMO-TEIL-02","art":"fertigprodukt"},{"id":"DEMO-NACH-01","art":"fertigprodukt"},{"id":"DEMO-LIEFER-01","art":"lieferung"},{"id":"DEMO-LIEFER-02","art":"lieferung"},{"id":"DEMO-OHNE-VERKNUEPFUNG","art":"fertigprodukt"}],"vorgaenge":[{"id":"DEMO-V01","art":"mischen","eingang":["DEMO-ROH-A","DEMO-ROH-B"],"ausgang":["DEMO-MIX-01"]},{"id":"DEMO-V02","art":"teilen","eingang":["DEMO-MIX-01"],"ausgang":["DEMO-TEIL-01","DEMO-TEIL-02"]},{"id":"DEMO-V03","art":"nacharbeiten","eingang":["DEMO-TEIL-01","DEMO-ROH-C"],"ausgang":["DEMO-NACH-01"]},{"id":"DEMO-V04","art":"liefern","eingang":["DEMO-NACH-01"],"ausgang":["DEMO-LIEFER-01"]},{"id":"DEMO-V05","art":"liefern","eingang":["DEMO-TEIL-02"],"ausgang":["DEMO-LIEFER-02"]}]}, analyse);</script></body></html>

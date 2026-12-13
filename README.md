@@ -39,6 +39,12 @@ Das zusätzliche Browserbeispiel **[listen-abgleich.html](listen-abgleich.html)*
 
 Mit Internet: [Einseitiges Arbeitsblatt zur Softwarelücke](https://anesda-nord.de/downloads/anesda-nord-arbeitsblatt-softwareluecke.pdf).
 
+## Chargenwege direkt im Browser
+
+Die zusätzliche Datei **[chargenwege.html](chargenwege.html)** im [aktuellen Quellpaket (ZIP)](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) lässt Sie zehn feste erfundene Chargen vorwärts, rückwärts oder in beiden Richtungen abfragen. Öffnen Sie die Datei nach dem Entpacken lokal im Browser; Node.js ist dafür nicht erforderlich. Mischung, Teilung und Nacharbeit werden mit denselben unveränderten Beziehungen und derselben Prüfung wie in der [Konsolenfassung](chargen-pruefung/README.md) berechnet. Es gibt keinen Dateiimport, keine Übertragung und keine Speicherung.
+
+Probieren Sie `DEMO-ROH-A` vorwärts und `DEMO-LIEFER-01` rückwärts. Nach einer Auswahländerung wird das alte Ergebnis ausgeblendet. Für `DEMO-OHNE-VERKNUEPFUNG` wurden keine Beziehungen angegeben; das belegt weder eine fehlende Verwendung noch Unbedenklichkeit. Vollständigkeit, Mengen, Zeitfolge, Qualität und reale Rückrufbetroffenheit werden nicht bestätigt. Die festen älteren ZIP-Versionen bis einschließlich v1.5.0 enthalten diese neue Browserseite nicht und bleiben unverändert.
+
 ## Für einen echten Datenweg klären
 
 Der deutschsprachige Fachbeitrag [Geänderte Fertigungsaufträge: Welcher Stand gilt in der Werkstatt?](https://anesdanord.mataroa.blog/blog/geanderte-fertigungsauftrage-welcher-stand-gilt-in-der-werkstatt/) trennt den freigegebenen Auftragsstand auf dem Weg in die Fertigung von der Revision einer zurückgemeldeten Menge. Ein erfundener Auftrag zeigt, warum Empfang, Freigabe und Umsetzung unterschiedliche Zustände sind und eine Rückmeldung zu einem älteren Stand erhalten bleiben muss. Die dort beschriebenen Abnahmeszenarien einer echten Anbindung werden durch das folgende Konsolenbeispiel nicht umgesetzt. Der Online-Beitrag ist eine separate Ergänzung; die festen ZIP-Pakete bleiben unverändert.
