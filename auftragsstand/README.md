@@ -14,7 +14,7 @@ Entwicklertests mit vorhandener Node.js-Installation:
 node --test auftragsstand/pruefung.test.cjs
 ```
 
-Der bisherige feste Download **v1.6.0 enthält dieses zusätzliche Beispiel nicht**. Seine drei Browserdateien und alle früheren Nachweise bleiben unverändert. Dieses neue Beispiel steht zunächst im aktuellen Quellbestand zur Verfügung.
+Das vollständige Offline-Paket **v1.7.0 enthält dieses zusätzliche Beispiel** zusammen mit den drei bisherigen Browserbeispielen. Nach vollständigem Entpacken `auftragsstand.html` öffnen. Der ältere feste Download v1.6.0 enthält dieses Beispiel nicht und bleibt unverändert verfügbar.
 
 Für ein eigenes Projekt: Welches System führt den Auftrag? Wer gibt einen Stand frei, wer bestätigt die Umsetzung und welcher Stand gehört zur Rückmeldung? Eine allgemeine Beschreibung oder erfundene Daten genügen: [Software-Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software), [gemeinsames Martin-Postfach](mailto:martin.keller@anesda-nord.de).
 

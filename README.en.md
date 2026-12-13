@@ -4,21 +4,21 @@
 
 This free learning material from **Anesda Nord** helps production staff, existing IT maintainers and developers explore machine-event quality, corrections, order/shipment comparisons and declared batch relationships in both directions. The exercises help frame concrete questions for individual production software and system integration.
 
-The complete v1.6.0 package contains three browser exercises and all four console examples, including the batch movement balance below. Older ZIP releases remain unchanged. All exercises use **entirely fictitious data**. They produce previews under explicitly chosen teaching rules. They do not connect to a machine, import data into business software, make bookings or demonstrate a working industrial integration. A successful example result is not production approval.
+The complete v1.7.0 package contains four browser exercises and all four console examples, including the batch movement balance below. Older ZIP releases remain unchanged. All exercises use **entirely fictitious data**. They produce previews under explicitly chosen teaching rules. They do not connect to a machine, import data into business software, make bookings or demonstrate a working industrial integration. A successful example result is not production approval.
 
 The interfaces, sample fields and detailed rule documents are in German. This guide explains how to start and interpret the supplied results without changing those examples.
 
-## Additional browser exercise in the current source: order revisions
+## New in the fixed offline package: production-order revisions
 
-The **current source tree** also includes [auftragsstand.html](auftragsstand.html), a separate German-language production-order exercise. Five entirely fictional situations distinguish approval, receipt and confirmed implementation, keep reported quantities with their order revision, and hold conflicting or unassigned messages. No actual remaining quantity, production completion or working integration is demonstrated. This additional page is **not included in the unchanged fixed v1.6.0 ZIP**. To try it locally, extract the [current source ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) and open `auftragsstand.html`. See the [German teaching rules](auftragsstand/README.md).
+The complete v1.7.0 package includes [auftragsstand.html](auftragsstand.html), a separate German-language production-order exercise. Five entirely fictional situations distinguish approval, receipt and confirmed implementation, keep reported quantities with their order revision, and hold conflicting or unassigned messages. No actual remaining quantity, production completion or working integration is demonstrated. Extract the complete package, then open `auftragsstand.html`. See the [German teaching rules](auftragsstand/README.md). Older fixed ZIPs up to v1.6.0 stay unchanged and do not contain this extra example.
 
 ## Additional browser exercise: batch paths
 
-The complete v1.6.0 download and the [current source package (ZIP)](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) both contain **[chargenwege.html](chargenwege.html)**. Open it locally after extracting the package; no Node.js installation is needed. It uses the unchanged batch engine and ten fixed fictional nodes. Choose a material or delivery and forwards (`vorwaerts`), backwards (`rueckwaerts`) or both (`beide`). Changing a selection hides the previous result. No files are imported, data transmitted or results stored. An empty list means no relationships were supplied, not that material was unused or safe. Completeness, quantities, chronology, quality and real recall scope are unproven. Fixed ZIP releases up to v1.5.0 remain unchanged and do not contain this new page.
+The complete v1.7.0 download and the [current source package (ZIP)](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) both contain **[chargenwege.html](chargenwege.html)**. Open it locally after extracting the package; no Node.js installation is needed. It uses the unchanged batch engine and ten fixed fictional nodes. Choose a material or delivery and forwards (`vorwaerts`), backwards (`rueckwaerts`) or both (`beide`). Changing a selection hides the previous result. No files are imported, data transmitted or results stored. An empty list means no relationships were supplied, not that material was unused or safe. Completeness, quantities, chronology, quality and real recall scope are unproven. Fixed ZIP releases up to v1.5.0 remain unchanged and do not contain this new page.
 
 ## 1. Try six machine-event messages in your browser
 
-1. Download the [complete offline package v1.6.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.6.0/Anesda-Nord-Software-Lernpaket-v1.6.0.zip) and extract it.
+1. Download the [complete offline package v1.7.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.7.0/Anesda-Nord-Software-Lernpaket-v1.7.0.zip) and extract it.
 2. Open `index.html` from the extracted folder in a current browser. No installation, account, server or internet connection is needed for this exercise.
 3. Select **CSV prüfen** (check CSV).
 4. Inspect the results, then try filling in the missing order identifier and check again.
@@ -100,7 +100,7 @@ The fictional example balances **12 kg receipts = 10.5 kg deliveries + 0.5 kg de
 
 ## 6. Match two lists in your browser
 
-Open [listen-abgleich.html](listen-abgleich.html) directly, or follow the link from `index.html`. Both files are included in the v1.6.0 ZIP and work locally after the whole package has been extracted. There is no file import, transmission, booking or automatic storage.
+Open [listen-abgleich.html](listen-abgleich.html) directly, or follow the link from `index.html`. Both files are included in the v1.7.0 ZIP and work locally after the whole package has been extracted. There is no file import, transmission, booking or automatic storage.
 
 The six fictional dispatch rows initially give **two unambiguous matches and four rows to clarify**. In row `V-04`, change the unknown order identifier to `A-0104`, then select **Zuordnung prüfen**: three matches and three rows to clarify. Changing an input hides the old preview. **Beispiel zurücksetzen** restores the fictional inputs and hides the result. Duplicate order IDs remain ambiguous even when their other values match; this browser example does not calculate shipped or remaining quantities.
 
@@ -116,7 +116,7 @@ The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a smal
 - Who investigates missing identifiers and conflicts, and who may release a result?
 - Which permissions, test cases and acceptance criteria still need agreement?
 
-A separate [German two-page production and batch request example (PDF)](https://anesda-nord.de/downloads/anesda-nord-software-anfrage-produktion-chargen.pdf) illustrates orders and work instructions going into production, good/scrap feedback coming back, and material paths towards deliveries and back to their sources. All data is fictional; missing relationships remain visible gaps. This online companion remains a separate download and is not included in the v1.6.0 ZIP either. It does not demonstrate a working integration or complete traceability.
+A separate [German two-page production and batch request example (PDF)](https://anesda-nord.de/downloads/anesda-nord-software-anfrage-produktion-chargen.pdf) illustrates orders and work instructions going into production, good/scrap feedback coming back, and material paths towards deliveries and back to their sources. All data is fictional; missing relationships remain visible gaps. This online companion remains a separate download and is not included in the v1.7.0 ZIP either. It does not demonstrate a working integration or complete traceability.
 
 For your own workflow, use the separate [German fillable production software and batch worksheet (PDF)](https://anesda-nord.de/downloads/anesda-nord-arbeitsblatt-produktionssoftware-ausfuellbar.pdf). Its 13 optional fields help describe data going into and coming out of production, existing systems, material paths, a first implementation step and an acceptance criterion. Fill and save it locally; it does not transmit entries automatically.
 
@@ -124,7 +124,7 @@ Use a general description or invented examples. Do not post real customer, order
 
 ## Download, rights and authorship
 
-The [v1.6.0 release](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.6.0) includes three browser exercises, all four console examples, the CSV console entry point, two batch diagrams, both language guides and quick starts, tests and both language versions of the fictitious request. `SHA256SUMS.txt` lists 46 checksums for 44 source files and two quick starts. The already published batch browser is now available in the fixed complete ZIP. Its exact bytes passed native visual and interaction checks at 1440 and 390 pixels. Programs, tests, fixtures, graphics and rights notices are unchanged relative to the verified current repository source. Interfaces remain German. All seven earlier fixed releases, v1.0.0 through v1.5.0, remain available unchanged.
+The [v1.7.0 release](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.7.0) includes four browser exercises, all four console examples, the CSV console entry point, two batch diagrams, both language guides and request examples, tests and four quick starts (German/English TXT and PDF). `SHA256SUMS.txt` lists 55 checksums for 51 source files and four quick starts. The already published production-order browser is now in the fixed complete ZIP. Its exact bytes passed native visual and interaction checks at 1440 and 390 pixels. Programs, tests, fixtures, graphics and rights notices are unchanged relative to the verified source. Interfaces remain German. All eight earlier fixed releases up to v1.6.0 remain available unchanged.
 
 [Anesda Nord UG (haftungsbeschränkt)](https://anesda-nord.de/) in Lanz develops individual applications and interfaces. This repository contains a standalone teaching aid, not Produktionsbuddy source code or customer software. Public availability does not grant a new open-source licence; the existing [rights notice](NOTICE.md) remains in force.
 
