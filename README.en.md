@@ -4,6 +4,12 @@
 
 This free learning material from **Anesda Nord** helps production staff, existing IT maintainers and developers explore machine-event quality, corrections, order/shipment comparisons and declared batch relationships in both directions. The exercises help frame concrete questions for individual production software and system integration.
 
+## 53-second introduction (German, silent)
+
+[Download the German-language silent explainer (MP4, 53 seconds)](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.7.0/anesda-produktionsdaten-20261214.mp4). It illustrates approved order, drawing revision and material-batch data going into production, and recorded quantity, work status and batch references coming back to the order, with a documented path through storage to delivery.
+
+[German timed text (VTT)](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.7.0/anesda-produktionsdaten-20261214-de.vtt) · [German text transcript](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.7.0/anesda-produktionsdaten-20261214-transkript.txt). All identifiers and the quantity are fictitious. Only recorded relationships are shown; this is not a real machine connection, quality release or completeness guarantee. These are additional media downloads attached to the existing release, outside the unchanged fixed v1.7.0 ZIP.
+
 The complete v1.7.0 package contains four browser exercises and all four console examples, including the batch movement balance below. Older ZIP releases remain unchanged. All exercises use **entirely fictitious data**. They produce previews under explicitly chosen teaching rules. They do not connect to a machine, import data into business software, make bookings or demonstrate a working industrial integration. A successful example result is not production approval.
 
 The interfaces, sample fields and detailed rule documents are in German. This guide explains how to start and interpret the supplied results without changing those examples.
