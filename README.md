@@ -4,6 +4,8 @@
 
 Lernhilfen von **Anesda Nord** für Produktionsverantwortliche, vorhandene IT-Betreuer und Entwickler: Maschinenmeldungen prüfen, Korrekturen unterscheiden, Auftrags- und Versanddaten vergleichen und angegebene Chargenbeziehungen vorwärts und rückwärts verfolgen. Die Beispiele helfen, Fragen für individuelle Produktionssoftware und Systemanbindungen konkret zu machen.
 
+Das **[vollständige Offline-Lernpaket v1.7.0 als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.7.0/Anesda-Nord-Software-Lernpaket-v1.7.0.zip)** und entpacken. Eine Anmeldung ist nicht erforderlich.
+
 ## Produktionsdaten in 53 Sekunden
 
 [Stummes Erklärvideo herunterladen (MP4, Deutsch, 53 Sekunden)](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.7.0/anesda-produktionsdaten-20261214.mp4): Auftrag, freigegebenen Zeichnungsstand und Materialcharge in die Fertigung bringen; erfasste Istmenge, Bearbeitungsstand und Chargenbezug zum Auftrag zurückführen. Das erfundene Beispiel zeigt auch den dokumentierten Weg bis Lager und Lieferung.
@@ -16,10 +18,9 @@ Lernhilfen von **Anesda Nord** für Produktionsverantwortliche, vorhandene IT-Be
 
 **Neu im vollständigen Offline-Paket v1.7.0:** [Auftragsstand in der Fertigung](auftragsstand.html) trennt Freigabe, Empfang und Umsetzung und ordnet Mengenrückmeldungen ihrem jeweiligen Auftragsstand zu. Fünf feste, vollständig erfundene Situationen; keine reale Restmengenberechnung oder Produktionsverbindung. [Lernregeln](auftragsstand/README.md). Nach vollständigem Entpacken `auftragsstand.html` öffnen. Die älteren festen ZIPs bis einschließlich v1.6.0 bleiben unverändert und enthalten dieses zusätzliche Beispiel nicht.
 
-1. Das **[vollständige Offline-Lernpaket v1.7.0 als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.7.0/Anesda-Nord-Software-Lernpaket-v1.7.0.zip)** und entpacken. Eine Anmeldung ist nicht erforderlich.
-2. `index.html` in einem aktuellen Browser öffnen. Diese eine Datei enthält bereits das Beispiel, die Darstellung, das Logo und die Prüfung; sie funktioniert auch ohne Internetverbindung.
-3. **CSV prüfen** wählen. Dann zum Beispiel die fehlende Auftragskennung ergänzen und erneut prüfen.
-4. Bei Bedarf **Prüfbericht als Text speichern** wählen. Die Datei enthält genau die geprüfte Eingabe, ihre Zeilenbewertungen und Fragen für den ersten Austausch. Nach einer Eingabeänderung ist eine neue Prüfung erforderlich.
+1. `index.html` in einem aktuellen Browser öffnen. Diese eine Datei enthält bereits das Beispiel, die Darstellung, das Logo und die Prüfung; sie funktioniert auch ohne Internetverbindung.
+2. **CSV prüfen** wählen. Dann zum Beispiel die fehlende Auftragskennung ergänzen und erneut prüfen.
+3. Bei Bedarf **Prüfbericht als Text speichern** wählen. Die Datei enthält genau die geprüfte Eingabe, ihre Zeilenbewertungen und Fragen für den ersten Austausch. Nach einer Eingabeänderung ist eine neue Prüfung erforderlich.
 
 Die Eingabe wird lokal verarbeitet, nicht an Anesda Nord übertragen und nicht automatisch gespeichert. Nur der gewählte Textdownload erzeugt eine Datei. Externe Links öffnen die jeweils benannte Website; sie sind für die Prüfung nicht erforderlich. Bitte ausschließlich erfundene Daten verwenden.
 
