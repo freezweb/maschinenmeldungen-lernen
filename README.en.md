@@ -128,6 +128,10 @@ The six fictional dispatch rows initially give **two unambiguous matches and fou
 
 The unchanged interface passed visual and interaction checks at 1440 and 390 pixels, including its initial and corrected results, stale-preview removal and reset. The matching exercise also worked after network access was disabled following the initial local preview load; fresh offline document navigation was not part of that earlier test. Two German batch diagrams are also included under `chargen-pruefung/`. Older fixed ZIPs remain unchanged.
 
+## Partial production rounding
+
+The [rounding example](fertigung-rundung/README.en.md) uses fictional quantities and four local Node.js tests to compare independently rounded partial reports with cumulative targets. It makes no production bookings and does not reproduce an ERP installation.
+
 ## Turn a learning question into a bounded software request
 
 The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a small business can describe a gap between order and shipment lists. The English request is included in v1.3.0 alongside the German original; older ZIP versions remain unchanged. For an initial discussion, describe:
