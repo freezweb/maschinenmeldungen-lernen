@@ -159,6 +159,10 @@ Das zusätzliche Browserbeispiel **[listen-abgleich.html](listen-abgleich.html)*
 
 Mit Internet: [Einseitiges Arbeitsblatt zur Softwarelücke](https://anesda-nord.de/downloads/anesda-nord-arbeitsblatt-softwareluecke.pdf).
 
+## Fertigchargen und Teillieferungen im Browser
+
+Die [lokale Mengenprüfung](https://anesda-nord.de/downloads/anesda-nord-lieferchargen-zuordnung.html) zeigt mit erfundenen Daten ausdrücklich zugeordnete und offene Liefermengen. Die JSON-Eingabe ist lokal bearbeitbar. Es erfolgen keine Buchungen oder Übertragungen. Die [Konsolenfassung](lieferchargen-zuordnung/README.md) bleibt separat nutzbar.
+
 ## Chargenwege direkt im Browser
 
 Die zusätzliche Datei **[chargenwege.html](chargenwege.html)** im vollständigen Offline-Paket v1.7.0 und im [aktuellen Quellpaket (ZIP)](https://github.com/freezweb/maschinenmeldungen-lernen/archive/refs/heads/main.zip) lässt Sie zehn feste erfundene Chargen vorwärts, rückwärts oder in beiden Richtungen abfragen. Öffnen Sie die Datei nach dem Entpacken lokal im Browser; Node.js ist dafür nicht erforderlich. Mischung, Teilung und Nacharbeit werden mit denselben unveränderten Beziehungen und derselben Prüfung wie in der [Konsolenfassung](chargen-pruefung/README.md) berechnet. Es gibt keinen Dateiimport, keine Übertragung und keine Speicherung.
