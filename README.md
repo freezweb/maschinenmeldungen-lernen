@@ -1,5 +1,9 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+## Fertigchargen auf Teillieferungen zuordnen
+
+[Offline-Prüfung mit erfundenen Mengen](lieferchargen-zuordnung/README.md) zeigt ausdrücklich zugeordnete und noch offene Liefermengen. Sie leitet keine Rohstoffanteile ab und bucht nichts.
+
 ## Datenwege in der Produktion
 
 | Aufgabe | Beispiel |
