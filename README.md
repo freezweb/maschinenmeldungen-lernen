@@ -12,6 +12,8 @@ Direkt im Browser: [Auftrags- und Chargenrückmeldung ausprobieren](https://anes
 
 [Materialdeckung vor Fertigungsfreigabe](materialdeckung/index.html) zeigt mit erfundenen Mengen, wie Rückgaben, Verbrauch und offene Reservierungen die rechnerische Obergrenze begrenzen. Zum Ausprobieren die HTML-Datei über „Download raw file“ speichern und lokal im Browser öffnen. Die Offline-Seite bucht nichts und ersetzt keine fachliche Freigabe.
 
+[Rückrufumfang vorbereiten](rueckruf-umfang/README.md) trennt dokumentiert erreichbare Lieferungen nach angegebenem Status und lässt fehlende Verknüpfungen offen.
+
 Direkt im Browser, ohne Installation
 
 - [Produktionsdaten-Prüfer](https://anesda-nord.de/downloads/anesda-nord-produktionsdaten-pruefer.html) prüft Auftrags-, Verwendungs- und Lieferlisten lokal.
