@@ -1,0 +1,5 @@
+[
+  {"quelle":"ERP.Auftragsnummer","ziel":"Fertigung.Auftrag","richtung":"in_produktion","quellEinheit":"Kennung","zielEinheit":"Kennung","fachlichBestaetigt":true},
+  {"quelle":"Maschine.Istmenge","ziel":"ERP.Gutmenge","richtung":"aus_produktion","quellEinheit":"Stueck","zielEinheit":"Stueck","fachlichBestaetigt":true},
+  {"quelle":"Waage.Menge","ziel":"ERP.Materialmenge","richtung":"aus_produktion","quellEinheit":"g","zielEinheit":"kg","fachlichBestaetigt":false}
+]
