@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://anesda-nord.de/downloads/anesda-nord-produktionsdaten-pruefer.html">
+<meta name="description" content="Lokale Prüfung von Auftrags-, Chargen- und Lieferdaten aus drei CSV-Dateien.">
+<title>Produktionsdaten lokal prüfen | Anesda Nord</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#172d39;font:16px/1.55 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:2rem 1rem 4rem}h1,h2{line-height:1.2}h1{font-size:clamp(2rem,5vw,3.4rem)}section{background:white;border:1px solid #ccd7dc;border-radius:12px;padding:1.3rem;margin:1.2rem 0}label{display:block;margin:.8rem 0;font-weight:600}input,select,button{font:inherit;max-width:100%}button{background:#125776;color:white;border:0;border-radius:6px;padding:.65rem 1rem;cursor:pointer;margin:.4rem .3rem .4rem 0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e99527;outline-offset:2px}.muted{color:#425b66}.error{color:#8c241b}.ok{color:#175b37}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f5;padding:1rem;border-radius:6px}a{color:#125776}ul{padding-left:1.4rem}
+</style></head><body><main>
+<p class="muted">Anesda Nord · Individuelle Software</p><h1>Produktionsdaten lokal prüfen</h1>
+<p>Prüfen Sie, ob Aufträge, Materialverwendungen und Lieferungen über eindeutige Kennungen zusammenpassen. Die Prüfung läuft ausschließlich in diesem Browser. Dateien werden nicht hochgeladen oder gespeichert.</p>
+<section><h2>Beispiel oder eigene CSV-Dateien</h2><p>Erwartet werden UTF-8-Dateien mit Semikolon als Trennzeichen und einer Kopfzeile. Die Spaltennamen entsprechen dem Beispielpaket. Maximal 2 MB je Datei.</p>
+<p>Die fiktiven Beispieldateien können Sie auch einzeln herunterladen und als Formatvorlage verwenden.</p>
+<ul>
+<li><a download href="./anesda-nord-beispiel-auftraege.csv">Aufträge als CSV</a></li>
+<li><a download href="./anesda-nord-beispiel-verwendungen.csv">Materialverwendungen als CSV</a></li>
+<li><a download href="./anesda-nord-beispiel-lieferungen.csv">Lieferungen als CSV</a></li>
+</ul>
+<button id="sample" type="button">Fiktives Beispiel laden</button>
+<label>Aufträge <input id="orders" type="file" accept=".csv,text/csv"></label>
+<label>Verwendungen <input id="uses" type="file" accept=".csv,text/csv"></label>
+<label>Lieferungen <input id="ships" type="file" accept=".csv,text/csv"></label>
+<button id="check" type="button">Dateien prüfen</button><button id="clear" type="button">Daten aus Ansicht entfernen</button></section>
+<section aria-live="polite"><h2>Prüfergebnis</h2><div id="result" class="muted">Noch keine Prüfung.</div></section>
+<section aria-live="polite"><h2>Liefermengen je Auftrag</h2><p>Die Summe der Lieferungen wird mit der Sollmenge in derselben Einheit verglichen. Teillieferungen bleiben offen. Dezimalzahlen dürfen Punkt oder Komma verwenden.</p><div id="balances">Noch keine Prüfung.</div></section>
+<section><h2>Zusammenhänge ansehen</h2><p>Nach einer erfolgreichen Strukturprüfung können Sie eine Materialcharge oder einen Auftrag auswählen. Ein Treffer belegt nur die in den Dateien angegebenen Beziehungen.</p>
+<label>Materialcharge <select id="lot"><option value="">Keine Auswahl</option></select></label>
+<label>Auftrag <select id="order"><option value="">Keine Auswahl</option></select></label><div id="trace" aria-live="polite"></div></section>
+<section><h2>Eine Schnittstelle für Ihren Ablauf?</h2>
+<p>Wenn Aufträge, Materialchargen oder Lieferungen zwischen Ihren Systemen übertragen werden sollen, können Sie uns den gewünschten Ablauf beschreiben. Für den Einstieg genügen die beteiligten Systeme, die benötigten Daten und ein Beispiel mit erfundenen Werten.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software">Individuelle Software anfragen →</a></p>
+<p class="muted">Die Anfrage ist freiwillig. Dieser Prüfer überträgt keine Dateien oder Prüfergebnisse. Bitte senden Sie keine Zugangsdaten.</p></section>
+<p class="muted">Die Prüfung ersetzt keine Qualitätsfreigabe, Bestandsprüfung oder Prüfung der Datenquelle. Es gibt keine Verbindung zu Maschinen oder Unternehmenssystemen.</p>
+</main><script>
+'use strict';
+const schema={orders:['auftrag','artikel','sollmenge','einheit','arbeitsgang'],uses:['ereignis','auftrag','fertigungslos','materialcharge','menge','einheit'],ships:['lieferung','auftrag','fertigungslos','menge','einheit']};
+function parseCsv(input){
+ const s=input.replace(/^\uFEFF/,'');let rows=[],row=[],field='',quoted=false,closed=false;
+ function push(){row.push(field);field='';closed=false;}
+ function line(){push();if(row.some(v=>v!==''))rows.push(row);row=[];}
+ for(let i=0;i<s.length;i++){let c=s[i];
+  if(quoted){if(c==='"'){if(s[i+1]==='"'){field+='"';i++;}else{quoted=false;closed=true;}}else field+=c;continue;}
+  if(c===';' ){push();continue;}if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;line();continue;}
+  if(closed)throw Error('Unerwartetes Zeichen nach einem Anführungszeichen.');
+  if(c==='"'){if(field!=='')throw Error('Ungültiges Anführungszeichen.');quoted=true;}else field+=c;
+ }
+ if(quoted)throw Error('Nicht geschlossenes Anführungszeichen.');if(field!==''||row.length||closed)line();return rows;
+}
+function quantity(value){
+ if(typeof value!=='string'||value.length>1000||!/^\d+(?:[.,]\d+)?$/.test(value))return null;
+ const [whole,fraction='']=value.replace(',','.').split('.');
+ const n=BigInt(whole+fraction);return n>0n?{n,scale:fraction.length}:null;
+}
+function scaled(q,scale){return q.n*10n**BigInt(scale-q.scale);}
+function formatQuantity(n,scale){
+ const s=n.toString().padStart(scale+1,'0');
+ if(!scale)return s;
+ const fraction=s.slice(-scale).replace(/0+$/,'');
+ return s.slice(0,-scale)+(fraction?','+fraction:'');
+}
+function validate(input){
+ const errors=[],tables={};
+ for(const [kind,columns] of Object.entries(schema)){
+  let rows;try{rows=parseCsv(input[kind]);}catch(e){errors.push(kind+': '+e.message);continue;}
+  if(!rows.length){errors.push(kind+': Kopfzeile fehlt.');continue;}
+  const head=rows.shift().map(x=>x.trim());
+  if(new Set(head).size!==head.length||columns.some(c=>!head.includes(c))){errors.push(kind+': erforderliche oder eindeutige Spalten fehlen.');continue;}
+  tables[kind]=[];const ids=new Set();
+  rows.forEach((r,i)=>{const label=kind+' Zeile '+(i+2);if(r.length!==head.length){errors.push(label+': falsche Spaltenzahl.');return;}
+   const obj=Object.fromEntries(head.map((k,j)=>[k,r[j].trim()]));
+   if(columns.some(c=>!obj[c]))errors.push(label+': Pflichtfeld leer.');
+   const id=obj[columns[0]];if(ids.has(id))errors.push(label+': doppelte Kennung '+id);ids.add(id);
+   const q=obj[kind==='orders'?'sollmenge':'menge'];if(!quantity(q))errors.push(label+': Menge muss eine positive Dezimalzahl mit höchstens 1000 Zeichen sein.');
+   tables[kind].push(obj);
+  });
+ }
+ if(Object.keys(tables).length!==3)return {errors,tables};
+ for(const [kind,rows] of Object.entries(tables))if(!rows.length)errors.push(kind+': keine Datensätze vorhanden.');
+ const orders=new Map(tables.orders.map(x=>[x.auftrag,x]));const lots=new Map();
+ for(const x of tables.uses){if(!orders.has(x.auftrag))errors.push('Verwendung '+x.ereignis+': Auftrag fehlt.');
+  if(lots.has(x.fertigungslos)&&lots.get(x.fertigungslos)!==x.auftrag)errors.push('Fertigungslos '+x.fertigungslos+': mehreren Aufträgen zugeordnet.');
+  lots.set(x.fertigungslos,x.auftrag);
+ }
+ for(const x of tables.ships){if(!orders.has(x.auftrag))errors.push('Lieferung '+x.lieferung+': Auftrag fehlt.');
+  if(!lots.has(x.fertigungslos)||lots.get(x.fertigungslos)!==x.auftrag)errors.push('Lieferung '+x.lieferung+': Fertigungslos nicht passend belegt.');
+ }
+ const balances=[];
+ if(!errors.length){
+  const grouped=new Map();
+  for(const x of tables.ships){
+   const order=orders.get(x.auftrag);
+   if(x.einheit!==order.einheit){errors.push('Lieferung '+x.lieferung+': Einheit weicht vom Auftrag ab.');continue;}
+   if(!grouped.has(x.auftrag))grouped.set(x.auftrag,[]);
+   grouped.get(x.auftrag).push(quantity(x.menge));
+  }
+  for(const order of tables.orders){
+   const target=quantity(order.sollmenge), parts=grouped.get(order.auftrag)||[];
+   const scale=parts.reduce((s,q)=>Math.max(s,q.scale),target.scale);
+   const goal=scaled(target,scale), delivered=parts.reduce((s,q)=>s+scaled(q,scale),0n);
+   if(delivered>goal){errors.push('Auftrag '+order.auftrag+': Liefermenge übersteigt die Sollmenge.');continue;}
+   balances.push({auftrag:order.auftrag,einheit:order.einheit,soll:formatQuantity(goal,scale),geliefert:formatQuantity(delivered,scale),offen:formatQuantity(goal-delivered,scale),complete:delivered===goal});
+  }
+ }
+ return {errors,tables,balances};
+}
+const sample={orders:'auftrag;artikel;sollmenge;einheit;arbeitsgang\nAU-1001;ART-01;100;Stück;AG-10\nAU-1002;ART-02;50;Stück;AG-20',uses:'ereignis;auftrag;fertigungslos;materialcharge;menge;einheit\nEV-001;AU-1001;FL-01;MAT-01;60;Stück\nEV-002;AU-1001;FL-01;MAT-02;40;Stück\nEV-003;AU-1002;FL-02;MAT-02;50;Stück',ships:'lieferung;auftrag;fertigungslos;menge;einheit\nLI-01;AU-1001;FL-01;70;Stück\nLI-02;AU-1001;FL-01;30;Stück\nLI-03;AU-1002;FL-02;50;Stück'};
+const el=id=>document.getElementById(id);let current=null;
+function reset(){current=null;for(const id of ['orders','uses','ships'])el(id).value='';for(const id of ['lot','order'])el(id).replaceChildren(new Option('Keine Auswahl',''));el('trace').textContent='';el('result').textContent='Noch keine Prüfung.';el('balances').textContent='Noch keine Prüfung.';}
+function show(input){const result=validate(input);current=null;for(const id of ['lot','order'])el(id).replaceChildren(new Option('Keine Auswahl',''));el('trace').textContent='';el('balances').textContent='Bei fehlerhaften Daten ist kein Mengenvergleich möglich.';
+ const box=el('result');box.replaceChildren();if(result.errors.length){const p=document.createElement('p');p.className='error';p.textContent='Zu klären: '+result.errors.length+' Hinweis(e).';box.append(p);const ul=document.createElement('ul');for(const error of result.errors.slice(0,100)){const li=document.createElement('li');li.textContent=error;ul.append(li);}box.append(ul);return;}
+ const list=document.createElement('ul');
+ for(const b of result.balances){const li=document.createElement('li');li.textContent=b.auftrag+': '+b.geliefert+' von '+b.soll+' '+b.einheit+' geliefert, '+b.offen+' '+b.einheit+' offen'+(b.complete?' (Soll erreicht).':'.');list.append(li);}
+ el('balances').replaceChildren(list);
+ current=result.tables;const p=document.createElement('p');p.className='ok';p.textContent='Struktur und geprüfte Beziehungen passen. '+current.orders.length+' Aufträge, '+current.uses.length+' Verwendungen, '+current.ships.length+' Lieferungen.';box.append(p);
+ for(const v of [...new Set(current.uses.map(x=>x.materialcharge))].sort())el('lot').add(new Option(v,v));
+ for(const v of [...new Set(current.orders.map(x=>x.auftrag))].sort())el('order').add(new Option(v,v));
+}
+function trace(mode){if(!current)return;const value=el(mode).value;el(mode==='lot'?'order':'lot').value='';if(!value){el('trace').textContent='';return;}
+ const uses=current.uses.filter(x=>mode==='lot'?x.materialcharge===value:x.auftrag===value);const lots=new Set(uses.map(x=>x.fertigungslos));
+ const ships=current.ships.filter(x=>mode==='lot'?lots.has(x.fertigungslos):x.auftrag===value);
+ const lines=[...uses.map(x=>x.ereignis+' · '+x.materialcharge+' → '+x.auftrag+' / '+x.fertigungslos+' · '+x.menge+' '+x.einheit),...ships.map(x=>x.fertigungslos+' → '+x.lieferung+' · '+x.menge+' '+x.einheit)];
+ if(mode==='lot'&&ships.length)lines.push('Lieferungen sind über das gemeinsame Fertigungslos zugeordnet. Eine genaue Materialmenge je Lieferung ist daraus nicht belegt.');
+ const pre=document.createElement('pre');pre.textContent=lines.join('\n')||'Keine Verwendung oder Lieferung angegeben.';el('trace').replaceChildren(pre);
+}
+el('sample').onclick=()=>{reset();show(sample);};el('clear').onclick=reset;
+el('check').onclick=async()=>{try{let input={};for(const id of ['orders','uses','ships']){const f=el(id).files[0];if(!f||f.size>2097152)throw Error('Bitte drei Dateien bis 2 MB auswählen.');input[id]=await f.text();}show(input);}catch(e){current=null;el('result').textContent=e.message;el('trace').textContent='';el('balances').textContent='Keine gültige Prüfung.';}};
+el('lot').onchange=()=>trace('lot');el('order').onchange=()=>trace('order');
+</script></body></html>

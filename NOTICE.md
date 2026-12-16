@@ -21,3 +21,5 @@ Die zusätzliche Datei `listen-abgleich.html` enthält ein neu erstelltes, volls
 Das Verzeichnis `chargen-pruefung/` enthält ebenfalls eigenständigen neuen Lerncode, Tests und erfundene Daten. Es zeigt ausschließlich deklarierte Chargenbeziehungen, ohne Daten oder Quelltexte aus Kunden-, Produkt- oder Fremdsystemen. Der vorstehende Rechtevorbehalt gilt unverändert; eine reale Rückverfolgbarkeit, Zertifizierung oder Rückruffreigabe wird nicht erteilt.
 
 Die Ergänzung `chargenbilanz/` enthält ebenfalls neu erstellten Lerncode, Tests und ausschließlich erfundene Bewegungsdaten. Sie prüft deklarierte Mengen und Einheiten unter vereinfachten Rechenregeln. Der vorstehende Rechtevorbehalt und die offengelegte KI-Autorschaft gelten unverändert. Es werden keine Kunden- oder Produktquellen, echten Betriebsdaten oder fremden Bibliotheken übernommen und keine reale Bestands- oder Qualitätsfreigabe erteilt.
+
+Der Produktionsdaten-Prüfer unter `produktionsdaten-pruefer/` verwendet den bereits öffentlich bereitgestellten eigenen Lerncode und fiktive CSV-Beispiele. Der vorstehende Rechtevorbehalt gilt unverändert.

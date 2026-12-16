@@ -4,6 +4,10 @@
 
 This free learning material from **Anesda Nord** helps production staff, existing IT maintainers and developers explore machine-event quality, corrections, order/shipment comparisons and declared batch relationships in both directions. The exercises help frame concrete questions for individual production software and system integration.
 
+## Local production-data checker
+
+The [German guide](produktionsdaten-pruefer/START_HIER.md) opens a standalone browser checker for orders, material use and deliveries. It sums deliveries per order, flags unit mismatches and shows remaining quantities. No files are uploaded. The fixed v1.7.0 ZIP is unchanged.
+
 ## 53-second introduction (German, silent)
 
 [Download the German-language silent explainer (MP4, 53 seconds)](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.7.0/anesda-produktionsdaten-20261214.mp4). It illustrates approved order, drawing revision and material-batch data going into production, and recorded quantity, work status and batch references coming back to the order, with a documented path through storage to delivery.

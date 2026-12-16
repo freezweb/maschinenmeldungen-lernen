@@ -1,0 +1,4 @@
+ereignis;auftrag;fertigungslos;materialcharge;menge;einheit
+EV-001;AU-1001;FL-01;MAT-01;60;Stück
+EV-002;AU-1001;FL-01;MAT-02;40;Stück
+EV-003;AU-1002;FL-02;MAT-02;50;Stück
