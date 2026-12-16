@@ -2,7 +2,7 @@
 
 [Chargen nach einer Mengenänderung prüfen](chargen-nach-umplanung/README.md) zeigt einen Abnahmefall für Mengenänderung, Einlagerung und Chargenzuordnung.
 
-[Materialdeckung vor Fertigungsfreigabe](materialdeckung/index.html) zeigt mit erfundenen Mengen, wie Rückgaben, Verbrauch und offene Reservierungen die rechnerische Obergrenze begrenzen. Die Offline-Seite bucht nichts und ersetzt keine fachliche Freigabe.
+[Materialdeckung vor Fertigungsfreigabe](materialdeckung/index.html) zeigt mit erfundenen Mengen, wie Rückgaben, Verbrauch und offene Reservierungen die rechnerische Obergrenze begrenzen. Zum Ausprobieren die HTML-Datei über „Download raw file“ speichern und lokal im Browser öffnen. Die Offline-Seite bucht nichts und ersetzt keine fachliche Freigabe.
 
 Direkt im Browser, ohne Installation
 
