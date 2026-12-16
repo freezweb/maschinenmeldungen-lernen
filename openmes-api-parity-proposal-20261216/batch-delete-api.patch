@@ -1,0 +1,139 @@
+diff --git a/backend/app/Http/Controllers/Api/V1/BatchController.php b/backend/app/Http/Controllers/Api/V1/BatchController.php
+index 67624d8..69ce0ce 100644
+--- a/backend/app/Http/Controllers/Api/V1/BatchController.php
++++ b/backend/app/Http/Controllers/Api/V1/BatchController.php
+@@ -187,23 +187,12 @@ public function destroy(Batch $batch): JsonResponse
+     {
+         $this->authorize('delete', $batch->workOrder);
+ 
+-        if ($batch->status !== Batch::STATUS_PENDING) {
+-            return response()->json([
+-                'message' => 'Only PENDING batches can be deleted.',
+-            ], 422);
+-        }
+-
+-        $hasStarted = $batch->steps()
+-            ->whereNotIn('status', [\App\Models\BatchStep::STATUS_PENDING])
+-            ->exists();
+-        if ($hasStarted) {
+-            return response()->json([
+-                'message' => 'Cannot delete batch with started steps.',
+-            ], 422);
++        try {
++            $this->workOrderService->deleteUntouchedBatch($batch, request()->user());
++        } catch (\DomainException $e) {
++            return response()->json(['message' => $e->getMessage()], 422);
+         }
+ 
+-        $batch->delete();
+-
+         return response()->json(['message' => 'Batch deleted']);
+     }
+ 
+diff --git a/backend/tests/Feature/Api/BatchDeleteParityTest.php b/backend/tests/Feature/Api/BatchDeleteParityTest.php
+new file mode 100644
+index 0000000..f72e89a
+--- /dev/null
++++ b/backend/tests/Feature/Api/BatchDeleteParityTest.php
+@@ -0,0 +1,101 @@
++<?php
++
++namespace Tests\Feature\Api;
++
++use App\Models\Batch;
++use App\Models\ProcessConfirmation;
++use App\Models\User;
++use App\Models\WorkOrder;
++use App\Services\WorkOrder\WorkOrderService;
++use App\Support\ProductionRules;
++use Illuminate\Foundation\Testing\RefreshDatabase;
++use Illuminate\Support\Facades\DB;
++use Tests\TestCase;
++
++class BatchDeleteParityTest extends TestCase
++{
++    use RefreshDatabase;
++
++    private User $admin;
++    private string $token;
++
++    protected function setUp(): void
++    {
++        parent::setUp();
++        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
++        $this->admin = User::factory()->create();
++        $this->admin->assignRole('Admin');
++        $this->token = $this->admin->createToken('test')->plainTextToken;
++        $this->allowDeleting(true);
++    }
++
++    private function allowDeleting(bool $enabled): void
++    {
++        DB::table('system_settings')->updateOrInsert(
++            ['key' => ProductionRules::BATCH_DELETION_ENABLED],
++            ['value' => json_encode($enabled)],
++        );
++    }
++
++    private function batch(?string $lot = 'LOT-RETRY-1', bool $withSteps = true): Batch
++    {
++        $order = WorkOrder::factory()->create([
++            'planned_qty' => 10,
++            'process_snapshot' => ['steps' => $withSteps ? [
++                ['step_number' => 1, 'name' => 'Mix'],
++                ['step_number' => 2, 'name' => 'Pack'],
++            ] : []],
++        ]);
++        return app(WorkOrderService::class)->createBatch($order, 10, null, $lot);
++    }
++
++    private function deleteBatch(Batch $batch): \Illuminate\Testing\TestResponse
++    {
++        return $this->withToken($this->token)->deleteJson("/api/v1/batches/{$batch->id}");
++    }
++
++    public function test_deletion_is_disabled_by_default(): void
++    {
++        $this->allowDeleting(false);
++        $batch = $this->batch(null, false);
++        $this->deleteBatch($batch)->assertStatus(422);
++        $this->assertNull($batch->fresh()->removed_at);
++        $this->assertSame(Batch::STATUS_PENDING, $batch->fresh()->status);
++    }
++
++    public function test_untouched_batch_is_retained_and_lot_is_released(): void
++    {
++        $batch = $this->batch();
++        $this->deleteBatch($batch)->assertOk();
++        $batch->refresh();
++        $this->assertNull($batch->deleted_at);
++        $this->assertSame(Batch::STATUS_CANCELLED, $batch->status);
++        $this->assertNotNull($batch->removed_at);
++        $this->assertSame($this->admin->id, $batch->removed_by_id);
++        $this->assertNull($batch->lot_number);
++        $this->assertSame('LOT-RETRY-1', app(WorkOrderService::class)->createBatch($batch->workOrder, 10, null, 'LOT-RETRY-1')->lot_number);
++    }
++
++    public function test_recorded_confirmation_prevents_deletion(): void
++    {
++        $batch = $this->batch(null, false);
++        ProcessConfirmation::create([
++            'batch_id' => $batch->id, 'confirmed_by' => $this->admin->id,
++            'confirmed_at' => now(), 'confirmation_type' => ProcessConfirmation::TYPE_DRYING, 'value' => '30',
++        ]);
++        $this->deleteBatch($batch)->assertStatus(422);
++        $this->assertNull($batch->fresh()->removed_at);
++        $this->assertNull($batch->fresh()->deleted_at);
++    }
++
++    public function test_held_or_closed_order_prevents_deletion(): void
++    {
++        foreach ([WorkOrder::STATUS_PAUSED, WorkOrder::STATUS_CHANGE_HOLD, WorkOrder::STATUS_DONE] as $status) {
++            $batch = $this->batch(null, false);
++            $batch->workOrder->update(['status' => $status]);
++            $this->deleteBatch($batch)->assertStatus(422);
++            $this->assertNull($batch->fresh()->removed_at);
++            $this->assertNull($batch->fresh()->deleted_at);
++        }
++    }
++}
