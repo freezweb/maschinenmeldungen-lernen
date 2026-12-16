@@ -1,5 +1,9 @@
 # Rechte und Herkunft
 
+Der eigenständige Lerncode unter `raw-io-impulse/` und seine erfundenen
+Testdaten enthalten keine Maschinenanbindung. Die nachfolgenden Rechte- und
+Herkunftsgrenzen gelten auch für diese Ergänzung.
+
 © 2026 Anesda Nord UG (haftungsbeschränkt). Rechte vorbehalten.
 
 Diese kostenlose Lernhilfe enthält die bereits öffentlich auf anesda-nord.de verfügbaren erfundenen CSV-Beispiele, die Prüf- und Darstellungsdateien dieser Lernhilfe sowie die eigene Anesda-Marke. Erläuterungen, Offline-Verpackung und lokale Tests wurden für diese Veröffentlichung vorbereitet.

@@ -1,0 +1,17 @@
+[
+  {"ms":0,"high":false},
+  {"ms":10,"high":false},
+  {"ms":20,"high":false},
+  {"ms":30,"high":true},
+  {"ms":35,"high":false},
+  {"ms":40,"high":true},
+  {"ms":50,"high":true},
+  {"ms":60,"high":true},
+  {"ms":70,"high":false},
+  {"ms":80,"high":false},
+  {"ms":90,"high":false},
+  {"ms":100,"high":true},
+  {"ms":110,"high":true},
+  {"ms":120,"high":true},
+  {"ms":200,"high":true}
+]

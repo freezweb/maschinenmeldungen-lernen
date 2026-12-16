@@ -1,5 +1,9 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Digitale Impulse alter Maschinen prüfen](raw-io-impulse/README.md) zeigt
+Entprellung, Messlücken und die Grenzen einer rein digitalen Stückzählung mit
+erfundenen, lokal ausführbaren Beispieldaten.
+
 Direkt im Browser: [Auftrags- und Chargenrückmeldung ausprobieren](https://anesda-nord.de/downloads/anesda-nord-auftragskreis-beispiel.html). Alle Daten sind erfunden, die Pruefung bleibt lokal.
 
 [Vom Fertigungsauftrag zur Chargenrückmeldung](auftragskreis/README.md) verbindet Übergabevorschau, Empfangsantwort und Mengenprüfung in einem lokalen Beispiel.

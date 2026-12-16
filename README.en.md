@@ -173,3 +173,9 @@ Contact: [martin.keller@anesda-nord.de](mailto:martin.keller@anesda-nord.de) · 
 ## Run the same CSV check without a browser
 
 The current repository also supports `node tools/pruefe-csv.cjs data/meldungen.csv`. This local command uses the existing fictional CSV rules unchanged. Exit code `0` means no held rows under those rules; `1` means a complete report contains held rows; `2` means invocation, file, UTF-8 or CSV structure failed without a partial report. JSON is the default output; `--text` prints the full report including its input. Use fictional data only. See [the German CLI guide](CLI.md). This command is included in v1.4.0; older ZIP releases remain unchanged.
+
+## Legacy digital signals
+
+The [offline pulse example](raw-io-impulse/README.md) demonstrates debouncing
+and missing samples using fictional data. It requires Node.js and does not
+connect to equipment or provide a safety function.
