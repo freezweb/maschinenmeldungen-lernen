@@ -1,5 +1,16 @@
 # Understanding machine events and gaps between systems
 
+## Choose an exercise by task
+
+| Your question | Local learning exercise |
+| --- | --- |
+| What goes to production and what comes back? | [Work-order handoff](fertigungsauftrag-uebergabe/README.md) and [order feedback](auftragskreis/README.md) |
+| Which material batch is linked to an order or delivery? | [Batch checks](chargen-pruefung/README.md) and [recall scope](rueckruf-umfang/README.md) |
+| Which measurements can be accepted? | [CSV measurement checks](raw-io-csv/README.md) |
+| How is a bill of materials selected? | [BOM selection](stuecklisten-auswahl/README.md) |
+
+The linked guides are in German. All examples use fictional data and make no production bookings. [Anesda Nord custom software and integrations](https://anesda-nord.de/individuelle-software).
+
 [Try the order and batch feedback exercise in your browser](https://anesda-nord.de/downloads/anesda-nord-auftragskreis-beispiel.html). Fictional data only, no upload or installation.
 
 [Order-to-production feedback example](auftragskreis/README.md) connects the dispatch preview, simulated receipt and batch-linked production events. The guide is in German; the Node.js example runs offline.

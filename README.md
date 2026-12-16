@@ -1,5 +1,16 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+## Nach Aufgabe auswählen
+
+| Ihre Frage | Lokale Lernhilfe |
+| --- | --- |
+| Welche Daten gehen an die Fertigung und welche kommen zurück? | [Auftragsübergabe](fertigungsauftrag-uebergabe/README.md) und [Auftragskreis](auftragskreis/README.md) |
+| Welche Materialcharge hängt an welchem Auftrag oder welcher Lieferung? | [Chargenprüfung](chargen-pruefung/README.md) und [Rückrufumfang](rueckruf-umfang/README.md) |
+| Welche Messwerte lassen sich übernehmen? | [CSV-Messdaten prüfen](raw-io-csv/README.md) |
+| Wie prüfe ich eine Stücklistenauswahl? | [Stücklistenauswahl](stuecklisten-auswahl/README.md) |
+
+Alle Beispiele verwenden erfundene Daten und führen keine produktiven Buchungen aus. [Individuelle Software und Schnittstellen von Anesda Nord](https://anesda-nord.de/individuelle-software).
+
 [Messdaten aus CSV prüfen](raw-io-csv/README.md) zeigt den lokalen Import eines einfachen digitalen Signals aus einem Export. Die Beispieldaten sind erfunden.
 
 [Offene Punkte bei der Schichtübergabe](schichtuebergabe/README.md) trennt den Empfang einer Meldung von ihrer fachlichen Klärung. Das lokale Beispiel nutzt ausschließlich erfundene Daten.
