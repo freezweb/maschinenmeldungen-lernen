@@ -1,5 +1,6 @@
 # Rechte und Herkunft
 
+Das neue Lernmodell unter schichtuebergabe/ einschließlich Tests verwendet erfundene Daten und unterliegt den nachfolgenden Rechte- und Herkunftshinweisen. Es enthält keine Verbindung zu Maschinen oder Kundensystemen.
 Der eigenständige Lerncode unter `raw-io-impulse/` und seine erfundenen
 Testdaten enthalten keine Maschinenanbindung. Die nachfolgenden Rechte- und
 Herkunftsgrenzen gelten auch für diese Ergänzung.

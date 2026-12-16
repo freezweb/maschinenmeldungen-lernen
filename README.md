@@ -1,5 +1,6 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Offene Punkte bei der Schichtübergabe](schichtuebergabe/README.md) trennt den Empfang einer Meldung von ihrer fachlichen Klärung. Das lokale Beispiel nutzt ausschließlich erfundene Daten.
 [Digitale Impulse alter Maschinen prüfen](raw-io-impulse/README.md) zeigt
 Entprellung, Messlücken und die Grenzen einer rein digitalen Stückzählung mit
 erfundenen, lokal ausführbaren Beispieldaten.
