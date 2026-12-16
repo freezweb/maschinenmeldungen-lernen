@@ -4,6 +4,7 @@
 
 | Aufgabe | Beispiel |
 | --- | --- |
+| Feldzuordnungen und Einheiten vor einer Schnittstelle klären | [Produktionsdaten zuordnen](produktionsdaten-vertrag/README.md) |
 | Auftragsstand und Material für die Fertigung bereitstellen | [Auftragsübergabe](fertigungsauftrag-uebergabe/README.md) und [Materialdeckung](materialdeckung/index.html) |
 | Istmengen und mehrere Eingangschargen zurückmelden | [Auftragskreis](auftragskreis/README.md) und [Mehrchargen-Rückmeldung](mehrchargen-rueckmeldung/README.md) |
 | Negative Zwischensalden trotz gleichem Zeitstempel erkennen | [Chargensaldo nach Belegfolge](chargensaldo-belegfolge/README.md) |
