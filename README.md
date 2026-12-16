@@ -145,6 +145,10 @@ Sie möchten eine solche Lücke in Ihrem Betrieb schließen? Beschreiben Sie in 
 
 Bitte keine echten Kunden-, Auftrags-, Maschinen- oder Zugangsdaten in öffentliche Issues einstellen. Einen realen Anwendungsfall zunächst ohne vertrauliche Daten über das gemeinsame Postfach schildern. [Impressum](https://anesda-nord.de/impressum)
 
+## Teilfertigung und Mengenrundung
+
+[Ausführbares Rundungsbeispiel](fertigung-rundung/README.md) mit erfundenen Mengen zeigt, wie getrennt gerundete Teilmeldungen von einem kumulativen Gesamtziel abweichen können. Vier lokale Tests prüfen die Rechnung. Das Beispiel bucht nichts und ersetzt keine Prüfung realer Istmengen.
+
 ## English overview
 
 For step-by-step instructions, translated result labels and the limits of the exercises, see the [English walkthrough](README.en.md). The example interfaces and data remain in German.
