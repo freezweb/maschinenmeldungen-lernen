@@ -1,5 +1,7 @@
 # Teilfertigung und Mengenrundung
 
+[English guide](README.en.md)
+
 Ein erfundenes Beispiel für die Frage, wie gerundete Materialmengen über mehrere Fertigmeldungen zusammenpassen. Die Prüfung läuft lokal mit Node.js ohne Zusatzpakete.
 
 ```sh
