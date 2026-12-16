@@ -1,0 +1,23 @@
+{
+  "uebergabe": {
+    "routes": [{"machineId":"M-1","targetId":"ZIEL-1"}],
+    "known": [],
+    "orders": [{"orderId":"A-17","revision":2,"machineId":"M-1","itemId":"TEIL-1",
+      "drawingRevision":"Z-2","materialLot":"IN-1","quantity":20,"unit":"Stueck","status":"freigegeben"}]
+  },
+  "empfang": [{"schluessel":"A-17@2","ziel":"ZIEL-1","status":"received"}],
+  "massenplaene": [{"schluessel":"A-17@2","ziel_g":20000}],
+  "eingaenge": [{"lot":"IN-1","availableG":12000},{"lot":"IN-2","availableG":10000}],
+  "meldungen": [
+    {"machine":"M-1","event":"E-1","order":"A-17","revision":2,"outputLot":"OUT-1","outputG":10000,"scrapG":1000,
+      "inputs":[{"lot":"IN-1","g":6000},{"lot":"IN-2","g":5000}]},
+    {"machine":"M-1","event":"E-1","order":"A-17","revision":2,"outputLot":"OUT-1","outputG":10000,"scrapG":1000,
+      "inputs":[{"lot":"IN-2","g":5000},{"lot":"IN-1","g":6000}]},
+    {"machine":"M-1","event":"E-2","order":"A-17","revision":2,"outputLot":"OUT-2","outputG":8000,"scrapG":1000,
+      "inputs":[{"lot":"IN-1","g":5000},{"lot":"IN-2","g":4000}]}
+  ],
+  "lieferungen": [
+    {"id":"L-01","menge_g":8000,"zuordnungen":[{"charge":"OUT-1","menge_g":8000}]},
+    {"id":"L-02","menge_g":5000,"zuordnungen":[{"charge":"OUT-1","menge_g":2000},{"charge":"OUT-2","menge_g":null}]}
+  ]
+}

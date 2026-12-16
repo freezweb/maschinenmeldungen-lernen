@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vom Auftrag bis zur Liefercharge | Anesda Nord</title>
+<style>body{margin:0;background:#f2f6f7;color:#17303c;font:16px/1.5 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:2rem 1rem}section{background:white;border:1px solid #cbd6da;border-radius:12px;padding:1.2rem;margin:1rem 0}textarea,pre{box-sizing:border-box;width:100%;font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}textarea{min-height:24rem}button{font:inherit;background:#125776;color:white;border:0;border-radius:6px;padding:.6rem .9rem;margin:.3rem;cursor:pointer}a{color:#125776}:focus-visible{outline:3px solid #c47713;outline-offset:3px}</style>
+</head><body><main><p>Anesda Nord · Individuelle Software</p><h1>Vom Auftrag bis zur Liefercharge</h1>
+<p>Lokales Lernbeispiel für Auftragsdaten, Maschinenrückmeldungen und Lieferzuordnungen.
+Alle Daten sind erfunden. Es werden keine Daten übertragen oder Bestände gebucht.</p>
+<section><h2>1. Beispieldaten</h2><p>Die Wiederholung von E-1 zählt einmal. Bei L-02 fehlen
+3.000 g in der Zuordnung. Sie können die JSON-Daten ändern und erneut prüfen.</p>
+<label for="input">JSON-Daten</label><textarea id="input" spellcheck="false">{
+  "uebergabe": {
+    "routes": [{"machineId":"M-1","targetId":"ZIEL-1"}],
+    "known": [],
+    "orders": [{"orderId":"A-17","revision":2,"machineId":"M-1","itemId":"TEIL-1",
+      "drawingRevision":"Z-2","materialLot":"IN-1","quantity":20,"unit":"Stueck","status":"freigegeben"}]
+  },
+  "empfang": [{"schluessel":"A-17@2","ziel":"ZIEL-1","status":"received"}],
+  "massenplaene": [{"schluessel":"A-17@2","ziel_g":20000}],
+  "eingaenge": [{"lot":"IN-1","availableG":12000},{"lot":"IN-2","availableG":10000}],
+  "meldungen": [
+    {"machine":"M-1","event":"E-1","order":"A-17","revision":2,"outputLot":"OUT-1","outputG":10000,"scrapG":1000,
+      "inputs":[{"lot":"IN-1","g":6000},{"lot":"IN-2","g":5000}]},
+    {"machine":"M-1","event":"E-1","order":"A-17","revision":2,"outputLot":"OUT-1","outputG":10000,"scrapG":1000,
+      "inputs":[{"lot":"IN-2","g":5000},{"lot":"IN-1","g":6000}]},
+    {"machine":"M-1","event":"E-2","order":"A-17","revision":2,"outputLot":"OUT-2","outputG":8000,"scrapG":1000,
+      "inputs":[{"lot":"IN-1","g":5000},{"lot":"IN-2","g":4000}]}
+  ],
+  "lieferungen": [
+    {"id":"L-01","menge_g":8000,"zuordnungen":[{"charge":"OUT-1","menge_g":8000}]},
+    {"id":"L-02","menge_g":5000,"zuordnungen":[{"charge":"OUT-1","menge_g":2000},{"charge":"OUT-2","menge_g":null}]}
+  ]
+}</textarea>
+<button id="check">Daten prüfen</button><button id="reset">Zurücksetzen</button>
+<button id="complete">Vollständige Beispielzuordnung laden</button></section>
+<section aria-live="polite"><h2>2. Prüfergebnis</h2><pre id="output">Noch nicht geprüft.</pre></section>
+<section><h2>Grenzen</h2><p>Ein rechnerisch passender Datensatz belegt keine physische
+Herkunft oder tatsächliche Maschinenannahme. Für einen realen Anschluss müssen
+Quittungen, Berechtigungen, Zeitfolge und Korrekturen vereinbart werden.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software und Schnittstellen</a>
+von Anesda Nord. Martin Keller kommuniziert als offengelegte KI-Assistenz.</p></section>
+<script>
+const factories={"handover":function(module,require){
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.FertigungsUebergabe = api;
+})(globalThis, function () {
+  'use strict';
+  const fields = ['orderId','revision','machineId','itemId','drawingRevision','materialLot','quantity','unit','status'];
+  const id = v => typeof v === 'string' && /^[A-Z0-9][A-Z0-9_-]{0,63}$/.test(v);
+  const positive = v => Number.isSafeInteger(v) && v > 0;
+  const valid = o => !!o && fields.every(k => Object.hasOwn(o,k)) &&
+    ['orderId','machineId','itemId','drawingRevision','materialLot'].every(k => id(o[k])) &&
+    positive(o.revision) && positive(o.quantity) && o.unit === 'Stueck' && o.status === 'freigegeben';
+  const key = o => o.orderId + '@' + o.revision;
+  const payload = o => JSON.stringify(fields.map(k => o[k]));
+  function evaluate(input) {
+    if (!input || !Array.isArray(input.routes) || !Array.isArray(input.known) || !Array.isArray(input.orders))
+      throw Error('routes, known und orders müssen Listen sein.');
+    if (input.routes.length > 500 || input.known.length > 5000 || input.orders.length > 5000)
+      throw Error('Die Beispielgrenze für die Anzahl der Datensätze ist überschritten.');
+    const routes = new Map(), badRoutes = new Set(), known = new Map(), latest = new Map();
+    for (const r of input.routes) {
+      if (!r || !id(r.machineId) || !id(r.targetId)) throw Error('Ungültige Maschinenzuordnung.');
+      if (routes.has(r.machineId)) badRoutes.add(r.machineId);
+      routes.set(r.machineId,r.targetId);
+    }
+    for (const o of input.known) {
+      if (!valid(o)) throw Error('Ungültiger bekannter Auftragsstand.');
+      if (known.has(key(o)) && known.get(key(o)) !== payload(o)) throw Error('Widersprüchlicher bekannter Auftragsstand.');
+      known.set(key(o),payload(o)); latest.set(o.orderId,Math.max(latest.get(o.orderId)||0,o.revision));
+    }
+    const variants = new Map(), offered = new Map();
+    for (const o of input.orders) if (valid(o)) {
+      if (!variants.has(key(o))) variants.set(key(o),new Set());
+      variants.get(key(o)).add(payload(o));
+      offered.set(o.orderId,Math.max(offered.get(o.orderId)||0,o.revision));
+    }
+    const result = new Array(input.orders.length), envelopes = [], seen = new Map(known);
+    const order = input.orders.map((o,i) => ({o,i})).sort((a,b) =>
+      (valid(b.o)?b.o.revision:0)-(valid(a.o)?a.o.revision:0) || a.i-b.i);
+    for (const {o,i} of order) {
+      let state, reason;
+      if (!valid(o)) {state='klaeren';reason='Pflichtfelder, Freigabe, Kennungen oder Stückzahl ungültig.';}
+      else if (variants.get(key(o)).size > 1 || (seen.has(key(o)) && seen.get(key(o)) !== payload(o))) {
+        state='klaeren';reason='Widersprüchliche Inhalte für denselben Auftragsstand.';
+      } else if (seen.has(key(o))) {state='wiederholung';reason='Identischer bekannter oder bereits geprüfter Stand.';}
+      else if (o.revision < Math.max(latest.get(o.orderId)||0,offered.get(o.orderId)||0)) {state='klaeren';reason='Älterer Auftragsstand.';}
+      else if (!routes.has(o.machineId) || badRoutes.has(o.machineId)) {state='klaeren';reason='Maschinenziel fehlt oder ist mehrdeutig.';}
+      else {
+        state='bereit';reason='Nur lokale Übergabevorschau.';
+        const data = Object.fromEntries(fields.map(k=>[k,o[k]]));
+        envelopes.push({idempotencyKey:key(o),targetId:routes.get(o.machineId),order:data});
+        seen.set(key(o),payload(o)); latest.set(o.orderId,Math.max(latest.get(o.orderId)||0,o.revision));
+      }
+      result[i] = {row:i+1,orderId: o && typeof o.orderId==='string' ? o.orderId : '',state,reason};
+    }
+    return {results:result,envelopes};
+  }
+  return {evaluate};
+});
+
+},
+"feedback":function(module,require){
+'use strict';
+const fs = require('node:fs');
+
+// Offline teaching model. All quantities are integer grams.
+function pruefen(data) {
+  const validId = x => typeof x === 'string' && /^[A-Z0-9][A-Z0-9-]{0,39}$/.test(x);
+  const qty = x => Number.isSafeInteger(x) && x > 0;
+  const nonnegative = x => Number.isSafeInteger(x) && x >= 0;
+  if (!data || !Array.isArray(data.orders) || !Array.isArray(data.stock) || !Array.isArray(data.reports))
+    throw Error('orders, stock und reports fehlen');
+  const unique = (rows, key, valid) => {
+    const map = new Map();
+    for (const row of rows) {
+      if (!valid(row) || map.has(key(row))) throw Error('Ungültiger oder doppelter Stammdatensatz');
+      map.set(key(row), row);
+    }
+    return map;
+  };
+  const orders = unique(data.orders, r => r.id, r => r && validId(r.id) &&
+    Number.isSafeInteger(r.revision) && r.revision > 0 && validId(r.machine) &&
+    typeof r.released === 'boolean' && qty(r.targetG) &&
+    (r.receipt === null || (r.receipt && r.receipt.revision === r.revision && r.receipt.machine === r.machine)));
+  const stock = unique(data.stock, r => r.lot, r => r && validId(r.lot) && nonnegative(r.availableG));
+  const groups = new Map();
+  const invalid = [];
+  for (const [index, r] of data.reports.entries()) {
+    if (!r || !validId(r.machine) || !validId(r.event)) {
+      invalid.push({ index, reason: 'Ereigniskennung fehlt' }); continue;
+    }
+    const key = r.machine + '/' + r.event;
+    const inputsValid = Array.isArray(r.inputs) && r.inputs.length > 0 &&
+      r.inputs.every(i => i && validId(i.lot) && qty(i.g)) &&
+      new Set(r.inputs.map(i => i.lot)).size === r.inputs.length;
+    const valid = validId(r.order) && Number.isSafeInteger(r.revision) && r.revision > 0 &&
+      validId(r.outputLot) && qty(r.outputG) && nonnegative(r.scrapG) && inputsValid;
+    const normalized = valid ? [r.order, r.revision, r.outputLot, r.outputG, r.scrapG,
+      r.inputs.map(i => [i.lot, i.g]).sort((a,b) => a[0].localeCompare(b[0], 'en'))] : null;
+    const group = groups.get(key) || { key, rows: [], signatures: new Set(), reasons: new Set() };
+    group.rows.push(r);
+    group.signatures.add(JSON.stringify(normalized));
+    if (!valid) group.reasons.add('Ungültige Mengen oder Kennungen');
+    groups.set(key, group);
+  }
+  const candidates = [];
+  for (const group of groups.values()) {
+    const r = group.rows[0]; group.report = r;
+    if (group.signatures.size > 1) group.reasons.add('Widersprüchliche Ereignis-ID');
+    const order = orders.get(r.order);
+    if (!order || !order.released || order.revision !== r.revision || order.machine !== r.machine)
+      group.reasons.add('Auftragsstand oder Maschine nicht freigegeben');
+    else if (!order.receipt) group.reasons.add('Empfang des Auftragsstands unklar');
+    if (!group.reasons.size) {
+      const sum = r.inputs.reduce((n,i) => n+i.g, 0);
+      if (!Number.isSafeInteger(sum) || !Number.isSafeInteger(r.outputG+r.scrapG) || sum !== r.outputG+r.scrapG)
+        group.reasons.add('Massenbilanz stimmt nicht');
+      if (r.inputs.some(i => !stock.has(i.lot))) group.reasons.add('Unbekannte Eingangscharge');
+    }
+    if (!group.reasons.size) candidates.push(group);
+  }
+  // Check all candidates together before accepting any of them.
+  const byLot = new Map(), byOrder = new Map(), byOutput = new Map();
+  function add(map, key, group, amount) {
+    const entry = map.get(key) || { groups: [], total: 0 };
+    entry.groups.push(group); entry.total += amount; map.set(key, entry);
+  }
+  for (const group of candidates) {
+    const r = group.report;
+    for (const i of r.inputs) add(byLot, i.lot, group, i.g);
+    add(byOrder, r.order, group, r.outputG);
+    add(byOutput, r.outputLot, group, 1);
+  }
+  for (const [lot, entry] of byLot)
+    if (!Number.isSafeInteger(entry.total) || entry.total > stock.get(lot).availableG)
+      for (const g of entry.groups) g.reasons.add('Eingangscharge über verfügbarer Menge: ' + lot);
+  for (const [order, entry] of byOrder)
+    if (!Number.isSafeInteger(entry.total) || entry.total > orders.get(order).targetG)
+      for (const g of entry.groups) g.reasons.add('Auftragsmenge überschritten');
+  for (const [lot, entry] of byOutput)
+    if (entry.total > 1) for (const g of entry.groups) g.reasons.add('Ausgangscharge mehrfach zugeordnet: ' + lot);
+  const accepted = [], held = [...invalid], duplicates = [];
+  for (const group of groups.values()) {
+    if (group.reasons.size) held.push({ event: group.key, reasons: [...group.reasons].sort() });
+    else {
+      accepted.push({ event: group.key, order: group.report.order, revision: group.report.revision,
+        outputLot: group.report.outputLot, outputG: group.report.outputG, scrapG: group.report.scrapG,
+        inputs: group.report.inputs });
+      if (group.rows.length > 1) duplicates.push({ event: group.key, ignored: group.rows.length-1 });
+    }
+  }
+  return { accepted, held, duplicates, complete: held.length === 0,
+    note: 'Nur Vorschau. Offene Meldungen verhindern eine vollständige Bilanz.' };
+}
+module.exports = { pruefen };
+if (require.main === module) {
+  const data = JSON.parse(fs.readFileSync(process.argv[2] || require.resolve('./demo.json'), 'utf8'));
+  console.log(JSON.stringify(pruefen(data), null, 2));
+}
+
+},
+"shipment":function(module,require){
+'use strict';
+
+const fs = require('node:fs');
+
+// Integer grams only. This example never writes inventory or contacts a system.
+function pruefen(daten) {
+  if (!daten || !Array.isArray(daten.chargen) || !Array.isArray(daten.lieferungen)) {
+    throw new Error('chargen und lieferungen muessen Listen sein');
+  }
+  const chargen = new Map();
+  const id = (v, feld) => {
+    if (typeof v !== 'string' || !v.trim() || v !== v.trim()) throw new Error(`${feld}: ungueltige Kennung`);
+    return v;
+  };
+  const menge = (v, feld) => {
+    if (!Number.isSafeInteger(v) || v < 0) throw new Error(`${feld}: ganze nichtnegative Grammzahl erforderlich`);
+    return v;
+  };
+  const add = (a, b) => {
+    const n = a + b;
+    if (!Number.isSafeInteger(n)) throw new Error('Menge ausserhalb des sicheren Zahlenbereichs');
+    return n;
+  };
+  for (const c of daten.chargen) {
+    const k = id(c?.id, 'Charge');
+    if (chargen.has(k)) throw new Error(`Doppelte Charge: ${k}`);
+    chargen.set(k, { vorhanden_g: menge(c.menge_g, k), zugeordnet_g: 0 });
+  }
+  const lieferungen = new Map();
+  for (const l of daten.lieferungen) {
+    const k = id(l?.id, 'Lieferung');
+    if (lieferungen.has(k)) throw new Error(`Doppelte Lieferung: ${k}`);
+    const gesamt = menge(l.menge_g, k);
+    if (!Array.isArray(l.zuordnungen)) throw new Error(`${k}: Zuordnungsliste fehlt`);
+    const gesehen = new Set();
+    let bekannt = 0;
+    let offen = false;
+    for (const z of l.zuordnungen) {
+      const charge = id(z?.charge, 'Zuordnung');
+      if (!chargen.has(charge)) throw new Error(`Unbekannte Charge: ${charge}`);
+      if (gesehen.has(charge)) throw new Error(`Doppelte Zuordnung: ${k}/${charge}`);
+      gesehen.add(charge);
+      if (z.menge_g == null) { offen = true; continue; }
+      const n = menge(z.menge_g, `${k}/${charge}`);
+      bekannt = add(bekannt, n);
+      const c = chargen.get(charge);
+      c.zugeordnet_g = add(c.zugeordnet_g, n);
+    }
+    if (bekannt > gesamt) throw new Error(`${k}: zugeordnete Menge ueber Liefermenge`);
+    lieferungen.set(k, { liefermenge_g: gesamt, bekannt_zugeordnet_g: bekannt,
+      nicht_zugeordnet_g: gesamt - bekannt, status: offen || bekannt < gesamt ? 'offen' : 'rechnerisch_zugeordnet' });
+  }
+  for (const [k, c] of chargen) {
+    if (c.zugeordnet_g > c.vorhanden_g) throw new Error(`${k}: Zuordnung ueber angegebener Chargenmenge`);
+    c.rechnerisch_nicht_zugeordnet_g = c.vorhanden_g - c.zugeordnet_g;
+  }
+  return { einheit: 'g', lieferungen: Object.fromEntries(lieferungen), chargen: Object.fromEntries(chargen),
+    vollstaendigkeit: 'nicht_bewiesen', buchung: false };
+}
+
+module.exports = { pruefen };
+if (require.main === module) {
+  try {
+    if (process.argv.length !== 3) throw new Error('Aufruf: node pruefung.cjs datei.json');
+    console.log(JSON.stringify(pruefen(JSON.parse(fs.readFileSync(process.argv[2], 'utf8'))), null, 2));
+  } catch (e) {
+    console.error(e.message);
+    process.exitCode = 2;
+  }
+}
+
+},
+"flow":function(module,require){
+'use strict';
+const { evaluate } = require('../fertigungsauftrag-uebergabe/core.cjs');
+const { pruefen: rueckmelden } = require('../mehrchargen-rueckmeldung/pruefung.cjs');
+const { pruefen: liefern } = require('../lieferchargen-zuordnung/pruefung.cjs');
+const fs = require('node:fs');
+
+// A single, fictional snapshot. No machine, inventory or ERP is contacted.
+function pruefen(d) {
+  if (!d || !d.uebergabe || !Array.isArray(d.empfang) || !Array.isArray(d.massenplaene)
+      || !Array.isArray(d.eingaenge) || !Array.isArray(d.meldungen) || !Array.isArray(d.lieferungen))
+    throw Error('Vollständiger Beispieldatensatz erforderlich.');
+  if (!Array.isArray(d.uebergabe.known) || d.uebergabe.known.length)
+    throw Error('Dieses Beispiel verarbeitet nur neu angebotene Auftragsstände.');
+  const u = evaluate(d.uebergabe);
+  const plans = new Map();
+  for (const p of d.massenplaene) {
+    if (!p || typeof p.schluessel !== 'string' || plans.has(p.schluessel)
+        || !Number.isSafeInteger(p.ziel_g) || p.ziel_g <= 0)
+      throw Error('Ungültiger oder doppelter Massenplan.');
+    plans.set(p.schluessel, p.ziel_g);
+  }
+  const orders = u.envelopes.map(e => {
+    const o = e.order, matches = d.empfang.filter(a => a && a.schluessel === e.idempotencyKey);
+    const received = matches.length > 0 && matches.every(a => a.ziel === e.targetId && a.status === 'received');
+    const targetG = plans.get(e.idempotencyKey);
+    // Piece count is never converted to mass implicitly.
+    if (!targetG) return null;
+    return { id:o.orderId, revision:o.revision, machine:o.machineId, released:true, targetG,
+      receipt: received ? { revision:o.revision, machine:o.machineId } : null };
+  }).filter(Boolean);
+  const r = rueckmelden({ orders, stock:d.eingaenge, reports:d.meldungen });
+  const l = liefern({ chargen:r.accepted.map(a => ({ id:a.outputLot, menge_g:a.outputG })),
+    lieferungen:d.lieferungen });
+  const missingPlans = u.envelopes.filter(e => !plans.has(e.idempotencyKey)).map(e => e.idempotencyKey);
+  const missingReceipts = orders.filter(o => !o.receipt).map(o => o.id + '@' + o.revision);
+  const openShipments = Object.entries(l.lieferungen).filter(([,v]) => v.status === 'offen').map(([id]) => id);
+  return { auftragsuebergabe:u.results, fehlendeMassenplaene:missingPlans,
+    fehlendeEmpfaenge:missingReceipts, rueckmeldung:r, lieferzuordnung:l, offeneLieferungen:openShipments,
+    pruefungenOhneOffenePunkte: !missingPlans.length && !missingReceipts.length && !u.results.some(x => x.state === 'klaeren')
+      && r.complete && !openShipments.length,
+    buchung:false, hinweis:'Lokale Vorschau; keine Bestandsbuchung oder physische Herkunftsprüfung.' };
+}
+module.exports = { pruefen };
+if (require.main === module) {
+  try {
+    const file = process.argv[2] || require.resolve('./demo.json');
+    console.log(JSON.stringify(pruefen(JSON.parse(fs.readFileSync(file, 'utf8'))), null, 2));
+  } catch (e) { console.error(e.message); process.exitCode = 2; }
+}
+
+}}, cache={};
+const paths={'node:fs':'empty','../fertigungsauftrag-uebergabe/core.cjs':'handover',
+  '../mehrchargen-rueckmeldung/pruefung.cjs':'feedback',
+  '../lieferchargen-zuordnung/pruefung.cjs':'shipment'};
+function load(id){
+  if(id==='empty')return {};
+  if(cache[id])return cache[id].exports;
+  if(!factories[id])throw Error('Unbekanntes Modul');
+  const module={exports:{}};cache[id]=module;
+  const req=name=>load(paths[name]);factories[id](module,req);return module.exports;
+}
+const {pruefen}=load('flow');
+const input=document.getElementById('input'), output=document.getElementById('output');
+const initial=input.value;
+function clear(){output.textContent='Erneute Prüfung erforderlich.';}
+input.addEventListener('input',clear);
+document.getElementById('check').onclick=()=>{
+  try{output.textContent=JSON.stringify(pruefen(JSON.parse(input.value)),null,2);}
+  catch(e){output.textContent='Prüfung abgewiesen: '+e.message;}
+};
+document.getElementById('reset').onclick=()=>{input.value=initial;clear();};
+document.getElementById('complete').onclick=()=>{
+  const data=JSON.parse(initial);data.lieferungen[1].zuordnungen[1].menge_g=3000;
+  input.value=JSON.stringify(data,null,2);clear();
+};</script></main></body></html>
