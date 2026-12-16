@@ -1,0 +1,13 @@
+{
+  "chargen": [
+    { "id": "FERTIG-A", "menge_g": 10000 },
+    { "id": "FERTIG-B", "menge_g": 5000 }
+  ],
+  "lieferungen": [
+    { "id": "L-01", "menge_g": 8000, "zuordnungen": [{ "charge": "FERTIG-A", "menge_g": 8000 }] },
+    { "id": "L-02", "menge_g": 5000, "zuordnungen": [
+      { "charge": "FERTIG-A", "menge_g": 2000 },
+      { "charge": "FERTIG-B", "menge_g": null }
+    ] }
+  ]
+}
