@@ -11,6 +11,10 @@ Direkt im Browser, ohne Installation
 
 Für individuelle betriebliche Schnittstellen und Chargenwege: [Anesda Nord – individuelle Software](https://anesda-nord.de/individuelle-software).
 
+## Vollständiges Offline-Paket 1.9.0
+
+[ZIP v1.9.0 herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.9.0/Anesda-Nord-Software-Lernpaket-v1.9.0.zip) enthält zusätzlich die Materialdeckungs-Lernhilfe. Deutsche und englische Kurzanleitungen sowie SHA256SUMS.txt liegen bei. Alle Beispiele verwenden erfundene Daten und buchen nichts.
+
 ## Vollständiges Offline-Paket 1.8.0
 
 Das [ZIP v1.8.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.8.0/Anesda-Nord-Software-Lernpaket-v1.8.0.zip)

@@ -1,5 +1,9 @@
 # Understanding machine events and gaps between systems
 
+## Complete offline package 1.9.0
+
+[Download ZIP v1.9.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.9.0/Anesda-Nord-Software-Lernpaket-v1.9.0.zip) includes the material coverage exercise, German and English quick-start guides, and SHA256SUMS.txt. All examples use fictional data and make no bookings.
+
 ## Complete offline package 1.8.0
 
 The [v1.8.0 ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.8.0/Anesda-Nord-Software-Lernpaket-v1.8.0.zip)
