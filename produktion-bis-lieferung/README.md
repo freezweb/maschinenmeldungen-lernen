@@ -6,6 +6,8 @@ und welche Fertigchargen einer Lieferung ausdrücklich zugeordnet sind.
 Alle Daten sind erfunden. Es werden keine Maschinen, ERP- oder Lagersysteme
 verbunden und keine Buchungen ausgeführt.
 
+Direkt im Browser: [Lernbeispiel öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/produktion-bis-lieferung/) oder lokal `index.html` öffnen. Die Eingaben bleiben lokal.
+
 Im entpackten Hauptverzeichnis
 
 ```sh
