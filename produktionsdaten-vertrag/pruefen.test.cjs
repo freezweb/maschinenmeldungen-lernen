@@ -1,0 +1,11 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {pruefen} = require('./pruefen.cjs');
+const basis = {quelle:'A',ziel:'B',richtung:'in_produktion',quellEinheit:'Stueck',zielEinheit:'Stueck',fachlichBestaetigt:true};
+test('dokumentierte Zuordnung', () => assert.equal(pruefen([basis])[0].status,'dokumentiert'));
+test('leere Liste abweisen', () => assert.throws(() => pruefen([])));
+test('Richtung offen', () => assert.equal(pruefen([{...basis,richtung:'?'}])[0].status,'klaeren'));
+test('Einheiten nicht automatisch umrechnen', () => assert.ok(pruefen([{...basis,zielEinheit:'kg'}])[0].gruende.includes('Umrechnung fachlich klären')));
+test('fehlende Fachbestätigung', () => assert.equal(pruefen([{...basis,fachlichBestaetigt:false}])[0].status,'klaeren'));
+test('mehrfaches Ziel betrifft beide Zeilen', () => assert.ok(pruefen([basis,{...basis,quelle:'C'}]).every(e=>e.status==='klaeren')));
+test('Quelle und Einheit fehlen', () => assert.equal(pruefen([{...basis,quelle:'',quellEinheit:''}])[0].status,'klaeren'));
