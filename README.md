@@ -15,6 +15,10 @@ und der [Auftragsübergabe](fertigungsauftrag-uebergabe/README.md). Nach dem
 Entpacken helfen die deutschen und englischen Startanleitungen. Die Beispiele
 verwenden erfundene Daten und verbinden sich mit keiner Maschine.
 
+## Maschinenmeldungen nach Netzausfall
+
+Das [Offline-Beispiel](maschinenpuffer-abgleich/README.md) zeigt verlorene Empfangsantworten, Wiederholungen und widersprüchliche Ereignis-IDs mit erfundenen Daten.
+
 ## Laufende Maschinenzähler
 
 Die [Zählerstandsprüfung](zaehlerstand-pruefung/README.md) zeigt an erfundenen

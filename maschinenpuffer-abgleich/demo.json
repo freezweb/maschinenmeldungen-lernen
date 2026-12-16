@@ -1,0 +1,6 @@
+[
+  {"maschine":"DEMO-M1","id":"DEMO-E1","auftrag":"DEMO-A1","charge":"DEMO-C1","menge":12,"einheit":"Stk","antwort":"verloren"},
+  {"maschine":"DEMO-M1","id":"DEMO-E1","auftrag":"DEMO-A1","charge":"DEMO-C1","menge":12,"einheit":"Stk","antwort":"ok"},
+  {"maschine":"DEMO-M1","id":"DEMO-E1","auftrag":"DEMO-A1","charge":"DEMO-C1","menge":13,"einheit":"Stk","antwort":"ok"},
+  {"maschine":"DEMO-M1","id":"DEMO-E2","auftrag":"DEMO-A1","charge":"DEMO-C2","menge":5,"einheit":"Stk","antwort":"ok"}
+]
