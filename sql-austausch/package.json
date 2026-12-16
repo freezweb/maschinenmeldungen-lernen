@@ -1,0 +1,7 @@
+{
+  "name": "anesda-nord-sql-austausch-lernbeispiel",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {"test": "node --test *.test.cjs"},
+  "devDependencies": {"@electric-sql/pglite": "0.6.3"}
+}
