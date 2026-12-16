@@ -1,5 +1,12 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+Direkt im Browser, ohne Installation
+
+- [Produktionsdaten-Prüfer](https://anesda-nord.de/downloads/anesda-nord-produktionsdaten-pruefer.html) prüft Auftrags-, Verwendungs- und Lieferlisten lokal.
+- [Maschinenanbindung und Datenbeispiel](https://anesda-nord.de/maschinenanbindung-checkliste#datenbeispiel) zeigen mögliche Datenflüsse in und aus der Fertigung.
+
+Für individuelle betriebliche Schnittstellen und Chargenwege: [Anesda Nord – individuelle Software](https://anesda-nord.de/individuelle-software).
+
 ## Vollständiges Offline-Paket 1.8.0
 
 Das [ZIP v1.8.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.8.0/Anesda-Nord-Software-Lernpaket-v1.8.0.zip)
