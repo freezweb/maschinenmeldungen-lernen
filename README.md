@@ -1,5 +1,12 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+**Einstieg nach Aufgabe**
+
+- [Direkt im Browser ausprobieren](#direkt-im-browser-ausprobieren) – Signale, Auftrags- und Chargenwege mit Beispieldaten.
+- [Datenwege in der Produktion](#datenwege-in-der-produktion) – Zuordnungen zwischen Maschine, ERP und Lager.
+- [Nach Aufgabe auswählen](#nach-aufgabe-auswählen) – lokale Lernhilfen für einzelne Arbeitsschritte.
+- [Einen betrieblichen Datenweg besprechen](#einen-betrieblichen-datenweg-besprechen) – unverbindliche Projektanfrage.
+
 [Zählerüberläufe mit belegter Anzahl prüfen](zaehlerueberlauf-beleg/README.md) zeigt eine lokale Lernrechnung für alte Maschinenzähler.
 
 [Vom Auftrag bis zur Liefercharge im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/produktion-bis-lieferung/) verbindet Auftragsübergabe, Mehrchargen-Rückmeldung und Lieferzuordnung. Alle Daten sind erfunden und bleiben lokal.
