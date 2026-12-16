@@ -40,6 +40,10 @@ Lernhilfen von **Anesda Nord** für Produktionsverantwortliche, vorhandene IT-Be
 
 Das **[vollständige Offline-Lernpaket v1.7.0 als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.7.0/Anesda-Nord-Software-Lernpaket-v1.7.0.zip)** und entpacken. Eine Anmeldung ist nicht erforderlich.
 
+## Verbrauch bei Fremdfertigung
+
+[Offline-Prüfung mit Beispiel und Tests](fremdfertigung-verbrauch/README.md) trennt gemeinsame Materialvorräte, auftragsbezogenen Istverbrauch und ungenutzte Rückgaben. Fehlende Meldungen bleiben offen. Es werden keine ERP-Buchungen ausgelöst.
+
 ## Liefermengen lokal prüfen
 
 Der [Produktionsdaten-Prüfer](produktionsdaten-pruefer/START_HIER.md) vergleicht drei CSV-Listen, summiert Teillieferungen und zeigt offene Mengen je Auftrag. `produktionsdaten-pruefer/index.html` lässt sich offline öffnen. Die neuen Dateien sind eine Ergänzung des Quellstands; das feste ZIP v1.7.0 bleibt unverändert.
