@@ -63,7 +63,7 @@ Fehlt zwischen Maschine, ERP und Lager eine Zuordnung? Beschreiben Sie in der [u
 | Welche Daten gehen an die Fertigung und welche kommen zurück? | [Auftragsübergabe](fertigungsauftrag-uebergabe/README.md) und [Auftragskreis](auftragskreis/README.md) |
 | Welche Materialcharge hängt an welchem Auftrag oder welcher Lieferung? | [Chargenprüfung](chargen-pruefung/README.md) und [Rückrufumfang](rueckruf-umfang/README.md) |
 | Welche Messwerte lassen sich übernehmen? | [CSV-Messdaten prüfen](raw-io-csv/README.md) |
-| Wie prüfe ich eine Stücklistenauswahl? | [Stücklistenauswahl](stuecklisten-auswahl/README.md) und [Variantenstücklisten mit Änderungsvorschau](variantenstueckliste/README.md) |
+| Wie prüfe ich eine Stücklistenauswahl? | [Stücklistenauswahl](stuecklisten-auswahl/README.md) und [Variantenstücklisten mit Änderungsvorschau](variantenstueckliste/README.md) und [Browserbeispiel](https://freezweb.github.io/maschinenmeldungen-lernen/variantenstueckliste/) |
 
 Alle Beispiele verwenden erfundene Daten und führen keine produktiven Buchungen aus. [Individuelle Software und Schnittstellen von Anesda Nord](https://anesda-nord.de/individuelle-software).
 
