@@ -1,0 +1,13 @@
+{
+  "orders": [
+    {"order":"A-101","material":"Folie","unit":"g","planned":30660},
+    {"order":"A-102","material":"Folie","unit":"g","planned":20000},
+    {"order":"A-103","material":"Folie","unit":"g","planned":5000}
+  ],
+  "events": [
+    {"id":"T-1","type":"sent","material":"Folie","lot":"L-7","unit":"g","qty":100000},
+    {"id":"V-1","type":"consumed","order":"A-101","material":"Folie","lot":"L-7","unit":"g","qty":29700},
+    {"id":"V-2","type":"consumed","order":"A-102","material":"Folie","lot":"L-7","unit":"g","qty":20100},
+    {"id":"R-1","type":"returned_unused","material":"Folie","lot":"L-7","unit":"g","qty":10000}
+  ]
+}
