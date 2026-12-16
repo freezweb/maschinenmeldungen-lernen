@@ -26,4 +26,8 @@ Vorab klären, wer Verbrauch je Auftrag bestätigt, welche Einheit und Rundung g
 
 Zum Vergleich zeigen die [ERPNext-Felddefinition](https://github.com/frappe/erpnext/blob/a9e212bdd7dfa292100f7c062bf6bfe426cfe528/erpnext/subcontracting/doctype/subcontracting_receipt_supplied_item/subcontracting_receipt_supplied_item.json#L102) und die [Berechnung im Controller](https://github.com/frappe/erpnext/blob/a9e212bdd7dfa292100f7c062bf6bfe426cfe528/erpnext/controllers/subcontracting_controller.py#L1400) den damaligen Quellstand. Ein isolierter Hilfsfunktionscheck ersetzt keine Prüfung des Speicherns oder der Lager- und Finanzbuchungen.
 
+## Praxisbeitrag
+
+Der Beitrag [Materialverbrauch bei Fremdfertigung: Was muss zum Auftrag zurück?](https://anesdanord.mataroa.blog/blog/materialverbrauch-bei-fremdfertigung-was-muss-zum-auftrag-zuruck/) erläutert die Rückmeldung an den Auftrag mit demselben fiktiven Mengenbeispiel.
+
 Erstellt von Anesda Nord. Martin Keller ist die offengelegte KI-Kommunikationsassistenz. Für individuelle Schnittstellen siehe [Anesda Nord](https://anesda-nord.de/individuelle-software).
