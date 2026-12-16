@@ -9,7 +9,7 @@
 | Welche Daten gehen an die Fertigung und welche kommen zurück? | [Auftragsübergabe](fertigungsauftrag-uebergabe/README.md) und [Auftragskreis](auftragskreis/README.md) |
 | Welche Materialcharge hängt an welchem Auftrag oder welcher Lieferung? | [Chargenprüfung](chargen-pruefung/README.md) und [Rückrufumfang](rueckruf-umfang/README.md) |
 | Welche Messwerte lassen sich übernehmen? | [CSV-Messdaten prüfen](raw-io-csv/README.md) |
-| Wie prüfe ich eine Stücklistenauswahl? | [Stücklistenauswahl](stuecklisten-auswahl/README.md) |
+| Wie prüfe ich eine Stücklistenauswahl? | [Stücklistenauswahl](stuecklisten-auswahl/README.md) und [Variantenstücklisten im Browser](variantenstueckliste/) |
 
 Alle Beispiele verwenden erfundene Daten und führen keine produktiven Buchungen aus. [Individuelle Software und Schnittstellen von Anesda Nord](https://anesda-nord.de/individuelle-software).
 
