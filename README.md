@@ -1,5 +1,7 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Lernbeispiele direkt im Browser öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/) – mit erfundenen Daten, ohne Installation. Die Eingaben bleiben im Browser.
+
 ## Nach Aufgabe auswählen
 
 | Ihre Frage | Lokale Lernhilfe |
