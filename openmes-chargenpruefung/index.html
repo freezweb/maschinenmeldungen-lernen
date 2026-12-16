@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charge irrtümlich angelegt? Löschung und Belegspur prüfen · Anesda Nord</title>
+  <meta name="description" content="Praktische Prüffälle für die Korrektur von Fertigungschargen über Oberfläche und API, mit LOT, Mengen und Belegspur.">
+  <style>
+    body{font:1rem/1.6 system-ui,sans-serif;color:#172b3b;background:#f4f7fa;margin:0}
+    main{max-width:52rem;margin:auto;padding:1.5rem;background:white;min-height:100vh}
+    h1,h2{line-height:1.25;color:#12364d} a{color:#075b91} a:focus-visible{outline:3px solid #c47700}
+    table{border-collapse:collapse;width:100%;margin:1rem 0} th,td{border:1px solid #aebdca;padding:.65rem;text-align:left;vertical-align:top}
+    th{background:#e8f0f5} .note{border-left:4px solid #21759d;padding:.6rem 1rem;background:#edf5f9}
+    .table-wrap{overflow-x:auto} code{overflow-wrap:anywhere} footer{border-top:1px solid #aebdca;margin-top:2rem}
+  </style>
+</head>
+<body><main>
+  <nav aria-label="Lernhilfen"><a href="../">Alle Lernhilfen</a></nav>
+  <p>Anesda Nord · Lernhilfe für die Fertigung</p>
+  <h1>Charge irrtümlich angelegt? Die Belegspur erhalten</h1>
+  <p>Wird ein Fertigungsauftrag von einem älteren System an die Fertigung übergeben, kann eine Charge doppelt angelegt werden. Eine Korrektur muss zeigen, was passiert ist, wer sie freigegeben hat und welche Materialzuordnung weiter gilt.</p>
+  <p class="note">Das Beispiel ist erfunden. Es löst keine Löschung aus und ist keine Freigabe für Eingriffe in laufende Produktion.</p>
+  <h2>Vier Fälle vor einer Anbindung prüfen</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Situation</th><th scope="col">Erwartung an die Prüfung</th></tr></thead>
+    <tbody>
+      <tr><td>Löschen ist ausgeschaltet</td><td>Oberfläche und API lehnen ab. Die Charge bleibt unverändert.</td></tr>
+      <tr><td>Unberührte Fehlanlage, Löschen erlaubt</td><td>Die Charge bleibt als storniert und gelöscht nachvollziehbar. Zeitpunkt und Bearbeiter werden erfasst; die LOT kann nach den Regeln erneut vergeben werden.</td></tr>
+      <tr><td>Bestätigung oder Arbeit bereits erfasst</td><td>Die Löschung wird verweigert. Erfasste Daten und Materialbezüge bleiben erhalten.</td></tr>
+      <tr><td>Auftrag angehalten oder abgeschlossen</td><td>Die Korrektur wird abgewiesen. Die Zuständigkeit für eine fachliche Klärung bleibt sichtbar.</td></tr>
+    </tbody>
+  </table></div>
+  <h2>Beispiel für die Übergabe</h2>
+  <p>Ein Auftrag enthält die erfundene LOT-RETRY-1. Nach einer zulässigen Korrektur bleibt der alte Chargendatensatz mit Löschvermerk sichtbar. Eine neue Charge kann die freigegebene LOT erhalten. Verknüpfen Sie beide Vorgänge über ihre eigenen Kennungen und prüfen Sie die Materialbewegungen, bevor Sie eine Wiederholung auslösen.</p>
+  <p>Die <a href="https://github.com/Mes-Open/OpenMes/issues/478#issuecomment-7788101290">OpenMes-Diskussion</a> enthält einen <a href="https://github.com/freezweb/maschinenmeldungen-lernen/tree/9b8da75a849f749052ba01ebc35af834205850ae/openmes-api-parity-proposal-20261216">lokal getesteten API-Patchvorschlag</a>. Die Übernahme durch OpenMes ist offen.</p>
+  <p>Weitere Hilfe bietet die <a href="../chargenwege.html">Prüfung bekannter Chargenwege</a>. Für eigene Maschinen, ERP-Übergaben und Freigabeprozesse finden Sie Informationen zur <a href="https://anesda-nord.de/individuelle-software">individuellen Software von Anesda Nord</a>.</p>
+  <footer><p>Erfundene Beispieldaten · Keine Verbindung zu einem Produktionssystem</p></footer>
+</main></body>
+</html>
