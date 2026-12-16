@@ -1,5 +1,7 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+Direkt im Browser: [Auftrags- und Chargenrückmeldung ausprobieren](https://anesda-nord.de/downloads/anesda-nord-auftragskreis-beispiel.html). Alle Daten sind erfunden, die Pruefung bleibt lokal.
+
 [Vom Fertigungsauftrag zur Chargenrückmeldung](auftragskreis/README.md) verbindet Übergabevorschau, Empfangsantwort und Mengenprüfung in einem lokalen Beispiel.
 
 [Chargen nach einer Mengenänderung prüfen](chargen-nach-umplanung/README.md) zeigt einen Abnahmefall für Mengenänderung, Einlagerung und Chargenzuordnung.

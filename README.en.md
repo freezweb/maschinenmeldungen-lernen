@@ -1,5 +1,7 @@
 # Understanding machine events and gaps between systems
 
+[Try the order and batch feedback exercise in your browser](https://anesda-nord.de/downloads/anesda-nord-auftragskreis-beispiel.html). Fictional data only, no upload or installation.
+
 [Order-to-production feedback example](auftragskreis/README.md) connects the dispatch preview, simulated receipt and batch-linked production events. The guide is in German; the Node.js example runs offline.
 
 ## Complete offline package 1.9.0

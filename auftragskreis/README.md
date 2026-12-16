@@ -6,6 +6,8 @@ beispielhaften Empfangsantworten und Produktionsmeldungen. Alle Daten sind
 erfunden. Es wird keine Maschine oder ERP-Installation verbunden und nichts
 gebucht oder versendet.
 
+Direkt im Browser: `index.html` öffnen. Die Datei enthaelt die gesamte Prüfung, benötigt keine Installation und überträgt keine Daten. Ueber die Auswahl lassen sich fehlender Empfang, Konflikte, andere Chargen und Uebermengen ausprobieren.
+
 Mit vorhandenem Node.js im Hauptverzeichnis ausführen
 
 ```sh

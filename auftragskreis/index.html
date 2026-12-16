@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fertigungsauftrag und Chargenrückmeldung · Anesda Nord</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;background:#f3f6f7;color:#17303c;margin:0}
+main{max-width:62rem;margin:auto;padding:1.5rem 1rem 3rem}
+section{background:white;border:1px solid #cbd6da;border-radius:.7rem;padding:1rem;margin:1rem 0}
+h1,h2{line-height:1.2}button,select,textarea{font:inherit}
+button,select{padding:.5rem .7rem;margin:.25rem .25rem .25rem 0}
+button{cursor:pointer;background:#125776;color:white;border:0;border-radius:.3rem}
+textarea,pre{box-sizing:border-box;width:100%;font: .9rem/1.4 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{min-height:23rem;padding:.7rem}pre{background:#f3f6f7;padding:.7rem}
+a{color:#125776}:focus-visible{outline:3px solid #c47713;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<p>Anesda Nord · Individuelle Software</p>
+<h1>Vom Fertigungsauftrag zur Chargenrückmeldung</h1>
+<p>Probieren Sie die Übergabe eines freigegebenen Auftrags und die Zuordnung seiner Rückmeldungen aus. Alle Daten sind erfunden. Die Prüfung läuft ausschließlich in dieser Datei.</p>
+<section><h2>Beispiel auswählen</h2>
+<label for="scenario">Situation</label>
+<select id="scenario">
+<option value="normal">Passender Auftrag mit Wiederholung</option>
+<option value="lost">Empfangsantwort fehlt</option>
+<option value="conflict">Widersprüchliche Ereignis-ID</option>
+<option value="lot">Abweichende Materialcharge</option>
+<option value="over">Menge überschritten</option>
+</select>
+<p><label for="input">Lokale JSON-Beispieldaten bearbeiten</label></p>
+<textarea id="input" spellcheck="false"></textarea>
+<button id="check" type="button">Daten prüfen</button>
+<button id="reset" type="button">Beispiel zurücksetzen</button>
+</section>
+<section aria-live="polite"><h2>Prüfergebnis</h2><p id="summary">Noch nicht geprüft.</p>
+<details><summary>Einzelne Prüfergebnisse</summary><pre id="result"></pre></details>
+</section>
+<section><h2>Grenzen des Beispiels</h2>
+<p>Eine Empfangsantwort bestätigt im Modell nur den Auftragsstand. Die Mengen sind gemeldete Beispieldaten, keine geprüften Lagerbuchungen. Korrekturen, Ausschuss, mehrere Chargen und echte Berechtigungen benötigen zusätzliche Regeln. Es werden keine Maschinen verbunden und keine Daten gesendet.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software und Schnittstellen bei Anesda Nord</a></p>
+<small>Martin Keller kommuniziert als offengelegte KI-Assistenz von Anesda Nord.</small>
+</section>
+<script>
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.FertigungsUebergabe = api;
+})(globalThis, function () {
+  'use strict';
+  const fields = ['orderId','revision','machineId','itemId','drawingRevision','materialLot','quantity','unit','status'];
+  const id = v => typeof v === 'string' && /^[A-Z0-9][A-Z0-9_-]{0,63}$/.test(v);
+  const positive = v => Number.isSafeInteger(v) && v > 0;
+  const valid = o => !!o && fields.every(k => Object.hasOwn(o,k)) &&
+    ['orderId','machineId','itemId','drawingRevision','materialLot'].every(k => id(o[k])) &&
+    positive(o.revision) && positive(o.quantity) && o.unit === 'Stueck' && o.status === 'freigegeben';
+  const key = o => o.orderId + '@' + o.revision;
+  const payload = o => JSON.stringify(fields.map(k => o[k]));
+  function evaluate(input) {
+    if (!input || !Array.isArray(input.routes) || !Array.isArray(input.known) || !Array.isArray(input.orders))
+      throw Error('routes, known und orders müssen Listen sein.');
+    if (input.routes.length > 500 || input.known.length > 5000 || input.orders.length > 5000)
+      throw Error('Die Beispielgrenze für die Anzahl der Datensätze ist überschritten.');
+    const routes = new Map(), badRoutes = new Set(), known = new Map(), latest = new Map();
+    for (const r of input.routes) {
+      if (!r || !id(r.machineId) || !id(r.targetId)) throw Error('Ungültige Maschinenzuordnung.');
+      if (routes.has(r.machineId)) badRoutes.add(r.machineId);
+      routes.set(r.machineId,r.targetId);
+    }
+    for (const o of input.known) {
+      if (!valid(o)) throw Error('Ungültiger bekannter Auftragsstand.');
+      if (known.has(key(o)) && known.get(key(o)) !== payload(o)) throw Error('Widersprüchlicher bekannter Auftragsstand.');
+      known.set(key(o),payload(o)); latest.set(o.orderId,Math.max(latest.get(o.orderId)||0,o.revision));
+    }
+    const variants = new Map(), offered = new Map();
+    for (const o of input.orders) if (valid(o)) {
+      if (!variants.has(key(o))) variants.set(key(o),new Set());
+      variants.get(key(o)).add(payload(o));
+      offered.set(o.orderId,Math.max(offered.get(o.orderId)||0,o.revision));
+    }
+    const result = new Array(input.orders.length), envelopes = [], seen = new Map(known);
+    const order = input.orders.map((o,i) => ({o,i})).sort((a,b) =>
+      (valid(b.o)?b.o.revision:0)-(valid(a.o)?a.o.revision:0) || a.i-b.i);
+    for (const {o,i} of order) {
+      let state, reason;
+      if (!valid(o)) {state='klaeren';reason='Pflichtfelder, Freigabe, Kennungen oder Stückzahl ungültig.';}
+      else if (variants.get(key(o)).size > 1 || (seen.has(key(o)) && seen.get(key(o)) !== payload(o))) {
+        state='klaeren';reason='Widersprüchliche Inhalte für denselben Auftragsstand.';
+      } else if (seen.has(key(o))) {state='wiederholung';reason='Identischer bekannter oder bereits geprüfter Stand.';}
+      else if (o.revision < Math.max(latest.get(o.orderId)||0,offered.get(o.orderId)||0)) {state='klaeren';reason='Älterer Auftragsstand.';}
+      else if (!routes.has(o.machineId) || badRoutes.has(o.machineId)) {state='klaeren';reason='Maschinenziel fehlt oder ist mehrdeutig.';}
+      else {
+        state='bereit';reason='Nur lokale Übergabevorschau.';
+        const data = Object.fromEntries(fields.map(k=>[k,o[k]]));
+        envelopes.push({idempotencyKey:key(o),targetId:routes.get(o.machineId),order:data});
+        seen.set(key(o),payload(o)); latest.set(o.orderId,Math.max(latest.get(o.orderId)||0,o.revision));
+      }
+      result[i] = {row:i+1,orderId: o && typeof o.orderId==='string' ? o.orderId : '',state,reason};
+    }
+    return {results:result,envelopes};
+  }
+  return {evaluate};
+});
+
+'use strict';
+const dispatch = globalThis.FertigungsUebergabe;
+const id = v => typeof v === 'string' && /^[A-Z0-9][A-Z0-9_-]{0,63}$/.test(v);
+const positive = v => Number.isSafeInteger(v) && v > 0;
+const eventFields = ['machineId','eventId','orderId','revision','materialLot','quantity','unit'];
+const signature = e => JSON.stringify(eventFields.map(k => e?.[k] ?? null));
+
+// A bounded, offline snapshot. No machine connection or persistent receipt store.
+function evaluate(input) {
+  if (!input || !Array.isArray(input.acks) || !Array.isArray(input.events) ||
+      input.acks.length > 5000 || input.events.length > 5000)
+    throw Error('acks und events müssen Listen mit höchstens 5000 Einträgen sein.');
+  const outgoing = dispatch.evaluate(input);
+  const envelopes = new Map(outgoing.envelopes.map(e => [e.idempotencyKey,e]));
+  const ackGroups = new Map();
+  for (const a of input.acks) {
+    if (!a || typeof a.key !== 'string') continue;
+    if (!ackGroups.has(a.key)) ackGroups.set(a.key,new Set());
+    ackGroups.get(a.key).add(JSON.stringify([a.targetId ?? null,a.status ?? null]));
+  }
+  const ackState = new Map();
+  for (const [key,e] of envelopes) {
+    const values = ackGroups.get(key);
+    const pair = values?.size === 1 ? JSON.parse([...values][0]) : [];
+    ackState.set(key, pair[0] === e.targetId && pair[1] === 'received' ? 'received' : 'unknown');
+  }
+  const groups = new Map(), rows = new Array(input.events.length), eligible = new Map(), uncertain = new Set();
+  let unassigned = false;
+  const markUncertain = e => {
+    if (e && id(e.orderId) && positive(e.revision)) uncertain.add(e.orderId + '@' + e.revision);
+    else unassigned = true;
+  };
+  for (let i=0;i<input.events.length;i++) {
+    const e=input.events[i];
+    if (!e || !id(e.machineId) || !id(e.eventId)) {
+      rows[i]={state:'klaeren',reason:'Ereignisidentität fehlt.'}; markUncertain(e); continue;
+    }
+    const key=e.machineId+'@'+e.eventId;
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(i);
+  }
+  for (const indices of groups.values()) {
+    const e=input.events[indices[0]], signatures=new Set(indices.map(i=>signature(input.events[i])));
+    let reason;
+    const key=id(e.orderId) && positive(e.revision) ? e.orderId+'@'+e.revision : '';
+    const envelope=envelopes.get(key);
+    if (signatures.size !== 1) reason='Gleiche Ereignis-ID mit widersprüchlichem Inhalt.';
+    else if (!key || !id(e.materialLot) || !positive(e.quantity) || e.unit !== 'Stueck')
+      reason='Ungültige Rückmeldung.';
+    else if (!envelope || envelope.order.machineId !== e.machineId || envelope.order.materialLot !== e.materialLot)
+      reason='Auftragsstand, Maschine oder Charge nicht passend.';
+    else if (ackState.get(key) !== 'received') reason='Empfang des Auftragsstands nicht eindeutig bestätigt.';
+    if (reason) {
+      for (const i of indices) {rows[i]={state:'klaeren',reason};markUncertain(input.events[i]);}
+    } else {
+      if (!eligible.has(key)) eligible.set(key,[]);
+      eligible.get(key).push(indices);
+    }
+  }
+  const totals=new Map();
+  for (const [key,sets] of eligible) {
+    const sum=sets.reduce((n,indices)=>n+input.events[indices[0]].quantity,0);
+    if (!Number.isSafeInteger(sum) || sum > envelopes.get(key).order.quantity) {
+      uncertain.add(key);
+      for (const indices of sets) for (const i of indices)
+        rows[i]={state:'klaeren',reason:'Rückmeldungen überschreiten die Auftragsmenge.'};
+      continue;
+    }
+    totals.set(key,sum);
+    for (const indices of sets) indices.forEach((i,n)=>{
+      rows[i]={state:n?'wiederholung':'beruecksichtigt',
+        reason:n?'Identische Rückmeldung nur einmal gezählt.':'Passende Rückmeldung im Beispieldatenstand.'};
+    });
+  }
+  const orders=[...envelopes].map(([key,e])=>({key,receipt:ackState.get(key),
+    counted:totals.get(key)||0,
+    remaining:unassigned || uncertain.has(key) || ackState.get(key)!=='received' ? null : e.order.quantity-(totals.get(key)||0)}));
+  return {dispatch:outgoing.results,preview:outgoing.envelopes,events:rows,orders};
+}
+globalThis.Auftragskreis={evaluate};
+
+</script>
+<script>
+const originalDemo={"routes":[{"machineId":"M-1","targetId":"ZIEL-1"}],"known":[],"orders":[{"orderId":"A-17","revision":2,"machineId":"M-1","itemId":"TEIL-1","drawingRevision":"Z-2","materialLot":"LOT-7","quantity":20,"unit":"Stueck","status":"freigegeben"}],"acks":[{"key":"A-17@2","targetId":"ZIEL-1","status":"received"}],"events":[{"machineId":"M-1","eventId":"E-1","orderId":"A-17","revision":2,"materialLot":"LOT-7","quantity":5,"unit":"Stueck"},{"machineId":"M-1","eventId":"E-1","orderId":"A-17","revision":2,"materialLot":"LOT-7","quantity":5,"unit":"Stueck"},{"machineId":"M-1","eventId":"E-2","orderId":"A-17","revision":2,"materialLot":"LOT-7","quantity":7,"unit":"Stueck"}]};
+const input=document.getElementById('input'), scenario=document.getElementById('scenario');
+const summary=document.getElementById('summary'), result=document.getElementById('result');
+function load(){
+  const d=structuredClone(originalDemo);
+  if(scenario.value==='lost') d.acks=[];
+  if(scenario.value==='conflict') d.events[1].quantity=6;
+  if(scenario.value==='lot') d.events[2].materialLot='LOT-8';
+  if(scenario.value==='over') d.events[2].quantity=30;
+  input.value=JSON.stringify(d,null,2);clearResult();
+}
+function clearResult(){summary.textContent='Erneute Prüfung erforderlich.';result.textContent='';}
+function check(){
+  clearResult();
+  try{
+    const r=Auftragskreis.evaluate(JSON.parse(input.value));
+    summary.textContent=r.orders.length ? r.orders.map(o=>o.key+': '+o.counted+
+      ' Stück berücksichtigt, Rest '+(o.remaining===null?'unklar':o.remaining)+
+      '; Empfang '+(o.receipt==='received'?'bestätigt':'unklar')+'.').join(' ') : 'Kein freigegebener Vorschauauftrag.';
+    result.textContent=JSON.stringify(r,null,2);
+  }catch(e){summary.textContent='Eingabe prüfen: '+e.message;}
+}
+scenario.addEventListener('change',()=>{load();check();});
+input.addEventListener('input',clearResult);
+document.getElementById('check').addEventListener('click',check);
+document.getElementById('reset').addEventListener('click',()=>{load();check();});
+load();check();
+</script>
+</main></body></html>
