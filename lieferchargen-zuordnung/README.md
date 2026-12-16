@@ -31,3 +31,7 @@ fachliche Prüfung. Das Beispiel bestätigt keine Vollständigkeit, löst keinen
 Rückruf aus und verändert keinen Bestand. Verwenden Sie zum Ausprobieren keine
 vertraulichen Daten. [Individuelle Software und Schnittstellen](https://anesda-nord.de/individuelle-software)
 von Anesda Nord können solche betrieblichen Zuordnungen bei Bedarf ergänzen.
+
+## Ohne Node.js im Browser prüfen
+
+Die [lokale Browserprüfung](https://anesda-nord.de/downloads/anesda-nord-lieferchargen-zuordnung.html) zeigt dieselbe Mengenrechnung mit editierbarer JSON-Eingabe. Eingaben bleiben im Browser; es erfolgen keine Buchungen oder Übertragungen. Fehlende Zuordnungen bleiben offen.
