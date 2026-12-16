@@ -13,6 +13,10 @@ Die Beispiele arbeiten mit erfundenen Daten. Eine fehlende Verbindung bleibt off
 
 [Lernbeispiele direkt im Browser öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/) – mit erfundenen Daten, ohne Installation. Die Eingaben bleiben im Browser.
 
+### Einen betrieblichen Datenweg besprechen
+
+Fehlt zwischen Maschine, ERP und Lager eine Zuordnung? Beschreiben Sie in der [unverbindlichen Software-Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software) den heutigen Ablauf, die beteiligten Systeme und die Information, die künftig ankommen soll. Bitte zunächst keine echten Produktions- oder Zugangsdaten eintragen. Anesda Nord klärt den möglichen ersten Umsetzungsschritt und den Umfang vor einem gesonderten Angebot.
+
 ## Nach Aufgabe auswählen
 
 | Ihre Frage | Lokale Lernhilfe |
