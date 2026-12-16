@@ -19,6 +19,8 @@ Direkt im Browser: [Auftrags- und Chargenrückmeldung ausprobieren](https://anes
 
 Direkt im Browser, ohne Installation
 
+- [Maschinensignale aus CSV prüfen](https://anesda-nord.de/downloads/anesda-nord-maschinensignale-csv.html) zeigt mit erfundenen Daten Entprellung und Messlücken. Die Prüfung bleibt lokal im Browser.
+
 - [Produktionsdaten-Prüfer](https://anesda-nord.de/downloads/anesda-nord-produktionsdaten-pruefer.html) prüft Auftrags-, Verwendungs- und Lieferlisten lokal.
 - [Maschinenanbindung und Datenbeispiel](https://anesda-nord.de/maschinenanbindung-checkliste#datenbeispiel) zeigen mögliche Datenflüsse in und aus der Fertigung.
 
