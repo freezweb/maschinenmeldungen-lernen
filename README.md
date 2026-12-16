@@ -26,6 +26,8 @@ Die Eingabe wird lokal verarbeitet, nicht an Anesda Nord übertragen und nicht a
 
 Alternativ direkt online: [Arbeitsblatt und interaktives Datenbeispiel](https://anesda-nord.de/maschinenanbindung-checkliste#datenbeispiel).
 
+Für eigene Auftrags-, Verwendungs- und Lieferlisten steht der [Produktionsdaten-Prüfer](https://anesda-nord.de/downloads/anesda-nord-produktionsdaten-pruefer.html) bereit. Er prüft Kennungen und die angegebenen Beziehungen lokal im Browser, ohne Dateien hochzuladen. Das [CSV-Beispielpaket](https://anesda-nord.de/downloads/anesda-nord-produktionsschnittstelle-beispiel.zip) liefert passende erfundene Daten. Eine genaue Materialmenge je Lieferung lässt sich daraus allein nicht bestimmen. Diese Online-Hilfen sind nicht Bestandteil des festen Offline-Releases.
+
 ## Was im Beispiel passiert
 
 | Ereignis | Beispielbefund | Ergebnis |
