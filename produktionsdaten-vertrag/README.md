@@ -14,3 +14,7 @@ Exitcode 0 bedeutet, dass alle angegebenen Zuordnungen dokumentiert sind. Exitco
 Für ein eigenes Datenblatt je Feld Quelle, Ziel, Richtung, Einheiten und den Stand der fachlichen Bestätigung erfassen. Mehrfach belegte Ziele und abweichende Einheiten werden zur Klärung angezeigt. Die Prüfung führt keine Umrechnung aus und belegt weder Datenqualität noch die tatsächliche Maschinenfreigabe. Berechtigungen, Zeitbezug, Fehlerbehandlung und Quittungen sind separat abzustimmen.
 
 Keine Netzwerkverbindung, keine produktiven Buchungen. Für eine individuelle Anbindung siehe [Anesda Nord](https://anesda-nord.de/individuelle-software).
+
+## Im Browser ausprobieren
+
+[Feldzuordnungen lokal bearbeiten und prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/produktionsdaten-vertrag/) funktioniert ohne Installation. Die Beispielwerte bleiben im Browser; es werden keine Daten übertragen oder gebucht.

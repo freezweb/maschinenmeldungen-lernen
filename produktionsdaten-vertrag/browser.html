@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Produktionsdaten zuordnen – lokale Lernhilfe | Anesda Nord</title>
+<meta name="description" content="Feldzuordnungen zwischen ERP und Fertigung mit erfundenen Daten lokal prüfen. Richtung, Einheiten und offene Bestätigungen erkennen.">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:1.2rem;max-width:76rem;color:#17252d;background:#fff;font:1rem/1.55 system-ui,sans-serif}
+h1{line-height:1.15;font-size:clamp(1.7rem,4vw,2.7rem)}a{color:#006e92}button,input,select{font:inherit}
+button{cursor:pointer;padding:.55rem .85rem;border:1px solid #006e92;border-radius:.5rem;background:white;color:#005976}
+button.primary{background:#006e92;color:white}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #1b7086;outline-offset:2px}
+input:not([type=checkbox]),select{width:100%;min-width:8rem;padding:.4rem;border:1px solid #899ba4;border-radius:.3rem}
+.notice{border-left:4px solid #007a9e;padding:.7rem 1rem;background:#edf7f9}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #c5d5dc}th{font-size:.9rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.open{color:#873b00}.ok{color:#185b38}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #c5d5dc} [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a href="https://anesda-nord.de/individuelle-software">Anesda Nord · Individuelle Software</a></header>
+<main>
+<h1>Produktionsdaten zuordnen</h1>
+<p>Welche Felder gehen vom ERP in die Fertigung, welche Meldungen kommen zurück? Mit diesem Arbeitsblatt lassen sich Feldnamen, Richtung, Einheiten und offene Bestätigungen gegenüberstellen.</p>
+<p class="notice">Alle Startwerte sind erfunden. Eingaben bleiben in diesem Browserfenster. Es erfolgt keine Übertragung, Umrechnung, Maschinensteuerung oder Buchung. Eine fachliche Bestätigung wird durch dieses Werkzeug nicht erteilt. Bitte keine vertraulichen Daten eingeben.</p>
+<h2>Felder bearbeiten</h2>
+<p>Ändern Sie die Beispielzeilen oder ergänzen Sie eine Zuordnung. Markieren Sie eine Bestätigung nur, wenn sie fachlich tatsächlich vorliegt.</p>
+<div class="scroll"><table><thead><tr><th>Quelle</th><th>Ziel</th><th>Richtung</th><th>Quelleinheit</th><th>Zieleinheit</th><th>Bestätigt</th><th>Aktion</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="actions"><button id="add" type="button">Feld ergänzen</button><button id="check" type="button" class="primary">Zuordnungen prüfen</button><button id="reset" type="button">Beispiel zurücksetzen</button></div>
+<section id="result" hidden aria-live="polite"><h2>Prüfergebnis</h2><p id="summary"></p><ul id="details"></ul><p>Offene Einheiten erfordern eine fachliche Klärung. Gleiche Einheiten allein beweisen keine korrekte Zuordnung.</p></section>
+<h2>Den nächsten Schritt beschreiben</h2>
+<p>Welche Quelle ist verbindlich? Wer bestätigt die Zuordnung? Wie werden Empfang, Wiederholungen und Fehler behandelt? Diese Fragen gehören in die Schnittstellenplanung.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software">Einen betrieblichen Datenweg besprechen →</a></p>
+</main>
+<footer>Ein kostenloses Lernbeispiel von Anesda Nord. <a href="https://github.com/freezweb/maschinenmeldungen-lernen/tree/main/produktionsdaten-vertrag">Prüfregeln und Konsolenfassung</a></footer>
+<script id="core">
+function pruefen(felder) {
+  if (!Array.isArray(felder) || !felder.length) throw new Error('Feldliste fehlt');
+  const ergebnisse = [];
+  const ziele = new Set();
+  for (const f of felder) {
+    const text = x => typeof x === 'string' && x.trim().length > 0;
+    const gruende = [];
+    if (!text(f.quelle) || !text(f.ziel)) gruende.push('Quelle oder Ziel fehlt');
+    if (!['aus_produktion', 'in_produktion'].includes(f.richtung)) gruende.push('Richtung offen');
+    if (!text(f.quellEinheit) || !text(f.zielEinheit)) gruende.push('Einheit offen');
+    else if (f.quellEinheit !== f.zielEinheit) gruende.push('Umrechnung fachlich klären');
+    const schluessel = JSON.stringify([f.richtung, f.ziel]);
+    if (text(f.ziel) && ziele.has(schluessel)) gruende.push('Ziel mehrfach belegt');
+    if (text(f.ziel)) ziele.add(schluessel);
+    if (f.fachlichBestaetigt !== true) gruende.push('Fachliche Zuordnung offen');
+    ergebnisse.push({feld: f.quelle ?? null, status: gruende.length ? 'klaeren' : 'dokumentiert', gruende});
+  }
+  // Auch das erste Feld einer mehrfachen Zielbelegung muss offen bleiben.
+  const anzahl = new Map();
+  for (const f of felder) {
+    const k = JSON.stringify([f.richtung, f.ziel]);
+    anzahl.set(k, (anzahl.get(k) || 0) + 1);
+  }
+  felder.forEach((f, i) => {
+    if (f.ziel && anzahl.get(JSON.stringify([f.richtung, f.ziel])) > 1) {
+      const e = ergebnisse[i];
+      if (!e.gruende.includes('Ziel mehrfach belegt')) e.gruende.push('Ziel mehrfach belegt');
+      e.status = 'klaeren';
+    }
+  });
+  return ergebnisse;
+}
+
+</script>
+<script>
+(() => {
+  const sample = [{"quelle": "ERP.Auftragsnummer", "ziel": "Fertigung.Auftrag", "richtung": "in_produktion", "quellEinheit": "Kennung", "zielEinheit": "Kennung", "fachlichBestaetigt": true}, {"quelle": "Maschine.Istmenge", "ziel": "ERP.Gutmenge", "richtung": "aus_produktion", "quellEinheit": "Stueck", "zielEinheit": "Stueck", "fachlichBestaetigt": true}, {"quelle": "Waage.Menge", "ziel": "ERP.Materialmenge", "richtung": "aus_produktion", "quellEinheit": "g", "zielEinheit": "kg", "fachlichBestaetigt": false}];
+  const rows = document.getElementById('rows');
+  const result = document.getElementById('result');
+  const keys = ['quelle','ziel','richtung','quellEinheit','zielEinheit','fachlichBestaetigt'];
+  const labels = ['Quelle','Ziel','Richtung','Quelleinheit','Zieleinheit','Bestätigt'];
+  const clear = () => { result.hidden = true; };
+  function add(data = {}) {
+    const row = document.createElement('tr');
+    keys.forEach((key, index) => {
+      const cell = document.createElement('td');
+      const field = document.createElement(key === 'richtung' ? 'select' : 'input');
+      field.setAttribute('aria-label', labels[index]);
+      field.dataset.key = key;
+      if (key === 'richtung') {
+        for (const [value, label] of [['','Offen'],['in_produktion','In die Produktion'],['aus_produktion','Aus der Produktion']]) {
+          const option = document.createElement('option');
+          option.value = value; option.textContent = label; field.appendChild(option);
+        }
+        field.value = data[key] || '';
+      } else if (key === 'fachlichBestaetigt') {
+        field.type = 'checkbox'; field.checked = data[key] === true;
+      } else {
+        field.type = 'text'; field.value = data[key] || ''; field.maxLength = 200;
+      }
+      field.addEventListener('input', clear);
+      field.addEventListener('change', clear);
+      cell.appendChild(field); row.appendChild(cell);
+    });
+    const cell = document.createElement('td'), remove = document.createElement('button');
+    remove.type = 'button'; remove.textContent = 'Entfernen';
+    remove.addEventListener('click', () => { row.remove(); clear(); });
+    cell.appendChild(remove); row.appendChild(cell); rows.appendChild(row); clear();
+  }
+  function reset() { rows.replaceChildren(); sample.forEach(add); clear(); }
+  function read() {
+    return Array.from(rows.children, row => Object.fromEntries(
+      Array.from(row.querySelectorAll('[data-key]'), field =>
+        [field.dataset.key, field.type === 'checkbox' ? field.checked : field.value.trim()])));
+  }
+  document.getElementById('add').addEventListener('click', () => add());
+  document.getElementById('reset').addEventListener('click', reset);
+  document.getElementById('check').addEventListener('click', () => {
+    const details = document.getElementById('details');
+    details.replaceChildren();
+    try {
+      const rows = read(), results = pruefen(rows);
+      const open = results.filter(x => x.status === 'klaeren').length;
+      document.getElementById('summary').textContent =
+        `${results.length - open} dokumentiert, ${open} zu klären.`;
+      results.forEach((entry, i) => {
+        const li = document.createElement('li');
+        li.className = entry.status === 'klaeren' ? 'open' : 'ok';
+        li.textContent = `Zeile ${i + 1}: ${entry.feld || '(Quelle fehlt)'} – ` +
+          (entry.gruende.length ? entry.gruende.join('; ') : 'Zuordnung dokumentiert');
+        details.appendChild(li);
+      });
+    } catch {
+      document.getElementById('summary').textContent = 'Bitte mindestens ein Feld ergänzen.';
+    }
+    result.hidden = false;
+  });
+  reset();
+})();
+</script>
+</body>
+</html>
