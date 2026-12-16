@@ -15,6 +15,19 @@ Die Beispiele arbeiten mit erfundenen Daten. Eine fehlende Verbindung bleibt off
 
 [Lernbeispiele direkt im Browser öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/) – mit erfundenen Daten, ohne Installation. Die Eingaben bleiben im Browser.
 
+## Direkt im Browser ausprobieren
+
+Die Beispiele nutzen erfundene Daten und prüfen lokal im Browser. Es werden keine Produktionsbuchungen ausgelöst.
+
+| Frage aus dem Betrieb | Browserbeispiel |
+| --- | --- |
+| Was lässt sich aus einem alten Maschinensignal ablesen? | [Maschinensignale aus CSV prüfen](https://anesda-nord.de/downloads/anesda-nord-maschinensignale-csv.html) |
+| Was geht an die Fertigung und was kommt zurück? | [Auftrags- und Chargenrückmeldung ausprobieren](https://anesda-nord.de/downloads/anesda-nord-auftragskreis-beispiel.html) |
+| Welche Materialcharge hängt an welcher Lieferung? | [Chargenwege vorwärts und rückwärts prüfen](https://anesda-nord.de/downloads/anesda-nord-chargenwege-beispiel.html) |
+| Passen Auftrags-, Verwendungs- und Lieferlisten zusammen? | [Produktionsdaten lokal prüfen](https://anesda-nord.de/downloads/anesda-nord-produktionsdaten-pruefer.html) |
+
+Die [Maschinenanbindungs-Checkliste](https://anesda-nord.de/maschinenanbindung-checkliste#datenbeispiel) erläutert mögliche Datenflüsse in und aus der Fertigung.
+
 ### Einen betrieblichen Datenweg besprechen
 
 Fehlt zwischen Maschine, ERP und Lager eine Zuordnung? Beschreiben Sie in der [unverbindlichen Software-Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software) den heutigen Ablauf, die beteiligten Systeme und die Information, die künftig ankommen soll. Bitte zunächst keine echten Produktions- oder Zugangsdaten eintragen. Anesda Nord klärt den möglichen ersten Umsetzungsschritt und den Umfang vor einem gesonderten Angebot.
@@ -46,15 +59,6 @@ Direkt im Browser: [Auftrags- und Chargenrückmeldung ausprobieren](https://anes
 [Materialdeckung vor Fertigungsfreigabe](materialdeckung/index.html) zeigt mit erfundenen Mengen, wie Rückgaben, Verbrauch und offene Reservierungen die rechnerische Obergrenze begrenzen. Zum Ausprobieren die HTML-Datei über „Download raw file“ speichern und lokal im Browser öffnen. Die Offline-Seite bucht nichts und ersetzt keine fachliche Freigabe.
 
 [Rückrufumfang vorbereiten](rueckruf-umfang/README.md) trennt dokumentiert erreichbare Lieferungen nach angegebenem Status und lässt fehlende Verknüpfungen offen.
-
-Direkt im Browser, ohne Installation
-
-- [Maschinensignale aus CSV prüfen](https://anesda-nord.de/downloads/anesda-nord-maschinensignale-csv.html) zeigt mit erfundenen Daten Entprellung und Messlücken. Die Prüfung bleibt lokal im Browser.
-
-- [Produktionsdaten-Prüfer](https://anesda-nord.de/downloads/anesda-nord-produktionsdaten-pruefer.html) prüft Auftrags-, Verwendungs- und Lieferlisten lokal.
-- [Maschinenanbindung und Datenbeispiel](https://anesda-nord.de/maschinenanbindung-checkliste#datenbeispiel) zeigen mögliche Datenflüsse in und aus der Fertigung.
-
-Für individuelle betriebliche Schnittstellen und Chargenwege: [Anesda Nord – individuelle Software](https://anesda-nord.de/individuelle-software).
 
 ## Vollständiges Offline-Paket 1.9.0
 
