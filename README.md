@@ -1,5 +1,13 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+## Vollständiges Offline-Paket 1.8.0
+
+Das [ZIP v1.8.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.8.0/Anesda-Nord-Software-Lernpaket-v1.8.0.zip)
+enthält die Lernhilfen einschließlich der [Zählerstandsprüfung](zaehlerstand-pruefung/README.md)
+und der [Auftragsübergabe](fertigungsauftrag-uebergabe/README.md). Nach dem
+Entpacken helfen die deutschen und englischen Startanleitungen. Die Beispiele
+verwenden erfundene Daten und verbinden sich mit keiner Maschine.
+
 ## Laufende Maschinenzähler
 
 Die [Zählerstandsprüfung](zaehlerstand-pruefung/README.md) zeigt an erfundenen

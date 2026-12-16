@@ -1,5 +1,13 @@
 # Understanding machine events and gaps between systems
 
+## Complete offline package 1.8.0
+
+The [v1.8.0 ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.8.0/Anesda-Nord-Software-Lernpaket-v1.8.0.zip)
+includes the [counter-reading exercise](zaehlerstand-pruefung/README.md) and
+[work-order handoff exercise](fertigungsauftrag-uebergabe/README.md).
+The exercises use fictional data and do not connect to machines. German and
+English quick-start guides are included.
+
 ## Work-order handoff exercise
 
 The [offline handoff exercise](fertigungsauftrag-uebergabe/README.md) checks released order revisions, machine routing and duplicate messages. The [browser file](fertigungsauftrag-uebergabe/index.html) produces a local preview only; it does not send orders or confirm receipt.
