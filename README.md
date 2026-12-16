@@ -44,6 +44,8 @@ Das **[vollständige Offline-Lernpaket v1.7.0 als ZIP herunterladen](https://git
 
 Der [Produktionsdaten-Prüfer](produktionsdaten-pruefer/START_HIER.md) vergleicht drei CSV-Listen, summiert Teillieferungen und zeigt offene Mengen je Auftrag. `produktionsdaten-pruefer/index.html` lässt sich offline öffnen. Die neuen Dateien sind eine Ergänzung des Quellstands; das feste ZIP v1.7.0 bleibt unverändert.
 
+Im Fachbeitrag [Drei CSV-Listen für den Weg vom Auftrag zur Materialcharge](https://anesdanord.mataroa.blog/blog/drei-csv-listen-fur-den-weg-vom-auftrag-zur-materialcharge/) erklären wir anhand erfundener Daten, wie Auftrags-, Verwendungs- und Lieferlisten über Kennungen verbunden werden und welche Zuordnungen offenbleiben. Der Prüfer überträgt keine Dateien oder Ergebnisse.
+
 ## Produktionsdaten in 53 Sekunden
 
 [Stummes Erklärvideo herunterladen (MP4, Deutsch, 53 Sekunden)](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.7.0/anesda-produktionsdaten-20261214.mp4): Auftrag, freigegebenen Zeichnungsstand und Materialcharge in die Fertigung bringen; erfasste Istmenge, Bearbeitungsstand und Chargenbezug zum Auftrag zurückführen. Das erfundene Beispiel zeigt auch den dokumentierten Weg bis Lager und Lieferung.
