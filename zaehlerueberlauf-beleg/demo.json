@@ -1,0 +1,10 @@
+{
+  "modulus": 1000,
+  "samples": [
+    {"ms": 0, "stand": 990, "periode": "DEMO-P1", "ueberlaeufe": null},
+    {"ms": 100, "stand": 7, "periode": "DEMO-P1", "ueberlaeufe": 1},
+    {"ms": 200, "stand": 4, "periode": "DEMO-P1", "ueberlaeufe": null},
+    {"ms": 300, "stand": 10, "periode": "DEMO-P2", "ueberlaeufe": null},
+    {"ms": 400, "stand": 15, "periode": "DEMO-P2", "ueberlaeufe": 0}
+  ]
+}

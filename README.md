@@ -1,5 +1,7 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Zählerüberläufe mit belegter Anzahl prüfen](zaehlerueberlauf-beleg/README.md) zeigt eine lokale Lernrechnung für alte Maschinenzähler.
+
 [Vom Auftrag bis zur Liefercharge im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/produktion-bis-lieferung/) verbindet Auftragsübergabe, Mehrchargen-Rückmeldung und Lieferzuordnung. Alle Daten sind erfunden und bleiben lokal.
 
 ## Vom Auftrag bis zur Liefercharge
