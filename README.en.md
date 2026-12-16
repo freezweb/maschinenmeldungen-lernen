@@ -1,5 +1,9 @@
 # Understanding machine events and gaps between systems
 
+## Work-order handoff exercise
+
+The [offline handoff exercise](fertigungsauftrag-uebergabe/README.md) checks released order revisions, machine routing and duplicate messages. The [browser file](fertigungsauftrag-uebergabe/index.html) produces a local preview only; it does not send orders or confirm receipt.
+
 [Deutsche Anleitung](README.md)
 
 This free learning material from **Anesda Nord** helps production staff, existing IT maintainers and developers explore machine-event quality, corrections, order/shipment comparisons and declared batch relationships in both directions. The exercises help frame concrete questions for individual production software and system integration.

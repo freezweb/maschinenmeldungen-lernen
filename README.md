@@ -1,5 +1,9 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+## Fertigungsaufträge zur Übergabe prüfen
+
+Die [lokale Übergabe-Lernhilfe](fertigungsauftrag-uebergabe/README.md) prüft freigegebene Auftragsstände, Maschinenzuordnung und Wiederholungen. [Browserdatei](fertigungsauftrag-uebergabe/index.html) und JSON-Beispiel funktionieren offline. Die Vorschau sendet nichts und bestätigt keinen Empfang.
+
 [English walkthrough: browser exercise and both console examples](README.en.md)
 
 Lernhilfen von **Anesda Nord** für Produktionsverantwortliche, vorhandene IT-Betreuer und Entwickler: Maschinenmeldungen prüfen, Korrekturen unterscheiden, Auftrags- und Versanddaten vergleichen und angegebene Chargenbeziehungen vorwärts und rückwärts verfolgen. Die Beispiele helfen, Fragen für individuelle Produktionssoftware und Systemanbindungen konkret zu machen.

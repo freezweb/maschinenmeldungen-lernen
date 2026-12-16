@@ -23,3 +23,5 @@ Das Verzeichnis `chargen-pruefung/` enthält ebenfalls eigenständigen neuen Ler
 Die Ergänzung `chargenbilanz/` enthält ebenfalls neu erstellten Lerncode, Tests und ausschließlich erfundene Bewegungsdaten. Sie prüft deklarierte Mengen und Einheiten unter vereinfachten Rechenregeln. Der vorstehende Rechtevorbehalt und die offengelegte KI-Autorschaft gelten unverändert. Es werden keine Kunden- oder Produktquellen, echten Betriebsdaten oder fremden Bibliotheken übernommen und keine reale Bestands- oder Qualitätsfreigabe erteilt.
 
 Der Produktionsdaten-Prüfer unter `produktionsdaten-pruefer/` verwendet den bereits öffentlich bereitgestellten eigenen Lerncode und fiktive CSV-Beispiele. Der vorstehende Rechtevorbehalt gilt unverändert.
+
+Der eigenständige Lerncode unter fertigungsauftrag-uebergabe/ und seine erfundenen Beispiele unterliegen demselben Rechtevorbehalt. Es werden keine echten Aufträge übertragen oder Maschinen angesteuert.

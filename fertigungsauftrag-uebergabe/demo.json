@@ -1,0 +1,71 @@
+{
+  "routes": [
+    {
+      "machineId": "M-01",
+      "targetId": "MES-01"
+    },
+    {
+      "machineId": "M-02",
+      "targetId": "MES-02"
+    }
+  ],
+  "known": [
+    {
+      "orderId": "AU-100",
+      "revision": 2,
+      "machineId": "M-01",
+      "itemId": "ART-01",
+      "drawingRevision": "Z-02",
+      "materialLot": "CH-11",
+      "quantity": 20,
+      "unit": "Stueck",
+      "status": "freigegeben"
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "AU-100",
+      "revision": 2,
+      "machineId": "M-01",
+      "itemId": "ART-01",
+      "drawingRevision": "Z-02",
+      "materialLot": "CH-11",
+      "quantity": 20,
+      "unit": "Stueck",
+      "status": "freigegeben"
+    },
+    {
+      "orderId": "AU-100",
+      "revision": 3,
+      "machineId": "M-01",
+      "itemId": "ART-01",
+      "drawingRevision": "Z-03",
+      "materialLot": "CH-12",
+      "quantity": 24,
+      "unit": "Stueck",
+      "status": "freigegeben"
+    },
+    {
+      "orderId": "AU-101",
+      "revision": 1,
+      "machineId": "M-99",
+      "itemId": "ART-02",
+      "drawingRevision": "Z-01",
+      "materialLot": "CH-13",
+      "quantity": 10,
+      "unit": "Stueck",
+      "status": "freigegeben"
+    },
+    {
+      "orderId": "AU-102",
+      "revision": 1,
+      "machineId": "M-02",
+      "itemId": "ART-03",
+      "drawingRevision": "Z-01",
+      "materialLot": "CH-14",
+      "quantity": 5,
+      "unit": "Stueck",
+      "status": "entwurf"
+    }
+  ]
+}
