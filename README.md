@@ -1,5 +1,10 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+## Vom Auftrag bis zur Liefercharge
+
+[Durchgängiges Offline-Beispiel](produktion-bis-lieferung/README.md) verbindet
+Auftragsübergabe, Mehrchargen-Rückmeldung und Lieferzuordnung mit erfundenen Daten.
+
 ## Fertigchargen auf Teillieferungen zuordnen
 
 [Offline-Prüfung mit erfundenen Mengen](lieferchargen-zuordnung/README.md) zeigt ausdrücklich zugeordnete und noch offene Liefermengen. Sie leitet keine Rohstoffanteile ab und bucht nichts.
