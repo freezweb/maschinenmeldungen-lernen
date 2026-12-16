@@ -6,9 +6,9 @@ hypothetische Offline-Beispiel berechnet eine Differenz nur bei ausdrücklich
 angegebener Überlaufzahl seit der vorherigen Probe und gleicher Zählerperiode.
 Es verwendet keine echten Betriebsdaten und bucht keine Mengen.
 
-``Direkt im Browser: [Zählerbeispiel ausprobieren](index.html).
+Direkt im Browser: [Zählerbeispiel ausprobieren](index.html).
 
-`sh
+```sh
 node zaehlerueberlauf-beleg/cli.cjs zaehlerueberlauf-beleg/demo.json
 node --test zaehlerueberlauf-beleg/pruefung.test.cjs
 ```
