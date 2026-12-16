@@ -1,0 +1,11 @@
+{
+  "actual": 29000,
+  "orders": [
+    { "id": "SO-A/1", "ordered": 10000, "credited": 0, "otherOpenReserved": 0 },
+    { "id": "SO-B/1", "ordered": 20000, "credited": 0, "otherOpenReserved": 0 }
+  ],
+  "allocations": [
+    { "order": "SO-A/1", "qty": 10000 },
+    { "order": "SO-B/1", "qty": 19000 }
+  ]
+}

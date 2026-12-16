@@ -11,6 +11,10 @@ Auftragsübergabe, Mehrchargen-Rückmeldung und Lieferzuordnung mit erfundenen D
 
 [Offline-Prüfung mit erfundenen Mengen](lieferchargen-zuordnung/README.md) zeigt ausdrücklich zugeordnete und noch offene Liefermengen. Sie leitet keine Rohstoffanteile ab und bucht nichts.
 
+## Restmengen aus gemeinsamer Fertigung
+
+[Lokale Auftragsrest-Prüfung](auftragsrest-pruefung/README.md) trennt ausdrücklich zugeordnete Gutmengen von offenen Planungen. Ohne vollständige Zuordnung gibt sie keine planbaren Restmengen aus. Alle Daten sind erfunden.
+
 ## Datenwege in der Produktion
 
 | Aufgabe | Beispiel |
