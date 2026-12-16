@@ -1,5 +1,12 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+## Laufende Maschinenzähler
+
+Die [Zählerstandsprüfung](zaehlerstand-pruefung/README.md) zeigt an erfundenen
+Ständen, wann eine Differenz einem Auftrag zugeordnet werden kann. Wiederholungen,
+Auftragswechsel, Lücken und Zählerrückgänge bleiben unterscheidbar. Sie benötigt
+Node.js und verbindet sich mit keiner Maschine.
+
 ## Individuelle Fertigungssoftware abnehmen
 
 [Prüfliste für Beschaffung und Abnahme](fertigungssoftware-abnahme/README.md) mit Beispielen zu Freigabe, Ziel, Wiederholung, Chargen und unklarem Empfang.

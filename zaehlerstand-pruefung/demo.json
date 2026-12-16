@@ -1,0 +1,13 @@
+{
+  "art": "HYPOTHETISCH",
+  "meldungen": [
+    {"maschine":"DEMO-M1","zaehlerperiode":"DEMO-P1","folge":1,"auftrag":"DEMO-A1","stand":100},
+    {"maschine":"DEMO-M1","zaehlerperiode":"DEMO-P1","folge":2,"auftrag":"DEMO-A1","stand":112},
+    {"maschine":"DEMO-M1","zaehlerperiode":"DEMO-P1","folge":2,"auftrag":"DEMO-A1","stand":112},
+    {"maschine":"DEMO-M1","zaehlerperiode":"DEMO-P1","folge":3,"auftrag":"DEMO-A2","stand":115},
+    {"maschine":"DEMO-M1","zaehlerperiode":"DEMO-P1","folge":4,"auftrag":"DEMO-A2","stand":120},
+    {"maschine":"DEMO-M1","zaehlerperiode":"DEMO-P1","folge":5,"auftrag":"DEMO-A2","stand":2},
+    {"maschine":"DEMO-M1","zaehlerperiode":"DEMO-P2","folge":1,"auftrag":"DEMO-A2","stand":0},
+    {"maschine":"DEMO-M1","zaehlerperiode":"DEMO-P2","folge":2,"auftrag":"DEMO-A2","stand":3}
+  ]
+}
