@@ -1,5 +1,7 @@
 # Understanding machine events and gaps between systems
 
+[Open the learning examples in your browser](https://freezweb.github.io/maschinenmeldungen-lernen/) – fictional data, no installation. Inputs stay in your browser.
+
 ## Choose an exercise by task
 
 | Your question | Local learning exercise |
