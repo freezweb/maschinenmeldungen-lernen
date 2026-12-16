@@ -1,5 +1,7 @@
 # Understanding machine events and gaps between systems
 
+[Order-to-production feedback example](auftragskreis/README.md) connects the dispatch preview, simulated receipt and batch-linked production events. The guide is in German; the Node.js example runs offline.
+
 ## Complete offline package 1.9.0
 
 [Download ZIP v1.9.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.9.0/Anesda-Nord-Software-Lernpaket-v1.9.0.zip) includes the material coverage exercise, German and English quick-start guides, and SHA256SUMS.txt. All examples use fictional data and make no bookings.

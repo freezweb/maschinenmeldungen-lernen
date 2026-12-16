@@ -1,0 +1,11 @@
+{
+  "routes": [{"machineId":"M-1","targetId":"ZIEL-1"}],
+  "known": [],
+  "orders": [{"orderId":"A-17","revision":2,"machineId":"M-1","itemId":"TEIL-1","drawingRevision":"Z-2","materialLot":"LOT-7","quantity":20,"unit":"Stueck","status":"freigegeben"}],
+  "acks": [{"key":"A-17@2","targetId":"ZIEL-1","status":"received"}],
+  "events": [
+    {"machineId":"M-1","eventId":"E-1","orderId":"A-17","revision":2,"materialLot":"LOT-7","quantity":5,"unit":"Stueck"},
+    {"machineId":"M-1","eventId":"E-1","orderId":"A-17","revision":2,"materialLot":"LOT-7","quantity":5,"unit":"Stueck"},
+    {"machineId":"M-1","eventId":"E-2","orderId":"A-17","revision":2,"materialLot":"LOT-7","quantity":7,"unit":"Stueck"}
+  ]
+}
