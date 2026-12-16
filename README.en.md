@@ -179,3 +179,7 @@ The current repository also supports `node tools/pruefe-csv.cjs data/meldungen.c
 The [offline pulse example](raw-io-impulse/README.md) demonstrates debouncing
 and missing samples using fictional data. It requires Node.js and does not
 connect to equipment or provide a safety function.
+
+## Sample planning per manufacturing batch
+
+The [offline sample-planning example](probenplanung/README.en.md) calculates gross demand under an explicit capacity rule. Local tests cover boundaries and repeated calculations.

@@ -190,3 +190,7 @@ It is a teaching aid, not an industrial connector, a production approval or a re
 Im aktuellen Repository lässt sich dieselbe CSV-Prüfung auch mit `node tools/pruefe-csv.cjs data/meldungen.csv` starten. Die Konsolenfassung verwendet unverändert die vorhandenen Beispielregeln und unterscheidet vollständige Ergebnisse mit Klärfällen von Strukturfehlern über Exitcodes. [Aufruf, Textbericht und Grenzen](CLI.md). Sie ist im ZIP-Paket v1.4.0 enthalten; ältere ZIP-Versionen bleiben unverändert.
 
 Das zusätzliche Listenbeispiel befindet sich im festen Paket v1.7.0 und im aktuellen Quellpaket; die älteren festen Downloads v1.0.0 bis v1.4.0 bleiben unverändert. Die übrigen Browser- und Konsolenprogramme werden dadurch nicht verändert.
+
+## Prüfstücke je Fertigungscharge
+
+[Ausführbares Beispiel zur Probenplanung](probenplanung/README.md) berechnet den Bruttobedarf je nach Kapazitätsregel. Die lokalen Tests prüfen Grenzfälle und wiederholte Berechnungen.
