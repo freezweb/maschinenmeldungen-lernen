@@ -1,5 +1,9 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+## Individuelle Fertigungssoftware abnehmen
+
+[Prüfliste für Beschaffung und Abnahme](fertigungssoftware-abnahme/README.md) mit Beispielen zu Freigabe, Ziel, Wiederholung, Chargen und unklarem Empfang.
+
 ## Fertigungsaufträge zur Übergabe prüfen
 
 Die [lokale Übergabe-Lernhilfe](fertigungsauftrag-uebergabe/README.md) prüft freigegebene Auftragsstände, Maschinenzuordnung und Wiederholungen. [Browserdatei](fertigungsauftrag-uebergabe/index.html) und JSON-Beispiel funktionieren offline. Die Vorschau sendet nichts und bestätigt keinen Empfang.
