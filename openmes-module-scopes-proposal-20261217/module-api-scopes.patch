@@ -1,0 +1,327 @@
+diff --git a/backend/app/Http/Controllers/Api/V1/ApiKeyController.php b/backend/app/Http/Controllers/Api/V1/ApiKeyController.php
+index e14f064..35e910e 100644
+--- a/backend/app/Http/Controllers/Api/V1/ApiKeyController.php
++++ b/backend/app/Http/Controllers/Api/V1/ApiKeyController.php
+@@ -5,6 +5,7 @@
+ use App\Http\Controllers\Controller;
+ use App\Http\Requests\Api\V1\ApiKeyRequest;
+ use App\Models\ApiKey;
++use App\Support\ApiScopeRegistry;
+ use Illuminate\Http\JsonResponse;
+ 
+ /**
+@@ -33,6 +34,7 @@ private function present(ApiKey $key): array
+             'name' => $key->name,
+             'key_prefix' => $key->key_prefix,
+             'scopes' => $key->scopes,
++            'inactive_scopes' => ApiScopeRegistry::inactive($key->scopes ?? []),
+             'ip_allowlist' => $key->ip_allowlist,
+             'is_active' => $key->is_active,
+             'integration_config_id' => $key->integration_config_id,
+@@ -46,6 +48,11 @@ private function present(ApiKey $key): array
+         ];
+     }
+ 
++    public function scopes(): JsonResponse
++    {
++        return response()->json(['data' => ApiScopeRegistry::options()]);
++    }
++
+     public function index(): JsonResponse
+     {
+         $keys = ApiKey::orderByDesc('created_at')->get()
+diff --git a/backend/app/Http/Controllers/Api/V1/Erp/KeyIntrospectionController.php b/backend/app/Http/Controllers/Api/V1/Erp/KeyIntrospectionController.php
+index 5b1e290..6aa5af5 100644
+--- a/backend/app/Http/Controllers/Api/V1/Erp/KeyIntrospectionController.php
++++ b/backend/app/Http/Controllers/Api/V1/Erp/KeyIntrospectionController.php
+@@ -2,7 +2,7 @@
+ 
+ namespace App\Http\Controllers\Api\V1\Erp;
+ 
+-use App\Enums\ApiScope;
++use App\Support\ApiScopeRegistry;
+ use App\Http\Controllers\Controller;
+ use App\Models\ApiKey;
+ use App\Models\Tenant;
+@@ -26,14 +26,14 @@ public function __invoke(Request $request): JsonResponse
+         /** @var ApiKey $key */
+         $key = $request->attributes->get('api_key');
+ 
+-        $scopes = array_values(array_intersect(ApiScope::values(), $key->scopes ?? []));
++        $scopes = array_values(array_intersect(ApiScopeRegistry::values(), $key->scopes ?? []));
+         $tenant = $key->tenant_id !== null ? Tenant::find($key->tenant_id, ['id', 'name']) : null;
+ 
+         return response()->json([
+             'data' => [
+                 'name' => $key->name,
+                 'scopes' => $scopes,
+-                'missing_scopes' => array_values(array_diff(ApiScope::values(), $scopes)),
++                'missing_scopes' => array_values(array_diff(ApiScopeRegistry::values(), $scopes)),
+                 'tenant' => $tenant ? ['id' => $tenant->id, 'name' => $tenant->name] : null,
+                 'expires_at' => $key->expires_at?->toIso8601String(),
+                 'modules' => [
+diff --git a/backend/app/Http/Middleware/EnsureApiScope.php b/backend/app/Http/Middleware/EnsureApiScope.php
+index df10d73..76727c5 100644
+--- a/backend/app/Http/Middleware/EnsureApiScope.php
++++ b/backend/app/Http/Middleware/EnsureApiScope.php
+@@ -3,6 +3,7 @@
+ namespace App\Http\Middleware;
+ 
+ use App\Models\ApiKey;
++use App\Support\ApiScopeRegistry;
+ use Closure;
+ use Illuminate\Http\Request;
+ use Symfony\Component\HttpFoundation\Response;
+@@ -21,7 +22,7 @@ public function handle(Request $request, Closure $next, string $scope): Response
+             return response()->json(['message' => __('API key missing.')], 401);
+         }
+ 
+-        if (! $key->hasScope($scope)) {
++        if (! in_array($scope, ApiScopeRegistry::values(), true) || ! $key->hasScope($scope)) {
+             return response()->json([
+                 'message' => __('This API key is not authorized for :scope.', ['scope' => $scope]),
+             ], 403);
+diff --git a/backend/app/Http/Requests/Api/V1/ApiKeyRequest.php b/backend/app/Http/Requests/Api/V1/ApiKeyRequest.php
+index 22580c4..7667bd6 100644
+--- a/backend/app/Http/Requests/Api/V1/ApiKeyRequest.php
++++ b/backend/app/Http/Requests/Api/V1/ApiKeyRequest.php
+@@ -2,7 +2,8 @@
+ 
+ namespace App\Http\Requests\Api\V1;
+ 
+-use App\Enums\ApiScope;
++use App\Models\ApiKey;
++use App\Support\ApiScopeRegistry;
+ use App\Http\Requests\Concerns\AllowsModuleFields;
+ use Illuminate\Foundation\Http\FormRequest;
+ use Illuminate\Validation\Rule;
+@@ -24,6 +25,10 @@ public function authorize(): bool
+ 
+     public function rules(): array
+     {
++        $key = $this->route('apiKey');
++        // Existing inactive scopes may be retained or removed, never newly granted.
++        $allowed = array_merge(ApiScopeRegistry::values(), $key instanceof ApiKey ? ($key->scopes ?? []) : []);
++
+         return $this->withModuleFields([
+             'name' => ['required', 'string', 'max:120'],
+             'integration_config_id' => [
+@@ -31,7 +36,7 @@ public function rules(): array
+                 Rule::exists('integration_configs', 'id')->whereNull('deleted_at'),
+             ],
+             'scopes' => ['required', 'array', 'min:1'],
+-            'scopes.*' => [Rule::in(ApiScope::values())],
++            'scopes.*' => ['string', Rule::in($allowed)],
+             'ip_allowlist' => ['nullable', 'array'],
+             'ip_allowlist.*' => ['ip'],
+             'expires_at' => ['nullable', 'date', 'after:now'],
+diff --git a/backend/app/Support/ApiScopeRegistry.php b/backend/app/Support/ApiScopeRegistry.php
+new file mode 100644
+index 0000000..1a9dcc4
+--- /dev/null
++++ b/backend/app/Support/ApiScopeRegistry.php
+@@ -0,0 +1,73 @@
++<?php
++
++namespace App\Support;
++
++use App\Enums\ApiScope;
++use App\Extension\FilterRegistry;
++use Illuminate\Support\Facades\Log;
++
++/** Core scopes plus scopes contributed by currently enabled modules. */
++final class ApiScopeRegistry
++{
++    /** @return array<string, string> */
++    public static function all(): array
++    {
++        $core = [];
++        foreach (ApiScope::cases() as $scope) {
++            $core[$scope->value] = $scope->label();
++        }
++
++        $filtered = app(FilterRegistry::class)->filter('api.scopes', $core);
++        $result = $core;
++        if (! is_array($filtered)) {
++            Log::warning('Invalid api.scopes registry result');
++
++            return $result;
++        }
++        foreach ($filtered as $value => $label) {
++            if (is_string($value) && array_key_exists($value, $core)) {
++                continue;
++            }
++            if (! is_string($value) || strlen($value) > 120
++                || ! preg_match('/\A[a-z0-9_]+:[a-z0-9_]+:[a-z0-9_]+\z/D', $value)
++                || str_starts_with($value, 'erp:')
++                || ! is_string($label) || trim($label) === '') {
++                Log::warning('Invalid module API scope registration');
++
++                continue;
++            }
++            $result[$value] = $label;
++        }
++
++        return $result;
++    }
++
++    /** @return list<string> */
++    public static function values(): array
++    {
++        return array_keys(self::all());
++    }
++
++    /** @return list<string> */
++    public static function inactive(array $stored): array
++    {
++        return array_values(array_diff($stored, self::values()));
++    }
++
++    /** @return list<array{value: string, label: string, source: string}> */
++    public static function options(): array
++    {
++        $core = ApiScope::values();
++        $scopes = self::all();
++
++        return array_map(
++            fn ($value, $label) => [
++                'value' => $value,
++                'label' => $label,
++                'source' => in_array($value, $core, true) ? 'core' : 'module',
++            ],
++            array_keys($scopes),
++            array_values($scopes),
++        );
++    }
++}
+diff --git a/backend/routes/api.php b/backend/routes/api.php
+index 880e9a5..5f90146 100644
+--- a/backend/routes/api.php
++++ b/backend/routes/api.php
+@@ -446,6 +446,7 @@
+         // /v1/erp/* endpoints). The plaintext secret is returned only from store.
+         // Gated on the ERP module: disabling it 404s key management too.
+         Route::middleware('module:erp')->group(function () {
++            Route::get('/api-keys/scopes', [ApiKeyController::class, 'scopes']);
+             Route::get('/api-keys', [ApiKeyController::class, 'index']);
+             Route::post('/api-keys', [ApiKeyController::class, 'store']);
+             Route::patch('/api-keys/{apiKey}', [ApiKeyController::class, 'update']);
+diff --git a/backend/tests/Feature/Api/V1/ModuleApiScopesTest.php b/backend/tests/Feature/Api/V1/ModuleApiScopesTest.php
+new file mode 100644
+index 0000000..24c8c0a
+--- /dev/null
++++ b/backend/tests/Feature/Api/V1/ModuleApiScopesTest.php
+@@ -0,0 +1,113 @@
++<?php
++
++namespace Tests\Feature\Api\V1;
++
++use App\Enums\ApiScope;
++use App\Extension\FilterRegistry;
++use App\Models\ApiKey;
++use App\Models\Tenant;
++use App\Models\User;
++use App\Support\ApiScopeRegistry;
++use App\Support\ModuleRegistry;
++use Illuminate\Foundation\Testing\RefreshDatabase;
++use Illuminate\Support\Facades\Route;
++use Spatie\Permission\Models\Role;
++use Tests\TestCase;
++
++class ModuleApiScopesTest extends TestCase
++{
++    use RefreshDatabase;
++
++    private User $admin;
++
++    protected function setUp(): void
++    {
++        parent::setUp();
++        Role::findOrCreate('Admin', 'web');
++        $tenant = Tenant::create(['name' => 'Scope test']);
++        $this->admin = User::factory()->create(['tenant_id' => $tenant->id]);
++        $this->admin->assignRole('Admin');
++        Route::get('/test-module-scope', fn () => response()->json(['ok' => true]))
++            ->middleware(['auth.apikey', 'scope:akord:entries:write']);
++    }
++
++    private function registerModule(): void
++    {
++        app(FilterRegistry::class)->addFilter('api.scopes', fn (array $scopes) => $scopes + [
++            'akord:entries:write' => 'Register entries',
++        ]);
++    }
++
++    public function test_core_is_preserved_and_invalid_module_entries_are_rejected(): void
++    {
++        $core = ApiScopeRegistry::all();
++        $this->assertSame(ApiScope::values(), array_keys($core));
++        app(FilterRegistry::class)->addFilter('api.scopes', fn () => [
++            'erp:production:read' => 'Overridden',
++            'erp:custom:write' => 'Reserved',
++            'BAD:entry:write' => 'Uppercase',
++            'bad:entry' => 'Too short',
++            'bad:label:read' => [],
++            'akord:entries:write' => 'Register entries',
++        ]);
++        $all = ApiScopeRegistry::all();
++        $this->assertSame($core['erp:production:read'], $all['erp:production:read']);
++        $this->assertArrayNotHasKey('erp:custom:write', $all);
++        $this->assertArrayNotHasKey('BAD:entry:write', $all);
++        $this->assertArrayNotHasKey('bad:entry', $all);
++        $this->assertArrayNotHasKey('bad:label:read', $all);
++        $this->assertSame('Register entries', $all['akord:entries:write']);
++    }
++
++    public function test_admin_can_grant_and_use_only_registered_scopes(): void
++    {
++        $this->registerModule();
++        $this->actingAs($this->admin, 'sanctum')
++            ->getJson('/api/v1/api-keys/scopes')->assertOk()
++            ->assertJsonFragment(['value' => 'akord:entries:write', 'source' => 'module'])
++            ->assertJsonFragment(['value' => 'erp:production:read', 'source' => 'core']);
++        $response = $this->postJson('/api/v1/api-keys', [
++            'name' => 'Terminal', 'scopes' => ['akord:entries:write'],
++        ])->assertCreated();
++        $key = $response->json('plaintext_key');
++        $this->getJson('/test-module-scope', ['X-Api-Key' => $key])->assertOk();
++        $this->getJson('/api/v1/erp/me', ['X-Api-Key' => $key])->assertOk()
++            ->assertJsonPath('data.scopes', ['akord:entries:write']);
++        [, $other] = ApiKey::issue(['name' => 'Other', 'scopes' => ['erp:production:read'],
++            'tenant_id' => $this->admin->tenant_id, 'is_active' => true]);
++        $this->getJson('/test-module-scope', ['X-Api-Key' => $other])->assertForbidden();
++    }
++
++    public function test_removed_module_scope_is_inactive_but_can_be_retained_or_removed(): void
++    {
++        $this->registerModule();
++        $response = $this->actingAs($this->admin, 'sanctum')->postJson('/api/v1/api-keys', [
++            'name' => 'Terminal', 'scopes' => ['akord:entries:write', 'erp:production:read'],
++        ])->assertCreated();
++        $id = $response->json('data.id');
++        $plaintext = $response->json('plaintext_key');
++        app()->forgetInstance(FilterRegistry::class);
++        $this->getJson('/test-module-scope', ['X-Api-Key' => $plaintext])->assertForbidden();
++        $this->getJson('/api/v1/erp/me', ['X-Api-Key' => $plaintext])->assertOk()
++            ->assertJsonPath('data.scopes', ['erp:production:read']);
++        $this->patchJson("/api/v1/api-keys/{$id}", [
++            'name' => 'Renamed', 'scopes' => ['akord:entries:write', 'erp:production:read'],
++        ])->assertOk()->assertJsonPath('data.inactive_scopes', ['akord:entries:write']);
++        $this->patchJson("/api/v1/api-keys/{$id}", [
++            'name' => 'Renamed', 'scopes' => ['erp:production:read'],
++        ])->assertOk()->assertJsonPath('data.inactive_scopes', []);
++        $this->patchJson("/api/v1/api-keys/{$id}", [
++            'name' => 'Renamed', 'scopes' => ['akord:entries:write'],
++        ])->assertUnprocessable()->assertJsonValidationErrors('scopes.0');
++    }
++
++    public function test_discovery_is_admin_only_and_requires_erp(): void
++    {
++        $this->getJson('/api/v1/api-keys/scopes')->assertUnauthorized();
++        $this->actingAs(User::factory()->create(), 'sanctum')
++            ->getJson('/api/v1/api-keys/scopes')->assertForbidden();
++        ModuleRegistry::save(['reports']);
++        $this->actingAs($this->admin, 'sanctum')
++            ->getJson('/api/v1/api-keys/scopes')->assertNotFound();
++    }
++}
