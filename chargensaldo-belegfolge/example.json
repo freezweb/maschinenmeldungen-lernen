@@ -1,0 +1,11 @@
+{
+  "opening": [
+    { "item": "DEMO-M", "warehouse": "DEMO-W", "batch": "DEMO-B", "unit": "g", "qty": 5 }
+  ],
+  "vouchers": [
+    { "id": "DEMO-OUT", "at": "2026-01-01T10:00:00Z", "order": 1,
+      "rows": [{ "item": "DEMO-M", "warehouse": "DEMO-W", "batch": "DEMO-B", "unit": "g", "qty": -7 }] },
+    { "id": "DEMO-IN", "at": "2026-01-01T10:00:00Z", "order": 2,
+      "rows": [{ "item": "DEMO-M", "warehouse": "DEMO-W", "batch": "DEMO-B", "unit": "g", "qty": 7 }] }
+  ]
+}
