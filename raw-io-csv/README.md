@@ -5,6 +5,12 @@ Signals. Es verwendet dieselbe Impulsprüfung wie das
 [JSON-Beispiel](../raw-io-impulse/README.md). Die Beispieldaten sind erfunden.
 Es gibt keinen Maschinenanschluss und keine Verbindung zu einem ERP.
 
+Für die Prüfung ohne Node.js öffnen Sie [index.html](index.html) nach dem
+Herunterladen lokal im Browser. CSV-Dateien und eingefügte Werte bleiben im
+Browser. Die Seite überträgt keine Messdaten. Der Quellstand der Browserdatei
+wird aus derselben Prüfung erzeugt. Mit `node raw-io-csv/build-browser.cjs --check`
+lässt sich die Übereinstimmung prüfen.
+
 Mit Node.js 24 aus dem entpackten Repository:
 
 ```sh

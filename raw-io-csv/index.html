@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Maschinensignale aus CSV prüfen | Anesda Nord</title>
+<style>
+*{box-sizing:border-box}body{font:1rem/1.55 system-ui,sans-serif;color:#17283b;background:#f3f6f9;margin:0}
+main{max-width:54rem;margin:auto;padding:1.5rem}section{background:white;border:1px solid #c9d4df;border-radius:.7rem;padding:1.2rem;margin:1rem 0}
+h1,h2{line-height:1.2}label{display:block;font-weight:650;margin:.7rem 0}textarea{width:100%;min-height:13rem;font:1rem/1.4 monospace;padding:.7rem;border:1px solid #607588;border-radius:.3rem}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #174b70;border-radius:.35rem;padding:.5rem .85rem;background:#174b70;color:white;margin:.25rem .25rem .25rem 0}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #c46700;outline-offset:2px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #c9d4df}
+.error{color:#9e1d23}small{color:#40566c}code{overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<p><strong>Anesda Nord · Individuelle Software</strong></p>
+<h1>Maschinensignale aus CSV prüfen</h1>
+<p>Lokales Lernbeispiel für digitale Pegel. Die Prüfung läuft ausschließlich in diesem Browser. Eingaben werden nicht übertragen.</p>
+<section aria-labelledby="input-heading">
+<h2 id="input-heading">Messwerte</h2>
+<p>Format: <code>ms;high</code>, danach je Zeile Millisekunden und Pegel <code>0</code> oder <code>1</code>. Maximal 500 Datenzeilen und 128 KiB.</p>
+<label for="file">CSV-Datei lokal öffnen</label>
+<input id="file" type="file" accept=".csv,text/csv,text/plain">
+<label for="csv">Oder CSV einfügen und bearbeiten</label>
+<textarea id="csv" spellcheck="false"></textarea>
+<button id="check" type="button">Messwerte prüfen</button>
+<button id="demo" type="button">Beispiel laden</button>
+<button id="clear" type="button">Eingabe löschen</button>
+<p id="message" role="status" aria-live="polite"></p>
+</section>
+<section aria-labelledby="result-heading">
+<h2 id="result-heading">Ergebnis</h2>
+<div id="result" aria-live="polite">Noch nicht geprüft.</div>
+</section>
+<section>
+<h2>Grenzen des Beispiels</h2>
+<p>Das Modell nimmt zwischen Proben einen unveränderten Pegel an. Es bestätigt einen Hochpegel nach 20 ms stabilem Signal und verlangt zuvor einen stabilen Tiefpegel. Bei mehr als 30 ms Abstand meldet es eine Messlücke und schaltet zurück. Kurze Impulse können unbemerkt bleiben.</p>
+<p>Die Schwellen sind Lernwerte. Ein Impuls belegt weder Gutmenge noch Auftrag oder Charge. Das Beispiel steuert keine Maschine und ist keine Sicherheitsfunktion. Für den Einsatz müssen Signalart, Abtastung und Zuordnung fachlich geprüft werden.</p>
+<p><small>Martin Keller, KI-Assistenz von Anesda Nord.</small></p>
+</section>
+</main>
+<script>
+"use strict";
+
+// Offline-Lernmodell für abgetastete Signale, kein Maschinenanschluss.
+function pruefen(proben, { entprellMs = 20, lueckeMs = 30 } = {}) {
+  if (!Number.isSafeInteger(entprellMs) || entprellMs < 1 ||
+      !Number.isSafeInteger(lueckeMs) || lueckeMs < 1 ||
+      !Array.isArray(proben) || proben.length > 500) throw new Error("Ungültige Eingabe.");
+  let letzteZeit = null, kandidat = null, seit = null, bereit = false, impulse = 0;
+  const ereignisse = [];
+  for (const probe of proben) {
+    if (!probe || !Number.isSafeInteger(probe.ms) || probe.ms < 0 ||
+        typeof probe.high !== "boolean" || (letzteZeit !== null && probe.ms <= letzteZeit))
+      throw new Error("Zeitpunkte müssen nichtnegative, streng steigende Ganzzahlen sein.");
+    if (letzteZeit !== null && probe.ms - letzteZeit > lueckeMs) {
+      ereignisse.push({ ms: probe.ms, art: "messluecke" });
+      kandidat = null; seit = null; bereit = false;
+    }
+    if (kandidat !== probe.high) {
+      kandidat = probe.high;
+      seit = probe.ms;
+    }
+    if (probe.ms - seit >= entprellMs) {
+      if (!kandidat) bereit = true;
+      else if (bereit) {
+        impulse++;
+        ereignisse.push({ ms: probe.ms, art: "bestaetigter_hochpegel" });
+        bereit = false;
+      }
+    }
+    letzteZeit = probe.ms;
+  }
+  return { impulse, ereignisse, bereit_fuer_naechsten_impuls: bereit };
+}
+
+"use strict";
+
+// Absichtlich kleines Exportformat: Millisekunden und digitaler Pegel.
+function csvZuProben(text) {
+  if (typeof text !== "string" || new TextEncoder().encode(text).length > 128 * 1024)
+    throw new Error("CSV fehlt oder ist größer als 128 KiB.");
+  const zeilen = text.replace(/^\uFEFF/, "").split(/\r?\n/);
+  if (zeilen.at(-1) === "") zeilen.pop();
+  if (zeilen.shift() !== "ms;high" || zeilen.length > 500)
+    throw new Error("Erwartet: Kopf ms;high und höchstens 500 Datenzeilen.");
+  let vorher = -1;
+  return zeilen.map((zeile, index) => {
+    const treffer = /^(0|[1-9][0-9]*);([01])$/.exec(zeile);
+    if (!treffer) throw new Error(`Ungültiges Format in Zeile ${index + 2}.`);
+    const ms = Number(treffer[1]);
+    if (!Number.isSafeInteger(ms) || ms <= vorher)
+      throw new Error(`Zeit nicht streng steigend in Zeile ${index + 2}.`);
+    vorher = ms;
+    return { ms, high: treffer[2] === "1" };
+  });
+}
+
+const DEMO = "ms;high\n0;0\n10;0\n20;0\n30;1\n35;0\n40;1\n50;1\n60;1\n70;0\n80;0\n90;0\n100;1\n110;1\n120;1\n200;1\n";
+const csv = document.getElementById("csv");
+const file = document.getElementById("file");
+const message = document.getElementById("message");
+const result = document.getElementById("result");
+let revision = 0;
+function resetResult() {
+  revision++;
+  message.textContent = "";
+  message.className = "";
+  result.replaceChildren(document.createTextNode("Noch nicht geprüft."));
+}
+function showError(error) {
+  message.className = "error";
+  message.textContent = error.message || "Datei konnte nicht gelesen werden.";
+}
+function showResult(data) {
+  const summary = document.createElement("p");
+  summary.textContent = "Bestätigte Hochpegel: " + data.impulse +
+    ". Bereit für nächsten Impuls: " + (data.bereit_fuer_naechsten_impuls ? "ja" : "nein") + ".";
+  result.replaceChildren(summary);
+  if (!data.ereignisse.length) return;
+  const table = document.createElement("table");
+  const head = document.createElement("tr");
+  for (const title of ["Zeit (ms)", "Ereignis"]) {
+    const cell = document.createElement("th");
+    cell.scope = "col"; cell.textContent = title; head.append(cell);
+  }
+  const thead = document.createElement("thead"); thead.append(head); table.append(thead);
+  const tbody = document.createElement("tbody");
+  for (const event of data.ereignisse) {
+    const row = document.createElement("tr");
+    for (const value of [event.ms, event.art === "messluecke" ? "Messlücke" : "Bestätigter Hochpegel"]) {
+      const cell = document.createElement("td"); cell.textContent = String(value); row.append(cell);
+    }
+    tbody.append(row);
+  }
+  table.append(tbody); result.append(table);
+}
+csv.addEventListener("input", () => { file.value = ""; resetResult(); });
+file.addEventListener("change", async () => {
+  resetResult();
+  const current = revision, selected = file.files[0];
+  if (!selected) return;
+  if (selected.size > 128 * 1024) { showError(new Error("Datei ist größer als 128 KiB.")); return; }
+  try {
+    const content = await selected.text();
+    if (revision !== current) return;
+    csv.value = content; message.textContent = "Datei lokal geladen. Jetzt prüfen.";
+  } catch (error) { if (revision === current) showError(new Error("Datei konnte nicht gelesen werden.")); }
+});
+document.getElementById("check").addEventListener("click", () => {
+  resetResult();
+  try { showResult(pruefen(csvZuProben(csv.value))); message.textContent = "Prüfung abgeschlossen."; }
+  catch (error) { showError(error); }
+});
+document.getElementById("demo").addEventListener("click", () => {
+  file.value = ""; csv.value = DEMO; resetResult();
+});
+document.getElementById("clear").addEventListener("click", () => {
+  file.value = ""; csv.value = ""; resetResult();
+});
+csv.value = DEMO;
+</script>
+</body>
+</html>
