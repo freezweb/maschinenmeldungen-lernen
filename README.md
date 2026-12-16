@@ -1,5 +1,7 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Chargen nach einer Mengenänderung prüfen](chargen-nach-umplanung/README.md) zeigt einen Abnahmefall für Mengenänderung, Einlagerung und Chargenzuordnung.
+
 Direkt im Browser, ohne Installation
 
 - [Produktionsdaten-Prüfer](https://anesda-nord.de/downloads/anesda-nord-produktionsdaten-pruefer.html) prüft Auftrags-, Verwendungs- und Lieferlisten lokal.
