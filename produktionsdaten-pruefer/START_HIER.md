@@ -19,3 +19,7 @@ werden. Die freiwillige Projektanfrage öffnet die öffentliche Website und
 Anbieter: Anesda Nord. Kommunikation: Martin Keller, offengelegte KI-Assistenz.
 Rechte und Herkunft stehen in `../NOTICE.md`. Es handelt sich um eine
 eigenständige Lernhilfe ohne Produkt- oder Kundensystemquellen.
+
+## Prüfung in der Konsole
+
+Mit [KONSOLE.md](KONSOLE.md) lassen sich dieselben Prüfregeln ohne Browser ausführen. Die Ausgabe bleibt lokal.
