@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materialdeckung vor Fertigungsfreigabe · Anesda Nord</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;max-width:65rem;margin:auto;padding:1.5rem;color:#182b39;background:#f6f9fa}
+h1,h2{line-height:1.2} section{background:white;border:1px solid #cedae1;border-radius:.6rem;padding:1rem;margin:1rem 0}
+label{display:inline-flex;flex-direction:column;margin:.35rem .7rem .35rem 0} input{font:inherit;width:5rem;padding:.3rem}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #cedae1;text-align:left;padding:.4rem} .scroll{overflow:auto}
+button{font:inherit;padding:.45rem .8rem;cursor:pointer} output{display:block;font-weight:650} .note{color:#405767}
+</style>
+<h1>Wie viel Fertigung deckt das bereitgestellte Material?</h1>
+<p>Lokales Lernbeispiel von Anesda Nord. Alle Anfangswerte sind erfunden. Eingaben bleiben im Browser.</p>
+<section>
+<h2>Auftrag</h2>
+<label>Bestellmenge <input id="order" type="number" min="0" step="1" value="15"></label>
+<label>Fertiggestellt <input id="done" type="number" min="0" step="1" value="4"></label>
+<label>Bereits reservierte Stücke <input id="reserved" type="number" min="0" step="1" value="2"></label>
+</section>
+<section>
+<h2>Material im Bereitstellbereich</h2>
+<p>Bereitgestellt ist die bisherige Bruttomenge. Rückgaben, Verbrauch und offene Reservierungen werden getrennt abgezogen. Alle Mengen sind ganze Einheiten.</p>
+<div class="scroll"><table><thead><tr><th>Material</th><th>Je Stück</th><th>Bereitgestellt</th><th>Zurückgegeben</th><th>Verbraucht</th><th>Reserviert</th></tr></thead><tbody id="rows"></tbody></table></div>
+<button id="reset" type="button">Beispiel zurücksetzen</button>
+</section>
+<section aria-live="polite">
+<h2>Rechnerische Obergrenze</h2>
+<output id="result"></output>
+<ul id="details"></ul>
+</section>
+<p class="note">Die Rechnung betrachtet nur die angegebenen Materialien und die offene Auftragsmenge. Sie prüft keine Qualität, Maschinenkapazität, Chargenfreigabe oder ERP-Buchung. Bei mehreren Arbeitsgängen, Alternativmaterial oder abweichenden Einheiten muss das Fachmodell erweitert werden. Vor einer echten Freigabe müssen Bestände und konkurrierende Reservierungen transaktional geprüft werden.</p>
+<p class="note">Die Begriffe orientieren sich an der Unterscheidung zwischen Arbeitsauftrag, Materialtransfer und Fertigungsbuchung. Zum Vergleich dienen die <a href="https://github.com/frappe/erpnext/blob/835041c951e2b8e33c6c8c7362a16b704d6232ec/erpnext/stock/doctype/stock_entry/stock_entry.py#L1238-L1278">Stock-Entry-Prüfungen in ERPNext 15.129.0</a>. Dieses vereinfachte Beispiel ist keine ERPNext-Funktion und wurde nicht in einer ERPNext-Installation ausgeführt.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software und Schnittstellen bei Anesda Nord</a></p>
+<script>
+function coverage(order, done, reserved, materials) {
+  const valid = n => Number.isSafeInteger(n) && n >= 0;
+  if (![order, done, reserved].every(valid) || done + reserved > order || !materials.length)
+    throw new Error("Auftragsmengen prüfen.");
+  const rows = materials.map(m => {
+    if (![m.per, m.sent, m.back, m.used, m.held].every(valid) || m.per === 0)
+      throw new Error("Materialmengen prüfen; Bedarf je Stück muss positiv sein.");
+    const free = m.sent - m.back - m.used - m.held;
+    if (free < 0) throw new Error("Abzüge übersteigen die Bereitstellung.");
+    return {name:m.name, free, units:Math.floor(free / m.per)};
+  });
+  const remaining = order - done - reserved;
+  const allowed = Math.min(remaining, ...rows.map(r => r.units));
+  return {remaining, allowed, rows};
+}
+const sample = [
+  {name:"A",per:2,sent:26,back:2,used:8,held:4},
+  {name:"B",per:1,sent:14,back:1,used:4,held:2}
+];
+const fields = ["per","sent","back","used","held"];
+const labels = {per:"Je Stück",sent:"Bereitgestellt",back:"Zurückgegeben",used:"Verbraucht",held:"Reserviert"};
+function setRows() {
+  const body = document.getElementById("rows");
+  body.replaceChildren();
+  for (const m of sample) {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row"; th.textContent = m.name; tr.append(th);
+    for (const key of fields) {
+      const td = document.createElement("td"), input = document.createElement("input");
+      input.type="number"; input.min="0"; input.step="1"; input.value=m[key];
+      input.dataset.key=key; input.setAttribute("aria-label", "Material "+m.name+" "+labels[key]);
+      td.append(input); tr.append(td);
+    }
+    body.append(tr);
+  }
+}
+function numberOf(el) { return el.value.trim()==="" ? NaN : Number(el.value); }
+function calculate() {
+  const result = document.getElementById("result"), details = document.getElementById("details");
+  details.replaceChildren();
+  try {
+    const materials = [...document.querySelectorAll("#rows tr")].map((tr,i) => {
+      const m = {name:sample[i].name};
+      for (const el of tr.querySelectorAll("input")) m[el.dataset.key] = numberOf(el);
+      return m;
+    });
+    const r = coverage(...["order","done","reserved"].map(id=>numberOf(document.getElementById(id))), materials);
+    result.textContent = r.allowed+" zusätzliche Stücke (Auftragsrest "+r.remaining+").";
+    for (const row of r.rows) {
+      const li = document.createElement("li");
+      li.textContent = "Material "+row.name+": "+row.free+" frei, reicht für "+row.units+" Stücke.";
+      details.append(li);
+    }
+  } catch (e) { result.textContent = e.message; }
+}
+document.addEventListener("input", calculate);
+document.getElementById("reset").addEventListener("click", () => {
+  document.getElementById("order").value=15;
+  document.getElementById("done").value=4;
+  document.getElementById("reserved").value=2;
+  setRows(); calculate();
+});
+setRows(); calculate();
+</script>
+</html>
