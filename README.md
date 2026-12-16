@@ -214,3 +214,5 @@ Das zusätzliche Listenbeispiel befindet sich im festen Paket v1.7.0 und im aktu
 ## Stücklisten nach Zweck und Datum
 
 [Lokale Lernhilfe zur Stücklistenauswahl](stuecklisten-auswahl/README.md) zeigt mit erfundenen Daten, wie Produktions-, Planungs- und Kostenstücklisten getrennt und überlappende Gültigkeitszeiträume als Klärungsfall behandelt werden können. Die Tests laufen mit Node.js. Es findet keine ERP-Buchung oder Fertigungsfreigabe statt.
+
+Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrchargen-rueckmeldung/README.md).

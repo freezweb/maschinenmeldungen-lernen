@@ -1,0 +1,15 @@
+{
+  "orders": [
+    {"id":"A-17","revision":2,"machine":"M-1","released":true,"targetG":20000,
+     "receipt":{"revision":2,"machine":"M-1"}}
+  ],
+  "stock": [{"lot":"IN-1","availableG":12000},{"lot":"IN-2","availableG":10000}],
+  "reports": [
+    {"machine":"M-1","event":"E-1","order":"A-17","revision":2,"outputLot":"OUT-1","outputG":10000,"scrapG":1000,
+     "inputs":[{"lot":"IN-1","g":6000},{"lot":"IN-2","g":5000}]},
+    {"machine":"M-1","event":"E-1","order":"A-17","revision":2,"outputLot":"OUT-1","outputG":10000,"scrapG":1000,
+     "inputs":[{"lot":"IN-2","g":5000},{"lot":"IN-1","g":6000}]},
+    {"machine":"M-1","event":"E-2","order":"A-17","revision":2,"outputLot":"OUT-2","outputG":8000,"scrapG":1000,
+     "inputs":[{"lot":"IN-1","g":5000},{"lot":"IN-2","g":4000}]}
+  ]
+}

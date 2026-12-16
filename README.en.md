@@ -194,3 +194,5 @@ connect to equipment or provide a safety function.
 ## Sample planning per manufacturing batch
 
 The [offline sample-planning example](probenplanung/README.en.md) calculates gross demand under an explicit capacity rule. Local tests cover boundaries and repeated calculations.
+
+For multiple input lots per production report, see the [multi-lot exercise](mehrchargen-rueckmeldung/README.md) (German).
