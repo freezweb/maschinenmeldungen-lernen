@@ -100,8 +100,10 @@ const result = document.getElementById("result");
 function show() {
   try {
     const r = review(input.value);
-    status.textContent = r.accepted.length + " Kandidaten, " + r.duplicates.length +
-      " Wiederholungen, " + r.conflicts.length + " Konflikte.";
+    const count = (n, one, many) => n + " " + (n === 1 ? one : many);
+    status.textContent = [count(r.accepted.length, "Kandidat", "Kandidaten"),
+      count(r.duplicates.length, "Wiederholung", "Wiederholungen"),
+      count(r.conflicts.length, "Konflikt", "Konflikte")].join(", ") + ".";
     result.textContent = JSON.stringify(r, null, 2);
   } catch (e) { status.textContent = "Strukturfehler: " + e.message; result.textContent = ""; }
 }
