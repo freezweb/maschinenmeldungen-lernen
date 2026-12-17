@@ -15,6 +15,25 @@
   <p>Dieses Lernbeispiel zeigt anhand erfundener Ereignisse, welche Meldungen
   beide Systeme im gleichen Stand führen und wo eine Klärung nötig ist.
   Es verbindet keine Systeme und führt keine Buchungen aus.</p>
+
+  <section aria-labelledby="interactive-title">
+    <h2 id="interactive-title">Abgleich im Browser ausprobieren</h2>
+    <p>Wählen Sie einen erfundenen Fall. Die Berechnung läuft in Ihrem Browser.
+    Es werden keine Betriebsdaten eingegeben oder übertragen.</p>
+    <label for="scenario">Beispielszenario</label>
+    <select id="scenario">
+      <option value="baseline">Unterschiedliche Buchungsstände</option>
+      <option value="equal">Vollständig übereinstimmend</option>
+      <option value="replay">Identische Wiederholung</option>
+      <option value="conflict">Widersprüchliche Revision</option>
+      <option value="gap">Fehlende Zwischenrevision</option>
+    </select>
+    <button id="reset-demo" type="button">Zurücksetzen</button>
+    <p id="demo-description"></p>
+    <div id="demo-result" aria-live="polite"></div>
+    <noscript>Für den interaktiven Vergleich ist JavaScript erforderlich. Die Beispiele unten bleiben lesbar.</noscript>
+  </section>
+  <script type="module" src="interaktiv.mjs"></script>
   <table>
     <caption>Erwartete Ergebnisse der Beispieldatei</caption>
     <thead><tr><th>Ereignis</th><th>Ergebnis</th><th>Grund</th></tr></thead>
