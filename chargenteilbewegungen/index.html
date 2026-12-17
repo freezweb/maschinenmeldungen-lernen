@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chargen-Teilbewegungen prüfen | Anesda Nord</title>
+<meta name="description" content="Kostenloses lokales Lernbeispiel für Teilverbrauch, Rückgabe und Umklassifizierung einer Charge mit erfundenen Mengen.">
+<style>
+*{box-sizing:border-box}html{font:16px/1.6 system-ui,sans-serif;color:#17252d;background:#fff}
+body{max-width:52rem;margin:auto;padding:1rem}h1{line-height:1.2;font-size:clamp(1.7rem,5vw,2.6rem)}
+a{color:#006789}input,button{font:inherit}input{display:block;width:100%;max-width:18rem;padding:.55rem;border:1px solid #607782;border-radius:4px}
+label{display:block;font-weight:650;margin:.8rem 0}button{padding:.65rem 1rem;border:1px solid #006789;border-radius:20px;cursor:pointer;background:#006789;color:white;margin:.4rem .3rem .4rem 0}
+button[type=reset]{background:white;color:#006789}section,fieldset{border:1px solid #b5c7ce;border-radius:10px;padding:1rem;margin:1.3rem 0;background:#f4f8fa;min-width:0}
+:focus-visible{outline:3px solid #005678;outline-offset:3px}.error{color:#912000;font-weight:700}
+table{width:100%;border-collapse:collapse;background:white}td,th{border:1px solid #b5c7ce;padding:.55rem;text-align:left}
+footer{border-top:1px solid #b5c7ce;margin-top:2rem;padding-top:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<script src="ledger-browser.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<h1>Chargen-Teilbewegungen prüfen</h1>
+<p>Wie verändern Teilverbrauch, Rückgabe und Umklassifizierung den Bestand einer Charge? Dieses Lernbeispiel rechnet ausschließlich mit erfundenen Grammwerten im Browser. Es bucht nichts und überträgt keine Eingaben.</p>
+<form id="movement-form">
+<fieldset><legend>Beispielmengen in Gramm</legend>
+<label for="received">Wareneingang <input id="received" type="number" min="1" step="1" value="10000" required></label>
+<label for="consumed">Verbrauch für Auftrag O1 <input id="consumed" type="number" min="1" step="1" value="6000" required></label>
+<label for="returned">Rückgabe aus diesem Verbrauch <input id="returned" type="number" min="1" step="1" value="1500" required></label>
+<label for="reclassified">Umklassifizierung in „gesperrt“ <input id="reclassified" type="number" min="1" step="1" value="2000" required></label>
+<button type="submit">Mengen prüfen</button><button type="reset">Beispiel zurücksetzen</button>
+</fieldset>
+</form>
+<section aria-live="polite" aria-atomic="true" id="result"><p>Die Beispielmengen werden beim Öffnen geprüft.</p></section>
+<p>Identische Ereignisse werden einmal gezählt. Rückgaben beziehen sich auf einen früheren Verbrauch. Eine Umklassifizierung erhält Material, Charge und Lagerort. Reale Buchungen benötigen eigene Berechtigungs- und Transaktionsregeln.</p>
+<p><a href="README.md">Quelltext und Offline-Anleitung</a> · <a href="https://anesda-nord.de/individuelle-software">Individuelle Software und Schnittstellen</a></p>
+<noscript><p>Für die Berechnung ist JavaScript erforderlich. Die Offline-Anleitung bleibt lesbar.</p></noscript>
+</main>
+<footer><p>Eigene Lernhilfe von Anesda Nord UG (haftungsbeschränkt). Kommunikation durch Martin Keller, offengelegte KI-Assistenz. <a href="mailto:martin.keller@anesda-nord.de">Kontakt</a> · <a href="https://anesda-nord.de/impressum">Impressum</a></p></footer>
+</body></html>

@@ -2,6 +2,8 @@
 
 Dieses eigenständige Offline-Beispiel zeigt Teilverbrauch, eine zugeordnete Rückgabe und die Umklassifizierung derselben Charge. Alle Daten sind erfunden. Es führt keine ERP-Buchung aus und verbindet sich mit keinem System.
 
+[Im Browser ausprobieren](https://freezweb.github.io/maschinenmeldungen-lernen/chargenteilbewegungen/) – die Eingaben bleiben lokal. Alternativ lässt sich index.html offline öffnen.
+
 Mit Node.js im Ordner ausführen
 
 ```sh

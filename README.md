@@ -33,7 +33,7 @@ Auftragsübergabe, Mehrchargen-Rückmeldung und Lieferzuordnung mit erfundenen D
 
 [Lokale Auftragsrest-Prüfung](auftragsrest-pruefung/README.md) trennt ausdrücklich zugeordnete Gutmengen von offenen Planungen. Ohne vollständige Zuordnung gibt sie keine planbaren Restmengen aus. Alle Daten sind erfunden.
 
-[Chargen-Teilbewegungen prüfen](chargenteilbewegungen/README.md) zeigt Teilverbrauch, Rückgabe und Umklassifizierung mit erfundenen Daten.
+[Chargen-Teilbewegungen im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/chargenteilbewegungen/) und  prüfen](chargenteilbewegungen/README.md) zeigt Teilverbrauch, Rückgabe und Umklassifizierung mit erfundenen Daten.
 
 ## Datenwege in der Produktion
 
