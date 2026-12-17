@@ -1,5 +1,7 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Chargenereignisse im Browser vergleichen](https://freezweb.github.io/maschinenmeldungen-lernen/chargenereignisse-experiment/) – mit erfundenen Daten.
+
 
 [Chargenereignisse mit Zeit- und Referenzzuordnung vergleichen](chargenereignisse-experiment/README.md) – reproduzierbarer Offline-Versuch mit erfundenen Daten.
 

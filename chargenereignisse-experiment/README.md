@@ -1,5 +1,7 @@
 # Chargenereignisse aus Altmaschinen prüfen
 
+[Chargenereignisse direkt im Browser vergleichen](BROWSER.md)
+
 Ein reproduzierbarer Offline-Versuch mit erfundenen Daten. Er zeigt, wie sich
 eine reine Zeitzuordnung und explizite Verweise auf Eingangsereignisse bei
 überlappenden Vorgängen, Wiederholungen und fehlenden Eingängen unterscheiden.
