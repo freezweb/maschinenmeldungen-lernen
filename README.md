@@ -279,3 +279,7 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 ## Offline-Lernpaket 1.10.0
 
 [Version 1.10.0 herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.10.0) – mit Übungen zu mehreren Eingangslösen je Fertigungsrückmeldung, CSV-Messdaten, Probenplanung und Schichtübergabe. Alle Daten sind erfunden; keine Maschinenanbindung.
+
+## Maschinenereignisse mit Node-RED prüfen
+
+[Importierbarer Offline-Flow](node-red-machine-events/README.md) prüft erfundene Fertigungsmeldungen auf wiederholte oder widersprüchliche Ereignisse. Er zeigt Klärfälle vor einer möglichen ERP-Übergabe; er bucht nichts. Die lokale Laufzeitprüfung erfolgte mit Node-RED 5.0.11.

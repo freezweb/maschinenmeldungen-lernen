@@ -1,0 +1,86 @@
+[
+  {
+    "id": "a100000000000001",
+    "type": "tab",
+    "label": "Machine event review (offline)",
+    "disabled": false,
+    "info": "Synthetic example only. No machine or ERP connection."
+  },
+  {
+    "id": "a100000000000002",
+    "type": "inject",
+    "z": "a100000000000001",
+    "name": "Synthetic batch",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "[{\"machine\":\"M1\",\"eventId\":\"E1\",\"order\":\"A1\",\"batch\":\"B1\",\"time\":\"2026-01-01T10:00:00.000Z\",\"quantity\":12,\"unit\":\"piece\"},{\"machine\":\"M1\",\"eventId\":\"E1\",\"order\":\"A1\",\"batch\":\"B1\",\"time\":\"2026-01-01T10:00:00.000Z\",\"quantity\":12,\"unit\":\"piece\"},{\"machine\":\"M1\",\"eventId\":\"E2\",\"order\":\"A2\",\"batch\":\"B2\",\"time\":\"2026-01-01T10:01:00.000Z\",\"quantity\":8,\"unit\":\"piece\"},{\"machine\":\"M1\",\"eventId\":\"E2\",\"order\":\"A2\",\"batch\":\"B2\",\"time\":\"2026-01-01T10:01:00.000Z\",\"quantity\":9,\"unit\":\"piece\"},{\"machine\":\"M1\",\"eventId\":\"E3\",\"order\":\"A3\",\"batch\":\"B3\",\"time\":\"2026-01-01T10:02:00.000Z\",\"quantity\":0,\"unit\":\"piece\"}]",
+    "payloadType": "json",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "a100000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "a100000000000003",
+    "type": "function",
+    "z": "a100000000000001",
+    "name": "Validate complete batch",
+    "func": "const result = (function validateBatch(rows) {\n  const accepted = [], review = [];\n  if (!Array.isArray(rows) || rows.length > 100)\n    return { accepted, review: [{ reason: \"Expected an array of at most 100 records\" }] };\n  const groups = new Map();\n  const id = v => typeof v === \"string\" && /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(v);\n  for (let index = 0; index < rows.length; index++) {\n    const r = rows[index];\n    if (!r || typeof r !== \"object\" || !id(r.machine) || !id(r.eventId)) {\n      review.push({ index, reason: \"Missing or invalid identity\" }); continue;\n    }\n    const key = JSON.stringify([r.machine, r.eventId]);\n    if (!groups.has(key)) groups.set(key, []);\n    const timeOK = typeof r.time === \"string\" && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(r.time)\n      && Number.isFinite(Date.parse(r.time)) && new Date(r.time).toISOString() === r.time;\n    const valid = id(r.order) && id(r.batch) && timeOK && Number.isSafeInteger(r.quantity)\n      && r.quantity > 0 && r.unit === \"piece\";\n    const record = valid ? { machine:r.machine, eventId:r.eventId, order:r.order,\n      batch:r.batch, time:r.time, quantity:r.quantity, unit:r.unit } : null;\n    groups.get(key).push({ index, record });\n  }\n  for (const entries of groups.values()) {\n    const signatures = new Set(entries.filter(e => e.record).map(e => JSON.stringify(e.record)));\n    if (entries.some(e => !e.record) || signatures.size !== 1) {\n      for (const e of entries) review.push({ index:e.index, reason:\"Invalid or conflicting event identity\" });\n      continue;\n    }\n    accepted.push({ index:entries[0].index, record:entries[0].record });\n    for (const e of entries.slice(1)) review.push({ index:e.index, reason:\"Identical repeat\" });\n  }\n  return { accepted, review };\n})(msg.payload);\nreturn [\n  result.accepted.map(payload => ({ topic:\"accepted\", payload })),\n  result.review.map(payload => ({ topic:\"review\", payload }))\n];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 100,
+    "wires": [
+      [
+        "a100000000000004"
+      ],
+      [
+        "a100000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "a100000000000004",
+    "type": "debug",
+    "z": "a100000000000001",
+    "name": "Accepted candidates",
+    "active": true,
+    "showFor": "",
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 650,
+    "y": 70,
+    "wires": []
+  },
+  {
+    "id": "a100000000000005",
+    "type": "debug",
+    "z": "a100000000000001",
+    "name": "Review / repeats",
+    "active": true,
+    "showFor": "",
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 650,
+    "y": 140,
+    "wires": []
+  }
+]

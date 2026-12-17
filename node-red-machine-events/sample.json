@@ -1,0 +1,47 @@
+[
+  {
+    "machine": "M1",
+    "eventId": "E1",
+    "order": "A1",
+    "batch": "B1",
+    "time": "2026-01-01T10:00:00.000Z",
+    "quantity": 12,
+    "unit": "piece"
+  },
+  {
+    "machine": "M1",
+    "eventId": "E1",
+    "order": "A1",
+    "batch": "B1",
+    "time": "2026-01-01T10:00:00.000Z",
+    "quantity": 12,
+    "unit": "piece"
+  },
+  {
+    "machine": "M1",
+    "eventId": "E2",
+    "order": "A2",
+    "batch": "B2",
+    "time": "2026-01-01T10:01:00.000Z",
+    "quantity": 8,
+    "unit": "piece"
+  },
+  {
+    "machine": "M1",
+    "eventId": "E2",
+    "order": "A2",
+    "batch": "B2",
+    "time": "2026-01-01T10:01:00.000Z",
+    "quantity": 9,
+    "unit": "piece"
+  },
+  {
+    "machine": "M1",
+    "eventId": "E3",
+    "order": "A3",
+    "batch": "B3",
+    "time": "2026-01-01T10:02:00.000Z",
+    "quantity": 0,
+    "unit": "piece"
+  }
+]
