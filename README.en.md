@@ -1,5 +1,20 @@
 # Understanding machine events and gaps between systems
 
+## Try the Node-RED machine-event review
+
+[Download the tested offline flow and sample data](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/node-red-machine-events-v1.0.0). Import
+`node-red-machine-events/flow.json` into a separate Node-RED workspace,
+deploy it there, and click **Synthetic batch**. The two Debug outputs
+separate candidate records from repeats, conflicts and invalid records.
+The sample has five records. One is a candidate and four go to review.
+
+The flow uses built-in nodes and fictional data. It does not connect to a
+machine, ERP or database and does not book anything. Its duplicate check
+is limited to the current batch. A production integration needs durable
+identifiers, correction rules and destination acknowledgements.
+[Source and tests](node-red-machine-events/README.md) ·
+[Individual software at Anesda Nord](https://anesda-nord.de/individuelle-software)
+
 [Open the learning examples in your browser](https://freezweb.github.io/maschinenmeldungen-lernen/) – fictional data, no installation. Inputs stay in your browser.
 
 [Machine downtime exercise](stillstand-pruefung/README.md) combines overlapping intervals and identifies duplicates using fictional data. The guide is in German.
