@@ -302,3 +302,7 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 den lokalen Umgang mit mehrzeiligen Feldern, Wiederholungen und Konflikten.
 
 [Lokale Lernhilfe](auftragsquittungen/README.md) unterscheidet Empfang, Prüfung und Anwendung eines Auftragsstands. Die erfundenen Daten bleiben lokal.
+
+## ERPNext-Chargenmengen
+
+[Lokaler Chargenvergleich](erpnext-chargenabgleich/README.md) vergleicht Materialtransfer und Verbrauch mit erfundenen Belegen. Es erfolgt keine Buchung.

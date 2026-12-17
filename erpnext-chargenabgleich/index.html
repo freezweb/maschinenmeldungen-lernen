@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERPNext-Chargenmengen vergleichen | Anesda Nord</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;max-width:65rem;margin:2rem auto;padding:0 1rem;color:#17283a}
+textarea,pre{box-sizing:border-box;width:100%;padding:.8rem;border:1px solid #72879a;border-radius:.35rem}
+textarea{font:.95rem/1.4 monospace;min-height:20rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f8}
+button{padding:.6rem 1rem;margin:.5rem .5rem .5rem 0;cursor:pointer}a{color:#174a77}
+</style></head><body>
+<h1>Chargenmengen aus ERPNext-Belegen vergleichen</h1>
+<p>Lokale Lernhilfe mit erfundenen Daten. Verglichen werden angegebene
+Materialtransfers und Verbräuche je Artikel, Lager, Charge und Einheit.
+Die Eingabe bleibt im Browser. Es wird nichts gebucht.</p>
+<label for="json">Vorbereiteter JSON-Auszug</label>
+<textarea id="json" spellcheck="false"></textarea>
+<button id="check" type="button">Lokal vergleichen</button>
+<button id="reset" type="button">Beispiel zurücksetzen</button>
+<h2>Ergebnis</h2><p id="status" role="status" aria-live="polite"></p><pre id="result"></pre>
+<p>Ein Mengenvergleich belegt keine direkte Herkunft einzelner Zeilen.
+Weitere Transfers, Rückgaben und Stornos sind nicht berücksichtigt.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=beide">Eigenen Produktionsablauf für eine Projektanfrage beschreiben</a><br>
+Die Eingabe wird nicht übertragen. Es wird keine Anfrage automatisch versendet.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a>
+· Martin Keller, offengelegte KI-Assistenz</p>
+<script>
+'use strict';
+
+// Quantities are decimal strings in stock units, with at most six decimals.
+function qty(value) {
+  if (typeof value !== 'string' || !/^\d{1,15}(?:\.\d{1,6})?$/.test(value))
+    throw Error('Menge muss eine nichtnegative Dezimalzeichenfolge sein.');
+  const [whole, fraction = ''] = value.split('.');
+  return BigInt(whole) * 1000000n + BigInt(fraction.padEnd(6, '0'));
+}
+function format(n) {
+  const sign = n < 0n ? '-' : ''; if (n < 0n) n = -n;
+  const f = (n % 1000000n).toString().padStart(6, '0').replace(/0+$/, '');
+  return sign + (n / 1000000n).toString() + (f ? '.' + f : '');
+}
+function id(value) {
+  if (typeof value !== 'string' || !value.trim() || value !== value.trim())
+    throw Error('Kennung fehlt oder enthält Rand-Leerzeichen.');
+  return value;
+}
+function pruefen(data) {
+  if (!data || !data.bundles || typeof data.bundles !== 'object' || Array.isArray(data.bundles))
+    throw Error('Bundle-Verzeichnis fehlt.');
+  if (!data.transfer || !data.manufacture || data.transfer.name === data.manufacture.name)
+    throw Error('Zwei unterschiedliche Stock Entries erforderlich.');
+  if (data.transfer.work_order && data.manufacture.work_order &&
+      data.transfer.work_order !== data.manufacture.work_order)
+    throw Error('Die Belege nennen unterschiedliche Fertigungsaufträge.');
+  const sums = new Map(), refs = new Set(), rows = new Set();
+  function collect(doc, purpose, direction, side) {
+    if (!doc || doc.docstatus !== 1 || doc.purpose !== purpose || !Array.isArray(doc.items) || !doc.items.length)
+      throw Error('Nur gebuchte Stock Entries des erwarteten Zwecks sind auswertbar.');
+    id(doc.name);
+    for (const row of doc.items) {
+      const rowId = id(row.name), rowKey = JSON.stringify([doc.name, rowId]);
+      if (rows.has(rowKey)) throw Error('Doppelte Stock-Entry-Zeile.');
+      rows.add(rowKey);
+      if (side === 's_warehouse' && !row.s_warehouse && row.t_warehouse) continue;
+      const item = id(row.item_code), warehouse = id(row[side]), unit = id(row.stock_uom);
+      const total = qty(row.transfer_qty);
+      if (!total) throw Error('Nullmenge ist nicht auswertbar.');
+      let parts;
+      if (row.serial_and_batch_bundle) {
+        if (row.batch_no) throw Error('Bundle und Legacy-Charge gleichzeitig angegeben.');
+        const bundleId = id(row.serial_and_batch_bundle);
+        if (refs.has(bundleId)) throw Error('Bundle mehrfach verwendet.');
+        refs.add(bundleId);
+        const bundle = data.bundles[bundleId];
+        if (!bundle || !Array.isArray(bundle.entries) || !bundle.entries.length)
+          throw Error('Bundle oder Batch-Einträge fehlen.');
+        if (bundle.item_code && bundle.item_code !== item ||
+            bundle.voucher_detail_no && bundle.voucher_detail_no !== rowId ||
+            bundle.voucher_no && bundle.voucher_no !== doc.name ||
+            bundle.warehouse && bundle.warehouse !== warehouse)
+          throw Error('Bundle gehört nicht zur angegebenen Zeile.');
+        const expected = direction === 'transferred' ? 'Inward' : 'Outward';
+        if (bundle.type_of_transaction && bundle.type_of_transaction !== expected)
+          throw Error('Bundle-Richtung stimmt nicht mit der geprüften Lagerseite überein.');
+        let sign = 0;
+        parts = bundle.entries.map(e => {
+          if (typeof e.qty !== 'string') throw Error('Bundle-Menge muss eine Dezimalzeichenfolge sein.');
+          const negative = e.qty.startsWith('-'), n = qty(negative ? e.qty.slice(1) : e.qty);
+          const current = negative ? -1 : 1;
+          if (bundle.type_of_transaction && current !== (expected === 'Inward' ? 1 : -1))
+            throw Error('Vorzeichen passt nicht zur Bundle-Richtung.');
+          if (!n || sign && sign !== current) throw Error('Uneinheitliche oder leere Bundle-Menge.');
+          sign = current;
+          return [id(e.batch_no), n];
+        });
+      } else {
+        parts = [[id(row.batch_no), total]];
+      }
+      if (parts.reduce((sum, [,n]) => sum+n, 0n) !== total)
+        throw Error('Bundle-Summe stimmt nicht mit transfer_qty überein.');
+      for (const [batch, n] of parts) {
+        const key = JSON.stringify([item, warehouse, batch, unit]);
+        if (!sums.has(key)) sums.set(key, {item, warehouse, batch, unit, transferred:0n, consumed:0n});
+        sums.get(key)[direction] += n;
+      }
+    }
+  }
+  collect(data.transfer, 'Material Transfer for Manufacture', 'transferred', 't_warehouse');
+  collect(data.manufacture, 'Manufacture', 'consumed', 's_warehouse');
+  const lines = [...sums.values()].map(({item,warehouse,batch,unit,transferred,consumed}) => ({
+    item,warehouse,batch,unit,transferred:format(transferred),consumed:format(consumed),
+    difference:format(transferred-consumed),
+    status: !transferred ? 'kein_Transferbeleg' : consumed > transferred ? 'Ueberverbrauch' :
+      consumed === transferred ? 'mengengleich' : 'Restmenge'
+  }));
+  return {transfer:data.transfer.name,manufacture:data.manufacture.name,lines,
+    warning:'Mengenvergleich der angegebenen Belege; kein Nachweis einzelner Zeilenherkunft oder realer Buchung.'};
+}
+
+const sample = JSON.stringify({
+  "transfer": {
+    "name": "STE-T",
+    "purpose": "Material Transfer for Manufacture",
+    "docstatus": 1,
+    "work_order": "WO-1",
+    "items": [
+      {
+        "name": "T-1",
+        "item_code": "ROH",
+        "t_warehouse": "WIP",
+        "stock_uom": "Kg",
+        "transfer_qty": "10",
+        "serial_and_batch_bundle": "B-T"
+      }
+    ]
+  },
+  "manufacture": {
+    "name": "STE-M",
+    "purpose": "Manufacture",
+    "docstatus": 1,
+    "work_order": "WO-1",
+    "items": [
+      {
+        "name": "M-1",
+        "item_code": "ROH",
+        "s_warehouse": "WIP",
+        "stock_uom": "Kg",
+        "transfer_qty": "4.25",
+        "serial_and_batch_bundle": "B-M"
+      },
+      {
+        "name": "M-2",
+        "item_code": "FERTIG",
+        "t_warehouse": "FG",
+        "stock_uom": "Stk",
+        "transfer_qty": "1"
+      }
+    ]
+  },
+  "bundles": {
+    "B-T": {
+      "item_code": "ROH",
+      "warehouse": "WIP",
+      "voucher_no": "STE-T",
+      "voucher_detail_no": "T-1",
+      "type_of_transaction": "Inward",
+      "entries": [
+        {
+          "batch_no": "A",
+          "qty": "5"
+        },
+        {
+          "batch_no": "B",
+          "qty": "5"
+        }
+      ]
+    },
+    "B-M": {
+      "item_code": "ROH",
+      "warehouse": "WIP",
+      "voucher_no": "STE-M",
+      "voucher_detail_no": "M-1",
+      "type_of_transaction": "Outward",
+      "entries": [
+        {
+          "batch_no": "A",
+          "qty": "-2.25"
+        },
+        {
+          "batch_no": "B",
+          "qty": "-2"
+        }
+      ]
+    }
+  }
+},null,2);
+const input=document.getElementById('json'), status=document.getElementById('status'), result=document.getElementById('result');
+function show(){
+  try{
+    const r=pruefen(JSON.parse(input.value));
+    status.textContent=r.lines.length+' Chargen-/Lagerkombinationen verglichen.';
+    result.textContent=JSON.stringify(r,null,2);
+  }catch(e){status.textContent='Eingabe nicht auswertbar: '+e.message;result.textContent='';}
+}
+document.getElementById('check').addEventListener('click',show);
+document.getElementById('reset').addEventListener('click',()=>{input.value=sample;show();});
+input.value=sample;show();
+</script></body></html>
