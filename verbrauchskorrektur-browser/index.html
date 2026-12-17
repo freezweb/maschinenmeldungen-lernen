@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Verbrauchskorrekturen prüfen | Anesda Nord</title>
+<meta name="description" content="Kostenloses lokales Lernbeispiel für Korrekturen und Stornos bei der Fremdfertigung.">
+<style>body{font:17px/1.5 system-ui,sans-serif;color:#173044;background:#eef3f6;margin:0}main{max-width:850px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #c8d6dd;border-radius:12px;padding:1.2rem;margin:1rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f7;padding:1rem;border-radius:6px}label{display:block;margin:.5rem 0}button,select{font:inherit;padding:.45rem .7rem}button{background:#125776;color:white;border:0;border-radius:6px}a{color:#125776}:focus-visible{outline:3px solid #c47713;outline-offset:3px}</style>
+</head><body><main><p>Anesda Nord · Individuelle Software</p><h1>Verbrauchskorrekturen bei Fremdfertigung</h1>
+<p>Wie verändert eine Korrektur den wirksamen Verbrauch einer Materialcharge? Die Daten sind erfunden. Die Prüfung läuft ausschließlich in diesem Browser.</p>
+<section><h2>1. Prüfverlauf wählen</h2><label for="scenario">Szenario</label><select id="scenario">
+<option value="corrected">Korrektur und Storno</option><option value="original">Nur ursprüngliche Meldungen</option>
+<option value="replay">Identische Wiederholung</option><option value="conflict">Widersprüchliche Wiederholung</option><option value="missing">Unbekanntes Korrekturziel</option></select>
+<button type="button" id="reset">Zurücksetzen</button></section>
+<section><h2>2. Meldungen und Korrekturen</h2><pre id="records"></pre></section>
+<section aria-live="polite"><h2>3. Wirksame Bilanz</h2><pre id="result"></pre></section>
+<section><h2>Prüfgrenzen</h2><p>Korrekturen ersetzen eine ausdrücklich benannte Verbrauchsmeldung mit einer absoluten Grammmenge. Ein Storno entfernt deren wirksamen Verbrauch aus der Bilanz. Die ursprüngliche Meldung bleibt im Prüfverlauf. Widersprüche, Verzweigungen und unbekannte Ziele müssen geklärt werden. Die Prüfung belegt keine tatsächliche Materialbewegung und nimmt keine Buchung vor.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software und Schnittstellen</a> von Anesda Nord. Martin Keller kommuniziert als offengelegte KI-Assistenz.</p></section>
+<script>
+function check(input) {
+  const orders = new Map(), pools = new Map(), seen = new Map();
+  const key = (...parts) => JSON.stringify(parts);
+  const validId = x => typeof x === 'string' && x.length > 0 && x.trim() === x;
+  const amount = x => {
+    if (!Number.isSafeInteger(x) || x < 0) throw Error('Ungültige Grammmenge');
+    return x;
+  };
+  const add = (a, b) => {
+    const n = a + b;
+    if (!Number.isSafeInteger(n)) throw Error('Menge außerhalb des Zahlenbereichs');
+    return n;
+  };
+  for (const o of input.orders) {
+    if (!validId(o.order) || !validId(o.material) || o.unit !== 'g') throw Error('Ungültiger Auftrag');
+    const k = key(o.order, o.material);
+    if (orders.has(k)) throw Error('Doppelter Auftrag');
+    orders.set(k, {order:o.order, material:o.material, planned:amount(o.planned), actual:null});
+  }
+  for (const e of input.events) {
+    if (![e.id,e.material,e.lot].every(validId) || e.unit !== 'g' ||
+        !['sent','returned_unused','consumed'].includes(e.type)) throw Error('Ungültiges Ereignis');
+    amount(e.qty);
+    if (e.type === 'consumed' ? !validId(e.order) : e.order != null) throw Error('Ungültiger Auftragsbezug');
+    // Nur die fachlichen Felder bilden die Identität einer Wiederholung.
+    const signature = key(e.type,e.material,e.lot,e.order ?? null,e.unit,e.qty);
+    if (seen.has(e.id)) {
+      if (seen.get(e.id) !== signature) throw Error('Widersprüchliche Ereignis-ID: '+e.id);
+      continue;
+    }
+    seen.set(e.id, signature);
+    const pk = key(e.material,e.lot);
+    if (!pools.has(pk)) pools.set(pk,{material:e.material,lot:e.lot,sent:0,returned:0,consumed:0});
+    const pool = pools.get(pk);
+    if (e.type === 'sent') pool.sent = add(pool.sent,e.qty);
+    if (e.type === 'returned_unused') pool.returned = add(pool.returned,e.qty);
+    if (e.type === 'consumed') {
+      const order = orders.get(key(e.order,e.material));
+      if (!order) throw Error('Unbekannter Auftrag oder Werkstoff: '+e.id);
+      order.actual = add(order.actual ?? 0,e.qty);
+      pool.consumed = add(pool.consumed,e.qty);
+    }
+  }
+  return {
+    orders:[...orders.values()].map(o=>({...o, deviation:o.actual===null?null:o.actual-o.planned})),
+    pools:[...pools.values()].map(p=>{
+      const remaining=add(add(p.sent,-p.returned),-p.consumed);
+      return {...p,remaining,needsReview:remaining<0};
+    }),
+    uniqueEvents:seen.size
+  };
+}
+function pruefe(input) {
+  const original = check(input);
+  if (!Array.isArray(input.corrections)) throw Error('Korrekturliste fehlt');
+  const roots = new Map(input.events.map(e => [e.id, e]));
+  const corrections = new Map(), next = new Map();
+  const id = v => typeof v === 'string' && v.length > 0 && v.trim() === v;
+  for (const c of input.corrections) {
+    if (!c || !id(c.id) || !id(c.replaces) ||
+        !(c.qty === null || (Number.isSafeInteger(c.qty) && c.qty >= 0)))
+      throw Error('Ungültige Korrektur');
+    if (roots.has(c.id)) throw Error('Korrektur-ID ist bereits Ereignis-ID: '+c.id);
+    const signature = JSON.stringify([c.replaces,c.qty]);
+    if (corrections.has(c.id)) {
+      if (corrections.get(c.id).signature !== signature) throw Error('Widersprüchliche Korrektur-ID: '+c.id);
+      continue;
+    }
+    if (next.has(c.replaces)) throw Error('Mehrere Korrekturen für: '+c.replaces);
+    corrections.set(c.id,{id:c.id,replaces:c.replaces,qty:c.qty,signature});
+    next.set(c.replaces,c.id);
+  }
+  for (const c of corrections.values()) {
+    if (!corrections.has(c.replaces) && roots.get(c.replaces)?.type !== 'consumed')
+      throw Error('Kein bekannter Verbrauch als Korrekturziel: '+c.replaces);
+  }
+  const visited = new Set(), audit = [];
+  const effectiveEvents = [...roots.values()].map(e => {
+    if (e.type !== 'consumed') return e;
+    let current = e.id, qty = e.qty;
+    const chain = [];
+    while (next.has(current)) {
+      const successor = next.get(current);
+      if (visited.has(successor)) throw Error('Zyklische Korrektur');
+      visited.add(successor);
+      const c = corrections.get(successor);
+      chain.push({id:c.id,replaces:c.replaces,qty:c.qty});
+      current = c.id; qty = c.qty;
+    }
+    if (chain.length) audit.push({originalId:e.id,originalQty:e.qty,chain,effectiveQty:qty});
+    return qty === null ? null : {...e,qty};
+  }).filter(Boolean);
+  if (visited.size !== corrections.size) throw Error('Zyklische Korrektur ohne Ursprung');
+  return {original,effective:check({...input,events:effectiveEvents}),audit};
+}
+const demo={"orders":[{"order":"A-101","material":"Folie","unit":"g","planned":30660},{"order":"A-102","material":"Folie","unit":"g","planned":20000}],"events":[{"id":"T-1","type":"sent","material":"Folie","lot":"L-7","unit":"g","qty":100000},{"id":"V-1","type":"consumed","order":"A-101","material":"Folie","lot":"L-7","unit":"g","qty":29700},{"id":"V-2","type":"consumed","order":"A-102","material":"Folie","lot":"L-7","unit":"g","qty":20100},{"id":"R-1","type":"returned_unused","material":"Folie","lot":"L-7","unit":"g","qty":10000}],"corrections":[{"id":"K-2","replaces":"K-1","qty":29800},{"id":"K-1","replaces":"V-1","qty":29900},{"id":"K-3","replaces":"V-2","qty":null}]};
+const scenario=document.getElementById('scenario'),records=document.getElementById('records'),result=document.getElementById('result');
+function fixtureFor(mode){
+  const d=JSON.parse(JSON.stringify(demo));
+  if(mode==='original')d.corrections=[];
+  if(mode==='replay')d.corrections.push({...d.corrections[0]});
+  if(mode==='conflict')d.corrections.push({...d.corrections[0],qty:29801});
+  if(mode==='missing')d.corrections.push({id:'K-4',replaces:'unbekannt',qty:1});
+  return d;
+}
+function render(){
+  const data=fixtureFor(scenario.value);
+  records.textContent=data.events.map(e=>e.id+' · '+e.type+' · '+e.qty+' g'+(e.order?' · '+e.order:'')).join('\n')+
+    '\n\n'+data.corrections.map(c=>c.id+' ersetzt '+c.replaces+' → '+(c.qty===null?'Storno':c.qty+' g')).join('\n');
+  try{
+    const r=pruefe(data),before=r.original.pools[0],after=r.effective.pools[0];
+    result.textContent='Ursprünglicher Verbrauch: '+before.consumed+' g\nWirksamer Verbrauch: '+after.consumed+
+      ' g\nWirksamer Rest: '+after.remaining+' g\n\n'+r.audit.map(a=>a.originalId+' → '+a.chain.map(c=>c.id).join(' → ')+
+      ' · '+(a.effectiveQty===null?'storniert':a.effectiveQty+' g')).join('\n');
+  }catch(e){result.textContent='Prüfung abgewiesen. '+e.message;}
+}
+scenario.addEventListener('change',render);
+document.getElementById('reset').addEventListener('click',()=>{scenario.value='corrected';render();});
+render();
+
+</script></main></body></html>

@@ -224,3 +224,7 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 ## Offline-Lernpaket 1.10.0
 
 [Version 1.10.0 herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.10.0) – mit Übungen zu mehreren Eingangslösen je Fertigungsrückmeldung, CSV-Messdaten, Probenplanung und Schichtübergabe. Alle Daten sind erfunden; keine Maschinenanbindung.
+
+## Verbrauchskorrekturen im Browser
+
+[Lokale Lernhilfe](https://freezweb.github.io/maschinenmeldungen-lernen/verbrauchskorrektur-browser/) vergleicht ursprüngliche und wirksame Mengen bei Korrektur und Storno. Sie verwendet denselben Prüfkern wie das [Konsolenbeispiel](verbrauchskorrektur/README.md). Es werden keine Produktionsdaten übertragen oder gebucht.
