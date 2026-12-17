@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Chargenereignisse vergleichen | Anesda Nord</title>
+<meta name="description" content="Kostenloses Offline-Lernbeispiel zur Zeitzuordnung und expliziten Referenzierung von Chargenereignissen mit erfundenen Daten.">
+<style>body{font:17px/1.5 system-ui,sans-serif;color:#173044;background:#eef3f6;margin:0}main{max-width:850px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #c8d6dd;border-radius:12px;padding:1.2rem;margin:1rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f7;padding:1rem;border-radius:6px}label{display:block;margin:.5rem 0}button,select{font:inherit;padding:.45rem .7rem}button{background:#125776;color:white;border:0;border-radius:6px}a{color:#125776}:focus-visible{outline:3px solid #c47713;outline-offset:3px}</style>
+</head><body><main><p>Anesda Nord · Individuelle Software</p><h1>Chargenereignisse vergleichen</h1>
+<p>Wie unterscheiden sich Zeitzuordnung und ausdrückliche Eingangsreferenzen? Alle Daten sind erfunden. Die Prüfung läuft lokal im Browser.</p>
+<section><h2>1. Beispieldaten wählen</h2><label for="mode">Ablauf</label><select id="mode"><option value="overlap">Überlappende Vorgänge</option><option value="sequential">Nacheinander</option></select>
+<label><input type="checkbox" id="missing"> Eingang E2 fehlt</label>
+<label><input type="checkbox" id="replay"> Einen Eingang identisch wiederholen</label>
+<label><input type="checkbox" id="conflict"> Gleiche Kennung mit anderem Zeitwert</label>
+<button id="reset" type="button">Beispiel zurücksetzen</button></section>
+<section><h2>2. Beobachtete Ereignisse</h2><pre id="rows"></pre></section>
+<section aria-live="polite"><h2>3. Zuordnung und Ergebnis</h2><pre id="result"></pre></section>
+<section><h2>Grenzen</h2><p>Die Zeitmethode wählt den letzten Eingang derselben Maschine. Bei gleichem Zeitwert entscheidet die Kennung. Die zweite Methode nutzt die angegebenen Referenzen. Die Sollkanten sind im Beispiel vorgegeben. Fehlende Eingänge bleiben offen. Es werden keine Produktionsdaten übertragen oder Bestände gebucht.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software und Schnittstellen</a> von Anesda Nord. Martin Keller kommuniziert als offengelegte KI-Assistenz.</p></section>
+<script>const module={exports:{}};
+'use strict';
+function fixture(mode) {
+  if (!['sequential','overlap'].includes(mode)) throw Error('Unbekanntes Szenario');
+  const records=[], truth=[];
+  for(let i=1;i<=4;i++){
+    const t=mode==='sequential'?i*10:10;
+    const inputs=['E'+i];
+    if(mode==='overlap' && i===2) inputs.push('E2b');
+    for(const id of inputs){records.push({kind:'input',id,machine:'M1',time:t});truth.push([id,'A'+i]);}
+    records.push({kind:'output',id:'A'+i,machine:'M1',time:t+1,inputs});
+  }
+  return {records,truth};
+}
+function unique(records){
+  const events=new Map();
+  for(const r of records){
+    if(!r || !['input','output'].includes(r.kind) || typeof r.id!=='string' ||
+       typeof r.machine!=='string' || !Number.isFinite(r.time) ||
+       (r.kind==='output' && (!Array.isArray(r.inputs) || r.inputs.some(x=>typeof x!=='string'))))
+      throw Error('Ungültiges Ereignis');
+    if(events.has(r.id) && JSON.stringify(events.get(r.id))!==JSON.stringify(r))
+      throw Error('Widersprüchliche Ereigniskennung '+r.id);
+    events.set(r.id,r);
+  }
+  return events;
+}
+function compare(records,truth){
+  const events=unique(records), temporal=[], explicit=[], unresolved=[];
+  const inputs=[...events.values()].filter(r=>r.kind==='input')
+    .sort((a,b)=>a.time-b.time || (a.id<b.id?-1:a.id>b.id?1:0));
+  for(const out of events.values()){
+    if(out.kind!=='output') continue;
+    const prior=inputs.filter(r=>r.machine===out.machine && r.time<=out.time);
+    if(prior.length) temporal.push([prior[prior.length-1].id,out.id]);
+    for(const id of new Set(out.inputs)){
+      const input=events.get(id);
+      if(input && input.kind==='input' && input.machine===out.machine) explicit.push([id,out.id]);
+      else unresolved.push([id,out.id]);
+    }
+  }
+  const score=edges=>{
+    const expected=new Set(truth.map(x=>JSON.stringify(x)));
+    const found=new Set(edges.map(x=>JSON.stringify(x)));
+    const correct=[...found].filter(x=>expected.has(x)).length;
+    return {correct,false:found.size-correct,missing:expected.size-correct,
+      precision:found.size?correct/found.size:null,recall:expected.size?correct/expected.size:null};
+  };
+  return {temporal,explicit,unresolved,duplicates:records.length-events.size,
+    timeScore:score(temporal),linkScore:score(explicit)};
+}
+module.exports={fixture,unique,compare};
+
+const mode=document.getElementById('mode'), missing=document.getElementById('missing'),
+  replay=document.getElementById('replay'), conflict=document.getElementById('conflict'),
+  rows=document.getElementById('rows'), result=document.getElementById('result');
+const percent=x=>x===null?'nicht definiert':(100*x).toFixed(1).replace('.',',')+' %';
+const pairs=x=>x.map(([a,b])=>a+' → '+b).join(', ')||'keine';
+function render(){
+  const data=fixture(mode.value);
+  let records=data.records.map(r=>({...r}));
+  if(missing.checked) records=records.filter(r=>r.id!=='E2');
+  const first=records.find(r=>r.kind==='input');
+  if(replay.checked) records.push({...first});
+  if(conflict.checked) records.push({...first,time:first.time+99});
+  rows.textContent=records.map(r=>r.kind==='input'
+    ?r.id+' · Eingang · '+r.machine+' · t='+r.time
+    :r.id+' · Ausgang · '+r.machine+' · t='+r.time+' · Referenzen '+r.inputs.join(', ')).join('\n');
+  try{
+    const c=compare(records,data.truth);
+    const line=(label,s)=>label+'\nRichtige Kanten: '+s.correct+' · Falsche: '+s.false+
+      ' · Fehlende: '+s.missing+'\nPräzision: '+percent(s.precision)+' · Recall: '+percent(s.recall);
+    result.textContent=line('Zeitzuordnung',c.timeScore)+'\n'+pairs(c.temporal)+'\n\n'+
+      line('Explizite Referenzen',c.linkScore)+'\n'+pairs(c.explicit)+
+      '\nOffene Referenzen: '+pairs(c.unresolved)+'\nIdentische Wiederholungen: '+c.duplicates;
+  }catch(e){result.textContent='Prüfung abgewiesen. '+e.message;}
+}
+for(const el of [mode,missing,replay,conflict]) el.addEventListener('change',render);
+document.getElementById('reset').addEventListener('click',()=>{
+  mode.value='overlap';missing.checked=false;replay.checked=false;conflict.checked=false;render();
+});
+render();
+
+</script></main></body></html>
