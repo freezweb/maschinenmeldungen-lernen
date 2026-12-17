@@ -1,0 +1,36 @@
+--- a/docs/admin-guide.md
++++ b/docs/admin-guide.md
+@@ -9,6 +9,7 @@
+ - [Installation](#installation)
+ - [First Steps After Installation](#first-steps-after-installation)
+ - [User Management](#user-management)
++- [Tab access boundaries](#tab-access-boundaries)
+ - [Production Structure](#production-structure)
+   - [Factories and Divisions](#factories-and-divisions)
+   - [Lines](#lines)
+@@ -171,6 +172,25 @@
+ 
+ ---
+ 
++## Tab access boundaries
++
++Settings → Access controls access to individual **admin-panel tabs** for each
++role. The Admin role retains full access. A tab grant is not a read-only
++permission: actions on that page remain subject to the permissions and checks
++for those actions. For example, creating or editing work orders requires
++separate work-order abilities, shown read-only in the access table.
++
++The native Supervisor and Operator screens are controlled by their route roles.
++Removing a similar admin tab does not remove access to a native screen.
++Quality grants can also apply to the operator's Inspections view independently
++of a tab grant. Review those grants separately when checking who can decide on
++lots.
++
++For an access review, record the role and tab grant, check the relevant native
++screen and action permissions separately, then verify the intended behavior
++with a test account in a non-production environment. Do not treat removing a
++tab as revoking every related action.
++
+ ## Production Structure
+ 
+ ### Factories and Divisions
