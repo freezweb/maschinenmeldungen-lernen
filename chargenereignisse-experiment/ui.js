@@ -27,3 +27,15 @@ document.getElementById('reset').addEventListener('click',()=>{
   mode.value='overlap';missing.checked=false;replay.checked=false;conflict.checked=false;render();
 });
 render();
+const csv=document.getElementById('csv'), csvResult=document.getElementById('csv-result');
+document.getElementById('inspect').addEventListener('click',()=>{
+  try{
+    const r=inspectCsv(csv.value);
+    csvResult.textContent='Zeilen: '+r.rows+' · Eindeutige Ereignisse: '+r.events+
+      ' · Identische Wiederholungen: '+r.duplicates+'\nKonsistente Referenzen: '+r.links.length+
+      '\n'+r.links.map(([a,b])=>a+' → '+b).join('\n')+'\nOffene Prüfungen: '+r.issues.length+
+      '\n'+r.issues.map(x=>x.output+(x.input?' / '+x.input:'')+' · '+x.reason).join('\n')+
+      '\nKein Nachweis tatsächlicher Materialbewegungen.';
+  }catch(e){csvResult.textContent='Prüfung abgewiesen. '+e.message;}
+});
+document.getElementById('clear-csv').addEventListener('click',()=>{csv.value='';csvResult.textContent='';});

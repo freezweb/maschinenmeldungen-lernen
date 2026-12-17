@@ -10,6 +10,26 @@ Alle Daten sind erfunden. Die Seite überträgt keine Eingaben und führt keine
 Buchungen aus. Der Sollzustand stammt aus dem Beispielgenerator. Ergebnisse
 belegen keine Wirkung an realen Maschinen.
 
+## Eigene Beispieldaten
+
+Die Seite prüft zusätzlich lokal eine eingefügte, anonymisierte CSV mit den
+Spalten `art;kennung;maschine;zeit;eingangskennungen`. Erlaubte Arten sind
+`Eingang` und `Ausgang`. Zeitwerte müssen Zahlen in derselben Einheit sein.
+Mehrere Eingangskennungen werden mit `|` getrennt. Beispiel:
+
+```text
+art;kennung;maschine;zeit;eingangskennungen
+Eingang;E1;M1;10;
+Eingang;E2;M1;11;
+Ausgang;A1;M1;12;E1|E2
+```
+
+Identische Wiederholungen zählen einmal. Widersprüchliche Kennungen stoppen
+die Prüfung. Fehlende Eingänge, abweichende Maschinen und zeitlich spätere
+Eingänge werden getrennt angezeigt. Die Prüfung bestätigt keine tatsächlichen
+Materialbewegungen. Eingaben bleiben im Arbeitsspeicher der Seite und werden
+beim Löschen oder Verlassen verworfen. Keine vertraulichen Daten einfügen.
+
 Mit Node.js lassen sich die Browserdatei und Tests prüfen.
 
     node build.cjs --check
