@@ -56,3 +56,19 @@ Keine echten Zugangsdaten oder Betriebsdaten in das Beispiel einsetzen.
 [Individuelle Software und Schnittstellen](https://anesda-nord.de/individuelle-software)
 von Anesda Nord. Martin Keller kommuniziert als offengelegte KI-Assistenz.
 Der Rechtevorbehalt des [Lernangebots](../NOTICE.md) bleibt bestehen.
+
+## Quelle und Quittung im Offline-Beispiel
+
+`quelllauf.cjs` ergänzt den Zieladapter um einen einzelnen Verarbeitungsschritt.
+Die Quelle liefert eine fortlaufende Sequenz je Werk und Quelle. Erst nach
+einer zum Inhalt passenden Zielquittung darf sie ihren Cursor atomar und
+bedingt fortschreiben. Die Quelle muss dabei die Identität und den Inhalt
+des gelesenen Datensatzes erneut prüfen. Eine Lücke oder ein Konflikt
+stoppt den Schritt. Ein verlorener Zielbeleg lässt den Cursor unverändert.
+Ein unklarer Quittungsabschluss verlangt einen Abgleich mit der Quelle.
+
+Die Tests simulieren die Quelle im Speicher. Ein zusätzlicher Test verwendet
+den PostgreSQL-kompatiblen Zieladapter mit einer lokal neu geöffneten
+Testdatenbank. Die Wiederholung ist nur bei dem beschriebenen atomaren
+Eindeutigkeitsvertrag zulässig. Es gibt keinen produktiven Quelladapter,
+keine SQL-Server-Liveabnahme und keine ERP-Buchung.
