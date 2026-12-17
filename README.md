@@ -287,3 +287,7 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 ## Maschinenereignisse mit Node-RED prüfen
 
 [Importierbarer Offline-Flow](node-red-machine-events/README.md) prüft erfundene Fertigungsmeldungen auf wiederholte oder widersprüchliche Ereignisse. Er zeigt Klärfälle vor einer möglichen ERP-Übergabe; er bucht nichts. Die lokale Laufzeitprüfung erfolgte mit Node-RED 5.0.11.
+
+## Auftragsquittungen aus der Fertigung
+
+[Lokale Lernhilfe](auftragsquittungen/README.md) unterscheidet Empfang, Prüfung und Anwendung eines Auftragsstands. Die erfundenen Daten bleiben lokal.
