@@ -1,5 +1,7 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Alte und neue Maschinenmeldungen vergleichen](meldungsversionen/README.md) zeigt mit erfundenen Daten, wie zwei Versionen über eine explizite Erfassungskennung verglichen werden.
+
 [Chargenereignisse im Browser vergleichen](https://freezweb.github.io/maschinenmeldungen-lernen/chargenereignisse-experiment/) – mit erfundenen Daten.
 
 

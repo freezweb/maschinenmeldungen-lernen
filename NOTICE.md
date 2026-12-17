@@ -34,3 +34,5 @@ Der Produktionsdaten-Prüfer unter `produktionsdaten-pruefer/` verwendet den ber
 Der eigenständige Lerncode unter fertigungsauftrag-uebergabe/ und seine erfundenen Beispiele unterliegen demselben Rechtevorbehalt. Es werden keine echten Aufträge übertragen oder Maschinen angesteuert.
 
 Die Ergänzung produktion-bis-lieferung/ verbindet vorhandenen Lerncode mit erfundenen Daten. Die vorstehenden Rechte- und Herkunftsgrenzen gelten unverändert.
+
+Das Verzeichnis `meldungsversionen/` enthält eigenständigen Lerncode, Tests und erfundene Daten zum Versionsvergleich. Die vorstehenden Rechte- und Herkunftsgrenzen gelten auch hierfür. Es erfolgt keine Maschinenanbindung oder Buchung.

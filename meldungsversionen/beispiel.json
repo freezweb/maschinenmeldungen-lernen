@@ -1,0 +1,8 @@
+[
+  {"erfassung":"E-01","version":1,"maschine":"M-7","zaehler":18,"einheit":"Stk"},
+  {"erfassung":"E-01","version":2,"maschine":"M-7","zaehler":18,"einheit":"Stk","auftrag":"A-42"},
+  {"erfassung":"E-01","version":2,"maschine":"M-7","zaehler":18,"einheit":"Stk","auftrag":"A-42"},
+  {"erfassung":"E-02","version":1,"maschine":"M-7","zaehler":19,"einheit":"Stk"},
+  {"erfassung":"E-02","version":2,"maschine":"M-7","zaehler":20,"einheit":"Stk","auftrag":"A-42"},
+  {"erfassung":"E-03","version":1,"maschine":"M-8","zaehler":4,"einheit":"Stk"}
+]
