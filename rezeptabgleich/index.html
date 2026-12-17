@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rezeptdaten vor der Fertigung vergleichen</title>
+<style>
+body{font:1rem/1.55 system-ui;max-width:48rem;margin:2rem auto;padding:0 1rem;color:#173044;background:#f7fafb}
+label{display:block;margin:1rem 0} select,button{font:inherit;padding:.45rem} pre{white-space:pre-wrap;background:white;padding:1rem;border:1px solid #b8cbd3}
+</style>
+<h1>Sollparameter und Rückmeldung vergleichen</h1>
+<p>Fiktives Offline-Beispiel für einen Fertigungsauftrag. Es verbindet keine Maschine und erteilt keine Produktionsfreigabe.</p>
+<label>Simulierte Rückmeldung
+<select id="scenario">
+<option value="ok">Innerhalb der Toleranz</option>
+<option value="value">Temperatur zu hoch</option>
+<option value="revision">Alte Rezeptrevision</option>
+<option value="quality">Datenqualität unsicher</option>
+<option value="missing">Druckwert fehlt</option>
+</select></label>
+<h2>Sollvorgabe</h2><pre id="expected"></pre>
+<h2>Simulierte Rückmeldung</h2><pre id="actual"></pre>
+<h2>Prüfergebnis</h2><p id="result" aria-live="polite"></p>
+<p>Ein übereinstimmender Datensatz belegt nur diesen Vergleich. Die betriebliche Freigabe und sichere Maschinensteuerung bleiben gesonderte Aufgaben.</p>
+<script src="rezeptabgleich.js"></script>
+<script>
+const {compare, expected, sample} = recipeCheck;
+const el = id => document.getElementById(id);
+function render() {
+  const a = sample();
+  switch (el('scenario').value) {
+    case 'value': a.parameters[0].value = 185; break;
+    case 'revision': a.revision = 'R2'; break;
+    case 'quality': a.quality = 'uncertain'; break;
+    case 'missing': a.parameters.pop(); break;
+  }
+  el('expected').textContent = JSON.stringify(expected, null, 2);
+  el('actual').textContent = JSON.stringify(a, null, 2);
+  const issues = compare(expected, a);
+  el('result').textContent = issues.length ? 'Klärung erforderlich: ' + issues.join(' ') : 'Vergleich ohne Abweichung. Keine Produktionsfreigabe.';
+}
+el('scenario').addEventListener('change', render); render();
+</script>
+</html>

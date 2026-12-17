@@ -237,3 +237,6 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 ## Verbrauchskorrekturen im Browser
 
 [Lokale Lernhilfe](https://freezweb.github.io/maschinenmeldungen-lernen/verbrauchskorrektur-browser/) vergleicht ursprüngliche und wirksame Mengen bei Korrektur und Storno. Sie verwendet denselben Prüfkern wie das [Konsolenbeispiel](verbrauchskorrektur/README.md). Es werden keine Produktionsdaten übertragen oder gebucht.
+
+
+[Rezeptparameter und Maschinenrückmeldung vergleichen](https://freezweb.github.io/maschinenmeldungen-lernen/rezeptabgleich/) zeigt einen lokalen Soll-Ist-Abgleich mit erfundenen Daten. Keine Maschinenanbindung oder Produktionsfreigabe.
