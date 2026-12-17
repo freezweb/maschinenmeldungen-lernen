@@ -1,3 +1,6 @@
+
+[Öffentliche Fragen zu Produktionsdaten stellen](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3) – bitte nur erfundene Beispiele, keine Betriebs- oder Zugangsdaten.
+
 [Maschinenstillstände prüfen](stillstand-pruefung/) – lokales Browserbeispiel mit erfundenen Daten.
 
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
