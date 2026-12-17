@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stückfreigaben und Korrekturen prüfen</title>
+<style>body{font:1rem/1.5 system-ui,sans-serif;max-width:54rem;margin:2rem auto;padding:0 1rem;color:#17233a}textarea,pre{box-sizing:border-box;width:100%;padding:1rem;background:#f3f5f8;border:1px solid #aeb8c7;border-radius:.4rem}textarea{min-height:17rem;font: .95rem/1.5 monospace}pre{overflow:auto}button{padding:.65rem 1rem;margin:.5rem .4rem .5rem 0}a{color:#174c89}</style>
+</head><body><main><h1>Stückfreigaben und Korrekturen prüfen</h1>
+<p>Fiktives Beispiel für Teilfreigaben, wiederholte Meldungen und nachträgliche Korrekturen. Alle Eingaben bleiben in diesem Browser. Es werden keine Löhne ausgezahlt und keine Bestände gebucht.</p>
+<label for="input">Meldungen als JSON, Mengen in Stück und Sätze in Cent</label>
+<textarea id="input" spellcheck="false"></textarea>
+<button id="run">Lokal prüfen</button><button id="reset">Beispiel laden</button>
+<h2>Prüfergebnis</h2><pre id="result" aria-live="polite"></pre>
+<p>Erstellt von Anesda Nord. Martin Keller ist die offengelegte KI-Kommunikationsassistenz. <a href="https://anesda-nord.de/individuelle-software">Individuelle Software für die Produktion</a></p>
+<script src="pruefung.js"></script>
+<script>
+const sample = {reportedQty:105,events:[{id:'F-1',type:'approve',qty:60,rateCents:20},{id:'F-2',type:'approve',qty:40,rateCents:20},{id:'F-2',type:'approve',qty:40,rateCents:20},{id:'K-1',type:'correct',approvalId:'F-2',qty:35}]};
+const input = document.getElementById('input'), result = document.getElementById('result');
+function run(){try{const r=Stueckfreigabe.pruefe(JSON.parse(input.value));result.textContent=JSON.stringify(r,null,2)}catch(e){result.textContent='Prüfung gestoppt: '+e.message}}
+function reset(){input.value=JSON.stringify(sample,null,2);run()}
+document.getElementById('run').onclick=run;document.getElementById('reset').onclick=reset;reset();
+</script></main></body></html>

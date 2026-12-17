@@ -1,5 +1,7 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Stückfreigaben und Korrekturen im Browser prüfen](stueckfreigabe/) zeigt Teilfreigaben, Wiederholungen und die Differenz zum ursprünglichen Stücksatz mit erfundenen Daten.
+
 **Einstieg nach Aufgabe**
 
 - [Direkt im Browser ausprobieren](#direkt-im-browser-ausprobieren) – Signale, Auftrags- und Chargenwege mit Beispieldaten.

@@ -1,5 +1,7 @@
 # Rechte und Herkunft
 
+Die Ergänzung `stueckfreigabe/` enthält eigenständigen Lerncode, Tests und erfundene Daten. Es gelten die nachstehenden Rechte- und Herkunftshinweise. Es werden keine echten Lohn- oder Lagerbuchungen ausgeführt.
+
 Das neue Lernmodell unter schichtuebergabe/ einschließlich Tests verwendet erfundene Daten und unterliegt den nachfolgenden Rechte- und Herkunftshinweisen. Es enthält keine Verbindung zu Maschinen oder Kundensystemen.
 Der eigenständige Lerncode unter `raw-io-impulse/` und seine erfundenen
 Testdaten enthalten keine Maschinenanbindung. Die nachfolgenden Rechte- und
