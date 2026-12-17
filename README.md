@@ -1,5 +1,7 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Offline-Lernpaket 1.12 herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.12.0) – ZIP mit lokalen Übungen zu Fertigungsmeldungen, Chargen und Prüfbelegen. Deutsche und englische Kurzanleitung; alle Daten sind erfunden.
+
 [Öffentliche Fragen zu Produktionsdaten stellen](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3) – bitte nur erfundene Beispiele, keine Betriebs- oder Zugangsdaten.
 
 
