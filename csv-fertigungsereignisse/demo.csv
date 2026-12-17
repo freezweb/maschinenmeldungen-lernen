@@ -1,0 +1,8 @@
+event_id;order_id;batch;quantity;note
+E-001;A-100;B-7;12;"Zyklus
+geprüft"
+E-001;A-100;B-7;12;"Zyklus
+geprüft"
+E-002;A-100;B-8;8;Teilmenge
+E-002;A-100;B-8;9;Korrektur offen
+E-003;A-101;B-9;4;"Prüfung; Sicht"

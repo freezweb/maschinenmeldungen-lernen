@@ -298,4 +298,7 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 
 ## Auftragsquittungen aus der Fertigung
 
+[Fertigungsmeldungen aus CSV prüfen](csv-fertigungsereignisse/README.md) zeigt
+den lokalen Umgang mit mehrzeiligen Feldern, Wiederholungen und Konflikten.
+
 [Lokale Lernhilfe](auftragsquittungen/README.md) unterscheidet Empfang, Prüfung und Anwendung eines Auftragsstands. Die erfundenen Daten bleiben lokal.
