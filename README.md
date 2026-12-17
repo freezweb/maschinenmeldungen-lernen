@@ -1,5 +1,8 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Öffentliche Fragen zu Produktionsdaten stellen](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3) – bitte nur erfundene Beispiele, keine Betriebs- oder Zugangsdaten.
+
+
 [Materialrückgabe oder Kundenretoure?](interne-materialrueckgabe/README.md) – ein fiktives Beispiel für Lager und Fertigung mit Mengenabgleich und drei Abnahmefällen.
 
 [Chargenereignisse zwischen zwei Werken als IR-8536-Modellbeispiel](chargen-ereignisse-ir8536/README.md) prüft Herstellung, Versand und Empfang und erzeugt lokale JSON-Dateien mit verknüpften Prüfsummen.

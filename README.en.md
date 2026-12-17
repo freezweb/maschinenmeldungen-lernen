@@ -1,5 +1,8 @@
 # Understanding machine events and gaps between systems
 
+[Ask a public question about production data](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3) – use fictional examples only, without business or access data.
+
+
 [Test a bounded OPC UA alarm field selection](opc-ua-alarm-filter/README.md) - local asyncua example with synthetic events.
 
 ## Try the Node-RED machine-event review
