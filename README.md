@@ -1,5 +1,7 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Materialrückgabe oder Kundenretoure?](interne-materialrueckgabe/README.md) – ein fiktives Beispiel für Lager und Fertigung mit Mengenabgleich und drei Abnahmefällen.
+
 [Chargenereignisse zwischen zwei Werken als IR-8536-Modellbeispiel](chargen-ereignisse-ir8536/README.md) prüft Herstellung, Versand und Empfang und erzeugt lokale JSON-Dateien mit verknüpften Prüfsummen.
 
 [OPC-UA-Alarmfelder lokal pruefen](opc-ua-alarm-filter/README.md) - Beispiel mit asyncua und erfundenen Daten.
