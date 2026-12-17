@@ -1,0 +1,21 @@
+{
+  "transfer": {
+    "name": "STE-T", "purpose": "Material Transfer for Manufacture", "docstatus": 1, "work_order": "WO-1",
+    "items": [
+      {"name":"T-1","item_code":"ROH","t_warehouse":"WIP","stock_uom":"Kg","transfer_qty":"10","serial_and_batch_bundle":"B-T"}
+    ]
+  },
+  "manufacture": {
+    "name": "STE-M", "purpose": "Manufacture", "docstatus": 1, "work_order": "WO-1",
+    "items": [
+      {"name":"M-1","item_code":"ROH","s_warehouse":"WIP","stock_uom":"Kg","transfer_qty":"4.25","serial_and_batch_bundle":"B-M"},
+      {"name":"M-2","item_code":"FERTIG","t_warehouse":"FG","stock_uom":"Stk","transfer_qty":"1"}
+    ]
+  },
+  "bundles": {
+    "B-T": {"item_code":"ROH","warehouse":"WIP","voucher_no":"STE-T","voucher_detail_no":"T-1","type_of_transaction":"Inward",
+      "entries":[{"batch_no":"A","qty":"5"},{"batch_no":"B","qty":"5"}]},
+    "B-M": {"item_code":"ROH","warehouse":"WIP","voucher_no":"STE-M","voucher_detail_no":"M-1","type_of_transaction":"Outward",
+      "entries":[{"batch_no":"A","qty":"-2.25"},{"batch_no":"B","qty":"-2"}]}
+  }
+}
