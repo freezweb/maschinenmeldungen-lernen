@@ -1,0 +1,12 @@
+{
+  "kind": "HYPOTHETISCH",
+  "load": { "id": "DEMO-LADUNG-1", "units": ["DEMO-PAL-1", "DEMO-PAL-2", "DEMO-KARTON-3"] },
+  "scans": [
+    { "event": "DEMO-E1", "load": "DEMO-LADUNG-1", "unit": "DEMO-PAL-1" },
+    { "event": "DEMO-E1", "load": "DEMO-LADUNG-1", "unit": "DEMO-PAL-1" },
+    { "event": "DEMO-E2", "load": "DEMO-LADUNG-1", "unit": "DEMO-PAL-1" },
+    { "event": "DEMO-E3", "load": "DEMO-LADUNG-1", "unit": "DEMO-PAL-2" },
+    { "event": "DEMO-E4", "load": "DEMO-LADUNG-1", "unit": "DEMO-FREMD" },
+    { "event": "DEMO-E5", "load": "DEMO-LADUNG-2", "unit": "DEMO-KARTON-3" }
+  ]
+}
