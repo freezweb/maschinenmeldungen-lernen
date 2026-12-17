@@ -4,9 +4,13 @@ Das Offline-Beispiel zeigt, wie ein Import mehrzeilige Bemerkungen erhält und
 wiederholte Ereignisse von widersprüchlichen Meldungen trennt. Alle Daten sind
 erfunden. Es wird nichts an eine Maschine oder ein ERP übertragen.
 
+Die [Browserprüfung](index.html) lässt sich auch nach dem Herunterladen
+lokal öffnen. Die Eingaben bleiben im Browser.
+
 ```sh
 node csv-fertigungsereignisse/pruefung.cjs csv-fertigungsereignisse/demo.csv
 node --test csv-fertigungsereignisse/pruefung.test.cjs
+node csv-fertigungsereignisse/build.cjs --check
 ```
 
 Die Demo liefert zwei Kandidaten, eine Wiederholung und einen Konflikt.

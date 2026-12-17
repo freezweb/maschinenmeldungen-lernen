@@ -2,7 +2,7 @@
 
 // Small, strict CSV reader for the documented offline example.
 function parseCsv(input) {
-  if (typeof input !== "string" || Buffer.byteLength(input, "utf8") > 131072) throw new Error("CSV size");
+  if (typeof input !== "string" || new TextEncoder().encode(input).length > 131072) throw new Error("CSV size");
   const text = input.replace(/^\uFEFF/, "");
   const rows = [];
   let row = [], field = "", state = "start", pending = false;
@@ -58,8 +58,8 @@ function review(input) {
   return {accepted, duplicates, conflicts};
 }
 
-module.exports = {parseCsv, review};
-if (require.main === module) {
+if (typeof module !== "undefined" && module.exports) module.exports = {parseCsv, review};
+if (typeof require !== "undefined" && require.main === module) {
   try {
     const fs = require("node:fs");
     if (!process.argv[2]) throw new Error("Provide a CSV file");
