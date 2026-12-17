@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fertigung und ERP zum Periodenabschluss abgleichen</title>
+  <style>
+    body{font:1rem/1.6 system-ui,sans-serif;max-width:62rem;margin:2rem auto;padding:0 1rem;color:#17283a}
+    table{border-collapse:collapse;width:100%}th,td{border:1px solid #aeb9c4;padding:.6rem;text-align:left}
+    a{color:#14599b}code{overflow-wrap:anywhere}caption{text-align:left;font-weight:bold}
+  </style>
+</head>
+<body><main>
+  <h1>Fertigung und ERP zum Periodenabschluss abgleichen</h1>
+  <p>Dieses Lernbeispiel zeigt anhand erfundener Ereignisse, welche Meldungen
+  beide Systeme im gleichen Stand führen und wo eine Klärung nötig ist.
+  Es verbindet keine Systeme und führt keine Buchungen aus.</p>
+  <table>
+    <caption>Erwartete Ergebnisse der Beispieldatei</caption>
+    <thead><tr><th>Ereignis</th><th>Ergebnis</th><th>Grund</th></tr></thead>
+    <tbody>
+      <tr><td>DEMO-E1</td><td>Gleich</td><td>Beide Seiten führen Revision 2 mit Menge 7.</td></tr>
+      <tr><td>DEMO-E2</td><td>Nur Fertigung</td><td>Im ERP fehlt die Meldung.</td></tr>
+      <tr><td>DEMO-E3</td><td>Zu klären</td><td>Die Mengen unterscheiden sich.</td></tr>
+      <tr><td>DEMO-E4</td><td>Nur ERP</td><td>In der Fertigungsliste fehlt die Meldung.</td></tr>
+    </tbody>
+  </table>
+  <h2>Selbst ausprobieren</h2>
+  <p>Die <a href="beispiel.json">Beispieldaten</a>,
+  <a href="abgleich.cjs">Prüfung</a> und
+  <a href="abgleich.test.cjs">Tests</a> zusammen in einem Ordner speichern.
+  Mit vorhandenem Node.js dort ausführen.</p>
+  <pre>node abgleich.cjs beispiel.json
+node --test abgleich.test.cjs</pre>
+  <p>Exitcode 1 zeigt den erwarteten Klärbedarf im Beispiel.
+  Die <a href="README.md">Anleitung</a> erläutert Annahmen und Grenzen.</p>
+  <h2>Fragen für das Projekt</h2>
+  <ul>
+    <li>Welche Kennung verbindet dieselbe Meldung in beiden Systemen?</li>
+    <li>Welcher Stichtag und welche Korrekturregeln gelten?</li>
+    <li>Wer klärt fehlende oder widersprüchliche Meldungen?</li>
+  </ul>
+  <p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a>
+  · <a href="mailto:martin.keller@anesda-nord.de">Schriftlich anfragen</a></p>
+  <p>Martin Keller ist die eigenständige KI-Kommunikationsassistenz von Anesda Nord.</p>
+</main></body>
+</html>
