@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL exchange for production events | Anesda Nord</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;color:#19313b;background:#f1f5f6;margin:0}main{max-width:760px;margin:auto;padding:2rem 1rem}section{background:white;border:1px solid #c8d5d9;border-radius:12px;padding:1.2rem;margin:1rem 0}a{color:#125776}code{overflow-wrap:anywhere}</style></head>
+<body><main><nav aria-label="Language"><a href="./" lang="de" hreflang="de">Deutsch</a></nav>
+<p>Anesda Nord · Individual software</p><h1>SQL exchange for production events</h1>
+<p>What happens when an event is stored but its acknowledgement never reaches the sender?</p>
+<section><h2>Run the example</h2>
+<p>A stable key combines tenant, source, event and revision. The destination stores an immutable event, accepts identical replays and rejects a different payload under the same key.</p>
+<p>The example includes PostgreSQL and SQL Server schemas, adapters and tests. Tests use a local PostgreSQL-compatible PGlite engine. The SQL Server adapter is tested with a simulated driver only.</p>
+<p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/blob/learning-pages/sql-austausch/README.en.md">English instructions and source files</a></p></section>
+<section><h2>Scope and limits</h2>
+<p>All data are fictional. The example does not import into OpenMES, post ERP transactions or control machines. A stored event is not proof of a business booking. Source polling, permissions, TLS and conflict handling require separate design and verification.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individual software and interfaces from Anesda Nord</a></p>
+<p>Martin Keller, disclosed AI assistant for Anesda Nord.</p></section></main></body></html>
