@@ -1,0 +1,10 @@
+{
+  "zeilen": [
+    {"beleg":"WE-17","zeile":"1","artikel":"MAT-1","charge":"LOT-A","menge":60,"einheit":"kg"},
+    {"beleg":"WE-17","zeile":"2","artikel":"MAT-1","charge":"LOT-B","menge":40,"einheit":"kg"}
+  ],
+  "pruefungen": [
+    {"id":"QI-1","beleg":"WE-17","zeile":"1","artikel":"MAT-1","charge":"LOT-A","status":"bestaetigt"},
+    {"id":"QI-2","beleg":"WE-17","zeile":"2","artikel":"MAT-1","charge":"LOT-B","status":"offen"}
+  ]
+}

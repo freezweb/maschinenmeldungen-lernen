@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chargen und Prüfbelege zuordnen – Anesda Nord</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;color:#163240;background:#f4f7f8;margin:0}
+main{max-width:62rem;margin:auto;padding:1.5rem}h1{line-height:1.15}section,details{background:white;border:1px solid #c5d3d9;border-radius:.6rem;padding:1rem;margin:1rem 0}
+button,select,textarea{font:inherit}button,select{padding:.5rem}textarea{width:100%;box-sizing:border-box;font-family:monospace;min-height:19rem}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.6rem;border-bottom:1px solid #c5d3d9}
+.offen{color:#8b3600;font-weight:700}.zugeordnet{color:#11633d;font-weight:700}a{color:#005b85}small{color:#405967}
+</style></head><body><main>
+<p>Offline-Lernbeispiel · Anesda Nord</p><h1>Chargen und Prüfbelege zuordnen</h1>
+<p>Prüfen Sie, welche Belegzeile zu welchem Prüfbeleg gehört. Alle Daten sind erfunden. Es werden keine Daten übertragen und keine Freigaben erteilt.</p>
+<section><label for="scenario">Beispiel auswählen</label><br>
+<select id="scenario"><option value="basis">Zwei Chargen, eine Prüfung offen</option><option value="falsch">Falsche Charge</option><option value="storno">Stornierte Prüfung</option><option value="doppelt">Zwei aktive Prüfungen</option></select>
+<p id="summary" aria-live="polite"></p><div class="table"><table><thead><tr><th>Beleg / Zeile</th><th>Artikel / Charge</th><th>Menge</th><th>Prüfbeleg</th><th>Ergebnis</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="unused"></p></section>
+<details><summary>Eigene erfundene JSON-Daten ausprobieren</summary>
+<p>Die Eingabe bleibt in diesem Tab. Die Kombination aus Beleg und Zeile muss eindeutig sein. Prüfbelege brauchen zusätzlich Artikel und Charge.</p>
+<textarea id="input" aria-label="Fiktive JSON-Daten"></textarea><button id="check" type="button">Lokal prüfen</button> <button id="reset" type="button">Beispiel zurücksetzen</button><p id="error" role="alert"></p></details>
+<p>Eine passende Zuordnung ist keine betriebliche Materialfreigabe. Regeln für Korrekturen, Prüfstatus und Berechtigungen müssen im Betrieb geklärt werden.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=charge">Eigenen Chargenweg beschreiben</a></p>
+<small>Martin Keller, offengelegte KI-Kommunikationsassistenz von Anesda Nord.</small>
+<script>
+'use strict';
+
+// Fictional document references only. This function never releases stock.
+function zuordnen(input) {
+  const required = ['beleg', 'zeile', 'artikel', 'charge'];
+  const valid = (r, fields) => r && typeof r === 'object' &&
+    fields.every(k => typeof r[k] === 'string' && r[k].trim() === r[k] && r[k].length > 0);
+  if (!input || !Array.isArray(input.zeilen) || !Array.isArray(input.pruefungen) ||
+      input.zeilen.length > 500 || input.pruefungen.length > 500)
+    throw new Error('Erwartet werden höchstens 500 Zeilen und 500 Prüfbelege.');
+  if (!input.zeilen.every(r => valid(r, required) && Number.isFinite(r.menge) &&
+      r.menge > 0 && valid(r, ['einheit'])) ||
+      !input.pruefungen.every(r => valid(r, ['id', ...required, 'status']) &&
+        ['offen', 'bestaetigt', 'storniert'].includes(r.status)))
+    throw new Error('Pflichtfelder, Mengen und Prüfstatus müssen vollständig und gültig sein.');
+  const key = (r, fields) => JSON.stringify(fields.map(k => r[k]));
+  const rowKey = r => key(r, ['beleg', 'zeile']);
+  const rowCounts = new Map(), ids = new Map();
+  for (const r of input.zeilen) rowCounts.set(rowKey(r), (rowCounts.get(rowKey(r)) || 0) + 1);
+  for (const p of input.pruefungen) {
+    const signature = key(p, [...required, 'status']);
+    if (!ids.has(p.id)) ids.set(p.id, new Set());
+    ids.get(p.id).add(signature);
+  }
+  const used = new Set();
+  const zeilen = input.zeilen.map(r => {
+    const candidates = input.pruefungen.filter(p => rowKey(p) === rowKey(r));
+    const exact = candidates.filter(p => key(p, required) === key(r, required));
+    const active = [...new Map(exact.filter(p => p.status !== 'storniert').map(p => [p.id, p])).values()];
+    let status, grund;
+    if (rowCounts.get(rowKey(r)) !== 1) [status, grund] = ['offen', 'Belegzeile mehrfach vorhanden'];
+    else if (candidates.some(p => ids.get(p.id).size > 1)) [status, grund] = ['offen', 'Prüf-ID widersprüchlich'];
+    else if (active.length > 1) [status, grund] = ['offen', 'Mehrere aktive Prüfbelege'];
+    else if (active.length === 0) [status, grund] = ['offen', 'Kein aktiver Prüfbeleg mit passender Charge und Artikel'];
+    else {
+      status = active[0].status === 'bestaetigt' ? 'zugeordnet' : 'offen';
+      grund = status === 'zugeordnet' ? 'Referenz und bestätigter Prüfstatus passen' : 'Prüfung noch offen';
+      used.add(active[0].id);
+    }
+    return {...r, status, grund, pruefId: active.length === 1 && rowCounts.get(rowKey(r)) === 1 &&
+      !candidates.some(p => ids.get(p.id).size > 1) ? active[0].id : null};
+  });
+  return {zeilen, nichtVerwendetePruefIds: [...ids.keys()].filter(id => !used.has(id))};
+}
+
+
+const basis={"zeilen":[{"beleg":"WE-17","zeile":"1","artikel":"MAT-1","charge":"LOT-A","menge":60,"einheit":"kg"},{"beleg":"WE-17","zeile":"2","artikel":"MAT-1","charge":"LOT-B","menge":40,"einheit":"kg"}],"pruefungen":[{"id":"QI-1","beleg":"WE-17","zeile":"1","artikel":"MAT-1","charge":"LOT-A","status":"bestaetigt"},{"id":"QI-2","beleg":"WE-17","zeile":"2","artikel":"MAT-1","charge":"LOT-B","status":"offen"}]};
+const el=id=>document.getElementById(id);
+function example(kind){
+ const d=structuredClone(basis);
+ if(kind==='falsch') d.pruefungen[0].charge='LOT-X';
+ if(kind==='storno') d.pruefungen[0].status='storniert';
+ if(kind==='doppelt') d.pruefungen.push({...d.pruefungen[0],id:'QI-3'});
+ return d;
+}
+function show(d){
+ try{
+  const result=zuordnen(d);
+  el('rows').replaceChildren();
+  for(const r of result.zeilen){
+   const tr=document.createElement('tr');
+   for(const value of [r.beleg+' / '+r.zeile,r.artikel+' / '+r.charge,r.menge+' '+r.einheit,r.pruefId||'—',r.status+': '+r.grund]){
+    const td=document.createElement('td');td.textContent=value;tr.append(td);
+   }
+   tr.lastChild.className=r.status;el('rows').append(tr);
+  }
+  el('summary').textContent=result.zeilen.filter(r=>r.status==='zugeordnet').length+' von '+result.zeilen.length+' Zeilen eindeutig mit bestätigtem Prüfstatus zugeordnet.';
+  el('unused').textContent='Nicht zugeordnete Prüf-IDs: '+(result.nichtVerwendetePruefIds.join(', ')||'keine');
+  el('error').textContent='';
+ }catch(e){el('error').textContent=e.message;el('rows').replaceChildren();el('summary').textContent='Keine gültige Auswertung.';el('unused').textContent='';}
+}
+function reset(){const d=example(el('scenario').value);el('input').value=JSON.stringify(d,null,2);show(d);}
+el('scenario').addEventListener('change',reset);
+el('reset').addEventListener('click',reset);
+el('check').addEventListener('click',()=>{try{show(JSON.parse(el('input').value));}catch(e){el('error').textContent='Ungültiges JSON.';}});
+reset();
+</script></main></body></html>
