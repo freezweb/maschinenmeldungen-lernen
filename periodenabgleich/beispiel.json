@@ -1,0 +1,16 @@
+{
+  "kind": "HYPOTHETISCH",
+  "fertigung": [
+    {"event":"DEMO-E1","order":"DEMO-A1","lot":"DEMO-L1","period":"DEMO-P1","unit":"DEMO-STK","revision":1,"quantity":8},
+    {"event":"DEMO-E1","order":"DEMO-A1","lot":"DEMO-L1","period":"DEMO-P1","unit":"DEMO-STK","revision":2,"quantity":7},
+    {"event":"DEMO-E1","order":"DEMO-A1","lot":"DEMO-L1","period":"DEMO-P1","unit":"DEMO-STK","revision":2,"quantity":7},
+    {"event":"DEMO-E2","order":"DEMO-A2","lot":"DEMO-L2","period":"DEMO-P1","unit":"DEMO-STK","revision":1,"quantity":3},
+    {"event":"DEMO-E3","order":"DEMO-A3","lot":"DEMO-L3","period":"DEMO-P1","unit":"DEMO-STK","revision":1,"quantity":4}
+  ],
+  "erp": [
+    {"event":"DEMO-E1","order":"DEMO-A1","lot":"DEMO-L1","period":"DEMO-P1","unit":"DEMO-STK","revision":1,"quantity":8},
+    {"event":"DEMO-E1","order":"DEMO-A1","lot":"DEMO-L1","period":"DEMO-P1","unit":"DEMO-STK","revision":2,"quantity":7},
+    {"event":"DEMO-E3","order":"DEMO-A3","lot":"DEMO-L3","period":"DEMO-P1","unit":"DEMO-STK","revision":1,"quantity":5},
+    {"event":"DEMO-E4","order":"DEMO-A4","lot":"DEMO-L4","period":"DEMO-P1","unit":"DEMO-STK","revision":1,"quantity":2}
+  ]
+}
