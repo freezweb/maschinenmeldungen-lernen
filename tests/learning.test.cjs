@@ -33,3 +33,8 @@ test('standalone distribution embeds its own files and loads no remote assets', 
   assert.ok(!/<img\b[^>]*\bsrc="https?:/.test(html));
   assert.ok(!/\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage)\s*\(/.test(html));
 });
+test('browser entry points to the existing public batch-event comparison', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.includes('href="https://freezweb.github.io/maschinenmeldungen-lernen/chargenereignisse-experiment/"'));
+  assert.ok(fs.existsSync(path.join(root, 'chargenereignisse-experiment', 'index.html')));
+});
