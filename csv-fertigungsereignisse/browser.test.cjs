@@ -5,6 +5,11 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const html = fs.readFileSync(path.join(__dirname,"index.html"),"utf8");
+test("inquiry link has only fixed context and no CSV contents", () => {
+  const links = [...html.matchAll(/href="([^"]*projektanfrage[^"]*)"/g)].map(m => m[1]);
+  assert.deepEqual(links, ["https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=beide"]);
+  assert.match(html, /ohne CSV-Inhalte/);
+});
 test("standalone browser script shows sample, conflict, invalid input and reset", () => {
   const elements = Object.fromEntries(["csv","status","result","check","reset"].map(id =>
     [id,{value:"",textContent:"",handlers:{},addEventListener(type,fn){this.handlers[type]=fn;}}]));
