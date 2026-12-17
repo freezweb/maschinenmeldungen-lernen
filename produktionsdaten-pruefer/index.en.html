@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="description" content="Check order, batch and delivery data locally from three CSV files.">
+<title>Check production data locally | Anesda Nord</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#172d39;font:16px/1.55 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:2rem 1rem 4rem}h1,h2{line-height:1.2}h1{font-size:clamp(2rem,5vw,3.4rem)}section{background:white;border:1px solid #ccd7dc;border-radius:12px;padding:1.3rem;margin:1.2rem 0}label{display:block;margin:.8rem 0;font-weight:600}input,select,button{font:inherit;max-width:100%}button{background:#125776;color:white;border:0;border-radius:6px;padding:.65rem 1rem;cursor:pointer;margin:.4rem .3rem .4rem 0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e99527;outline-offset:2px}.muted{color:#425b66}.error{color:#8c241b}.ok{color:#175b37}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f5;padding:1rem;border-radius:6px}a{color:#125776}ul{padding-left:1.4rem}
+</style></head><body><main>
+
+<p class="muted">Anesda Nord · Custom software</p><h1>Check production data locally</h1>
+<p><a href="./index.html" lang="de">Deutsch</a></p>
+<p>Check whether orders, material uses and deliveries match through unique identifiers. The check runs entirely in this browser. Files are not uploaded or stored.</p>
+<section><h2>Example or local CSV files</h2><p>Use UTF-8 files with semicolons and a header row. Keep the German column names shown in the sample files. Maximum 2 MB per file.</p>
+<p>Download the fictional sample files as format templates.</p>
+<ul><li><a download href="./anesda-nord-beispiel-auftraege.csv">Orders CSV</a></li><li><a download href="./anesda-nord-beispiel-verwendungen.csv">Material uses CSV</a></li><li><a download href="./anesda-nord-beispiel-lieferungen.csv">Deliveries CSV</a></li></ul>
+<button id="sample" type="button">Load fictional example</button>
+<label>Orders <input id="orders" type="file" accept=".csv,text/csv"></label>
+<label>Material uses <input id="uses" type="file" accept=".csv,text/csv"></label>
+<label>Deliveries <input id="ships" type="file" accept=".csv,text/csv"></label>
+<button id="check" type="button">Check files</button><button id="clear" type="button">Clear data from view</button></section>
+<section aria-live="polite"><h2>Check result</h2><div id="result" class="muted">No check yet.</div></section>
+<section aria-live="polite"><h2>Delivery quantities by order</h2><p>Delivery totals are compared with the order target in the same unit. Partial deliveries remain open. Decimal points and commas are accepted.</p><div id="balances">No check yet.</div></section>
+<section><h2>Inspect relationships</h2><p>After a successful structure check, select a material batch or order. A match only establishes the relationships declared in the files.</p>
+<label>Material batch <select id="lot"><option value="">No selection</option></select></label>
+<label>Order <select id="order"><option value="">No selection</option></select></label><div id="trace" aria-live="polite"></div></section>
+<section><h2>A connection for your workflow?</h2><p>If orders, material batches or deliveries need to move between systems, describe the desired workflow. Start with the systems involved, the data needed and an example using fictional values.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=production-check-en">Enquire about custom software →</a></p>
+<p class="muted">Enquiries are voluntary. This checker sends no files or results. Please do not send credentials.</p></section>
+<p class="muted">The check does not replace quality approval, inventory checks or verification of data sources. It does not connect to machines or business systems.</p>
+</main><script>
+'use strict';
+const schema={orders:['auftrag','artikel','sollmenge','einheit','arbeitsgang'],uses:['ereignis','auftrag','fertigungslos','materialcharge','menge','einheit'],ships:['lieferung','auftrag','fertigungslos','menge','einheit']};
+function parseCsv(input){
+ const s=input.replace(/^\uFEFF/,'');let rows=[],row=[],field='',quoted=false,closed=false;
+ function push(){row.push(field);field='';closed=false;}
+ function line(){push();if(row.some(v=>v!==''))rows.push(row);row=[];}
+ for(let i=0;i<s.length;i++){let c=s[i];
+  if(quoted){if(c==='"'){if(s[i+1]==='"'){field+='"';i++;}else{quoted=false;closed=true;}}else field+=c;continue;}
+  if(c===';' ){push();continue;}if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;line();continue;}
+  if(closed)throw Error('Unexpected character after a closing quote.');
+  if(c==='"'){if(field!=='')throw Error('Invalid quotation mark.');quoted=true;}else field+=c;
+ }
+ if(quoted)throw Error('Unclosed quotation mark.');if(field!==''||row.length||closed)line();return rows;
+}
+function quantity(value){
+ if(typeof value!=='string'||value.length>1000||!/^\d+(?:[.,]\d+)?$/.test(value))return null;
+ const [whole,fraction='']=value.replace(',','.').split('.');
+ const n=BigInt(whole+fraction);return n>0n?{n,scale:fraction.length}:null;
+}
+function scaled(q,scale){return q.n*10n**BigInt(scale-q.scale);}
+function formatQuantity(n,scale){
+ const s=n.toString().padStart(scale+1,'0');
+ if(!scale)return s;
+ const fraction=s.slice(-scale).replace(/0+$/,'');
+ return s.slice(0,-scale)+(fraction?','+fraction:'');
+}
+function validate(input){
+ const errors=[],tables={};
+ for(const [kind,columns] of Object.entries(schema)){
+  let rows;try{rows=parseCsv(input[kind]);}catch(e){errors.push(kind+': '+e.message);continue;}
+  if(!rows.length){errors.push(kind+': Header row missing.');continue;}
+  const head=rows.shift().map(x=>x.trim());
+  if(new Set(head).size!==head.length||columns.some(c=>!head.includes(c))){errors.push(kind+': required columns are missing or duplicated.');continue;}
+  tables[kind]=[];const ids=new Set();
+  rows.forEach((r,i)=>{const label=kind+' row '+(i+2);if(r.length!==head.length){errors.push(label+': incorrect column count.');return;}
+   const obj=Object.fromEntries(head.map((k,j)=>[k,r[j].trim()]));
+   if(columns.some(c=>!obj[c]))errors.push(label+': required field is empty.');
+   const id=obj[columns[0]];if(ids.has(id))errors.push(label+': duplicate identifier '+id);ids.add(id);
+   const q=obj[kind==='orders'?'sollmenge':'menge'];if(!quantity(q))errors.push(label+': quantity must be a positive decimal with at most 1000 characters.');
+   tables[kind].push(obj);
+  });
+ }
+ if(Object.keys(tables).length!==3)return {errors,tables};
+ for(const [kind,rows] of Object.entries(tables))if(!rows.length)errors.push(kind+': no records found.');
+ const orders=new Map(tables.orders.map(x=>[x.auftrag,x]));const lots=new Map();
+ for(const x of tables.uses){if(!orders.has(x.auftrag))errors.push('Material use '+x.ereignis+': order missing.');
+  if(lots.has(x.fertigungslos)&&lots.get(x.fertigungslos)!==x.auftrag)errors.push('Production lot '+x.fertigungslos+': assigned to multiple orders.');
+  lots.set(x.fertigungslos,x.auftrag);
+ }
+ for(const x of tables.ships){if(!orders.has(x.auftrag))errors.push('Delivery '+x.lieferung+': order missing.');
+  if(!lots.has(x.fertigungslos)||lots.get(x.fertigungslos)!==x.auftrag)errors.push('Delivery '+x.lieferung+': production lot is not linked to this order.');
+ }
+ const balances=[];
+ if(!errors.length){
+  const grouped=new Map();
+  for(const x of tables.ships){
+   const order=orders.get(x.auftrag);
+   if(x.einheit!==order.einheit){errors.push('Delivery '+x.lieferung+': unit differs from order.');continue;}
+   if(!grouped.has(x.auftrag))grouped.set(x.auftrag,[]);
+   grouped.get(x.auftrag).push(quantity(x.menge));
+  }
+  for(const order of tables.orders){
+   const target=quantity(order.sollmenge), parts=grouped.get(order.auftrag)||[];
+   const scale=parts.reduce((s,q)=>Math.max(s,q.scale),target.scale);
+   const goal=scaled(target,scale), delivered=parts.reduce((s,q)=>s+scaled(q,scale),0n);
+   if(delivered>goal){errors.push('Order '+order.auftrag+': delivered quantity exceeds target.');continue;}
+   balances.push({auftrag:order.auftrag,einheit:order.einheit,soll:formatQuantity(goal,scale),geliefert:formatQuantity(delivered,scale),offen:formatQuantity(goal-delivered,scale),complete:delivered===goal});
+  }
+ }
+ return {errors,tables,balances};
+}
+const sample={orders:'auftrag;artikel;sollmenge;einheit;arbeitsgang\nAU-1001;ART-01;100;Stück;AG-10\nAU-1002;ART-02;50;Stück;AG-20',uses:'ereignis;auftrag;fertigungslos;materialcharge;menge;einheit\nEV-001;AU-1001;FL-01;MAT-01;60;Stück\nEV-002;AU-1001;FL-01;MAT-02;40;Stück\nEV-003;AU-1002;FL-02;MAT-02;50;Stück',ships:'lieferung;auftrag;fertigungslos;menge;einheit\nLI-01;AU-1001;FL-01;70;Stück\nLI-02;AU-1001;FL-01;30;Stück\nLI-03;AU-1002;FL-02;50;Stück'};
+const el=id=>document.getElementById(id);let current=null;
+function reset(){current=null;for(const id of ['orders','uses','ships'])el(id).value='';for(const id of ['lot','order'])el(id).replaceChildren(new Option('No selection',''));el('trace').textContent='';el('result').textContent='No check yet.';el('balances').textContent='No check yet.';}
+function show(input){const result=validate(input);current=null;for(const id of ['lot','order'])el(id).replaceChildren(new Option('No selection',''));el('trace').textContent='';el('balances').textContent='Quantities cannot be compared while data errors remain.';
+ const box=el('result');box.replaceChildren();if(result.errors.length){const p=document.createElement('p');p.className='error';p.textContent='To review: '+result.errors.length+' issue(s).';box.append(p);const ul=document.createElement('ul');for(const error of result.errors.slice(0,100)){const li=document.createElement('li');li.textContent=error;ul.append(li);}box.append(ul);return;}
+ const list=document.createElement('ul');
+ for(const b of result.balances){const li=document.createElement('li');li.textContent=b.auftrag+': '+b.geliefert+' of '+b.soll+' '+b.einheit+' delivered, '+b.offen+' '+b.einheit+' open'+(b.complete?' (target reached).':'.');list.append(li);}
+ el('balances').replaceChildren(list);
+ current=result.tables;const p=document.createElement('p');p.className='ok';p.textContent='Structure and checked relationships match. '+current.orders.length+' orders, '+current.uses.length+' material uses, '+current.ships.length+' deliveries.';box.append(p);
+ for(const v of [...new Set(current.uses.map(x=>x.materialcharge))].sort())el('lot').add(new Option(v,v));
+ for(const v of [...new Set(current.orders.map(x=>x.auftrag))].sort())el('order').add(new Option(v,v));
+}
+function trace(mode){if(!current)return;const value=el(mode).value;el(mode==='lot'?'order':'lot').value='';if(!value){el('trace').textContent='';return;}
+ const uses=current.uses.filter(x=>mode==='lot'?x.materialcharge===value:x.auftrag===value);const lots=new Set(uses.map(x=>x.fertigungslos));
+ const ships=current.ships.filter(x=>mode==='lot'?lots.has(x.fertigungslos):x.auftrag===value);
+ const lines=[...uses.map(x=>x.ereignis+' · '+x.materialcharge+' → '+x.auftrag+' / '+x.fertigungslos+' · '+x.menge+' '+x.einheit),...ships.map(x=>x.fertigungslos+' → '+x.lieferung+' · '+x.menge+' '+x.einheit)];
+ if(mode==='lot'&&ships.length)lines.push('Deliveries are linked through the shared production lot. Exact material quantities per delivery are not established.');
+ const pre=document.createElement('pre');pre.textContent=lines.join('\n')||'No material use or delivery specified.';el('trace').replaceChildren(pre);
+}
+el('sample').onclick=()=>{reset();show(sample);};el('clear').onclick=reset;
+el('check').onclick=async()=>{try{let input={};for(const id of ['orders','uses','ships']){const f=el(id).files[0];if(!f||f.size>2097152)throw Error('Select three files of up to 2 MB each.');input[id]=await f.text();}show(input);}catch(e){current=null;el('result').textContent=e.message;el('trace').textContent='';el('balances').textContent='No valid check.';}};
+el('lot').onchange=()=>trace('lot');el('order').onchange=()=>trace('order');
+</script></body></html>

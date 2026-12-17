@@ -7,6 +7,8 @@
 
 [Vom Auftrag bis zur Liefercharge im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/produktion-bis-lieferung/) verbindet Auftragsübergabe, Mehrchargen-Rückmeldung und Lieferzuordnung. Alle Daten sind erfunden und bleiben lokal.
 
+[Produktionsdaten-Prüfer auf Englisch](https://freezweb.github.io/maschinenmeldungen-lernen/produktionsdaten-pruefer/index.en.html)
+
 ## Nach Aufgabe auswählen
 
 | Ihre Frage | Lokale Lernhilfe |
