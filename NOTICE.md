@@ -36,3 +36,5 @@ Der eigenständige Lerncode unter fertigungsauftrag-uebergabe/ und seine erfunde
 Die Ergänzung produktion-bis-lieferung/ verbindet vorhandenen Lerncode mit erfundenen Daten. Die vorstehenden Rechte- und Herkunftsgrenzen gelten unverändert.
 
 Das Verzeichnis `meldungsversionen/` enthält eigenständigen Lerncode, Tests und erfundene Daten zum Versionsvergleich. Die vorstehenden Rechte- und Herkunftsgrenzen gelten auch hierfür. Es erfolgt keine Maschinenanbindung oder Buchung.
+
+Das Verzeichnis chargenteilbewegungen/ enthält eigenständigen Lerncode, Tests und erfundene Daten. Die vorstehenden Rechte- und Herkunftsgrenzen gelten auch hierfür. Es erfolgen keine realen Lagerbuchungen.
