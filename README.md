@@ -34,6 +34,7 @@ Auftragsübergabe, Mehrchargen-Rückmeldung und Lieferzuordnung mit erfundenen D
 | Auftragsstand und Material für die Fertigung bereitstellen | [Auftragsübergabe](fertigungsauftrag-uebergabe/README.md) und [Materialdeckung](materialdeckung/index.html) |
 | Istmengen und mehrere Eingangschargen zurückmelden | [Auftragskreis](auftragskreis/README.md) und [Mehrchargen-Rückmeldung](mehrchargen-rueckmeldung/README.md) |
 | Negative Zwischensalden trotz gleichem Zeitstempel erkennen | [Chargensaldo nach Belegfolge](chargensaldo-belegfolge/README.md) |
+| Physische Einheiten einer Ladung scannen | [Offline-Verladeprüfung](ladepruefung/README.md) |
 | Materialwege bis zur Lieferung und rückwärts verfolgen | [Chargenprüfung](chargen-pruefung/README.md), [Chargenbilanz](chargenbilanz/README.md) und [Rückrufumfang](rueckruf-umfang/README.md) |
 
 Die Beispiele arbeiten mit erfundenen Daten. Eine fehlende Verbindung bleibt offen. Für die Anbindung an vorhandene Maschinen, ERP und Lager müssen Datenquellen, Kennungen und Freigaben betrieblich geklärt werden.
