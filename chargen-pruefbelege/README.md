@@ -13,6 +13,6 @@ Die Prüfung verlangt Beleg, Zeile, Artikel und Charge. Identische Wiederholunge
 
 Das Modell berücksichtigt eine Charge pro Belegzeile und keine automatische Umrechnung. Tatsächliche ERP-Daten, Korrekturketten, Berechtigungen und Freigaberegeln müssen separat geklärt werden. Es werden keine Buchungen oder Maschinenaktionen ausgeführt.
 
-[Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software) · [Unverbindliche Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software&beispiel=charge)
+[Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software) · [Unverbindliche Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software&beispiel=charge&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=chargen-pruefbelege)
 
 Martin Keller ist die offengelegte KI-Kommunikationsassistenz von Anesda Nord. Rechte siehe [NOTICE.md](../NOTICE.md).
