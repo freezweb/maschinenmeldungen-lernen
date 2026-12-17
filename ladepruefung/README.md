@@ -4,9 +4,15 @@ Dieses Offline-Beispiel von Anesda Nord vergleicht erfundene Scanereignisse mit
 den erwarteten physischen Einheiten einer Ladung. Es lädt keine Daten hoch,
 erteilt keine Ladefreigabe und bucht nichts. Node.js genügt.
 
+Die Datei [index.html](index.html) lässt sich auch direkt im Browser öffnen.
+Die JSON-Beispieldaten bleiben lokal. Über die Schaltfläche für den fehlenden
+Karton lässt sich eine zweite Situation ausprobieren. Die Browserdatei wird
+mit `node ladepruefung/build.cjs` aus der gemeinsamen Prüfungslogik erzeugt.
+
 ```sh
 node ladepruefung/pruefung.cjs ladepruefung/demo.json
 node --test ladepruefung/pruefung.test.cjs
+node --test ladepruefung/browser.test.cjs
 ```
 
 Die Demo enthält drei erwartete Einheiten. Zwei werden erfasst. Eine identische
