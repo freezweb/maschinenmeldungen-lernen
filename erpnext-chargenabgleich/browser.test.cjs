@@ -2,6 +2,10 @@
 const test=require('node:test'), assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+test('Projektanfrage enthält nur festen Kontext und keine Eingaben',()=>{
+  const links=[...html.matchAll(/href="([^"]*projektanfrage[^"]*)"/g)].map(m=>m[1]);
+  assert.deepEqual(links,['https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=beide&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=erpnext-chargenabgleich']);
+});
 test('Browser führt dieselbe Prüfung lokal aus und setzt zurück',()=>{
   const elements=Object.fromEntries(['json','status','result','check','reset'].map(id=>[id,{
     value:'',textContent:'',handlers:{},addEventListener(type,fn){this.handlers[type]=fn;}
