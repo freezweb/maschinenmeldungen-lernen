@@ -1,0 +1,4 @@
+event_id;event_type;object_id;organization_id;occurred_at;recorded_at;previous_event_id;quantity;unit;counterparty_id
+M1;make;CHARGE-DEMO-1;WERK-A;2026-01-05T08:00:00+01:00;2026-01-05T08:01:00+01:00;;10;Stück;
+S1;ship;CHARGE-DEMO-1;WERK-A;2026-01-05T10:00:00+01:00;2026-01-05T10:01:00+01:00;M1;10;Stück;WERK-B
+R1;receive;CHARGE-DEMO-1;WERK-B;2026-01-05T12:00:00+01:00;2026-01-05T12:01:00+01:00;S1;10;Stück;WERK-A

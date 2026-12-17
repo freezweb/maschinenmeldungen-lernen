@@ -1,5 +1,7 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Chargenereignisse zwischen zwei Werken als IR-8536-Modellbeispiel](chargen-ereignisse-ir8536/README.md) prüft Herstellung, Versand und Empfang und erzeugt lokale JSON-Dateien mit verknüpften Prüfsummen.
+
 [OPC-UA-Alarmfelder lokal pruefen](opc-ua-alarm-filter/README.md) - Beispiel mit asyncua und erfundenen Daten.
 
 [Alte und neue Maschinenmeldungen vergleichen](meldungsversionen/README.md) zeigt mit erfundenen Daten, wie zwei Versionen über eine explizite Erfassungskennung verglichen werden.
