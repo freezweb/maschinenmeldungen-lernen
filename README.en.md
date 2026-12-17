@@ -172,6 +172,12 @@ The unchanged interface passed visual and interaction checks at 1440 and 390 pix
 
 The [rounding example](fertigung-rundung/README.en.md) uses fictional quantities and four local Node.js tests to compare independently rounded partial reports with cumulative targets. It makes no production bookings and does not reproduce an ERP installation.
 
+## Map batch events between two plants
+
+The [local IR 8536 mapping example](chargen-ereignisse-ir8536/README.md) converts a fictional CSV sequence of manufacturing, shipping and receiving events into linked JSON records. The German guide explains how to run it and its tests. The converter checks event order, matching objects and quantities, and the organizations involved. Links include the SHA-256 of the previous record's written bytes.
+
+This is a linear teaching example. It does not resolve references, authenticate identities, cover splits or corrections, connect to ERP/MES, or establish NIST certification.
+
 ## Turn a learning question into a bounded software request
 
 The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a small business can describe a gap between order and shipment lists. The English request is included in v1.3.0 alongside the German original; older ZIP versions remain unchanged. For an initial discussion, describe:
