@@ -50,6 +50,8 @@ Auftragsübergabe, Mehrchargen-Rückmeldung und Lieferzuordnung mit erfundenen D
 
 [Chargen-Teilbewegungen im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/chargenteilbewegungen/) und [offline prüfen](chargenteilbewegungen/README.md) zeigen Teilverbrauch, Rückgabe und Umklassifizierung mit erfundenen Daten.
 
+[Produktionsdaten-Prüfer auf Englisch](https://freezweb.github.io/maschinenmeldungen-lernen/produktionsdaten-pruefer/index.en.html)
+
 ## Datenwege in der Produktion
 
 | Aufgabe | Beispiel |
