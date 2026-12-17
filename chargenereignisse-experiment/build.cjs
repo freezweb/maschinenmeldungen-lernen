@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const read=n=>fs.readFileSync(path.join(__dirname,n),'utf8').replace(/\r\n/g,'\n');
-const core=read('core.cjs'),ui=read('ui.js');
+const core=read('core.cjs')+'\n'+read('inspect.cjs'),ui=read('ui.js');
 if(/<\/script/i.test(core+ui)) throw Error('Ungültiger Skripttext');
 const html=`<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,7 +18,10 @@ const html=`<!doctype html>
 <button id="reset" type="button">Beispiel zurücksetzen</button></section>
 <section><h2>2. Beobachtete Ereignisse</h2><pre id="rows"></pre></section>
 <section aria-live="polite"><h2>3. Zuordnung und Ergebnis</h2><pre id="result"></pre></section>
-<section><h2>Grenzen</h2><p>Die Zeitmethode wählt den letzten Eingang derselben Maschine. Bei gleichem Zeitwert entscheidet die Kennung. Die zweite Methode nutzt die angegebenen Referenzen. Die Sollkanten sind im Beispiel vorgegeben. Fehlende Eingänge bleiben offen. Es werden keine Produktionsdaten übertragen oder Bestände gebucht.</p>
+<section><h2>4. Eigene Beispieldaten lokal prüfen</h2><p>Verwenden Sie anonymisierte Daten. CSV mit Semikolon, maximal 1.000 Zeilen. Zeiten als Zahlen in derselben Einheit. Eingangskennungen eines Ausgangs mit | trennen. Die Eingabe bleibt nur auf dieser Seite und wird nicht übertragen.</p>
+<label for="csv">CSV-Eingabe</label><textarea id="csv" rows="8" maxlength="200000" style="width:100%;box-sizing:border-box;font:inherit">art;kennung;maschine;zeit;eingangskennungen\nEingang;E1;M1;10;\nEingang;E2;M1;11;\nAusgang;A1;M1;12;E1|E2</textarea>
+<button id="inspect" type="button">Lokal prüfen</button> <button id="clear-csv" type="button">Eingabe löschen</button><pre id="csv-result" aria-live="polite"></pre></section>
+<section><h2>Grenzen</h2><p>Die Zeitmethode wählt den letzten Eingang derselben Maschine. Bei gleichem Zeitwert entscheidet die Kennung. Die zweite Methode nutzt die angegebenen Referenzen. Die Sollkanten sind im Beispiel vorgegeben. Fehlende Eingänge bleiben offen. Die CSV-Prüfung prüft nur die Konsistenz angegebener Verweise und keine tatsächlichen Materialflüsse. Es werden keine Produktionsdaten übertragen oder Bestände gebucht.</p>
 <p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software und Schnittstellen</a> von Anesda Nord. Martin Keller kommuniziert als offengelegte KI-Assistenz.</p></section>
 <script>const module={exports:{}};
 ${core}
