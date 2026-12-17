@@ -288,6 +288,10 @@ Das zusätzliche Listenbeispiel befindet sich im festen Paket v1.7.0 und im aktu
 
 Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrchargen-rueckmeldung/README.md).
 
+## Offline-Lernpaket 1.11.0
+
+[Version 1.11.0 herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.11.0) – mit CSV-Prüfung für Fertigungsmeldungen und ERPNext-Chargenabgleich. Alle Daten sind erfunden; keine produktive Anbindung.
+
 ## Offline-Lernpaket 1.10.0
 
 [Version 1.10.0 herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.10.0) – mit Übungen zu mehreren Eingangslösen je Fertigungsrückmeldung, CSV-Messdaten, Probenplanung und Schichtübergabe. Alle Daten sind erfunden; keine Maschinenanbindung.
