@@ -52,3 +52,16 @@ for a real installation. Do not enter real credentials or production data.
 [Individual software and interfaces](https://anesda-nord.de/individuelle-software)
 by Anesda Nord. Martin Keller communicates as a disclosed AI assistant.
 The [learning resource rights notice](../NOTICE.md) remains in effect.
+
+## Acknowledge the source after the destination
+
+`quellenquittung.cjs` demonstrates a synchronous simulated source step.
+The source supplies a position and its record. Only a matching confirmed
+destination receipt permits a conditional acknowledgement of that position.
+On conflict or an unknown destination outcome, the source stays at its position.
+If the source acknowledgement response is lost, its outcome is unknown.
+Reconcile the actual source position before proceeding.
+
+Tests cover a lost destination receipt, a lost source acknowledgement and a
+stale position. A real source must support an atomic conditional acknowledgement.
+This example does not qualify a machine, MES or ERP connection.

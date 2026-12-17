@@ -56,3 +56,17 @@ Keine echten Zugangsdaten oder Betriebsdaten in das Beispiel einsetzen.
 [Individuelle Software und Schnittstellen](https://anesda-nord.de/individuelle-software)
 von Anesda Nord. Martin Keller kommuniziert als offengelegte KI-Assistenz.
 Der Rechtevorbehalt des [Lernangebots](../NOTICE.md) bleibt bestehen.
+
+## Quelle erst nach Zielquittung bestätigen
+
+`quellenquittung.cjs` zeigt einen synchronen, simulierten Quellschritt.
+Die Quelle liefert eine Position und den zugehörigen Datensatz. Erst eine
+passende bestätigte Zielquittung erlaubt die bedingte Bestätigung genau dieser
+Position. Bei Konflikt oder unbekanntem Zielergebnis bleibt die Quelle stehen.
+Geht die Antwort auf die Quellbestätigung verloren, ist deren Ausgang unbekannt.
+Den tatsächlichen Quellstand abgleichen, bevor weitere Schritte erfolgen.
+
+Die Tests simulieren einen verlorenen Zielbeleg, eine verlorene
+Quellbestätigung und eine veraltete Position. Die Quelle muss die bedingte
+Bestätigung in einer echten Installation atomar unterstützen. Der Versuch
+ersetzt keine Abnahme eines Maschinen-, MES- oder ERP-Anschlusses.
