@@ -1,5 +1,7 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[OPC-UA-Alarmfelder lokal pruefen](opc-ua-alarm-filter/README.md) - Beispiel mit asyncua und erfundenen Daten.
+
 [Alte und neue Maschinenmeldungen vergleichen](meldungsversionen/README.md) zeigt mit erfundenen Daten, wie zwei Versionen über eine explizite Erfassungskennung verglichen werden.
 
 [Chargenereignisse im Browser vergleichen](https://freezweb.github.io/maschinenmeldungen-lernen/chargenereignisse-experiment/) – mit erfundenen Daten.
