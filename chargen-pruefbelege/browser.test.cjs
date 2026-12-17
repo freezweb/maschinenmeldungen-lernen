@@ -30,3 +30,16 @@ test('JSON lokal prüfen und fehlerhafte Eingaben anzeigen',()=>{
 test('keine externen Skripte oder Datenübertragung im Beispiel',()=>{
  assert.doesNotMatch(html,/<script[^>]+src=|\bfetch\s*\(|XMLHttpRequest|sendBeacon/);
 });
+
+test('Freiwillige Projektanfrage ist dem Chargen-Prüfwerkzeug zugeordnet',()=>{
+ const match=html.match(/href="([^"]+)"[^>]*>Eigenen Chargenweg beschreiben/);
+ assert.ok(match);
+ const url=new URL(match[1].replaceAll('&amp;','&'));
+ assert.equal(url.origin,'https://anesda-nord.de');
+ assert.equal(url.pathname,'/projektanfrage');
+ assert.equal(url.searchParams.get('thema'),'software');
+ assert.equal(url.searchParams.get('beispiel'),'charge');
+ assert.equal(url.searchParams.get('utm_source'),'maschinenmeldungen-lernen');
+ assert.equal(url.searchParams.get('utm_medium'),'lernwerkzeug');
+ assert.equal(url.searchParams.get('utm_campaign'),'chargen-pruefbelege');
+});
