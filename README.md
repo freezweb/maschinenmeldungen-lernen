@@ -61,7 +61,7 @@ Die Beispiele nutzen erfundene Daten und prüfen lokal im Browser. Es werden kei
 
 | Frage aus dem Betrieb | Browserbeispiel |
 | --- | --- |
-| Was lässt sich aus einem alten Maschinensignal ablesen? | [Maschinensignale aus CSV prüfen](https://anesda-nord.de/downloads/anesda-nord-maschinensignale-csv.html) |
+| Was lässt sich aus einem alten Maschinensignal ablesen? | [Maschinensignale aus CSV prüfen](https://anesda-nord.de/downloads/anesda-nord-maschinensignale-csv.html) · [Beispiel-CSV herunterladen](https://anesda-nord.de/downloads/anesda-nord-maschinensignale-beispiel.csv) (2 Hochpegel, 1 Messlücke) |
 | Was geht an die Fertigung und was kommt zurück? | [Auftrags- und Chargenrückmeldung ausprobieren](https://anesda-nord.de/downloads/anesda-nord-auftragskreis-beispiel.html) |
 | Welche Materialcharge hängt an welcher Lieferung? | [Chargenwege vorwärts und rückwärts prüfen](https://anesda-nord.de/downloads/anesda-nord-chargenwege-beispiel.html) |
 | Passen Auftrags-, Verwendungs- und Lieferlisten zusammen? | [Produktionsdaten lokal prüfen](https://anesda-nord.de/downloads/anesda-nord-produktionsdaten-pruefer.html) |
