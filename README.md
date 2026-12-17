@@ -1,5 +1,8 @@
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+
+[Chargenereignisse mit Zeit- und Referenzzuordnung vergleichen](chargenereignisse-experiment/README.md) – reproduzierbarer Offline-Versuch mit erfundenen Daten.
+
 [Stückfreigaben und Korrekturen im Browser prüfen](stueckfreigabe/) zeigt Teilfreigaben, Wiederholungen und die Differenz zum ursprünglichen Stücksatz mit erfundenen Daten.
 
 **Einstieg nach Aufgabe**
