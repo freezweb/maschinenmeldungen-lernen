@@ -2,7 +2,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const dir = path.join(root, 'produktionsdaten-pruefer');
-let html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+const normalizeLines = value => value.replace(/\r\n/g, '\n');
+let html = normalizeLines(fs.readFileSync(path.join(dir, 'index.html'), 'utf8'));
 function replaceOnce(from, to) {
   if (html.split(from).length !== 2) throw Error('Expected exactly one occurrence: ' + from);
   html = html.replace(from, to);
@@ -69,5 +70,5 @@ for (const [from, to] of translations.sort((a,b) => b[0].length-a[0].length)) {
 }
 const output = path.join(dir, 'index.en.html');
 if (process.argv.includes('--check')) {
-  if (fs.readFileSync(output, 'utf8') !== html) throw Error('English page is stale');
+  if (normalizeLines(fs.readFileSync(output, 'utf8')) !== html) throw Error('English page is stale');
 } else fs.writeFileSync(output, html);
