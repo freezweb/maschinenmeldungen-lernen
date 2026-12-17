@@ -1,0 +1,6 @@
+[
+  {"id":"R1","type":"receive","stock":{"material":"M1","lot":"L1","location":"A","grade":"released"},"grams":10000},
+  {"id":"C1","type":"consume","stock":{"material":"M1","lot":"L1","location":"A","grade":"released"},"grams":6000,"order":"O1"},
+  {"id":"T1","type":"return","consumption":"C1","grams":1500},
+  {"id":"Q1","type":"reclassify","from":{"material":"M1","lot":"L1","location":"A","grade":"released"},"to":{"material":"M1","lot":"L1","location":"A","grade":"hold"},"grams":2000}
+]
