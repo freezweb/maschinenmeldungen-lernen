@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maschinenstillstände prüfen</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#17283a;background:#f6f8fa}main{background:white;padding:1.5rem;border-radius:.5rem}textarea{width:100%;box-sizing:border-box;font: .9rem/1.45 monospace;min-height:20rem}button{padding:.6rem 1rem;cursor:pointer;margin:.5rem .3rem .5rem 0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccc;padding:.4rem;text-align:left}a{color:#124f87}#error{color:#a12020}
+</style></head><body><main>
+<h1>Maschinenstillstände prüfen</h1>
+<p>Überlappende Meldungen innerhalb eines Zeitfensters auswerten. Alle Daten bleiben im Browser. Es werden keine Maschinen verbunden oder Buchungen ausgelöst.</p>
+<label for="input">Eingabe als JSON mit UTC-Zeiten</label>
+<textarea id="input" spellcheck="false">{
+  "machine": "M-01",
+  "start": "2026-12-17T06:00:00Z",
+  "end": "2026-12-17T07:00:00Z",
+  "events": [
+    {"id":"P1","machine":"M-01","kind":"planned","start":"2026-12-17T06:05:00Z","end":"2026-12-17T06:20:00Z"},
+    {"id":"U1","machine":"M-01","kind":"unplanned","start":"2026-12-17T06:15:00Z","end":"2026-12-17T06:30:00Z"},
+    {"id":"U1","machine":"M-01","kind":"unplanned","start":"2026-12-17T06:15:00Z","end":"2026-12-17T06:30:00Z"}
+  ]
+}</textarea>
+<button id="run">Auswerten</button><button id="reset">Beispiel zurücksetzen</button>
+<p id="error" role="alert"></p><section id="result" aria-live="polite"></section>
+<p>Geplant und ungeplant überlappende Zeiten bleiben getrennt. Zeit ohne Meldung ist kein Beleg für Betrieb.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Datenweg für eine individuelle Software besprechen</a></p>
+</main><script src="core.js"></script><script>
+const input=document.getElementById("input"), result=document.getElementById("result"), error=document.getElementById("error");
+const initial=input.value;
+const labels={plannedOnly:"Nur geplant",unplannedOnly:"Nur ungeplant",overlap:"Überlappung",unrecorded:"Ohne Meldung"};
+const minutes=n=>new Intl.NumberFormat("de-DE",{maximumFractionDigits:2}).format(n/60000)+" min";
+function run(){
+  result.replaceChildren(); error.textContent="";
+  try{
+    const r=Downtime.analyze(JSON.parse(input.value));
+    const p=document.createElement("p"); p.textContent="Stillstand gesamt: "+minutes(r.downtimeMs)+" von "+minutes(r.windowMs)+". Identische Wiederholungen: "+r.duplicates+". Außerhalb: "+r.outside+"."; result.append(p);
+    const table=document.createElement("table"), head=table.createTHead().insertRow();
+    for(const title of ["Beginn (UTC)","Ende (UTC)","Kategorie","Dauer"]){const th=document.createElement("th");th.textContent=title;head.append(th);}
+    const body=table.createTBody();
+    for(const s of r.segments){const row=body.insertRow();for(const v of [new Date(s.start).toISOString(),new Date(s.end).toISOString(),labels[s.category],minutes(s.end-s.start)]) row.insertCell().textContent=v;}
+    result.append(table);
+  }catch(e){error.textContent=e.message;}
+}
+document.getElementById("run").onclick=run;
+document.getElementById("reset").onclick=()=>{input.value=initial;run();};
+run();
+</script></body></html>

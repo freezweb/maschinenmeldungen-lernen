@@ -9,6 +9,8 @@
 
 [Stückfreigaben und Korrekturen im Browser prüfen](stueckfreigabe/) zeigt Teilfreigaben, Wiederholungen und die Differenz zum ursprünglichen Stücksatz mit erfundenen Daten.
 
+[Maschinenstillstände prüfen](stillstand-pruefung/README.md) zeigt überlappende Zeiträume und identische Wiederholungen mit erfundenen Daten.
+
 **Einstieg nach Aufgabe**
 
 - [Direkt im Browser ausprobieren](#direkt-im-browser-ausprobieren) – Signale, Auftrags- und Chargenwege mit Beispieldaten.

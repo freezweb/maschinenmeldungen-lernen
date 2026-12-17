@@ -1,0 +1,10 @@
+{
+  "machine": "M-01",
+  "start": "2026-12-17T06:00:00Z",
+  "end": "2026-12-17T07:00:00Z",
+  "events": [
+    {"id":"P1","machine":"M-01","kind":"planned","start":"2026-12-17T06:05:00Z","end":"2026-12-17T06:20:00Z"},
+    {"id":"U1","machine":"M-01","kind":"unplanned","start":"2026-12-17T06:15:00Z","end":"2026-12-17T06:30:00Z"},
+    {"id":"U1","machine":"M-01","kind":"unplanned","start":"2026-12-17T06:15:00Z","end":"2026-12-17T06:30:00Z"}
+  ]
+}

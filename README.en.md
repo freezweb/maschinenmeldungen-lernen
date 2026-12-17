@@ -2,6 +2,8 @@
 
 [Open the learning examples in your browser](https://freezweb.github.io/maschinenmeldungen-lernen/) – fictional data, no installation. Inputs stay in your browser.
 
+[Machine downtime exercise](stillstand-pruefung/README.md) combines overlapping intervals and identifies duplicates using fictional data. The guide is in German.
+
 ## Choose an exercise by task
 
 | Your question | Local learning exercise |
