@@ -1,0 +1,9 @@
+{
+  "reportedQty": 105,
+  "events": [
+    {"id": "F-1", "type": "approve", "qty": 60, "rateCents": 20},
+    {"id": "F-2", "type": "approve", "qty": 40, "rateCents": 20},
+    {"id": "F-2", "type": "approve", "qty": 40, "rateCents": 20},
+    {"id": "K-1", "type": "correct", "approvalId": "F-2", "qty": 35}
+  ]
+}
