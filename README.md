@@ -69,6 +69,8 @@ Auftragsübergabe, Mehrchargen-Rückmeldung und Lieferzuordnung mit erfundenen D
 | Physische Einheiten einer Ladung scannen | [Offline-Verladeprüfung im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/ladepruefung/) und [Quelltext](ladepruefung/README.md) |
 | Materialwege bis zur Lieferung und rückwärts verfolgen | [Chargenprüfung](chargen-pruefung/README.md), [Chargenbilanz](chargenbilanz/README.md) und [Rückrufumfang](rueckruf-umfang/README.md) |
 
+Das Praxisbeispiel [Umpacken in der Fertigung](https://anesdanord.mataroa.blog/blog/umpacken-in-der-fertigung-warum-die-endmenge-nicht-alles-sagt/) erläutert anhand erfundener Mengen, warum eine unveränderte Endmenge die Verfügbarkeit einer späteren Entnahme nicht belegt.
+
 Die Beispiele arbeiten mit erfundenen Daten. Eine fehlende Verbindung bleibt offen. Für die Anbindung an vorhandene Maschinen, ERP und Lager müssen Datenquellen, Kennungen und Freigaben betrieblich geklärt werden.
 
 
