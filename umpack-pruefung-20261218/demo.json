@@ -1,0 +1,9 @@
+{
+  "opening": [
+    {"item":"DEMO-M", "batch":"DEMO-A", "warehouse":"DEMO-TANK", "unit":"kg", "qty":10}
+  ],
+  "events": [
+    {"id":"DEMO-UMPACK", "type":"transfer", "item":"DEMO-M", "batch":"DEMO-A", "from":"DEMO-TANK", "to":"DEMO-TANK", "unit":"kg", "qty":10, "effectiveAt":"2026-01-05T11:00:00Z", "recordedAt":"2026-01-05T11:00:00Z", "order":1},
+    {"id":"DEMO-ENTNAHME", "type":"issue", "item":"DEMO-M", "batch":"DEMO-A", "from":"DEMO-TANK", "unit":"kg", "qty":4, "effectiveAt":"2026-01-05T10:00:00Z", "recordedAt":"2026-01-05T12:00:00Z", "order":1}
+  ]
+}
