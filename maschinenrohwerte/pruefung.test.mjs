@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { evaluate } from './pruefung.mjs';
+const demo = JSON.parse(readFileSync(new URL('./demo.json', import.meta.url)));
+const run = (sample, calibration = demo.calibration) => evaluate({ calibration, samples: [{ ...demo.samples[0], ...sample }] }).rows[0];
+test('linear interpolation and unit', () => assert.deepEqual([run({}).value, run({}).unit], [100, '°C']));
+test('inclusive endpoints', () => assert.deepEqual([run({raw:4000}).value,run({raw:20000}).value], [0,200]));
+test('out of range is held', () => assert.equal(run({raw:20001}).status, 'Klärung'));
+test('no extrapolation below range', () => assert.equal(run({raw:3999}).value, undefined));
+test('old calibration is held', () => assert.equal(run({revision:'K-02'}).status, 'Klärung'));
+test('bad quality is held', () => assert.equal(run({quality:'bad'}).status, 'Klärung'));
+test('missing timezone is held', () => assert.equal(run({timestamp:'2026-12-01T10:00:00'}).status, 'Klärung'));
+test('string raw is not coerced', () => assert.equal(run({raw:'12000'}).status, 'Klärung'));
+test('invalid span is rejected', () => assert.ok(evaluate({calibration:{...demo.calibration,rawHigh:4000},samples:[]}).error));
+test('descending engineering values work', () => assert.equal(run({raw:8000},{...demo.calibration,valueLow:200,valueHigh:0}).value,150));
+test('missing list is rejected', () => assert.ok(evaluate({calibration:demo.calibration}).error));
+test('example includes holds', () => assert.deepEqual(evaluate(demo).rows.map(r=>r.status),['Berechnet','Klärung','Klärung','Klärung']));

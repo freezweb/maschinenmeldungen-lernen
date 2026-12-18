@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maschinenrohwerte prüfen | Anesda Nord</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;background:#f3f6f7;color:#17303c;margin:0}
+main{max-width:900px;margin:auto;padding:2rem 1rem}section{background:white;border:1px solid #cbd6da;border-radius:12px;padding:1.2rem;margin:1rem 0}
+textarea,pre{box-sizing:border-box;width:100%;font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}textarea{min-height:26rem}
+button{font:inherit;background:#125776;color:white;border:0;border-radius:6px;padding:.6rem 1rem;margin:.3rem;cursor:pointer}a{color:#125776}:focus-visible{outline:3px solid #c47713}
+</style></head><body><main>
+<p>Anesda Nord · Individuelle Software</p><h1>Maschinenrohwerte in technische Einheiten umrechnen</h1>
+<p>Eine lokale Lernhilfe für die Vorbereitung einer Produktionsschnittstelle. Die Daten sind erfunden. Es wird keine Maschine verbunden und nichts gebucht.</p>
+<section><h2>Kalibrierung und Messwerte</h2><p>Das Beispiel nimmt eine lineare Kennlinie zwischen zwei bekannten Punkten an. Ändern Sie den Rohwert oder den Kalibrierstand und prüfen Sie das Ergebnis.</p>
+<label for="input">JSON-Daten</label><textarea id="input" spellcheck="false">{
+  "calibration": {
+    "revision": "K-03",
+    "unit": "°C",
+    "rawLow": 4000,
+    "rawHigh": 20000,
+    "valueLow": 0,
+    "valueHigh": 200
+  },
+  "samples": [
+    { "raw": 12000, "revision": "K-03", "quality": "good", "timestamp": "2026-12-01T10:00:00+01:00" },
+    { "raw": 21000, "revision": "K-03", "quality": "good", "timestamp": "2026-12-01T10:00:01+01:00" },
+    { "raw": 12000, "revision": "K-02", "quality": "good", "timestamp": "2026-12-01T10:00:02+01:00" },
+    { "raw": 12000, "revision": "K-03", "quality": "bad", "timestamp": "2026-12-01T10:00:03+01:00" }
+  ]
+}</textarea>
+<button id="check">Prüfen</button><button id="reset">Beispiel zurücksetzen</button></section>
+<section><h2>Ergebnis</h2><pre id="result" aria-live="polite"></pre>
+<p>Ein berechneter Wert bestätigt keine Gerätekalibrierung. Reale Kennlinien, Einheiten, Zeitbasis, Qualitätscodes und Freigaben müssen am Gerät geprüft werden.</p></section>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Unverbindliche Projektanfrage</a></p>
+<p>Kommunikation von Anesda Nord über Martin Keller, offengelegte KI-Assistenz.</p>
+</main><script type="module">
+// Offline teaching example. No device I/O.
+function evaluate(input) {
+  const c = input?.calibration;
+  if (!c || typeof c.revision !== 'string' || !c.revision.trim() ||
+      typeof c.unit !== 'string' || !c.unit.trim() ||
+      ![c.rawLow, c.rawHigh, c.valueLow, c.valueHigh].every(Number.isFinite) ||
+      c.rawHigh <= c.rawLow || c.valueHigh === c.valueLow) {
+    return { error: 'Kalibrierung ist unvollständig oder ungültig.', rows: [] };
+  }
+  if (!Array.isArray(input.samples)) return { error: 'Messwerte müssen eine Liste sein.', rows: [] };
+  const rows = input.samples.map((s, index) => {
+    const hold = reason => ({ index: index + 1, status: 'Klärung', reason });
+    if (!s || typeof s !== 'object') return hold('Messwert fehlt');
+    if (s.revision !== c.revision) return hold('Kalibrierstand fehlt oder stimmt nicht überein');
+    if (s.quality !== 'good') return hold('Datenqualität nicht als gut gekennzeichnet');
+    if (typeof s.timestamp !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(s.timestamp) ||
+        !Number.isFinite(Date.parse(s.timestamp))) return hold('Zeitangabe mit Zeitzone fehlt oder ist ungültig');
+    if (!Number.isFinite(s.raw)) return hold('Rohwert fehlt oder ist ungültig');
+    if (s.raw < c.rawLow || s.raw > c.rawHigh) return hold('Außerhalb des kalibrierten Bereichs');
+    const value = c.valueLow + (s.raw - c.rawLow) / (c.rawHigh - c.rawLow) * (c.valueHigh - c.valueLow);
+    if (!Number.isFinite(value)) return hold('Umrechnung nicht darstellbar');
+    return { index: index + 1, status: 'Berechnet', value, unit: c.unit, timestamp: s.timestamp, revision: c.revision };
+  });
+  return { rows };
+}
+
+const input = document.getElementById('input');
+const output = document.getElementById('result');
+const initial = input.value;
+function check() {
+  try { output.textContent = JSON.stringify(evaluate(JSON.parse(input.value)), null, 2); }
+  catch { output.textContent = 'Ungültiges JSON. Bitte Eingabe prüfen.'; }
+}
+document.getElementById('check').addEventListener('click', check);
+document.getElementById('reset').addEventListener('click', () => { input.value = initial; check(); });
+check();
+</script></body></html>

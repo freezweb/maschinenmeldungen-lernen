@@ -325,3 +325,5 @@ den lokalen Umgang mit mehrzeiligen Feldern, Wiederholungen und Konflikten.
 ## ERPNext-Chargenmengen
 
 [Lokaler Chargenvergleich](erpnext-chargenabgleich/README.md) vergleicht Materialtransfer und Verbrauch mit erfundenen Belegen. Es erfolgt keine Buchung.
+
+[Maschinenrohwerte umrechnen](maschinenrohwerte/README.md) zeigt eine lokale lineare Umrechnung mit Kalibrierstand und Qualitätsprüfung.
