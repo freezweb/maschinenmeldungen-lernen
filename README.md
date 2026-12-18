@@ -60,6 +60,8 @@ Auftragsübergabe, Mehrchargen-Rückmeldung und Lieferzuordnung mit erfundenen D
 
 ## Datenwege in der Produktion
 
+[Umpacken und nachträgliche Entnahmen prüfen](umpack-pruefung-20261218/README.md) zeigt mit ausführbaren Beispieldaten, warum eine Nettobewegung von null eine fehlende Entnahmemenge verdecken kann.
+
 | Aufgabe | Beispiel |
 | --- | --- |
 | Feldzuordnungen und Einheiten vor einer Schnittstelle klären | [Produktionsdaten zuordnen](produktionsdaten-vertrag/README.md) |
