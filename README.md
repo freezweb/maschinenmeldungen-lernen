@@ -26,6 +26,8 @@
 
 [Chargen und Prüfbelege im Browser zuordnen](https://freezweb.github.io/maschinenmeldungen-lernen/chargen-pruefbelege/) – [Quelltext und Grenzen](chargen-pruefbelege/README.md), ausschließlich erfundene Daten.
 
+[Teilbestellungen zu einem Angebot prüfen](teilbestellungen-angebot/README.md) – lokale Fertigungsvorschau mit erfundenen Daten, Wiederholungen und offenen Anzahlungen.
+
 [Mehrere Ausgangschargen planen](mehrfachchargen-45911-20261218/README.en.md)
 
 [OPC-UA-Wiederverbindung und Statusanzeige vergleichen](opcua-reconnect-status/README.md) – lokaler Versuch mit zwei Node-RED-Modulversionen.

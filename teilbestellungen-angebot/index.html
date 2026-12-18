@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teilbestellungen zum Angebot prüfen</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#17283b;background:#f6f8fa}
+main{background:white;border:1px solid #ccd5de;border-radius:.6rem;padding:1.3rem}
+textarea{box-sizing:border-box;width:100%;min-height:17rem;font: .95rem/1.4 monospace;padding:.7rem}
+button,select{font:inherit;padding:.45rem;margin:.3rem .3rem .3rem 0}button{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:1rem}
+:focus-visible{outline:3px solid #1460b5;outline-offset:2px}
+</style></head><body><main>
+<h1>Teilbestellungen zum Angebot prüfen</h1>
+<p>Fiktives Offline-Beispiel für die Übergabe aus dem Vertrieb an die Fertigung. Es werden keine Daten übertragen oder gebucht.</p>
+<label for="scenario">Beispiel</label>
+<select id="scenario"><option value="split">Zwei Teilbestellungen</option><option value="duplicate">Doppelte Bestellung</option><option value="conflict">Widersprüchliche Kennung</option><option value="over">Übermenge</option></select>
+<label for="input">Angebot und Bestellungen als JSON</label>
+<textarea id="input" spellcheck="false"></textarea>
+<button id="check" type="button">Lokal prüfen</button>
+<h2>Vorschau</h2><pre id="result" aria-live="polite"></pre>
+<p>Die Vorschau setzt bestätigte Anzahlungen voraus. Offene Konflikte verhindern eine verbindliche Restmenge. Eine echte Fertigungsfreigabe erfordert fachliche Berechtigungen und eine Prüfung im führenden System.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Unverbindliche Projektanfrage</a></p>
+<p>Martin Keller, offengelegte KI-Assistenz für Anesda Nord.</p>
+</main><script src="pruefung.js"></script><script src="app.js"></script></body></html>
