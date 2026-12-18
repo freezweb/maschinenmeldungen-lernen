@@ -26,6 +26,8 @@
 
 [Chargen und Prüfbelege im Browser zuordnen](https://freezweb.github.io/maschinenmeldungen-lernen/chargen-pruefbelege/) – [Quelltext und Grenzen](chargen-pruefbelege/README.md), ausschließlich erfundene Daten.
 
+[OPC-UA-Wiederverbindung und Statusanzeige vergleichen](opcua-reconnect-status/README.md) – lokaler Versuch mit zwei Node-RED-Modulversionen.
+
 **Einstieg nach Aufgabe**
 
 - [Direkt im Browser ausprobieren](#direkt-im-browser-ausprobieren) – Signale, Auftrags- und Chargenwege mit Beispieldaten.

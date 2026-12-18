@@ -1,0 +1,40 @@
+{
+  "version": "344",
+  "abrupt": true,
+  "initial": true,
+  "initialRead": true,
+  "serverStoppedAt": 1797555860651,
+  "serverRestartedAt": 1797555869739,
+  "recovered": true,
+  "readAfterRestart": true,
+  "events": [
+    {
+      "status": "create client",
+      "at_ms": -271
+    },
+    {
+      "status": "connecting",
+      "at_ms": -270
+    },
+    {
+      "status": "session active",
+      "at_ms": -147
+    },
+    {
+      "status": "reconnect starting...",
+      "at_ms": 1009
+    },
+    {
+      "status": "reconnect attempt #0 retry in 5 sec",
+      "at_ms": 1011
+    },
+    {
+      "status": "reconnect attempt #1 retry in 10 sec",
+      "at_ms": 6027
+    },
+    {
+      "status": "connected re-established",
+      "at_ms": 16100
+    }
+  ]
+}

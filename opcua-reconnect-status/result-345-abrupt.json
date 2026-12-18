@@ -1,0 +1,20 @@
+{
+  "version": "345",
+  "abrupt": true,
+  "initial": true,
+  "initialRead": true,
+  "serverStoppedAt": 1797555872744,
+  "serverRestartedAt": 1797555881535,
+  "recovered": false,
+  "readAfterRestart": true,
+  "events": [
+    {
+      "status": "create client",
+      "at_ms": -283
+    },
+    {
+      "status": "session active",
+      "at_ms": -151
+    }
+  ]
+}
