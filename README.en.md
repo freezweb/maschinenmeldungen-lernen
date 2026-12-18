@@ -229,6 +229,8 @@ connect to equipment or provide a safety function.
 
 The [offline sample-planning example](probenplanung/README.en.md) calculates gross demand under an explicit capacity rule. Local tests cover boundaries and repeated calculations.
 
+The [Modbus word-order check](https://freezweb.github.io/maschinenmeldungen-lernen/modbus-wortfolge/) compares ambiguous Float32 candidates with a second reference sample.
+
 For multiple input lots per production report, see the [multi-lot exercise](mehrchargen-rueckmeldung/README.md) (German).
 
 ## Offline learning package 1.12.0

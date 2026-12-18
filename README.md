@@ -295,6 +295,8 @@ Das zusätzliche Listenbeispiel befindet sich im festen Paket v1.7.0 und im aktu
 
 [Browser-Rechner zur Probenplanung](https://freezweb.github.io/maschinenmeldungen-lernen/probenplanung/) berechnet den Bruttobedarf je nach Kapazitätsregel. Das [Offline-Beispiel](probenplanung/README.md) enthält Tests für Grenzfälle und wiederholte Berechnungen.
 
+[Modbus-Wortfolge prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/modbus-wortfolge/) zeigt mehrdeutige Float32-Kandidaten und den Vergleich mit einer zweiten Referenzprobe.
+
 ## Stücklisten nach Zweck und Datum
 
 [Lokale Lernhilfe zur Stücklistenauswahl](stuecklisten-auswahl/README.md) zeigt mit erfundenen Daten, wie Produktions-, Planungs- und Kostenstücklisten getrennt und überlappende Gültigkeitszeiträume als Klärungsfall behandelt werden können. Die Tests laufen mit Node.js. Es findet keine ERP-Buchung oder Fertigungsfreigabe statt.
