@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modbus-Wortfolge mit Referenzen prüfen | Anesda Nord</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;color:#17252d;background:#fff;max-width:46rem;margin:auto;padding:1.2rem}
+h1,h2{line-height:1.25}label{display:block;font-weight:600;margin-top:.7rem}
+input,button{box-sizing:border-box;font:inherit;padding:.5rem;border:1px solid #526771;border-radius:.3rem}
+input{width:100%;background:white;color:inherit}button{cursor:pointer;background:#006e92;color:white;margin:.6rem .4rem 0 0}
+fieldset{border:1px solid #9aadb6;border-radius:.5rem;margin:.7rem 0;padding:1rem}
+:focus-visible{outline:2px solid #007a9e;outline-offset:3px}table{border-collapse:collapse;width:100%}td,th{padding:.4rem;border-bottom:1px solid #9aadb6;text-align:left}
+#fehler{color:#9e2525}footer{margin-top:2rem;border-top:1px solid #bac8cf;padding-top:1rem}a{color:#006e92}
+</style>
+</head>
+<body>
+<main>
+<h1>Modbus-Wortfolge mit Referenzen prüfen</h1>
+<p>Zwei 16-Bit-Register können vier verschiedene 32-Bit-Fließkommawerte ergeben. Mehrere Werte können plausibel wirken. Vergleichen Sie die Kandidaten mit einer unabhängigen Anzeige und möglichst einer zweiten Probe.</p>
+<form id="pruefung">
+<fieldset disabled><legend>Erfundene Beispielwerte</legend>
+<label for="w1">Probe 1, erstes Register (Hex)</label><input id="w1" name="w1" value="41a0" required>
+<label for="w2">Probe 1, zweites Register (Hex)</label><input id="w2" name="w2" value="41a8" required>
+<label for="ref1">Probe 1, Referenzwert</label><input id="ref1" name="ref1" value="20.032" required>
+<label for="w3">Probe 2, erstes Register (optional)</label><input id="w3" name="w3">
+<label for="w4">Probe 2, zweites Register (optional)</label><input id="w4" name="w4">
+<label for="ref2">Probe 2, Referenzwert (optional)</label><input id="ref2" name="ref2">
+<label for="tol">Absolute Toleranz je Probe</label><input id="tol" name="tol" value="1.1" required>
+<button type="submit">Prüfen</button><button type="button" id="beispiel">Zweite Beispielprobe laden</button>
+</fieldset>
+</form>
+<noscript>Für die lokale Prüfung muss JavaScript aktiviert sein.</noscript>
+<h2>Ergebnis</h2>
+<p id="resultat" role="status" aria-live="polite"></p><p id="fehler" role="alert"></p>
+<table><thead><tr><th>Folge</th><th>Probe 1</th><th id="kopf2" hidden>Probe 2</th><th>Referenzen</th></tr></thead><tbody id="werte"></tbody></table>
+<p>Die Toleranz ist eine absolute Differenz in derselben Einheit wie die Referenz. Ein einzelner Treffer ist ein Kandidat unter diesen vier Dekodierungen. Registeradresse, Datentyp, Skalierung und Gerätespezifikation bleiben gesondert zu prüfen.</p>
+<p>Alle Berechnungen laufen lokal. Es werden keine Geräte abgefragt, Daten übertragen oder Einstellungen geändert.</p>
+</main>
+<footer><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · Martin Keller, offengelegte KI-Assistenz</footer>
+<script>
+function dekodiere(wort1, wort2) {
+  const woerter = [wort1, wort2].map(w => {
+    if (!/^(?:0x)?[0-9a-f]{4}$/i.test(w.trim())) throw new RangeError('Je Register genau vier Hexziffern eingeben.');
+    return parseInt(w.trim().replace(/^0x/i, ''), 16);
+  });
+  const bytes = [woerter[0] >> 8, woerter[0] & 255, woerter[1] >> 8, woerter[1] & 255];
+  return Object.fromEntries(Object.entries({
+    ABCD: [0,1,2,3], BADC: [1,0,3,2], CDAB: [2,3,0,1], DCBA: [3,2,1,0]
+  }).map(([name, indices]) => {
+    const view = new DataView(new ArrayBuffer(4));
+    indices.forEach((index, pos) => view.setUint8(pos, bytes[index]));
+    return [name, view.getFloat32(0, false)];
+  }));
+}
+
+function pruefe(proben, toleranz) {
+  if (!Number.isFinite(toleranz) || toleranz < 0 || !proben.length) throw new RangeError('Gültige Toleranz und mindestens eine Probe erforderlich.');
+  const zeilen = proben.map(p => {
+    if (!Number.isFinite(p.ref)) throw new RangeError('Ein endlicher Referenzwert ist erforderlich.');
+    return { ref: p.ref, werte: dekodiere(p.wort1, p.wort2) };
+  });
+  const folge = Object.keys(zeilen[0].werte);
+  const treffer = folge.filter(f => zeilen.every(z => Number.isFinite(z.werte[f]) && Math.abs(z.werte[f] - z.ref) <= toleranz));
+  return { zeilen, treffer };
+}
+
+
+if (typeof document !== 'undefined') {
+  const form = document.querySelector('#pruefung');
+  const result = document.querySelector('#resultat');
+  const table = document.querySelector('#werte');
+  const err = document.querySelector('#fehler');
+  const zahl = text => {
+    const t = text.trim().replace(',', '.');
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(t)) throw new RangeError('Bitte eine Dezimalzahl ohne Tausendertrennzeichen eingeben.');
+    return Number(t);
+  };
+  const format = new Intl.NumberFormat('de-DE', {maximumSignificantDigits: 9});
+  function rechnen() {
+    try {
+      const e = form.elements;
+      const proben = [{wort1:e.w1.value, wort2:e.w2.value, ref:zahl(e.ref1.value)}];
+      if ([e.w3.value,e.w4.value,e.ref2.value].some(v => v.trim())) {
+        proben.push({wort1:e.w3.value, wort2:e.w4.value, ref:zahl(e.ref2.value)});
+      }
+      const {zeilen, treffer} = pruefe(proben, zahl(e.tol.value));
+      result.textContent = treffer.length === 0 ? 'Keine Wortfolge passt zu allen Referenzen.' :
+        treffer.length === 1 ? 'Passender Kandidat: ' + treffer[0] + '. Am Gerät prüfen.' :
+        'Mehrdeutig. Passende Kandidaten: ' + treffer.join(', ') + '. Weitere Referenz nötig.';
+      table.replaceChildren();
+      for (const [folge, wert] of Object.entries(zeilen[0].werte)) {
+        const tr = document.createElement('tr');
+        for (const value of [folge, ...zeilen.map(z => Number.isFinite(z.werte[folge]) ? format.format(z.werte[folge]) : 'Nicht endlich'),
+          treffer.includes(folge) ? 'Passt' : 'Passt nicht']) {
+          const td = document.createElement('td'); td.textContent = value; tr.append(td);
+        }
+        table.append(tr);
+      }
+      document.querySelector('#kopf2').hidden = zeilen.length < 2;
+      err.textContent = '';
+    } catch (e) {
+      result.textContent = ''; table.replaceChildren(); document.querySelector('#kopf2').hidden = true;
+      err.textContent = e instanceof RangeError ? e.message : 'Prüfung nicht möglich.';
+    }
+  }
+  form.querySelector('fieldset').disabled = false;
+  form.addEventListener('submit', ev => {ev.preventDefault(); rechnen();});
+  document.querySelector('#beispiel').addEventListener('click', () => {
+    form.elements.w3.value = '4120'; form.elements.w4.value = '0000';
+    form.elements.ref2.value = '10'; rechnen();
+  });
+  rechnen();
+}
+
+</script>
+</body>
+</html>

@@ -244,3 +244,6 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 
 
 [Rezeptparameter und Maschinenrückmeldung vergleichen](https://freezweb.github.io/maschinenmeldungen-lernen/rezeptabgleich/) zeigt einen lokalen Soll-Ist-Abgleich mit erfundenen Daten. Keine Maschinenanbindung oder Produktionsfreigabe.
+
+
+[Modbus-Wortfolge mit Referenzen prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/modbus-wortfolge/) – lokale Lernhilfe mit zwei Proben und erfundenen Daten.
