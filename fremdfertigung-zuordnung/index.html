@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chargenzuordnung bei Fremdfertigung | Anesda Nord</title>
+<meta name="description" content="Kostenloses Offline-Beispiel: dokumentierte und mögliche Chargenwege bei geteilter Fremdfertigung unterscheiden.">
+<style>
+:root{font:17px/1.55 system-ui,sans-serif;color:#17252d;background:#f5f8fa}*{box-sizing:border-box}
+body{max-width:68rem;margin:auto;padding:clamp(1rem,3vw,2rem)}header,nav{display:flex;gap:1rem;flex-wrap:wrap}
+a{color:#00617e;text-underline-offset:.18em}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;max-width:25ch}
+h2{font-size:1.35rem}.panel{background:white;border:1px solid #c5d5dc;border-radius:.7rem;padding:1.2rem;margin:1.2rem 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}label{display:block;font-weight:700}
+select{font:inherit;width:100%;padding:.55rem;border:1px solid #657783;border-radius:.3rem;background:white;color:inherit}
+:focus-visible{outline:3px solid #00617e;outline-offset:3px}.warn{background:#fff2d6;border-left:4px solid #9c5c00;padding:.6rem 1rem}
+li{overflow-wrap:anywhere}footer{border-top:1px solid #c5d5dc;padding-top:1rem;font-size:.95rem}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong>Anesda Nord · Produktionsdaten verstehen</strong><nav><a href="../index.html">Lernbeispiele</a><a href="../chargenwege.html">Chargenwege</a></nav></header>
+<main>
+<p><strong>Kostenloses Offline-Lernbeispiel</strong></p>
+<h1>Chargen bei Fremdfertigung nachvollziehen</h1>
+<p>Eine Charge geht zum Härten und wird in zwei Lose aufgeteilt. Die Zuordnung ist nur für einen Teil der Menge dokumentiert. Prüfen Sie, welche Wege belegt sind und welche offen bleiben.</p>
+<section class="panel">
+<h2>Beispiel abfragen</h2>
+<div class="grid">
+<label>Startcharge<select id="lot"></select></label>
+<label>Richtung<select id="direction"><option value="rueckwaerts">Herkunft rückwärts</option><option value="vorwaerts">Verwendung vorwärts</option></select></label>
+</div>
+<p id="summary" class="warn" role="status" aria-live="polite"></p>
+<div class="grid">
+<div><h2>Dokumentierte Wege</h2><ul id="known"></ul></div>
+<div><h2>Weitere mögliche Wege</h2><ul id="possible"></ul></div>
+</div>
+<h2>Offene Zuordnungen im Beispiel</h2><ul id="warnings"></ul>
+</section>
+<section class="panel"><h2>Was die Prüfung aussagt</h2>
+<p>Die Eingabedaten enthalten erfundene Chargen, Vorgänge und ausdrücklich angegebene Zuordnungsmengen. Nicht zugeordnete Eingangsmenge kann zu mehreren Ausgängen gehören. Mögliche Wege sind deshalb keine belegten Materialflüsse.</p>
+<p>Die Prüfung ermittelt keine realen Bestände, keine Ausgangsmengen und keine zeitliche oder rechtliche Rückrufbetroffenheit. Es erfolgen keine Buchungen oder Maschinenzugriffe. Für eigene Lernfälle und die Konsolenprüfung siehe <a href="README.md">Anleitung</a>.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> für Datenflüsse zwischen Fertigung und bestehenden Systemen.</p></section>
+</main>
+<footer>© 2026 Anesda Nord · Martin Keller kommuniziert als KI-Assistenz. Ausschließlich erfundene Beispieldaten.</footer>
+<script>
+const analyse = (() => {
+'use strict'
+
+// © 2026 Anesda Nord UG (haftungsbeschränkt). Siehe ../NOTICE.md.
+const ID = /^DEMO-[A-Z0-9][A-Z0-9-]{0,40}$/
+const UNITS = new Set(['kg', 'Stk'])
+function check(ok, code) { if (!ok) throw Error(code) }
+function keys(x, expected) {
+  check(x && typeof x === 'object' && !Array.isArray(x) &&
+    Object.keys(x).sort().join('|') === [...expected].sort().join('|'), 'struktur_ungueltig')
+}
+function list(x, min = 0) { check(Array.isArray(x) && x.length >= min && x.length <= 200, 'liste_ungueltig') }
+function id(x) { check(typeof x === 'string' && ID.test(x) && x === x.trim(), 'demo_kennung_erforderlich'); return x }
+function qty(x) {
+  check(typeof x === 'string' && /^(0|[1-9]\d{0,8})(\.\d{1,3})?$/.test(x), 'menge_ungueltig')
+  const [a, b = ''] = x.split('.')
+  const n = BigInt(a) * 1000n + BigInt(b.padEnd(3, '0'))
+  check(n > 0n, 'menge_ungueltig')
+  return n
+}
+function format(n) {
+  const f = (n % 1000n).toString().padStart(3, '0').replace(/0+$/, '')
+  return (n / 1000n).toString() + (f ? '.' + f : '')
+}
+function analyse(data, start, direction = 'rueckwaerts') {
+  keys(data, ['kind', 'lots', 'steps'])
+  check(data.kind === 'HYPOTHETISCH', 'demo_marker_erforderlich')
+  check(['vorwaerts', 'rueckwaerts'].includes(direction), 'richtung_ungueltig')
+  list(data.lots, 1); list(data.steps)
+  const lots = new Map(), producers = new Map(), stepIds = new Set(), warnings = []
+  for (const lot of data.lots) {
+    keys(lot, ['id', 'unit']); id(lot.id)
+    check(!lots.has(lot.id) && UNITS.has(lot.unit), 'charge_ungueltig')
+    lots.set(lot.id, lot.unit)
+  }
+  check(lots.has(id(start)), 'start_unbekannt')
+  const documented = [], possible = []
+  const addPossible = (a, b) => { check(possible.length < 20000, 'zu_viele_verknuepfungen'); possible.push([a, b]) }
+  for (const step of data.steps) {
+    keys(step, ['id', 'inputs', 'outputs', 'allocations']); id(step.id)
+    check(!stepIds.has(step.id) && !lots.has(step.id), 'vorgang_doppelt')
+    stepIds.add(step.id)
+    list(step.inputs, 1); list(step.outputs, 1); list(step.allocations)
+    const inputs = new Map(), outputs = new Set(), allocated = new Map(), pairs = new Set()
+    for (const input of step.inputs) {
+      keys(input, ['lot', 'qty']); id(input.lot)
+      check(lots.has(input.lot) && !inputs.has(input.lot), 'eingang_ungueltig')
+      inputs.set(input.lot, qty(input.qty)); allocated.set(input.lot, 0n)
+    }
+    for (const out of step.outputs) {
+      id(out); check(lots.has(out) && !outputs.has(out) && !producers.has(out) && !inputs.has(out), 'ausgang_ungueltig')
+      outputs.add(out); producers.set(out, step.id)
+    }
+    for (const a of step.allocations) {
+      keys(a, ['from', 'to', 'qty']); id(a.from); id(a.to)
+      check(inputs.has(a.from) && outputs.has(a.to), 'zuordnung_unbekannt')
+      const key = a.from + '|' + a.to
+      check(!pairs.has(key), 'zuordnung_doppelt'); pairs.add(key)
+      const n = qty(a.qty), total = allocated.get(a.from) + n
+      check(total <= inputs.get(a.from), 'zuordnung_ueber_eingang')
+      allocated.set(a.from, total)
+      documented.push([a.from, a.to]); addPossible(a.from, a.to)
+    }
+    for (const [from, total] of inputs) {
+      const rest = total - allocated.get(from)
+      if (rest > 0n) {
+        warnings.push({ step: step.id, lot: from, unassigned: format(rest), unit: lots.get(from) })
+        for (const to of outputs) addPossible(from, to)
+      }
+    }
+  }
+  const graph = edges => {
+    const f = new Map([...lots.keys()].map(x => [x, new Set()]))
+    const r = new Map([...lots.keys()].map(x => [x, new Set()]))
+    for (const [a, b] of edges) { f.get(a).add(b); r.get(b).add(a) }
+    return { f, r }
+  }
+  const all = graph(possible)
+  const indegree = new Map([...all.r].map(([k, v]) => [k, v.size]))
+  const q = [...indegree].filter(([, n]) => n === 0).map(([k]) => k)
+  for (let i = 0; i < q.length; i++) for (const next of all.f.get(q[i])) {
+    indegree.set(next, indegree.get(next) - 1)
+    if (indegree.get(next) === 0) q.push(next)
+  }
+  check(q.length === lots.size, 'zyklus_in_verknuepfungen')
+  const reach = edges => {
+    const seen = new Set([start]), todo = [start]
+    for (let i = 0; i < todo.length; i++) for (const next of edges.get(todo[i])) {
+      if (!seen.has(next)) { seen.add(next); todo.push(next) }
+    }
+    return [...seen].filter(x => x !== start).sort()
+  }
+  const side = direction === 'vorwaerts' ? 'f' : 'r'
+  const known = reach(graph(documented)[side]), candidates = reach(all[side]).filter(x => !known.includes(x))
+  return { kind: data.kind, start, direction, documented: known, possibleOnly: candidates,
+    warnings, completeness: 'nicht_bewiesen' }
+}
+return analyse
+
+})();
+
+const data = {"kind":"HYPOTHETISCH","lots":[{"id":"DEMO-ROH-A","unit":"kg"},{"id":"DEMO-ROH-B","unit":"kg"},{"id":"DEMO-FRAESEN","unit":"kg"},{"id":"DEMO-HART-A","unit":"kg"},{"id":"DEMO-HART-B","unit":"kg"},{"id":"DEMO-BESCHICHTET","unit":"kg"},{"id":"DEMO-LIEFERUNG","unit":"kg"}],"steps":[{"id":"DEMO-SAEGEN","inputs":[{"lot":"DEMO-ROH-A","qty":"6"},{"lot":"DEMO-ROH-B","qty":"4"}],"outputs":["DEMO-FRAESEN"],"allocations":[{"from":"DEMO-ROH-A","to":"DEMO-FRAESEN","qty":"6"},{"from":"DEMO-ROH-B","to":"DEMO-FRAESEN","qty":"4"}]},{"id":"DEMO-HARTEN","inputs":[{"lot":"DEMO-FRAESEN","qty":"10"}],"outputs":["DEMO-HART-A","DEMO-HART-B"],"allocations":[{"from":"DEMO-FRAESEN","to":"DEMO-HART-A","qty":"4"}]},{"id":"DEMO-BESCHICHTEN","inputs":[{"lot":"DEMO-HART-A","qty":"4"}],"outputs":["DEMO-BESCHICHTET"],"allocations":[{"from":"DEMO-HART-A","to":"DEMO-BESCHICHTET","qty":"4"}]},{"id":"DEMO-VERSAND","inputs":[{"lot":"DEMO-BESCHICHTET","qty":"4"}],"outputs":["DEMO-LIEFERUNG"],"allocations":[{"from":"DEMO-BESCHICHTET","to":"DEMO-LIEFERUNG","qty":"4"}]}]};
+const byId = id => document.getElementById(id);
+for (const row of data.lots) {
+  const option = document.createElement('option');
+  option.value = row.id; option.textContent = row.id; byId('lot').append(option);
+}
+byId('lot').value = 'DEMO-HART-B';
+function list(id, values) {
+  const ul = byId(id); ul.replaceChildren();
+  for (const value of values.length ? values : ['Keine angegeben']) {
+    const li = document.createElement('li'); li.textContent = value; ul.append(li);
+  }
+}
+function render() {
+  const r = analyse(data, byId('lot').value, byId('direction').value);
+  list('known', r.documented); list('possible', r.possibleOnly);
+  list('warnings', r.warnings.map(w => w.step + ': ' + w.lot + ' – ' + w.unassigned + ' ' + w.unit + ' ohne Zuordnung'));
+  byId('summary').textContent = 'Nur angegebene Beziehungen. Vollständigkeit nicht belegt.';
+}
+byId('lot').addEventListener('change', render);
+byId('direction').addEventListener('change', render);
+render();
+
+</script>
+</body></html>

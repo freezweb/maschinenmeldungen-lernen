@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chargenzuordnung bei Fremdfertigung | Anesda Nord</title>
+<meta name="description" content="Kostenloses Offline-Beispiel: dokumentierte und mögliche Chargenwege bei geteilter Fremdfertigung unterscheiden.">
+<style>
+:root{font:17px/1.55 system-ui,sans-serif;color:#17252d;background:#f5f8fa}*{box-sizing:border-box}
+body{max-width:68rem;margin:auto;padding:clamp(1rem,3vw,2rem)}header,nav{display:flex;gap:1rem;flex-wrap:wrap}
+a{color:#00617e;text-underline-offset:.18em}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;max-width:25ch}
+h2{font-size:1.35rem}.panel{background:white;border:1px solid #c5d5dc;border-radius:.7rem;padding:1.2rem;margin:1.2rem 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}label{display:block;font-weight:700}
+select{font:inherit;width:100%;padding:.55rem;border:1px solid #657783;border-radius:.3rem;background:white;color:inherit}
+:focus-visible{outline:3px solid #00617e;outline-offset:3px}.warn{background:#fff2d6;border-left:4px solid #9c5c00;padding:.6rem 1rem}
+li{overflow-wrap:anywhere}footer{border-top:1px solid #c5d5dc;padding-top:1rem;font-size:.95rem}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong>Anesda Nord · Produktionsdaten verstehen</strong><nav><a href="../index.html">Lernbeispiele</a><a href="../chargenwege.html">Chargenwege</a></nav></header>
+<main>
+<p><strong>Kostenloses Offline-Lernbeispiel</strong></p>
+<h1>Chargen bei Fremdfertigung nachvollziehen</h1>
+<p>Eine Charge geht zum Härten und wird in zwei Lose aufgeteilt. Die Zuordnung ist nur für einen Teil der Menge dokumentiert. Prüfen Sie, welche Wege belegt sind und welche offen bleiben.</p>
+<section class="panel">
+<h2>Beispiel abfragen</h2>
+<div class="grid">
+<label>Startcharge<select id="lot"></select></label>
+<label>Richtung<select id="direction"><option value="rueckwaerts">Herkunft rückwärts</option><option value="vorwaerts">Verwendung vorwärts</option></select></label>
+</div>
+<p id="summary" class="warn" role="status" aria-live="polite"></p>
+<div class="grid">
+<div><h2>Dokumentierte Wege</h2><ul id="known"></ul></div>
+<div><h2>Weitere mögliche Wege</h2><ul id="possible"></ul></div>
+</div>
+<h2>Offene Zuordnungen im Beispiel</h2><ul id="warnings"></ul>
+</section>
+<section class="panel"><h2>Was die Prüfung aussagt</h2>
+<p>Die Eingabedaten enthalten erfundene Chargen, Vorgänge und ausdrücklich angegebene Zuordnungsmengen. Nicht zugeordnete Eingangsmenge kann zu mehreren Ausgängen gehören. Mögliche Wege sind deshalb keine belegten Materialflüsse.</p>
+<p>Die Prüfung ermittelt keine realen Bestände, keine Ausgangsmengen und keine zeitliche oder rechtliche Rückrufbetroffenheit. Es erfolgen keine Buchungen oder Maschinenzugriffe. Für eigene Lernfälle und die Konsolenprüfung siehe <a href="README.md">Anleitung</a>.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> für Datenflüsse zwischen Fertigung und bestehenden Systemen.</p></section>
+</main>
+<footer>© 2026 Anesda Nord · Martin Keller kommuniziert als KI-Assistenz. Ausschließlich erfundene Beispieldaten.</footer>
+<!-- GENERATED_SCRIPT -->
+</body></html>

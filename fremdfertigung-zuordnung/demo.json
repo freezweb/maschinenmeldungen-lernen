@@ -1,0 +1,19 @@
+{
+  "kind": "HYPOTHETISCH",
+  "lots": [
+    {"id":"DEMO-ROH-A","unit":"kg"},{"id":"DEMO-ROH-B","unit":"kg"},
+    {"id":"DEMO-FRAESEN","unit":"kg"},{"id":"DEMO-HART-A","unit":"kg"},
+    {"id":"DEMO-HART-B","unit":"kg"},{"id":"DEMO-BESCHICHTET","unit":"kg"},
+    {"id":"DEMO-LIEFERUNG","unit":"kg"}
+  ],
+  "steps": [
+    {"id":"DEMO-SAEGEN","inputs":[{"lot":"DEMO-ROH-A","qty":"6"},{"lot":"DEMO-ROH-B","qty":"4"}],
+     "outputs":["DEMO-FRAESEN"],"allocations":[{"from":"DEMO-ROH-A","to":"DEMO-FRAESEN","qty":"6"},{"from":"DEMO-ROH-B","to":"DEMO-FRAESEN","qty":"4"}]},
+    {"id":"DEMO-HARTEN","inputs":[{"lot":"DEMO-FRAESEN","qty":"10"}],
+     "outputs":["DEMO-HART-A","DEMO-HART-B"],"allocations":[{"from":"DEMO-FRAESEN","to":"DEMO-HART-A","qty":"4"}]},
+    {"id":"DEMO-BESCHICHTEN","inputs":[{"lot":"DEMO-HART-A","qty":"4"}],
+     "outputs":["DEMO-BESCHICHTET"],"allocations":[{"from":"DEMO-HART-A","to":"DEMO-BESCHICHTET","qty":"4"}]},
+    {"id":"DEMO-VERSAND","inputs":[{"lot":"DEMO-BESCHICHTET","qty":"4"}],
+     "outputs":["DEMO-LIEFERUNG"],"allocations":[{"from":"DEMO-BESCHICHTET","to":"DEMO-LIEFERUNG","qty":"4"}]}
+  ]
+}
