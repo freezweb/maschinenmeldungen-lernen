@@ -29,7 +29,9 @@ if (typeof document !== 'undefined') {
         proben: form.elements.proben.value,
         inklusive: form.elements.regel.value === 'inklusive'
       });
-      ausgabe.textContent = `${format.format(ergebnis.chargen)} Chargen, ${format.format(ergebnis.pruefmenge)} Prüfstücke, ${format.format(ergebnis.brutto)} Stück brutto.`;
+      const chargenwort = ergebnis.chargen === 1n ? 'Charge' : 'Chargen';
+      const probenwort = ergebnis.pruefmenge === 1n ? 'Prüfstück' : 'Prüfstücke';
+      ausgabe.textContent = `${format.format(ergebnis.chargen)} ${chargenwort}, ${format.format(ergebnis.pruefmenge)} ${probenwort}, ${format.format(ergebnis.brutto)} Stück brutto.`;
       fehler.textContent = '';
     } catch (e) {
       ausgabe.textContent = '';
