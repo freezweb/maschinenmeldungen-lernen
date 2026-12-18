@@ -4,7 +4,7 @@
   "private": true,
   "description": "Loopback-only OPC UA reconnect and status comparison",
   "dependencies": {
-    "node-opcua": "2.156.0",
+    "node-opcua": "2.196.0",
     "opcua344": "npm:node-red-contrib-opcua@0.2.344",
     "opcua345": "npm:node-red-contrib-opcua@0.2.345"
   }
