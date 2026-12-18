@@ -1,0 +1,9 @@
+{
+  "order": "WO-17",
+  "plan": [{"batch":"FG-A","input":50000},{"batch":"FG-B","input":50000}],
+  "cards": [
+    {"id":"JC-1","order":"WO-17","batch":"FG-A","employee":"E-1","good":48500,"loss":1500},
+    {"id":"JC-2","order":"WO-17","batch":"FG-B","employee":"E-2","good":49000,"loss":1000},
+    {"id":"JC-1","order":"WO-17","batch":"FG-A","employee":"E-1","good":48500,"loss":1500}
+  ]
+}
