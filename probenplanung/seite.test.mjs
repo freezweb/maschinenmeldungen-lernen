@@ -26,5 +26,9 @@ test('erzeugte Offline-Seite berechnet, meldet Fehler und setzt Grenzfall', () =
   handlers.grenze();
   assert.match(result.textContent, /2 Chargen.*20 Prüfstücke.*2\.511/);
   assert.equal(error.textContent, '');
+  form.elements.regel.value = 'exklusive';
+  form.elements.proben.value = '1';
+  handlers.submit({preventDefault: () => {}});
+  assert.match(result.textContent, /1 Charge, 1 Prüfstück, 2\.492 Stück/);
   assert.doesNotMatch(html, /\b(?:fetch|XMLHttpRequest|sendBeacon)\s*\(/);
 });
