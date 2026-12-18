@@ -22,6 +22,8 @@ Alle Beispiele verwenden erfundene Daten und führen keine produktiven Buchungen
 
 [Messdaten aus CSV prüfen](raw-io-csv/README.md) zeigt den lokalen Import eines einfachen digitalen Signals aus einem Export. Die Beispieldaten sind erfunden.
 
+[Teilbestellungen zu einem Angebot prüfen](teilbestellungen-angebot/) – lokales Browserbeispiel mit offenen Anzahlungen und widersprüchlichen Kennungen.
+
 [Offene Punkte bei der Schichtübergabe](schichtuebergabe/README.md) trennt den Empfang einer Meldung von ihrer fachlichen Klärung. Das lokale Beispiel nutzt ausschließlich erfundene Daten.
 [Digitale Impulse alter Maschinen prüfen](raw-io-impulse/README.md) zeigt
 Entprellung, Messlücken und die Grenzen einer rein digitalen Stückzählung mit
