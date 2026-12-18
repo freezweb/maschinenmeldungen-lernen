@@ -1,0 +1,17 @@
+{
+  "name": "modbus-getrennte-verbindungen-lernhilfe",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@openp4nr/modbus-serial": "https://dl.cloudsmith.io/public/iniationware-gmbh/plus4nodered/npm/openp4nr/modbus-serial/8.4.0/openp4nr-modbus-serial-8.4.0.tgz",
+    "@xstate/fsm": "2.1.0",
+    "bson": "7.3.3",
+    "debug": "4.4.3",
+    "jsmodbus": "4.0.10",
+    "line-by-line": "0.1.6",
+    "node-red": "5.0.9",
+    "node-red-node-test-helper": "0.3.6",
+    "source-map-support": "0.5.21",
+    "underscore": "1.13.8"
+  }
+}

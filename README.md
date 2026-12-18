@@ -298,6 +298,7 @@ Das zusätzliche Listenbeispiel befindet sich im festen Paket v1.7.0 und im aktu
 [Browser-Rechner zur Probenplanung](https://freezweb.github.io/maschinenmeldungen-lernen/probenplanung/) berechnet den Bruttobedarf je nach Kapazitätsregel. Das [Offline-Beispiel](probenplanung/README.md) enthält Tests für Grenzfälle und wiederholte Berechnungen.
 
 [Modbus-Wortfolge prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/modbus-wortfolge/) zeigt mehrdeutige Float32-Kandidaten und den Vergleich mit einer zweiten Referenzprobe.
+[Zwei getrennte Modbus-TCP-Verbindungen prüfen](modbus-getrennte-verbindungen/README.md)
 
 ## Stücklisten nach Zweck und Datum
 
