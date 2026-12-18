@@ -2,11 +2,16 @@
 
 [English guide](README.en.md)
 
+[Browser-Rechner öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/probenplanung/).
+Die Seite funktioniert auch lokal als `index.html`. Eingaben bleiben im Browser.
+
 Das erfundene Lernbeispiel berechnet den Bruttobedarf für ganze Stückzahlen.
 Es läuft mit Node.js ohne Zusatzpakete.
 
 ```sh
 node --test probenplanung/pruefung.mjs
+node --test probenplanung/browser.test.mjs
+node probenplanung/build.mjs --check
 ```
 
 Bei 6.000 benötigten Gutstücken, 2.500 Stück Kapazität und 10 Prüfstücken je

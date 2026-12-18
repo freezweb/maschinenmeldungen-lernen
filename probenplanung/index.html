@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prüfstücke je Fertigungscharge planen | Anesda Nord</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;color:#17252d;background:#fff;max-width:44rem;margin:auto;padding:1.2rem}
+h1,h2{line-height:1.25}label{display:block;font-weight:600;margin-top:1rem}
+input,select,button{box-sizing:border-box;font:inherit;padding:.6rem;border:1px solid #526771;border-radius:.35rem}
+input,select{width:100%;background:white;color:inherit}button{cursor:pointer;background:#006e92;color:white;margin:.6rem .4rem 0 0}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #007a9e;outline-offset:3px}
+fieldset{border:1px solid #9aadb6;border-radius:.6rem;padding:1rem}a{color:#006e92}
+#ergebnis{font-weight:700}#fehler{color:#9e2525}footer{margin-top:2rem;border-top:1px solid #bac8cf;padding-top:1rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Prüfstücke je Fertigungscharge planen</h1>
+<p>Diese lokale Lernhilfe zeigt, wie die Kapazitätsregel den Bruttobedarf verändert. Verwenden Sie erfundene Stückzahlen. Es werden keine Daten übertragen oder gebucht.</p>
+<form id="planung">
+<fieldset disabled><legend>Beispiel berechnen</legend>
+<label for="bedarf">Benötigte Gutstücke</label><input id="bedarf" name="bedarf" inputmode="numeric" value="6000" required>
+<label for="kapazitaet">Angegebene Kapazität je Charge</label><input id="kapazitaet" name="kapazitaet" inputmode="numeric" value="2500" required>
+<label for="proben">Prüfstücke je begonnener Charge</label><input id="proben" name="proben" inputmode="numeric" value="10" required>
+<label for="regel">Wie ist die Kapazität definiert?</label>
+<select id="regel" name="regel"><option value="inklusive">Prüfstücke zählen zur Kapazität</option><option value="exklusive">Kapazität gilt nur für Gutstücke</option></select>
+<button type="submit">Berechnen</button><button type="button" id="grenze">Grenzfall laden</button>
+</fieldset>
+</form>
+<noscript>Für die lokale Berechnung muss JavaScript aktiviert sein.</noscript>
+<h2>Ergebnis</h2>
+<p id="ergebnis" role="status" aria-live="polite"></p><p id="fehler" role="alert"></p>
+<p>Beim Grenzfall benötigen 2.491 Gutstücke zwei Chargen, wenn die zehn Prüfstücke zur Kapazität von 2.500 zählen. Ohne diese Einschränkung genügt eine Charge.</p>
+<p>Das Modell setzt die volle Prüfmenge je begonnener Charge voraus. Ausschuss, vorhandene Prüfstücke, Teilchargenregeln und mehrstufige Stücklisten sind nicht berücksichtigt. Das Ergebnis ist keine Produktionsfreigabe.</p>
+</main>
+<footer><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · Martin Keller, offengelegte KI-Assistenz</footer>
+<script>
+// Copyright: anesda. Lernmodell für ganze Stückzahlen, ohne ERP-Zugriff.
+function planeProben({ bedarf, kapazitaet, proben, kapazitaetEnthaeltProben }) {
+  if ([bedarf, kapazitaet, proben].some(x => typeof x !== 'bigint' || x < 0n)) {
+    throw new RangeError('Mengen müssen nichtnegative ganze BigInt-Werte sein.');
+  }
+  if (typeof kapazitaetEnthaeltProben !== 'boolean' || kapazitaet === 0n) {
+    throw new RangeError('Positive Kapazität und Kapazitätsregel erforderlich.');
+  }
+  const nutzkapazitaet = kapazitaet - (kapazitaetEnthaeltProben ? proben : 0n);
+  if (nutzkapazitaet <= 0n) throw new RangeError('Keine nutzbare Chargenkapazität.');
+  const chargen = (bedarf + nutzkapazitaet - 1n) / nutzkapazitaet;
+  const pruefmenge = chargen * proben;
+  return { chargen, pruefmenge, brutto: bedarf + pruefmenge };
+}
+
+
+function ganzeMenge(text) {
+  const wert = text.trim();
+  if (!/^\d{1,30}$/.test(wert)) throw new RangeError('Bitte ganze, nichtnegative Mengen mit höchstens 30 Ziffern eingeben.');
+  return BigInt(wert);
+}
+
+function browserPlan(werte) {
+  return planeProben({
+    bedarf: ganzeMenge(werte.bedarf),
+    kapazitaet: ganzeMenge(werte.kapazitaet),
+    proben: ganzeMenge(werte.proben),
+    kapazitaetEnthaeltProben: werte.inklusive
+  });
+}
+
+if (typeof document !== 'undefined') {
+  const form = document.querySelector('#planung');
+  const ausgabe = document.querySelector('#ergebnis');
+  const fehler = document.querySelector('#fehler');
+  form.querySelector('fieldset').disabled = false;
+  const format = new Intl.NumberFormat('de-DE');
+  function rechnen() {
+    try {
+      const ergebnis = browserPlan({
+        bedarf: form.elements.bedarf.value,
+        kapazitaet: form.elements.kapazitaet.value,
+        proben: form.elements.proben.value,
+        inklusive: form.elements.regel.value === 'inklusive'
+      });
+      ausgabe.textContent = `${format.format(ergebnis.chargen)} Chargen, ${format.format(ergebnis.pruefmenge)} Prüfstücke, ${format.format(ergebnis.brutto)} Stück brutto.`;
+      fehler.textContent = '';
+    } catch (e) {
+      ausgabe.textContent = '';
+      fehler.textContent = e instanceof RangeError ? e.message : 'Berechnung nicht möglich.';
+    }
+  }
+  form.addEventListener('submit', event => { event.preventDefault(); rechnen(); });
+  document.querySelector('#grenze').addEventListener('click', () => {
+    form.elements.bedarf.value = '2491';
+    form.elements.kapazitaet.value = '2500';
+    form.elements.proben.value = '10';
+    form.elements.regel.value = 'inklusive';
+    rechnen();
+  });
+  rechnen();
+}
+
+</script>
+</body>
+</html>

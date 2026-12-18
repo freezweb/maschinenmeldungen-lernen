@@ -1,5 +1,7 @@
 # Planning samples per manufacturing batch
 
+The [German browser calculator](https://freezweb.github.io/maschinenmeldungen-lernen/probenplanung/) also works offline by opening `index.html`. Inputs stay in the browser.
+
 This fictional Node.js example calculates gross demand for whole units without
 additional packages. Run `node --test probenplanung/pruefung.mjs` from the
 repository root. The test descriptions and function identifiers are German.

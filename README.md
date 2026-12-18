@@ -293,7 +293,7 @@ Das zusätzliche Listenbeispiel befindet sich im festen Paket v1.7.0 und im aktu
 
 ## Prüfstücke je Fertigungscharge
 
-[Ausführbares Beispiel zur Probenplanung](probenplanung/README.md) berechnet den Bruttobedarf je nach Kapazitätsregel. Die lokalen Tests prüfen Grenzfälle und wiederholte Berechnungen.
+[Browser-Rechner zur Probenplanung](https://freezweb.github.io/maschinenmeldungen-lernen/probenplanung/) berechnet den Bruttobedarf je nach Kapazitätsregel. Das [Offline-Beispiel](probenplanung/README.md) enthält Tests für Grenzfälle und wiederholte Berechnungen.
 
 ## Stücklisten nach Zweck und Datum
 
