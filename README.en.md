@@ -229,6 +229,10 @@ The [offline sample-planning example](probenplanung/README.en.md) calculates gro
 
 For multiple input lots per production report, see the [multi-lot exercise](mehrchargen-rueckmeldung/README.md) (German).
 
+## Offline learning package 1.12.0
+
+[Download version 1.12.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.12.0) – includes inspection-record links to material batches, CSV production-event checks and ERPNext batch comparison using fictional data. No production connection.
+
 ## Offline learning package 1.11.0
 
 [Download version 1.11.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.11.0) – CSV production-event checks and ERPNext batch comparison using fictional data. No production connection.
