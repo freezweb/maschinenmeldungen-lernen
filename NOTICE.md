@@ -42,3 +42,7 @@ Das Verzeichnis chargenteilbewegungen/ enthält eigenständigen Lerncode, Tests 
 Der Chargenvergleich unter erpnext-chargenabgleich/ enthält eigenständigen Lerncode, Tests und erfundene Daten. Es werden keine ERPNext-Quelltexte oder Kundendaten übernommen. Die Rechte- und Herkunftsgrenzen gelten unverändert.
 
 Das Verzeichnis verbindungsstatus-pruefung/ enthält eigenständigen Lerncode, Tests und erfundene Daten. Die vorstehenden Rechte- und Herkunftsgrenzen gelten unverändert. Es wird keine Anlage verbunden.
+
+Die Ergänzung `fremdfertigung-zuordnung/` enthält eigenständig erstellten
+Lerncode, Tests und erfundene Daten zur Mengenzuordnung. Die vorstehenden
+Rechte- und Herkunftsgrenzen gelten unverändert.
