@@ -1,0 +1,16 @@
+{
+  "calibration": {
+    "revision": "K-03",
+    "unit": "°C",
+    "rawLow": 4000,
+    "rawHigh": 20000,
+    "valueLow": 0,
+    "valueHigh": 200
+  },
+  "samples": [
+    { "raw": 12000, "revision": "K-03", "quality": "good", "timestamp": "2026-12-01T10:00:00+01:00" },
+    { "raw": 21000, "revision": "K-03", "quality": "good", "timestamp": "2026-12-01T10:00:01+01:00" },
+    { "raw": 12000, "revision": "K-02", "quality": "good", "timestamp": "2026-12-01T10:00:02+01:00" },
+    { "raw": 12000, "revision": "K-03", "quality": "bad", "timestamp": "2026-12-01T10:00:03+01:00" }
+  ]
+}

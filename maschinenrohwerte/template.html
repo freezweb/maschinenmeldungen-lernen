@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maschinenrohwerte prüfen | Anesda Nord</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;background:#f3f6f7;color:#17303c;margin:0}
+main{max-width:900px;margin:auto;padding:2rem 1rem}section{background:white;border:1px solid #cbd6da;border-radius:12px;padding:1.2rem;margin:1rem 0}
+textarea,pre{box-sizing:border-box;width:100%;font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}textarea{min-height:26rem}
+button{font:inherit;background:#125776;color:white;border:0;border-radius:6px;padding:.6rem 1rem;margin:.3rem;cursor:pointer}a{color:#125776}:focus-visible{outline:3px solid #c47713}
+</style></head><body><main>
+<p>Anesda Nord · Individuelle Software</p><h1>Maschinenrohwerte in technische Einheiten umrechnen</h1>
+<p>Eine lokale Lernhilfe für die Vorbereitung einer Produktionsschnittstelle. Die Daten sind erfunden. Es wird keine Maschine verbunden und nichts gebucht.</p>
+<section><h2>Kalibrierung und Messwerte</h2><p>Das Beispiel nimmt eine lineare Kennlinie zwischen zwei bekannten Punkten an. Ändern Sie den Rohwert oder den Kalibrierstand und prüfen Sie das Ergebnis.</p>
+<label for="input">JSON-Daten</label><textarea id="input" spellcheck="false">__DEMO__</textarea>
+<button id="check">Prüfen</button><button id="reset">Beispiel zurücksetzen</button></section>
+<section><h2>Ergebnis</h2><pre id="result" aria-live="polite"></pre>
+<p>Ein berechneter Wert bestätigt keine Gerätekalibrierung. Reale Kennlinien, Einheiten, Zeitbasis, Qualitätscodes und Freigaben müssen am Gerät geprüft werden.</p></section>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Unverbindliche Projektanfrage</a></p>
+<p>Kommunikation von Anesda Nord über Martin Keller, offengelegte KI-Assistenz.</p>
+</main><script type="module">
+__MODULE__
+const input = document.getElementById('input');
+const output = document.getElementById('result');
+const initial = input.value;
+function check() {
+  try { output.textContent = JSON.stringify(evaluate(JSON.parse(input.value)), null, 2); }
+  catch { output.textContent = 'Ungültiges JSON. Bitte Eingabe prüfen.'; }
+}
+document.getElementById('check').addEventListener('click', check);
+document.getElementById('reset').addEventListener('click', () => { input.value = initial; check(); });
+check();
+</script></body></html>
