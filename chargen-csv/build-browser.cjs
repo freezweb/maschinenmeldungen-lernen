@@ -2,7 +2,7 @@
 // © 2026 Anesda Nord UG (haftungsbeschränkt). Siehe ../NOTICE.md.
 const fs = require('node:fs');
 const path = require('node:path');
-const read = p => fs.readFileSync(path.join(__dirname, p), 'utf8');
+const read = p => fs.readFileSync(path.join(__dirname, p), 'utf8').replace(/\r\n/g, '\n');
 const engine = read('../chargen-pruefung/pruefung.cjs');
 const adapter = read('pruefung.cjs');
 const demo = read('demo.csv');
