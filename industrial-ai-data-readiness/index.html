@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maschinenmeldungen vor der KI-Auswertung prüfen | Anesda Nord</title>
+  <style>
+    :root{font:17px/1.55 system-ui,sans-serif;color:#142c38;background:#f2f6f7}
+    body{margin:0}main{max-width:62rem;margin:auto;padding:1.5rem}
+    h1,h2{line-height:1.2}h1{font-size:clamp(2rem,5vw,3.2rem);margin:.4em 0}
+    section,header,footer{margin-bottom:1.5rem}section{background:white;border:1px solid #c8d6dc;border-radius:12px;padding:1.25rem}
+    a{color:#075b85}button,input{font:inherit}button{background:#e5f1f5;color:#123440;border:1px solid #7295a4;border-radius:6px;padding:.45rem .8rem;cursor:pointer}
+    button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #0879aa;outline-offset:3px}
+    button[aria-pressed=true]{background:#164c62;color:white}input{width:7rem;padding:.35rem}
+    .buttons{display:flex;flex-wrap:wrap;gap:.5rem}.muted{color:#405c68}.result{border-left:4px solid #23758a;padding:.7rem 1rem;background:#edf5f7}
+    code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #d5e0e4}
+    .scroll{overflow-x:auto}small{font-size:.9rem}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="muted">Anesda Nord · Kostenlose Offline-Lernhilfe</p>
+    <h1>Maschinenmeldungen vor der KI-Auswertung prüfen</h1>
+    <p>Was passiert, wenn eine Meldung doppelt kommt, ein Qualitätsmerkmal fehlt oder ein Messwert außerhalb des bekannten Bereichs liegt? Probieren Sie es mit erfundenen Daten aus.</p>
+  </header>
+  <section aria-labelledby="try">
+    <h2 id="try">Beispiel ausprobieren</h2>
+    <p>Wählen Sie einen Fall. Sie können Last und Leistung ändern. Die Berechnung läuft nur in diesem Browser.</p>
+    <div class="buttons" id="choices">
+      <button type="button" data-case="normal" aria-pressed="true">Normalwert</button>
+      <button type="button" data-case="duplicate" aria-pressed="false">Doppelte Meldung</button>
+      <button type="button" data-case="conflict" aria-pressed="false">Widerspruch</button>
+      <button type="button" data-case="quality" aria-pressed="false">Schlechte Qualität</button>
+      <button type="button" data-case="deviation" aria-pressed="false">Leistungsabweichung</button>
+      <button type="button" data-case="outside" aria-pressed="false">Unbekannter Bereich</button>
+    </div>
+    <p><label>Last in % <input id="load" type="number" min="0" max="100" step="1" value="50"></label>
+      <label>Leistung in kW <input id="power" type="number" min="0" step="0.1" value="6.1"></label></p>
+    <p id="result" class="result" role="status" aria-live="polite"></p>
+    <div class="scroll"><table><caption>Erfasste Beispielmeldungen</caption><thead><tr><th>Ereignis</th><th>Last</th><th>Leistung</th><th>Qualität</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+  <section>
+    <h2>Was die Prüfung leistet</h2>
+    <p>Die einfache lineare Referenz lernt aus vier erfundenen Messpunkten derselben Maschine. Wiederholungen zählen einmal, widersprüchliche Ereignisse werden ausgeschlossen. Unbekannte Lastbereiche werden nicht bewertet.</p>
+    <p>Die Abweichungsschwelle ist ein Lehrwert. Sie ist keine Sicherheitsgrenze und steuert keine Maschine. Für einen realen Betrieb müssen Zeitbasis, Einheiten, Betriebszustände und Grenzwerte fachlich geprüft werden.</p>
+  </section>
+  <footer>
+    <p>Anesda Nord entwickelt individuelle Software und Schnittstellen für die Produktion.</p>
+    <p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion">Eigenen Produktionsablauf beschreiben →</a></p>
+    <p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> ·
+      <a href="https://github.com/freezweb/maschinenmeldungen-lernen/tree/main/industrial-ai-data-readiness">Quelltext und Tests</a></p>
+  </footer>
+</main>
+<script type="module" src="./browser.mjs"></script>
+</body>
+</html>
