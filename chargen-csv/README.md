@@ -10,6 +10,10 @@ node --test chargen-csv/pruefung.test.cjs
 
 Node.js 24 genügt, ohne Paketinstallation oder Netzwerk. Die Datei wird nur gelesen. JSON erscheint auf der Konsole. Bei einem Fehler endet das Programm mit Exitcode 2 ohne Teilergebnis.
 
+Direkt im Browser: [CSV-Beziehungen ausprobieren](https://freezweb.github.io/maschinenmeldungen-lernen/chargen-csv/). Die Seite verarbeitet nur lokale Eingaben im Tab. Für die Offline-Nutzung kann `index.html` aus diesem Verzeichnis geöffnet werden. Keine Betriebsdaten eingeben.
+
+Die Browserdatei wird mit `node chargen-csv/build-browser.cjs` aus derselben Prüflogik erzeugt. `node chargen-csv/build-browser.cjs --check` prüft die Übereinstimmung. Die Browserprüfung läuft mit `node --test chargen-csv/browser.test.cjs`.
+
 ## CSV-Format
 
 Die Kopfzeile lautet `vorgang;art;eingang;eingang_art;ausgang;ausgang_art`. UTF-8, Semikolon als Trennzeichen, eine Beziehung pro Zeile, keine Anführungszeichen. Höchstens 200 Datenzeilen und 128 KiB. Alle Kennungen beginnen mit `DEMO-` und enthalten nur Großbuchstaben, Ziffern und Bindestriche. Verwenden Sie ausschließlich erfundene Daten. Der Präfix schützt keine echten Betriebsdaten vor Offenlegung.

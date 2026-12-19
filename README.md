@@ -2,7 +2,7 @@
 
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
-[Chargenwege aus einer CSV prüfen](chargen-csv/README.md) zeigt mit erfundenen Daten, wie ausdrücklich erfasste Materialbeziehungen vorwärts und rückwärts geprüft werden. Unvollständige Paarzuordnungen werden abgewiesen.
+[Chargenwege aus einer CSV prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/chargen-csv/) zeigt mit erfundenen Daten, wie ausdrücklich erfasste Materialbeziehungen vorwärts und rückwärts geprüft werden. Unvollständige Paarzuordnungen werden abgewiesen. [Quellen und CLI](chargen-csv/README.md).
 
 ## Drei Einstiege direkt im Browser
 

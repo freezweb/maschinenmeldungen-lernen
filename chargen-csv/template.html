@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Chargenwege aus CSV prüfen | Anesda Nord</title>
+<meta name="description" content="Kostenlose lokale Lernhilfe: fiktive CSV-Beziehungen zwischen Chargen vorwärts und rückwärts prüfen.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#18323f;font:1rem/1.6 system-ui,sans-serif}main,footer{max-width:65rem;margin:auto;padding:1.4rem}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15}section,details{background:white;border:1px solid #c1d2d9;border-radius:.65rem;padding:1.2rem;margin:1.3rem 0}label{display:block;font-weight:650}textarea,select,button{font:inherit}textarea{width:100%;min-height:17rem;font-family:monospace;font-size:.95rem;padding:.7rem}select,button{padding:.55rem .8rem;border:1px solid #52717e;border-radius:.3rem}button{background:#005e75;color:white;font-weight:650;cursor:pointer}button.secondary{background:white;color:#005e75}a{color:#005e75} .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}.warning{border-left:4px solid #985500;background:#fff2d6;padding:.6rem 1rem}:focus-visible{outline:3px solid #18323f;outline-offset:2px}[hidden]{display:none!important}
+</style></head><body><main>
+<p><strong>Anesda Nord · Produktionsdaten verstehen</strong></p>
+<h1>Chargenwege aus einer CSV prüfen</h1>
+<p>Verfolgen Sie ausdrücklich angegebene Beziehungen zwischen Material, Zwischenprodukten und Lieferungen. Das Beispiel enthält erfundene Daten. Alle Berechnungen bleiben in diesem Tab. Es gibt keine Übertragung oder Speicherung.</p>
+<p class="warning">Bitte ausschließlich erfundene Daten verwenden. Das Ergebnis belegt weder Vollständigkeit noch reale Rückrufbetroffenheit. Es werden keine Mengen, Zeitfolgen oder Qualitätsfreigaben geprüft.</p>
+<section><h2>Beispiel bearbeiten</h2>
+<label for="csv">CSV mit Semikolon als Trennzeichen</label>
+<textarea id="csv" maxlength="40000" spellcheck="false"></textarea>
+<div class="actions"><button id="load" type="button">Kennungen einlesen</button><button id="reset" class="secondary" type="button">Beispiel zurücksetzen</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="query" hidden><label for="lot">Charge oder Lieferung</label><select id="lot"></select>
+<label for="direction">Richtung</label><select id="direction"><option value="vorwaerts">Bekannte Verwendung</option><option value="rueckwaerts">Bekannte Herkunft</option><option value="beide">Beide Richtungen</option></select>
+<div class="actions"><button id="run" type="button">Beziehungen prüfen</button></div></div>
+<div id="result" hidden><h2>Bekannte Beziehungen</h2><p class="warning">Nur angegebene Beziehungen. Vollständigkeit bleibt unbewiesen.</p>
+<div id="origin"><h3>Bekannte Herkunft</h3><ul id="origin-list"></ul></div>
+<div id="usage"><h3>Bekannte Verwendung</h3><ul id="usage-list"></ul></div></div>
+</section>
+<details><summary>Format und Grenzen</summary><p>Kopfzeile <code>vorgang;art;eingang;eingang_art;ausgang;ausgang_art</code>. Eine Beziehung je Zeile, ohne Anführungszeichen. Höchstens 200 Zeilen und 128 KiB. Kennungen beginnen mit DEMO-. Bei mehreren Ein- und Ausgängen eines Vorgangs müssen alle Paare ausdrücklich angegeben sein. Doppelte Paare, widersprüchliche Arten, mehrere Erzeugungsvorgänge und Zyklen werden abgewiesen.</p></details>
+<p>Welche Chargenkennungen und Lieferbezüge fehlen zwischen Ihren vorhandenen Systemen? <a href="https://anesda-nord.de/projektanfrage?thema=software">Unverbindliche Software-Projektanfrage</a></p>
+</main><footer><p>Vorbereitung und Kommunikation durch Martin Keller, offengelegte KI-Assistenz von Anesda Nord. <a href="https://anesda-nord.de/impressum">Impressum</a></p></footer>
+<script>
+/* BUNDLE */
+const el = id => document.getElementById(id);
+function clear() { el('result').hidden = true; el('query').hidden = true; el('lot').replaceChildren(); }
+function list(id, rows) {
+  const target = el(id); target.replaceChildren();
+  for (const row of rows) { const li = document.createElement('li'); li.textContent = row.id + ' · ' + row.art; target.append(li); }
+  if (!rows.length) { const li = document.createElement('li'); li.textContent = 'Keine Beziehung angegeben.'; target.append(li); }
+}
+function load() {
+  clear();
+  try {
+    const data = csv.fromCsv(el('csv').value);
+    // Die vollständige Graphprüfung gilt auch für nicht abgefragte Zweige.
+    engine.analyse(data, data.chargen[0].id);
+    for (const row of data.chargen) { const option = document.createElement('option'); option.value = row.id; option.textContent = row.id + ' · ' + row.art; el('lot').append(option); }
+    el('query').hidden = false; el('status').textContent = 'Kennungen eingelesen. Bitte eine Charge auswählen.';
+  } catch (error) { el('status').textContent = 'CSV abgewiesen: ' + (error.code || 'eingabe_ungueltig') + '. Kein Teilergebnis.'; }
+}
+el('csv').addEventListener('input', () => { clear(); el('status').textContent = 'Eingabe geändert. Kennungen erneut einlesen.'; });
+for (const id of ['lot','direction']) el(id).addEventListener('change', () => { el('result').hidden = true; });
+el('load').addEventListener('click', load);
+el('reset').addEventListener('click', () => { el('csv').value = demo; load(); });
+el('run').addEventListener('click', () => {
+  el('result').hidden = true;
+  try {
+    const answer = csv.analyseCsv(el('csv').value, el('lot').value, el('direction').value);
+    el('origin').hidden = !answer.bekannte_herkunft; el('usage').hidden = !answer.bekannte_verwendung;
+    if (answer.bekannte_herkunft) list('origin-list', answer.bekannte_herkunft);
+    if (answer.bekannte_verwendung) list('usage-list', answer.bekannte_verwendung);
+    el('result').hidden = false; el('status').textContent = 'Beziehungen berechnet. Vollständigkeit nicht bewiesen.';
+  } catch (error) { el('status').textContent = 'Keine Berechnung: ' + (error.code || 'eingabe_ungueltig') + '.'; }
+});
+el('csv').value = demo; load();
+</script></body></html>
