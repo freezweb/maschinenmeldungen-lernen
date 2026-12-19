@@ -20,7 +20,7 @@ const red = {settings:{verbose:false},nodes:{
 }};
 const startGracefulServer=async()=>{
   const cm=new OPCUACertificateManager({rootFolder:path.join(root,'test-pki',version,'server'),automaticallyAcceptUnknownCertificate:true});
-  const server=new OPCUAServer({port,hostname:'127.0.0.1',resourcePath:'',
+  const server=new OPCUAServer({port,host:'127.0.0.1',hostname:'127.0.0.1',resourcePath:'',
     securityModes:[MessageSecurityMode.None],securityPolicies:[SecurityPolicy.None],
     serverCertificateManager:cm,buildInfo:{productName:'Loopback test'}});
   await server.initialize(); await server.start(); return server;
