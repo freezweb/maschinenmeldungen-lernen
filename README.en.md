@@ -1,3 +1,5 @@
+[Download offline learning package 1.14.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.14.0/Anesda-Nord-Software-Lernpaket-v1.14.0.zip)
+
 # Understanding machine events and gaps between systems
 
 [Plan multiple output batches](mehrfachchargen-45911-20261218/README.en.md)

@@ -1,3 +1,5 @@
+[Offline-Lernpaket 1.14.0 direkt herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.14.0/Anesda-Nord-Software-Lernpaket-v1.14.0.zip)
+
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
 [Wieder lesbar nach einem Ausfall?](verbindungsstatus-pruefung/README.md) – lokale Prüfung beobachteter Leseversuche. Die Produktionsmengen bleiben ungeprüft.
