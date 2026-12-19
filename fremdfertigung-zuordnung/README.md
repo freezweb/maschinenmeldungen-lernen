@@ -8,6 +8,7 @@ Ergebnis auf die Standardausgabe.
 ```sh
 node fremdfertigung-zuordnung/cli.cjs fremdfertigung-zuordnung/demo.json DEMO-HART-B rueckwaerts
 node fremdfertigung-zuordnung/cli.cjs fremdfertigung-zuordnung/demo.json DEMO-HART-A vorwaerts
+node fremdfertigung-zuordnung/cli.cjs fremdfertigung-zuordnung/demo.json DEMO-HART-B rueckwaerts DEMO-ROH-A
 node --test fremdfertigung-zuordnung/*.test.cjs
 node fremdfertigung-zuordnung/build.cjs --check
 ```
@@ -38,6 +39,12 @@ Beispiel. Zeitfolge, Lagerbestand, Stornos, reale Belege und Rückrufumfang
 werden nicht geprüft. Die Ausgabe belegt keine Vollständigkeit und löst keine
 Buchung oder Freigabe aus. Nur erfundene Daten verwenden und keine
 Betriebsdaten öffentlich teilen.
+
+Die Zielauswahl zeigt einen einzelnen Weg mit den zugehörigen Vorgängen.
+Die Suche bevorzugt einen vollständig dokumentierten Weg. Bei einem möglichen
+Schritt bezeichnet die angezeigte Menge den offenen Eingang des Vorgangs,
+keine dem Ausgang zugewiesene Menge. Die Konsole liefert denselben Weg mit
+einem optionalen Ziel als viertem Argument.
 
 Quellcode und Beispieldaten siehe [analyse.cjs](analyse.cjs) und
 [demo.json](demo.json). Die Browserdatei wird mit `node

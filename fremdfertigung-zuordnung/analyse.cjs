@@ -94,4 +94,51 @@ function analyse(data, start, direction = 'rueckwaerts') {
   return { kind: data.kind, start, direction, documented: known, possibleOnly: candidates,
     warnings, completeness: 'nicht_bewiesen' }
 }
-module.exports = { analyse }
+function explain(data, start, target, direction = 'rueckwaerts') {
+  const result = analyse(data, start, direction)
+  id(target)
+  check(data.lots.some(lot => lot.id === target), 'ziel_unbekannt')
+  if (target === start) return { status: 'start', path: [] }
+  if (![...result.documented, ...result.possibleOnly].includes(target)) return { status: 'kein_weg', path: [] }
+  const units = new Map(data.lots.map(lot => [lot.id, lot.unit]))
+  const edges = []
+  for (const step of data.steps) {
+    const allocated = new Map(step.inputs.map(input => [input.lot, 0n]))
+    const explicit = new Set()
+    for (const a of step.allocations) {
+      allocated.set(a.from, allocated.get(a.from) + qty(a.qty))
+      explicit.add(a.from + '|' + a.to)
+      edges.push({ step: step.id, from: a.from, to: a.to, kind: 'dokumentiert', qty: a.qty, unit: units.get(a.from) })
+    }
+    for (const input of step.inputs) {
+      const rest = qty(input.qty) - allocated.get(input.lot)
+      if (rest > 0n) for (const to of step.outputs) {
+        if (!explicit.has(input.lot + '|' + to)) edges.push({ step: step.id, from: input.lot, to, kind: 'moeglich', unassignedInput: format(rest), unit: units.get(input.lot) })
+      }
+    }
+  }
+  const search = allowPossible => {
+    const adjacency = new Map(data.lots.map(lot => [lot.id, []]))
+    for (const edge of edges) {
+      if (!allowPossible && edge.kind !== 'dokumentiert') continue
+      const from = direction === 'vorwaerts' ? edge.from : edge.to
+      const to = direction === 'vorwaerts' ? edge.to : edge.from
+      adjacency.get(from).push({ to, edge })
+    }
+    const previous = new Map([[start, null]]), queue = [start]
+    for (let i = 0; i < queue.length; i++) for (const item of adjacency.get(queue[i])) {
+      if (previous.has(item.to)) continue
+      previous.set(item.to, { from: queue[i], edge: item.edge })
+      if (item.to === target) {
+        const path = []; let current = target
+        while (current !== start) { const p = previous.get(current); path.unshift(p.edge); current = p.from }
+        return path
+      }
+      queue.push(item.to)
+    }
+    return null
+  }
+  const documented = search(false)
+  return documented ? { status: 'dokumentiert', path: documented } : { status: 'moeglich', path: search(true) || [] }
+}
+module.exports = { analyse, explain }
