@@ -9,7 +9,7 @@ timeout“. Es werden keine Produktionsgeräte angesprochen.
 ## Ausführen
 
 Voraussetzungen sind Node.js 24, Git und npm. Im Verzeichnis dieser Lernhilfe
-zuerst `npm install --ignore-scripts` ausführen. Anschließend den
+zuerst `npm ci --ignore-scripts` ausführen. Anschließend den
 [Node-RED-Modbus-Quellstand](https://github.com/BiancoRoyal/node-red-contrib-modbus)
 auschecken und mit dem Pfad zu diesem Checkout starten.
 
@@ -24,6 +24,8 @@ fehlgeschlagenen Prüfschritt mit einem Fehlerstatus. Die Installation lädt
 die Abhängigkeiten einschließlich des vom Projekt verwendeten
 Modbus-Serial-Pakets. Der Test benötigt keine seriellen Treiber oder
 Gerätezugänge.
+
+Die isolierte Lernhilfe nutzt Node-RED 5.0.12. Der Abhängigkeitsbaum kann weiterhin `npm audit`-Hinweise zu transitiven Paketen enthalten. Vor einer produktiven Nutzung müssen die aktuellen Hinweise und der Einsatzkontext gesondert geprüft werden.
 
 ## Grenzen
 
