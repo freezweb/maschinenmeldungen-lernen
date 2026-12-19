@@ -7,6 +7,8 @@
 [Ask a public question about production data](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3) – use fictional examples only, without business or access data.
 
 
+[Review partial orders against a quotation](teilbestellungen-angebot/index.en.html)
+
 ## Choose an exercise by task
 
 | Your question | Local learning exercise |
