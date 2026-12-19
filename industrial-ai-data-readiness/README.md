@@ -1,5 +1,7 @@
 # Maschinendaten vor der KI-Auswertung prüfen
 
+[Interaktives Browserbeispiel ausprobieren](https://freezweb.github.io/maschinenmeldungen-lernen/industrial-ai-data-readiness/)
+
 Dieses Offline-Beispiel von Anesda Nord verbindet Datenprüfung mit einer einfachen,
 aus Trainingswerten gelernten linearen Referenz für Leistungsaufnahme bei gegebener
 Maschinenlast. Sämtliche Daten sind erfunden. Es gibt keine Maschinenverbindung,
