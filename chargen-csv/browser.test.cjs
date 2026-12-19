@@ -46,3 +46,11 @@ test('Änderung verwirft altes Ergebnis; ungültige Daten bleiben ohne Ergebnis'
   el('load').fire('click'); assert.match(el('status').textContent, /abgewiesen/);
   el('reset').fire('click'); assert.equal(el('query').hidden, false);
 });
+
+test('Projektanfrage hat ausschließlich feste Kampagnenparameter', () => {
+  const html = read('index.html');
+  const matches = [...html.matchAll(/href="(https:\/\/anesda-nord\.de\/projektanfrage\?[^"]+)"/g)];
+  assert.equal(matches.length, 1);
+  const url = new URL(matches[0][1].replaceAll('&amp;', '&'));
+  assert.deepEqual([...url.searchParams], [['thema','software'], ['utm_source','maschinenmeldungen-lernen'], ['utm_medium','lernwerkzeug'], ['utm_campaign','chargenwege-csv-browser']]);
+});
