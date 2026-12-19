@@ -2,6 +2,8 @@
 
 # Understanding machine events and gaps between systems
 
+These learning examples are provided by **Anesda Nord**. We develop [custom production software and integrations](https://anesda-nord.de/individuelle-software) (German page). The examples use fictional data and do not post business transactions.
+
 [Review partial orders against a quotation](teilbestellungen-angebot/index.en.html)
 
 [Plan multiple output batches](mehrfachchargen-45911-20261218/README.en.md)
