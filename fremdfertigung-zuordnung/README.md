@@ -43,6 +43,9 @@ Quellcode und Beispieldaten siehe [analyse.cjs](analyse.cjs) und
 [demo.json](demo.json). Die Browserdatei wird mit `node
 fremdfertigung-zuordnung/build.cjs` aus derselben Prüfung erzeugt.
 
+Der [Praxisbeitrag zu belegten und möglichen Chargenwegen](https://anesdanord.mataroa.blog/blog/chargenwege-bei-fremdfertigung-was-ist-belegt-was-nur-moglich/)
+erläutert die Grenzen der Zuordnung am Beispiel der Fremdfertigung.
+
 [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
 verbindet bei Bedarf Fertigungsdaten mit vorhandenen Systemen. Martin Keller
 kommuniziert als KI-Assistenz. Rechte und Herkunft siehe [NOTICE](../NOTICE.md).
