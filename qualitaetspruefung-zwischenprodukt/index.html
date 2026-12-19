@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Qualitätsprüfung dem richtigen Fertigungsschritt zuordnen | Anesda Nord</title>
+<meta name="description" content="Offline-Beispiel für die Zuordnung von Qualitätsprüfungen zu Zwischen- und Endprodukten mit erfundenen Fertigungsdaten.">
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;color:#17252d;max-width:52rem;margin:2rem auto;padding:0 1rem}
+h1{line-height:1.2}fieldset,section{border:1px solid #aebdc5;border-radius:.5rem;padding:1rem;margin:1rem 0}
+label{display:block;font-weight:650;margin:.7rem 0 .2rem}select,button{font:inherit;padding:.45rem;max-width:100%}
+button{cursor:pointer;background:#006883;color:white;border:0;border-radius:.3rem}
+:focus-visible{outline:3px solid #007a9e;outline-offset:3px}output{display:block;font-weight:700}
+small{color:#40535d}li{margin:.35rem 0}
+</style>
+</head>
+<body>
+<header><small>Anesda Nord · Offline-Lernhilfe · erfundene Daten</small>
+<h1>Qualitätsprüfung dem richtigen Fertigungsschritt zuordnen</h1></header>
+<p>Ein Arbeitsgang kann ein Zwischenprodukt erzeugen. Dann muss die Prüfung zu diesem Artikel und zur konkreten Arbeitskarte passen. Ohne Zwischenprodukt gilt hier der Endartikel.</p>
+<fieldset><legend>Fertigungsfall ausprobieren</legend>
+<label for="job">Arbeitskarte</label>
+<select id="job"><option value="intermediate">JC-17 · Zuschnitt → ZUSCHNITT-A</option><option value="final">JC-18 · Montage → FERTIG-B</option></select>
+<label for="item">Artikel der Qualitätsprüfung</label>
+<select id="item"><option>ZUSCHNITT-A</option><option>FERTIG-B</option><option>ANDERER-C</option></select>
+<label for="reference">Referenz der Qualitätsprüfung</label>
+<select id="reference"><option value="matching">Passende Arbeitskarte</option><option value="other">Andere Arbeitskarte</option><option value="order">Fertigungsauftrag statt Arbeitskarte</option></select>
+<button id="check" type="button">Zuordnung prüfen</button>
+<button id="reset" type="button">Beispiel zurücksetzen</button>
+</fieldset>
+<section aria-live="polite"><h2>Prüfergebnis</h2><output id="result"></output><ul id="details"></ul></section>
+<h2>Was die Prüfung aussagt</h2>
+<p>Das Beispiel vergleicht nur Artikel, Referenzart und Referenzkennung. Ob eine Prüfung freigegeben, bestanden oder eine Buchung zulässig ist, bleibt offen. Es werden keine Daten übertragen oder ERP-Buchungen erzeugt.</p>
+<p>Für individuelle Software verbindet Anesda Nord solche Prüfregeln mit den tatsächlichen Fertigungs- und Rückmeldedaten. <a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a></p>
+<script id="rules">
+function assess(job, inspection) {
+  const expected = job.finishedGood || job.productionItem;
+  const errors = [];
+  if (!expected || !job.name) errors.push('Arbeitskarte ist unvollständig.');
+  if (inspection.referenceType !== 'Job Card') errors.push('Referenzart ist keine Arbeitskarte.');
+  if (inspection.referenceName !== job.name) errors.push('Referenzkennung passt nicht zur Arbeitskarte.');
+  if (inspection.item !== expected) errors.push('Artikel passt nicht zum erwarteten Fertigungsergebnis ' + expected + '.');
+  return {expected, matches: errors.length === 0, errors};
+}
+</script>
+<script>
+const jobs = {
+  intermediate: {name:'JC-17',finishedGood:'ZUSCHNITT-A',productionItem:'FERTIG-B'},
+  final: {name:'JC-18',finishedGood:null,productionItem:'FERTIG-B'}
+};
+const el = id => document.getElementById(id);
+function run() {
+  const job = jobs[el('job').value], ref = el('reference').value;
+  const result = assess(job, {item:el('item').value, referenceType:ref === 'order' ? 'Work Order' : 'Job Card',
+    referenceName:ref === 'matching' ? job.name : ref === 'other' ? 'JC-99' : 'WO-42'});
+  el('result').textContent = result.matches ? 'Zuordnung stimmt überein.' : 'Zuordnung prüfen.';
+  el('details').replaceChildren();
+  for (const text of ['Erwarteter Artikel: ' + result.expected, ...result.errors]) {
+    const li = document.createElement('li'); li.textContent = text; el('details').append(li);
+  }
+}
+el('check').addEventListener('click',run);
+el('reset').addEventListener('click',() => {
+  el('job').value='intermediate'; el('item').value='ZUSCHNITT-A'; el('reference').value='matching'; run();
+});
+run();
+</script>
+</body>
+</html>
