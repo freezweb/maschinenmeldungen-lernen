@@ -1,5 +1,7 @@
 # Rechte und Herkunft
 
+`chargen-csv/` enthält eigenständig erstellten Lerncode, Tests und erfundene Daten. Es gelten die nachstehenden Rechte- und Herkunftshinweise. Eine Verbindung zu Produktionssystemen besteht nicht.
+
 `chargen-fefo/` enthält eigenständig erstellten Lerncode, Tests und erfundene Daten. Die folgenden Rechte- und Herkunftshinweise gelten auch dafür.
 
 Die Ergänzung `stueckfreigabe/` enthält eigenständigen Lerncode, Tests und erfundene Daten. Es gelten die nachstehenden Rechte- und Herkunftshinweise. Es werden keine echten Lohn- oder Lagerbuchungen ausgeführt.

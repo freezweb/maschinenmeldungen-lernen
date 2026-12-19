@@ -1,0 +1,9 @@
+vorgang;art;eingang;eingang_art;ausgang;ausgang_art
+DEMO-V01;mischen;DEMO-ROH-A;material;DEMO-MIX-01;zwischenprodukt
+DEMO-V01;mischen;DEMO-ROH-B;material;DEMO-MIX-01;zwischenprodukt
+DEMO-V02;teilen;DEMO-MIX-01;zwischenprodukt;DEMO-TEIL-01;fertigprodukt
+DEMO-V02;teilen;DEMO-MIX-01;zwischenprodukt;DEMO-TEIL-02;fertigprodukt
+DEMO-V03;nacharbeiten;DEMO-TEIL-01;fertigprodukt;DEMO-NACH-01;fertigprodukt
+DEMO-V03;nacharbeiten;DEMO-ROH-C;material;DEMO-NACH-01;fertigprodukt
+DEMO-V04;liefern;DEMO-NACH-01;fertigprodukt;DEMO-LIEFER-01;lieferung
+DEMO-V05;liefern;DEMO-TEIL-02;fertigprodukt;DEMO-LIEFER-02;lieferung

@@ -2,6 +2,8 @@
 
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Chargenwege aus einer CSV prüfen](chargen-csv/README.md) zeigt mit erfundenen Daten, wie ausdrücklich erfasste Materialbeziehungen vorwärts und rückwärts geprüft werden. Unvollständige Paarzuordnungen werden abgewiesen.
+
 ## Drei Einstiege direkt im Browser
 
 - [Maschinensignale aus CSV prüfen](https://anesda-nord.de/downloads/anesda-nord-maschinensignale-csv.html) – Messlücken und Signalzustände unterscheiden.
