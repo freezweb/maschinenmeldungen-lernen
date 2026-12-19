@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review partial orders against a quotation</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#17283b;background:#f6f8fa}
+main{background:white;border:1px solid #ccd5de;border-radius:.6rem;padding:1.3rem}
+textarea{box-sizing:border-box;width:100%;min-height:17rem;font:.95rem/1.4 monospace;padding:.7rem}
+button,select{font:inherit;padding:.45rem;margin:.3rem .3rem .3rem 0}button{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:1rem}
+:focus-visible{outline:3px solid #1460b5;outline-offset:2px}
+</style></head><body><main>
+<p><a href="index.html" lang="de">Deutsch</a></p>
+<h1>Review partial orders against a quotation</h1>
+<p>This fictional offline example reviews the handover from sales to production. It transfers no data and books nothing.</p>
+<label for="scenario">Example</label>
+<select id="scenario"><option value="split">Two partial orders</option><option value="duplicate">Duplicate order</option><option value="conflict">Conflicting order identifier</option><option value="over">Excess quantity</option></select>
+<label for="input">Quotation and orders as JSON</label>
+<textarea id="input" spellcheck="false"></textarea>
+<button id="check" type="button">Review locally</button>
+<h2>Preview</h2><pre id="result" aria-live="polite"></pre>
+<p>The preview requires confirmed deposits. Unresolved conflicts prevent a reliable remaining quantity. Actual production release requires authorized checks in the system of record.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individual software from Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Discuss a project without obligation</a></p>
+<p>Martin Keller, disclosed AI assistant for Anesda Nord.</p>
+</main><script src="pruefung.js"></script><script src="app.en.js"></script></body></html>

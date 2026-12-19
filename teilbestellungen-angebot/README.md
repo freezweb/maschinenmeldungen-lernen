@@ -1,5 +1,7 @@
 # Teilbestellungen zu einem Angebot prüfen
 
+[English version](README.en.md)
+
 Ein Angebot kann mehrere Bestellungen auslösen. Diese lokale Lernhilfe zeigt,
 wie eine individuelle Schnittstelle die Bestellmenge, wiederholte Übertragungen
 und den Anzahlungsstatus getrennt prüfen kann. Alle Daten sind erfunden.
