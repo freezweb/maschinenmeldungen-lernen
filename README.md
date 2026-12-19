@@ -2,6 +2,14 @@
 
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+## Drei Einstiege direkt im Browser
+
+- [Maschinensignale aus CSV prüfen](https://anesda-nord.de/downloads/anesda-nord-maschinensignale-csv.html) – Messlücken und Signalzustände unterscheiden.
+- [Aufträge in die Fertigung und Rückmeldungen prüfen](https://anesda-nord.de/downloads/anesda-nord-auftragskreis-beispiel.html) – Empfang, Mengen und Wiederholungen nachvollziehen.
+- [Chargenwege verfolgen](https://anesda-nord.de/downloads/anesda-nord-chargenwege-beispiel.html) – Material und Lieferung vorwärts und rückwärts zuordnen.
+
+Die Beispiele von Anesda Nord verwenden erfundene Daten und prüfen lokal im Browser. Sie buchen nichts und verbinden keine Produktionsanlage.
+
 [Chargen nach Verwendbarkeit planen](chargen-fefo/) zeigt mit erfundenen Daten, wie freie Mengen nach Ablaufdatum ausgewählt werden. Die Planung bucht oder reserviert nichts.
 
 [Wieder lesbar nach einem Ausfall?](verbindungsstatus-pruefung/README.md) – lokale Prüfung beobachteter Leseversuche. Die Produktionsmengen bleiben ungeprüft.
