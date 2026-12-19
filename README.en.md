@@ -2,6 +2,8 @@
 
 # Understanding machine events and gaps between systems
 
+[Machine data checks before AI analysis (German example)](industrial-ai-data-readiness/README.md)
+
 These learning examples are provided by **Anesda Nord**. We develop [custom production software and integrations](https://anesda-nord.de/individuelle-software) (German page). The examples use fictional data and do not post business transactions.
 
 [Review partial orders against a quotation](teilbestellungen-angebot/index.en.html)
