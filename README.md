@@ -2,6 +2,8 @@
 
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Chargen nach Verwendbarkeit planen](chargen-fefo/) zeigt mit erfundenen Daten, wie freie Mengen nach Ablaufdatum ausgewählt werden. Die Planung bucht oder reserviert nichts.
+
 [Wieder lesbar nach einem Ausfall?](verbindungsstatus-pruefung/README.md) – lokale Prüfung beobachteter Leseversuche. Die Produktionsmengen bleiben ungeprüft.
 
 [Offline-Lernpaket 1.12 herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.12.0) – ZIP mit lokalen Übungen zu Fertigungsmeldungen, Chargen und Prüfbelegen. Deutsche und englische Kurzanleitung; alle Daten sind erfunden.
