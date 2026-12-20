@@ -1,3 +1,17 @@
+# Maschinenmeldungen vor der ERP-Übergabe prüfen
+
+Dieses kostenlose Node-RED-Beispiel zeigt, wie Meldungen aus der Fertigung vor einer möglichen Übergabe geprüft werden. Es nutzt ausschließlich erfundene Daten und verbindet sich mit keiner Maschine, Datenbank oder ERP-Instanz. Es bucht nichts. [English guide](#review-machine-events-before-an-erp-handover)
+
+## Offline ausprobieren
+
+1. [flow.json](flow.json) in einen separaten Node-RED-Arbeitsbereich importieren und dort bereitstellen.
+2. **Synthetic batch** einmal anklicken. Die beiden Debug-Ausgänge zeigen einen akzeptierten Kandidaten und vier Prüffälle.
+3. In [sample.json](sample.json) stehen Maschine, Ereigniskennung, Auftrag, Charge, UTC-Zeit, Stückzahl und Einheit. Die Wiederholung von E1 wird erkannt. Die widersprüchlichen E2-Meldungen und die ungültige E3-Menge bleiben zur Prüfung offen.
+
+Die Kennung besteht innerhalb dieses Beispiels aus Maschine und Ereigniskennung. Ein Konflikt hält die gesamte Gruppe zurück. Maximal 100 Meldungen werden je Durchlauf geprüft. Es gibt kein dauerhaftes Wiederholungsregister und keine bestätigte ERP-Buchung.
+
+Mit `node --test flow.test.cjs` lassen sich die sechs lokalen Tests ausführen. Für einen betrieblichen Anschluss müssen unter anderem Kennungen, Korrekturen, Berechtigungen und Zielquittungen vereinbart werden. [Eigenen Datenweg unverbindlich beschreiben](https://anesda-nord.de/projektanfrage?thema=software&beispiel=produktion) · [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
+
 # Review machine events before an ERP handover
 
 This offline Node-RED example checks a complete batch of invented machine
