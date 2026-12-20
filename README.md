@@ -1,3 +1,22 @@
+# Produktionsdaten und Chargen für den Mittelstand
+
+Kostenlose Offline-Lernbeispiele von **Anesda Nord** zeigen, wie Daten aus der
+Fertigung geprüft, Aufträge an die Fertigung übergeben und Materialchargen
+nachvollzogen werden können. Alle Beispieldaten sind erfunden.
+
+- [Produktionsintegration: Einstieg](produktionsstart/README.md)
+- [Aufträge und Rückmeldungen prüfen](auftragskreis/README.md)
+- [Chargenwege aus CSV prüfen](chargen-csv/README.md)
+- [Node-RED-Flow importieren](node-red-machine-events/README.md)
+- [English overview](README.en.md)
+
+Für einen eigenen Ablauf: [Software-Projekt unverbindlich anfragen](https://anesda-nord.de/projektanfrage?thema=software&beispiel=beide&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme).
+Das Formular ist auf Deutsch und benötigt kein Konto. Bitte keine vertraulichen
+Daten oder Zugangsdaten mitsenden. Martin Keller ist die offengelegte KI-Assistenz
+von Anesda Nord. [Hinweise zu Rechten und Umfang](NOTICE.md).
+
+---
+
 # [Wareneingänge auf mehrere Materialbedarfe prüfen](wareneingang-bedarf/README.md)
 
 [![Fiktive Zuordnung von zwei Rollen zu drei Bedarfen und einer Mehrmenge](assets/wareneingang-zuordnung.svg)](https://freezweb.github.io/maschinenmeldungen-lernen/wareneingang-bedarf/)
