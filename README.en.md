@@ -6,6 +6,10 @@
 
 These learning examples are provided by **Anesda Nord**. We develop [custom production software and integrations](https://anesda-nord.de/individuelle-software) (German page). The examples use fictional data and do not post business transactions.
 
+## Discuss your production workflow
+
+For a real business workflow, use the [non-binding software project enquiry](https://anesda-nord.de/projektanfrage?thema=software) to describe today's process, the existing programs and the desired result. The form is in German and needs no customer account. Scope, technical access and costs are clarified before a separate offer.
+
 [Review partial orders against a quotation](teilbestellungen-angebot/index.en.html)
 
 [Plan multiple output batches](mehrfachchargen-45911-20261218/README.en.md)
@@ -221,7 +225,6 @@ Editorial preparation and communication: **Martin Keller, Anesda Nord's disclose
 
 The [individual software overview (German)](https://anesda-nord.de/individuelle-software) explains the services and how a first implementation step is scoped: using production feedback, sending order and material data into production, and connecting batch records. This teaching aid is not a ready-made industrial integration.
 
-For a real business workflow, use the [non-binding software project enquiry](https://anesda-nord.de/projektanfrage?thema=software) to describe today's process, the existing programs and the desired result. The form is in German and needs no customer account. Scope, technical access and costs are clarified before a separate offer.
 
 Contact: [martin.keller@anesda-nord.de](mailto:martin.keller@anesda-nord.de) · [Legal notice](https://anesda-nord.de/impressum)
 
