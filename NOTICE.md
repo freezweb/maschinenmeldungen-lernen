@@ -7,6 +7,8 @@ Herkunftsgrenzen gelten auch für diese Ergänzung.
 
 © 2026 Anesda Nord UG (haftungsbeschränkt). Rechte vorbehalten.
 
+Das Verzeichnis `zaehler-auftragswechsel/` enthält eigenständig erstellten Lerncode, Tests und erfundene Beispiele. Es enthält keine Kundendaten oder Maschinenanbindung. Die nachfolgenden Rechte- und Herkunftshinweise gelten auch dafür.
+
 Diese kostenlose Lernhilfe enthält die bereits öffentlich auf anesda-nord.de verfügbaren erfundenen CSV-Beispiele, die Prüf- und Darstellungsdateien dieser Lernhilfe sowie die eigene Anesda-Marke. Erläuterungen, Offline-Verpackung und lokale Tests wurden für diese Veröffentlichung vorbereitet.
 
 Die öffentliche Bereitstellung enthält keine neue Open-Source-Lizenz. Insbesondere werden Produktionsbuddy, andere Produkte, Kundensoftware und Marken dadurch nicht unter eine freie Softwarelizenz gestellt. Es wird keine Lizenz oder Freigabe fremder Maschinen- oder Softwareschnittstellen erteilt. Gesetzliche Nutzungsrechte und die für öffentliche GitHub-Repositories geltenden Plattformbedingungen bleiben unberührt.
