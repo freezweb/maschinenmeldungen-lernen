@@ -22,3 +22,7 @@ Von 100 auf 112 Stück bis zum Wechsel gehören im Beispiel 12 Stück zu DEMO-A.
 Die Hilfe setzt einen gemeinsamen Zähler und ausdrücklich bekannte Wechselzeitpunkte voraus. Nicht erkannt werden etwa ungemeldete Wechsel, verdeckte Resets, Zählerüberläufe, Ausschuss oder Nacharbeit. Vor einer realen Buchung müssen Zähleridentität, Einheit, Zeitbasis, Wechselbestätigung und Korrekturregeln vereinbart werden.
 
 Für eine individuelle Anbindung siehe [Software für die Produktion](https://anesda-nord.de/individuelle-software). Kommunikation über Martin Keller, offengelegte KI-Assistenz von Anesda Nord. Rechte siehe [NOTICE](../NOTICE.md).
+
+## Eigene Eingabe
+
+Die Browseransicht enthält ein lokales JSON-Feld. Über „Beispiel einsetzen“ lässt sich das Format übernehmen. Aufträge benötigen eindeutige Kennungen und die UTC-Felder `from` und `to`; Zählerstände benötigen `at` und `count`. Die Daten werden weder übertragen noch gespeichert. Die Prüfung akzeptiert höchstens 1.000 Aufträge, 5.000 Zählerstände und 200.000 Zeichen.

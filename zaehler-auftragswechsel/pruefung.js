@@ -45,5 +45,17 @@
     if (mode==='reset') data.readings[2].count=3;
     return data;
   }
-  return {check, example};
+  function parseInput(text) {
+    if (typeof text!=='string' || text.length>200000) throw new Error('Eingabe fehlt oder ist zu groß.');
+    let data;
+    try { data=JSON.parse(text); } catch { throw new Error('Ungültiges JSON. Bitte die Schreibweise prüfen.'); }
+    if (!data || !Array.isArray(data.orders) || !Array.isArray(data.readings) ||
+        !data.orders.length || data.orders.length>1000 || !data.readings.length || data.readings.length>5000)
+      throw new Error('Erwartet werden 1–1.000 Aufträge und 1–5.000 Zählerstände.');
+    if (new Set(data.orders.map(o=>o && o.id)).size!==data.orders.length)
+      throw new Error('Auftragskennungen müssen eindeutig sein.');
+    check(data);
+    return data;
+  }
+  return {check, example, parseInput};
 });
