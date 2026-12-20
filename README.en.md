@@ -16,7 +16,7 @@ See [rights and scope](NOTICE.md).
 
 ---
 
-[Download offline learning package 1.15.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.15.0/Anesda-Nord-Software-Lernpaket-v1.15.0.zip)
+[Download offline learning package 1.16.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.16.0/Anesda-Nord-Software-Lernpaket-v1.16.0.zip)
 
 # Understanding machine events and gaps between systems
 
