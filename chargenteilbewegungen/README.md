@@ -16,3 +16,5 @@ Der Ablauf beginnt mit 10.000 g. Nach 6.000 g Verbrauch und 1.500 g Rückgabe ve
 Bewegungen haben stabile IDs. Identische Wiederholungen zählen einmal, widersprüchliche Wiederholungen werden abgewiesen. Rückgaben verweisen auf eine frühere Verbrauchsbewegung und dürfen deren Menge insgesamt nicht überschreiten. Die Umklassifizierung erhält Material, Charge und Lagerort. Die Prüfung verwendet ausschließlich ganzzahlige Grammwerte und lehnt negative Bestände ab.
 
 Das Modell enthält keine Berechtigungen, persistente Transaktionen, parallele Buchungen oder Rückabwicklung. Reale ERP-Buchungen erfordern gesonderte fachliche Regeln und Freigaben. Herkunft und Rechte stehen in [NOTICE](../NOTICE.md). Erstellt für Anesda Nord, Martin Keller, offengelegte KI-Assistenz.
+
+Der CSV-Prüfbericht enthält die geprüfte Belegfolge, Bestände und Nettoverbräuche. Er wird nach erfolgreicher Mengenprüfung ausschließlich im Browser erzeugt. Ungültige Eingaben deaktivieren den Download. Es erfolgt keine Übertragung.

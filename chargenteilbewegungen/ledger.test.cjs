@@ -26,3 +26,14 @@ test('quantities must be positive safe integers', () => {
   for (const grams of [0,-1,1.5,Number.MAX_SAFE_INTEGER+1])
     assert.throws(()=>replay([{...demo[0],grams}]),/invalid event/);
 });
+
+test('CSV report includes unique movements, balances and net consumption', () => {
+  const {reportCsv} = require('./ledger.cjs');
+  const csv = reportCsv([...demo,...demo]);
+  assert.ok(csv.startsWith('\ufeff"Art";'));
+  assert.match(csv,/"Nettoverbrauch";"C1";"O1";"4500"/);
+  assert.match(csv,/"Bestand";"L1";.*;"3500"/);
+  assert.throws(()=>reportCsv([{...demo[0],grams:0}]));
+  const malicious = reportCsv([{...demo[0],id:'=1+1'}]);
+  assert.match(malicious,/"'=1\+1"/);
+});

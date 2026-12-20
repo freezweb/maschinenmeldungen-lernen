@@ -67,7 +67,28 @@ function replay(events) {
     journal
   };
 }
-module.exports = {replay};
+// Export only the reviewed replay result. Text cells are escaped for spreadsheets.
+function reportCsv(events) {
+  const r = replay(events);
+  const rows = [['Art','Beleg','Vorgang / Referenz','Menge (g)']];
+  for (const j of r.journal) {
+    const [type, ...args] = j.operation;
+    const grams = type === 'receive' ? args[1] : type === 'consume' ? args[1] :
+      type === 'return' ? args[1] : args[2];
+    const reference = type === 'return' ? args[0] : type === 'consume' ? args[2] + ' / ' + args[0].join(' / ') :
+      type === 'reclassify' ? args[0].join(' / ') + ' → ' + args[1].join(' / ') : args[0].join(' / ');
+    rows.push([type,j.id,reference,grams]);
+  }
+  for (const s of r.stock) rows.push(['Bestand',s.key[1],s.key.join(' / '),s.grams]);
+  for (const c of r.consumption) rows.push(['Nettoverbrauch',c.id,c.order,c.netGrams]);
+  const cell = v => {
+    let s = String(v);
+    if (typeof v === 'string' && /^[\s\u0000-\u001f]*[=+@-]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g,'""') + '"';
+  };
+  return '\ufeff' + rows.map(row => row.map(cell).join(';')).join('\r\n') + '\r\n';
+}
+module.exports = {replay, reportCsv};
 if (require.main === module) {
   const fs = require('node:fs');
   try {

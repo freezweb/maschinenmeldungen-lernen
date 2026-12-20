@@ -14,13 +14,17 @@ test('form renders default data and handles invalid amounts locally',()=>{
     replaceChildren(){this.children=[];},addEventListener(k,f){handlers[k]=f;}};}
   for(const [k,v] of Object.entries({received:'10000',consumed:'6000',returned:'1500',reclassified:'2000'}))
     elements[k]=Object.assign(el(),{value:v});
-  elements['movement-form']=el(); elements.result=el();
+  elements['movement-form']=el(); elements.result=el(); elements['download-report']=el();
   const document={getElementById:k=>elements[k],createElement:()=>el()};
   const context=vm.createContext({document,setTimeout});
   vm.runInContext(read('ledger-browser.js'),context);vm.runInContext(read('app.js'),context);
   assert.match(elements.result.children[0].textContent,/3500 g.*2000 g.*4500 g/);
+  assert.equal(elements['download-report'].disabled,false);
+  handlers.input();
+  assert.equal(elements['download-report'].disabled,true);
   elements.returned.value='9000';handlers.submit({preventDefault(){}});
   assert.match(elements.result.children[0].textContent,/Mengen nicht möglich/);
+  assert.equal(elements['download-report'].disabled,true);
 });
 test('page uses only local scripts and labels all quantities',()=>{
   const html=read('index.html');
