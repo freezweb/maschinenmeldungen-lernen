@@ -1,0 +1,58 @@
+schema: oic/project/v2
+id: anesda-nord-produktionsdaten-pruefer
+name: Anesda Nord Produktionsdaten-Prüfer
+summary: Check fictional order, material-use and delivery CSV relationships locally in a browser.
+category: Data & connectivity
+tags:
+- Production data
+- Batch traceability
+- CSV
+- Manufacturing
+platforms:
+- Web browser
+publisher:
+  name: Anesda Nord UG (haftungsbeschränkt)
+  url: https://anesda-nord.de/
+description:
+  text: A free local learning tool for manufacturing teams. Compare order, material-use and delivery records
+    by identifiers and units, inspect quantity differences and explore fictional batch relationships.
+    The browser example does not establish exact material quantities per delivery, certify traceability,
+    book stock or connect to a machine or ERP. Use fictional data for the exercise. Prepared for Anesda
+    Nord with transparent AI assistance by Martin Keller.
+source:
+  availability: source-available
+  repository: https://github.com/freezweb/maschinenmeldungen-lernen
+license:
+  name: All rights reserved; free learning access
+  url: https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/NOTICE.md
+access:
+  edition: Public browser learning example
+  cost: free
+  account_required: false
+  notes: The public browser exercise is free without an account or time-limited trial. Use fictional data
+    locally. No paid platform, industrial hardware or support contract is required. Source is visible
+    with rights reserved; no open-source license is granted. No installation or rollback is needed. A
+    support period and dedicated security-reporting channel are not specified; publisher contact is in
+    the legal notice. Custom development and support are separate services.
+requirements:
+- name: Current web browser with JavaScript
+  kind: software
+  cost: free
+  notes: Internet is needed to open the hosted page; the exercise processes inputs locally. No installation,
+    privileged access, machine connection or remote access is required.
+  applies_to:
+  - browser
+actions:
+- id: browser
+  type: demo
+  url: https://anesda-nord.de/downloads/anesda-nord-produktionsdaten-pruefer.html
+  primary: true
+  label: Open the browser exercise
+  description: German interface with fictional examples; no production writes or bookings.
+links:
+  docs: https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/produktionsdaten-pruefer/START_HIER.md
+  support: https://anesda-nord.de/impressum
+lifecycle:
+  stage: preview
+  maintenance: active
+visibility: listed
