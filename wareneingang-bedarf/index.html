@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wareneingänge auf Bedarfe prüfen – Anesda Nord</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;max-width:65rem;margin:2rem auto;padding:0 1rem;color:#17283b;background:#f7f9fc}
+textarea,pre{box-sizing:border-box;width:100%;padding:1rem;border:1px solid #9aabba;border-radius:.4rem;background:white;font: .9rem/1.4 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{min-height:23rem}button{padding:.6rem 1rem;margin:.5rem .5rem .5rem 0;cursor:pointer}a{color:#14539b}
+</style>
+<h1>Wareneingänge auf Bedarfe prüfen</h1>
+<p>Fiktives Offline-Beispiel von Anesda Nord. Jede physische Rolle bleibt ein Eingang. Mengen können mehreren Bedarfen zugeordnet werden. Alle Mengen sind ganze Gramm.</p>
+<label for="eingabe">JSON-Eingabe</label>
+<textarea id="eingabe" spellcheck="false"></textarea>
+<button id="pruefen">Lokal prüfen</button><button id="reset">Beispiel zurücksetzen</button>
+<h2>Ergebnis</h2><pre id="ausgabe" aria-live="polite">Noch nicht geprüft.</pre>
+<p>Offene Mengen bleiben offen. Mehrmengen müssen ausdrücklich angegeben werden. Die Prüfung bucht nichts und überträgt keine Eingaben. Sie modelliert eine Bestellung für ein Material ohne Storno, Retouren oder parallele Buchungen.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=wareneingang-bedarf">Projektanfrage</a></p>
+<script>
+// Eigenständiges Offline-Modell. Alle Mengen sind ganze Gramm.
+function pruefen(daten) {
+  const fehler = [];
+  const fail = text => fehler.push(text);
+  const id = v => typeof v === "string" && v.trim() === v && v.length > 0;
+  const menge = v => Number.isSafeInteger(v) && v > 0 && v <= 1000000000;
+  function liste(name) {
+    if (!Array.isArray(daten?.[name]) || daten[name].length > 1000) {
+      fail(name + ": Liste mit höchstens 1000 Einträgen erwartet.");
+      return [];
+    }
+    return daten[name];
+  }
+  const bedarf = new Map(), lieferungen = new Set(), rollen = new Set();
+  const bestellt = daten?.bestellt_g;
+  if (!menge(bestellt)) fail("bestellt_g muss eine positive ganze Grammzahl sein.");
+  for (const b of liste("bedarfe")) {
+    if (!id(b?.id) || !menge(b?.menge_g) || bedarf.has(b.id)) {
+      fail("Ungültiger oder doppelter Bedarf.");
+      continue;
+    }
+    bedarf.set(b.id, {id: b.id, bedarf_g: b.menge_g, zugeordnet_g: 0});
+  }
+  const eingang = [];
+  let erhalten = 0, mehr = 0, offen = 0;
+  for (const l of liste("lieferungen")) {
+    if (!id(l?.id) || !id(l?.rolle) || !menge(l?.menge_g) ||
+        lieferungen.has(l.id) || rollen.has(l.rolle) || !Array.isArray(l.zuordnungen) ||
+        l.zuordnungen.length > 1000) {
+      fail("Ungültiger oder doppelter Wareneingang.");
+      continue;
+    }
+    lieferungen.add(l.id);
+    rollen.add(l.rolle);
+    erhalten += l.menge_g;
+    let verteilt = 0;
+    const seen = new Set();
+    for (const z of l.zuordnungen) {
+      if (!id(z?.bedarf) || !menge(z?.menge_g) || !bedarf.has(z.bedarf) || seen.has(z.bedarf)) {
+        fail("Ungültige, unbekannte oder doppelte Zuordnung in " + l.id);
+        continue;
+      }
+      seen.add(z.bedarf);
+      verteilt += z.menge_g;
+      bedarf.get(z.bedarf).zugeordnet_g += z.menge_g;
+    }
+    const extra = l.mehr_g === undefined ? 0 : l.mehr_g;
+    if (!Number.isSafeInteger(extra) || extra < 0 || extra > 1000000000) {
+      fail("Ungültige Mehrmenge in " + l.id);
+      continue;
+    }
+    if (verteilt + extra > l.menge_g) fail("Überzuordnung in " + l.id);
+    const rest = l.menge_g - verteilt - extra;
+    mehr += extra;
+    offen += rest;
+    eingang.push({id:l.id, rolle:l.rolle, menge_g:l.menge_g, zugeordnet_g:verteilt, mehr_g:extra, offen_g:rest});
+  }
+  if (erhalten > bestellt) fail("Wareneingang über Bestellmenge: gesondert klären.");
+  for (const b of bedarf.values()) {
+    if (b.zugeordnet_g > b.bedarf_g) fail("Bedarf überzugeordnet: " + b.id);
+    b.offen_g = b.bedarf_g - b.zugeordnet_g;
+  }
+  if ([...bedarf.values()].reduce((s,b)=>s+b.bedarf_g,0) > bestellt)
+    fail("Summe der Bedarfe übersteigt die Bestellung.");
+  if (fehler.length) return {gueltig:false, fehler};
+  return {gueltig:true, bestellt_g:bestellt, erhalten_g:erhalten,
+    noch_ausstehend_g:bestellt-erhalten, mehr_g:mehr, offen_g:offen,
+    bedarfe:[...bedarf.values()], lieferungen:eingang};
+}
+
+const beispiel = "{\n  \"bestellt_g\": 240000,\n  \"bedarfe\": [\n    {\"id\":\"BED-A\",\"menge_g\":60000},\n    {\"id\":\"BED-B\",\"menge_g\":70000},\n    {\"id\":\"BED-C\",\"menge_g\":50000}\n  ],\n  \"lieferungen\": [\n    {\"id\":\"WE-1\",\"rolle\":\"ROLLE-1\",\"menge_g\":90000,\n     \"zuordnungen\":[{\"bedarf\":\"BED-A\",\"menge_g\":60000},{\"bedarf\":\"BED-B\",\"menge_g\":30000}]},\n    {\"id\":\"WE-2\",\"rolle\":\"ROLLE-2\",\"menge_g\":150000,\"mehr_g\":60000,\n     \"zuordnungen\":[{\"bedarf\":\"BED-B\",\"menge_g\":40000},{\"bedarf\":\"BED-C\",\"menge_g\":50000}]}\n  ]\n}";
+const input = document.getElementById("eingabe"), output = document.getElementById("ausgabe");
+input.value = beispiel;
+document.getElementById("pruefen").onclick = () => {
+  try { output.textContent = JSON.stringify(pruefen(JSON.parse(input.value)),null,2); }
+  catch { output.textContent = "Ungültiges JSON."; }
+};
+document.getElementById("reset").onclick = () => {
+  input.value = beispiel; output.textContent = "Noch nicht geprüft.";
+};
+input.oninput = () => { output.textContent = "Eingabe geändert. Bitte erneut prüfen."; };
+</script></html>

@@ -52,3 +52,7 @@ Das Verzeichnis verbindungsstatus-pruefung/ enthält eigenständigen Lerncode, T
 Die Ergänzung `fremdfertigung-zuordnung/` enthält eigenständig erstellten
 Lerncode, Tests und erfundene Daten zur Mengenzuordnung. Die vorstehenden
 Rechte- und Herkunftsgrenzen gelten unverändert.
+
+Der eigenständige Lerncode unter `wareneingang-bedarf/` einschließlich Tests
+und erfundener Daten unterliegt denselben Rechte- und Herkunftsgrenzen.
+Es erfolgt keine Verbindung zu Einkaufs-, Lager- oder Kundensystemen.
