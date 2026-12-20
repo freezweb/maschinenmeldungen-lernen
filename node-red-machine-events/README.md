@@ -10,7 +10,7 @@ Dieses kostenlose Node-RED-Beispiel zeigt, wie Meldungen aus der Fertigung vor e
 
 Die Kennung besteht innerhalb dieses Beispiels aus Maschine und Ereigniskennung. Ein Konflikt hält die gesamte Gruppe zurück. Maximal 100 Meldungen werden je Durchlauf geprüft. Es gibt kein dauerhaftes Wiederholungsregister und keine bestätigte ERP-Buchung.
 
-Mit `node --test flow.test.cjs` lassen sich die sechs lokalen Tests ausführen. Für einen betrieblichen Anschluss müssen unter anderem Kennungen, Korrekturen, Berechtigungen und Zielquittungen vereinbart werden. [Eigenen Datenweg unverbindlich beschreiben](https://anesda-nord.de/projektanfrage?thema=software&beispiel=produktion) · [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
+Mit `node --test flow.test.cjs` lassen sich die sechs lokalen Tests ausführen. Für einen betrieblichen Anschluss müssen unter anderem Kennungen, Korrekturen, Berechtigungen und Zielquittungen vereinbart werden. [Eigenen Datenweg unverbindlich beschreiben](https://anesda-nord.de/projektanfrage?thema=software&beispiel=produktion&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=node-red-machine-events) · [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
 
 # Review machine events before an ERP handover
 
