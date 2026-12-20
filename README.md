@@ -4,6 +4,8 @@
 
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Zählerstände beim Auftragswechsel zuordnen](zaehler-auftragswechsel/README.md) · [Vier Fälle im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/zaehler-auftragswechsel/)
+
 [Maschinendaten vor der KI-Auswertung prüfen](industrial-ai-data-readiness/README.md)
 
 Die Lernbeispiele stammen von **Anesda Nord**. Wir entwickeln [individuelle Software und Schnittstellen für die Produktion](https://anesda-nord.de/individuelle-software). Die Beispiele verwenden erfundene Daten und führen keine betrieblichen Buchungen aus.

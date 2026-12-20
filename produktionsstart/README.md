@@ -1,5 +1,7 @@
 # Einstieg in die Produktionsintegration
 
+Ergänzend zeigt die [Zuordnung von Zählerständen beim Auftragswechsel](../zaehler-auftragswechsel/README.md), welche Mengen ohne einen Grenzstand offenbleiben.
+
 Wo fehlen zwischen ERP und Fertigung Daten? Diese drei Offline-Beispiele helfen, eine erste Schnittstelle fachlich einzugrenzen. Sie verwenden ausschließlich erfundene Daten. Es wird keine Maschine angesteuert und keine Buchung ausgelöst.
 
 ## 1. Felder und Einheiten absprechen
