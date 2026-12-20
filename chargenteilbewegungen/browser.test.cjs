@@ -27,3 +27,12 @@ test('page uses only local scripts and labels all quantities',()=>{
   for(const id of ['received','consumed','returned','reclassified']) assert.match(html,new RegExp('for="'+id+'"'));
   assert.doesNotMatch(html,/<script[^>]+src="https?:/);
 });
+
+test('Projektanfrage traegt die Zuordnung zur Chargen-Lernhilfe',()=>{
+  const m=read('index.html').match(/href="([^"]+)"[^>]*>Chargen-Datenweg unverbindlich besprechen/);
+  assert.ok(m);
+  const u=new URL(m[1].replaceAll('&amp;','&'));
+  assert.equal(u.origin,'https://anesda-nord.de');
+  assert.equal(u.pathname,'/projektanfrage');
+  for(const [k,v] of Object.entries({thema:'software',beispiel:'charge',utm_source:'maschinenmeldungen-lernen',utm_medium:'lernwerkzeug',utm_campaign:'chargen-teilbewegungen'})) assert.equal(u.searchParams.get(k),v);
+});
