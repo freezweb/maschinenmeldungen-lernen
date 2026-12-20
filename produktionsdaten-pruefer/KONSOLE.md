@@ -15,3 +15,5 @@ Exitcode 0 bedeutet, dass die geprüften Regeln keinen Fehler gefunden haben. Co
 Eine Lieferung ist über das Fertigungslos zugeordnet. Die genaue Materialmenge einer einzelnen Lieferung lässt sich daraus nicht ableiten. Die Prüfung ersetzt weder Qualitätsfreigabe noch Bestandsprüfung. Es gibt keine Verbindung zu Maschinen oder ERP-Systemen.
 
 Der Browser-Prüfer liegt in `index.html`. Die Konsole benötigt keine Paketinstallation und keine Netzwerkverbindung.
+
+Lieferungen dürfen mehrere Fertigungslose enthalten. Je Kombination aus Lieferung, Auftrag und Fertigungslos wird eine Zeile erwartet. Mehrere Positionen derselben Kombination vorher in derselben Einheit zusammenfassen.

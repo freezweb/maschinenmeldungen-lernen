@@ -36,7 +36,7 @@ function validate(input){
   rows.forEach((r,i)=>{const label=kind+' Zeile '+(i+2);if(r.length!==head.length){errors.push(label+': falsche Spaltenzahl.');return;}
    const obj=Object.fromEntries(head.map((k,j)=>[k,r[j].trim()]));
    if(columns.some(c=>!obj[c]))errors.push(label+': Pflichtfeld leer.');
-   const id=obj[columns[0]];if(ids.has(id))errors.push(label+': doppelte Kennung '+id);ids.add(id);
+   const id=kind==='ships'?JSON.stringify([obj.lieferung,obj.auftrag,obj.fertigungslos]):obj[columns[0]];if(ids.has(id))errors.push(label+': doppelte Kennung '+id);ids.add(id);
    const q=obj[kind==='orders'?'sollmenge':'menge'];if(!quantity(q))errors.push(label+': Menge muss eine positive Dezimalzahl mit höchstens 1000 Zeichen sein.');
    tables[kind].push(obj);
   });

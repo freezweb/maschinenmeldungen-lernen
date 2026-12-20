@@ -9,7 +9,7 @@
 
 <p class="muted">Anesda Nord · Custom software</p><h1>Check production data locally</h1>
 <p><a href="./index.html" lang="de">Deutsch</a></p>
-<p>Check whether orders, material uses and deliveries match through unique identifiers. The check runs entirely in this browser. Files are not uploaded or stored.</p>
+<p>Check whether orders, material uses and deliveries match through unique identifiers. A shipment may contain multiple production lots. Provide one row per shipment, order and production lot combination. The check runs entirely in this browser. Files are not uploaded or stored.</p>
 <section><h2>Example or local CSV files</h2><p>Use UTF-8 files with semicolons and a header row. Keep the German column names shown in the sample files. Maximum 2 MB per file.</p>
 <p>Download the fictional sample files as format templates.</p>
 <ul><li><a download href="./anesda-nord-beispiel-auftraege.csv">Orders CSV</a></li><li><a download href="./anesda-nord-beispiel-verwendungen.csv">Material uses CSV</a></li><li><a download href="./anesda-nord-beispiel-lieferungen.csv">Deliveries CSV</a></li></ul>
@@ -65,7 +65,7 @@ function validate(input){
   rows.forEach((r,i)=>{const label=kind+' row '+(i+2);if(r.length!==head.length){errors.push(label+': incorrect column count.');return;}
    const obj=Object.fromEntries(head.map((k,j)=>[k,r[j].trim()]));
    if(columns.some(c=>!obj[c]))errors.push(label+': required field is empty.');
-   const id=obj[columns[0]];if(ids.has(id))errors.push(label+': duplicate identifier '+id);ids.add(id);
+   const id=kind==='ships'?JSON.stringify([obj.lieferung,obj.auftrag,obj.fertigungslos]):obj[columns[0]];if(ids.has(id))errors.push(label+': duplicate identifier '+id);ids.add(id);
    const q=obj[kind==='orders'?'sollmenge':'menge'];if(!quantity(q))errors.push(label+': quantity must be a positive decimal with at most 1000 characters.');
    tables[kind].push(obj);
   });
@@ -107,7 +107,7 @@ function show(input){const result=validate(input);current=null;for(const id of [
  const list=document.createElement('ul');
  for(const b of result.balances){const li=document.createElement('li');li.textContent=b.auftrag+': '+b.geliefert+' of '+b.soll+' '+b.einheit+' delivered, '+b.offen+' '+b.einheit+' open'+(b.complete?' (target reached).':'.');list.append(li);}
  el('balances').replaceChildren(list);
- current=result.tables;const p=document.createElement('p');p.className='ok';p.textContent='Structure and checked relationships match. '+current.orders.length+' orders, '+current.uses.length+' material uses, '+current.ships.length+' deliveries.';box.append(p);
+ current=result.tables;const p=document.createElement('p');p.className='ok';p.textContent='Structure and checked relationships match. '+current.orders.length+' orders, '+current.uses.length+' material uses, '+current.ships.length+' delivery rows.';box.append(p);
  for(const v of [...new Set(current.uses.map(x=>x.materialcharge))].sort())el('lot').add(new Option(v,v));
  for(const v of [...new Set(current.orders.map(x=>x.auftrag))].sort())el('order').add(new Option(v,v));
 }

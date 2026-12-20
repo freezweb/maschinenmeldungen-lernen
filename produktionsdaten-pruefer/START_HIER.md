@@ -23,3 +23,7 @@ eigenständige Lernhilfe ohne Produkt- oder Kundensystemquellen.
 ## Prüfung in der Konsole
 
 Mit [KONSOLE.md](KONSOLE.md) lassen sich dieselben Prüfregeln ohne Browser ausführen. Die Ausgabe bleibt lokal.
+
+## Mehrere Fertigungslose in einer Lieferung
+
+Eine Lieferung darf mehrere Aufträge und Fertigungslose enthalten. Je Kombination aus Lieferung, Auftrag und Fertigungslos wird genau eine Zeile erwartet. Mehrere Positionen derselben Kombination müssen vor der Prüfung in derselben Einheit zusammengefasst werden. Doppelte Kombinationen werden abgewiesen.

@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#172d39;font:16px/1.55 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:2rem 1rem 4rem}h1,h2{line-height:1.2}h1{font-size:clamp(2rem,5vw,3.4rem)}section{background:white;border:1px solid #ccd7dc;border-radius:12px;padding:1.3rem;margin:1.2rem 0}label{display:block;margin:.8rem 0;font-weight:600}input,select,button{font:inherit;max-width:100%}button{background:#125776;color:white;border:0;border-radius:6px;padding:.65rem 1rem;cursor:pointer;margin:.4rem .3rem .4rem 0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e99527;outline-offset:2px}.muted{color:#425b66}.error{color:#8c241b}.ok{color:#175b37}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f5;padding:1rem;border-radius:6px}a{color:#125776}ul{padding-left:1.4rem}
 </style></head><body><main>
 <p class="muted">Anesda Nord · Individuelle Software</p><h1>Produktionsdaten lokal prüfen</h1>
-<p>Prüfen Sie, ob Aufträge, Materialverwendungen und Lieferungen über eindeutige Kennungen zusammenpassen. Die Prüfung läuft ausschließlich in diesem Browser. Dateien werden nicht hochgeladen oder gespeichert.</p>
+<p>Prüfen Sie, ob Aufträge, Materialverwendungen und Lieferungen über eindeutige Kennungen zusammenpassen. Lieferungen können mehrere Fertigungslose enthalten. Je Lieferung, Auftrag und Fertigungslos wird eine Zeile erwartet. Die Prüfung läuft ausschließlich in diesem Browser. Dateien werden nicht hochgeladen oder gespeichert.</p>
 <p><a href="./index.en.html" lang="en">English version</a></p>
 <section><h2>Beispiel oder eigene CSV-Dateien</h2><p>Erwartet werden UTF-8-Dateien mit Semikolon als Trennzeichen und einer Kopfzeile. Die Spaltennamen entsprechen dem Beispielpaket. Maximal 2 MB je Datei.</p>
 <p>Die fiktiven Beispieldateien können Sie auch einzeln herunterladen und als Formatvorlage verwenden.</p>
@@ -69,7 +69,7 @@ function validate(input){
   rows.forEach((r,i)=>{const label=kind+' Zeile '+(i+2);if(r.length!==head.length){errors.push(label+': falsche Spaltenzahl.');return;}
    const obj=Object.fromEntries(head.map((k,j)=>[k,r[j].trim()]));
    if(columns.some(c=>!obj[c]))errors.push(label+': Pflichtfeld leer.');
-   const id=obj[columns[0]];if(ids.has(id))errors.push(label+': doppelte Kennung '+id);ids.add(id);
+   const id=kind==='ships'?JSON.stringify([obj.lieferung,obj.auftrag,obj.fertigungslos]):obj[columns[0]];if(ids.has(id))errors.push(label+': doppelte Kennung '+id);ids.add(id);
    const q=obj[kind==='orders'?'sollmenge':'menge'];if(!quantity(q))errors.push(label+': Menge muss eine positive Dezimalzahl mit höchstens 1000 Zeichen sein.');
    tables[kind].push(obj);
   });
@@ -111,7 +111,7 @@ function show(input){const result=validate(input);current=null;for(const id of [
  const list=document.createElement('ul');
  for(const b of result.balances){const li=document.createElement('li');li.textContent=b.auftrag+': '+b.geliefert+' von '+b.soll+' '+b.einheit+' geliefert, '+b.offen+' '+b.einheit+' offen'+(b.complete?' (Soll erreicht).':'.');list.append(li);}
  el('balances').replaceChildren(list);
- current=result.tables;const p=document.createElement('p');p.className='ok';p.textContent='Struktur und geprüfte Beziehungen passen. '+current.orders.length+' Aufträge, '+current.uses.length+' Verwendungen, '+current.ships.length+' Lieferungen.';box.append(p);
+ current=result.tables;const p=document.createElement('p');p.className='ok';p.textContent='Struktur und geprüfte Beziehungen passen. '+current.orders.length+' Aufträge, '+current.uses.length+' Verwendungen, '+current.ships.length+' Lieferpositionen.';box.append(p);
  for(const v of [...new Set(current.uses.map(x=>x.materialcharge))].sort())el('lot').add(new Option(v,v));
  for(const v of [...new Set(current.orders.map(x=>x.auftrag))].sort())el('order').add(new Option(v,v));
 }
