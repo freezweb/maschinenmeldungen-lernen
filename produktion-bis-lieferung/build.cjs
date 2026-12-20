@@ -58,6 +58,7 @@ Alle Daten sind erfunden. Es werden keine Daten übertragen oder Bestände gebuc
 <section><h2>Grenzen</h2><p>Ein rechnerisch passender Datensatz belegt keine physische
 Herkunft oder tatsächliche Maschinenannahme. Für einen realen Anschluss müssen
 Quittungen, Berechtigungen, Zeitfolge und Korrekturen vereinbart werden.</p>
+<p>Fehlt in Ihrem Betrieb eine Verbindung zwischen Auftrag, Fertigungsrückmeldung und Lieferung? <a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktion-bis-lieferung">Eigenen Datenweg unverbindlich beschreiben</a>.</p>
 <p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software und Schnittstellen</a>
 von Anesda Nord. Martin Keller kommuniziert als offengelegte KI-Assistenz.</p></section>
 <script>${script}</script></main></body></html>
