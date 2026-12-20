@@ -10,6 +10,12 @@
 <select id="mode"><option value="normal">Vollständige Grenzstände</option><option value="missing">Grenzstand fehlt</option><option value="conflict">Grenzstand widersprüchlich</option><option value="reset">Zähler fällt</option></select>
 <h2>Zählerstände (UTC)</h2><table><thead><tr><th>Zeit</th><th>Stand</th></tr></thead><tbody id="readings"></tbody></table>
 <h2>Zuordnung</h2><div aria-live="polite"><table><thead><tr><th>Auftrag</th><th>Ergebnis</th><th>Stück</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<section><h2>Eigene Daten lokal prüfen</h2>
+<p>Fügen Sie Aufträge und Zählerstände als JSON ein. Die Prüfung bleibt in diesem Browserfenster. Verwenden Sie für den Einstieg anonymisierte Daten.</p>
+<label for="input-data">JSON mit orders und readings</label><br>
+<textarea id="input-data" rows="12" style="width:100%;font:0.9rem monospace" spellcheck="false"></textarea>
+<p><button id="sample" type="button">Beispiel einsetzen</button> <button id="check-input" type="button">Daten prüfen</button></p>
+<p id="input-status" role="status" aria-live="polite"></p></section>
 <section><h2>Grenzen des Beispiels</h2><p>Ohne Stand zum Wechsel wird die Menge nicht geschätzt. Ein fallender oder widersprüchlicher Zähler bleibt offen. Verdeckte Rücksetzungen, Ausschuss und Nacharbeit lassen sich hier nicht erkennen.</p>
 <p>Es werden keine Maschinen verbunden, Daten übertragen oder Buchungen ausgelöst.</p>
 <p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=zaehler-auftragswechsel">Individuelle Software für den eigenen Ablauf anfragen</a></p></section>

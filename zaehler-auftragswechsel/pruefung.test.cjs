@@ -9,3 +9,11 @@ test('Identische Wiederholung ist kein zusätzlicher Zählerstand',()=>{const x=
 test('Überlappende Aufträge werden abgewiesen',()=>{const x=example();x.orders[1].from=x.orders[0].from;assert.throws(()=>check(x),/überschneiden/);});
 test('Ungültige Werte werden abgewiesen',()=>{const x=example();x.readings[0].count=-1;assert.throws(()=>check(x));x.readings[0].count=1;x.orders[0].from='morgen';assert.throws(()=>check(x));});
 test('Zwischenzeitlicher Reset bleibt offen',()=>{const x=example();x.readings.push({at:'2026-12-20T08:30:00.000Z',count:90});assert.equal(check(x)[0].stueck,null);});
+
+test('Eigene JSON-Daten werden geprüft',()=>assert.deepEqual(require('./pruefung.js').parseInput(JSON.stringify(example('normal'))),example('normal')));
+test('Fehlerhafte Eingaben liefern keine Schätzung',()=>{
+  const {parseInput}=require('./pruefung.js');
+  for (const x of ['{','null','{}','{"orders":[],"readings":[]}', 'x'.repeat(200001)]) assert.throws(()=>parseInput(x));
+  const d=example('normal');d.orders[1].id=d.orders[0].id;
+  assert.throws(()=>parseInput(JSON.stringify(d)),/eindeutig/);
+});
