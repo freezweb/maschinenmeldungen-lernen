@@ -14,6 +14,10 @@
 
 [Maschinendaten vor der KI-Auswertung prüfen](industrial-ai-data-readiness/README.md)
 
+## Ihren eigenen Fertigungsablauf beschreiben
+
+Fehlen zwischen Maschine, ERP und Lager Auftrags-, Mengen- oder Chargenangaben? [Beschreiben Sie Ihren Ablauf unverbindlich](https://anesda-nord.de/projektanfrage?thema=software). Für die Anfrage genügen eine E-Mail-Adresse und Ihr Anliegen. Bitte keine Passwörter oder vertraulichen Kundendaten mitsenden.
+
 Die Lernbeispiele stammen von **Anesda Nord**. Wir entwickeln [individuelle Software und Schnittstellen für die Produktion](https://anesda-nord.de/individuelle-software). Die Beispiele verwenden erfundene Daten und führen keine betrieblichen Buchungen aus.
 
 ## Einstieg mit Node-RED
