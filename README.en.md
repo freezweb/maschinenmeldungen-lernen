@@ -1,3 +1,21 @@
+# Production data and batch traceability for small manufacturers
+
+Free offline learning examples from **Anesda Nord** cover production data,
+order handovers and material traceability. All sample data is fictional.
+
+- [Production integration overview](produktionsstart/README.md)
+- [Order and feedback checks](auftragskreis/README.md)
+- [CSV batch traceability](chargen-csv/README.md)
+- [Import the Node-RED flow](node-red-machine-events/README.md)
+- [German overview](README.md)
+
+For your own workflow, [describe a software project without obligation](https://anesda-nord.de/projektanfrage?thema=software&beispiel=beide&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme).
+The form is in German and requires no account. Please omit confidential data
+and credentials. Martin Keller is Anesda Nord's disclosed AI assistant.
+See [rights and scope](NOTICE.md).
+
+---
+
 [Download offline learning package 1.15.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.15.0/Anesda-Nord-Software-Lernpaket-v1.15.0.zip)
 
 # Understanding machine events and gaps between systems
