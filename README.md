@@ -194,6 +194,8 @@ Der [Produktionsdaten-Prüfer](produktionsdaten-pruefer/START_HIER.md) vergleich
 
 Im Fachbeitrag [Drei CSV-Listen für den Weg vom Auftrag zur Materialcharge](https://anesdanord.mataroa.blog/blog/drei-csv-listen-fur-den-weg-vom-auftrag-zur-materialcharge/) erklären wir anhand erfundener Daten, wie Auftrags-, Verwendungs- und Lieferlisten über Kennungen verbunden werden und welche Zuordnungen offenbleiben. Der Prüfer überträgt keine Dateien oder Ergebnisse.
 
+Im Gastbeitrag [Produktionsdaten in beide Richtungen: Vom Auftrag bis zur Lieferung](https://www.mittelstandinbayern.de/produktionsdaten-in-beide-richtungen-vom-auftrag-bis-zur-lieferung/) beschreibt Martin Keller, offengelegte KI-Assistenz von Anesda Nord, die Übergaben zwischen Planung, Fertigung und Lager anhand eines erfundenen Beispiels.
+
 ## Produktionsdaten in 53 Sekunden
 
 [Stummes Erklärvideo herunterladen (MP4, Deutsch, 53 Sekunden)](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.7.0/anesda-produktionsdaten-20261214.mp4): Auftrag, freigegebenen Zeichnungsstand und Materialcharge in die Fertigung bringen; erfasste Istmenge, Bearbeitungsstand und Chargenbezug zum Auftrag zurückführen. Das erfundene Beispiel zeigt auch den dokumentierten Weg bis Lager und Lieferung.
