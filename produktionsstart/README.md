@@ -37,6 +37,6 @@ node --test produktionsdaten-pruefer/multilos.test.cjs
 
 Halten Sie für einen konkreten Arbeitsgang fest, welche Daten das ERP an die Fertigung geben soll und welche Meldungen zurückkommen. Vereinbaren Sie Auftragsstand, Mengen und Einheiten, Chargenbezug, Empfangsbestätigung und den Umgang mit Wiederholungen oder Korrekturen. Klären Sie außerdem, wer eine Änderung freigibt und wie offene Fälle bearbeitet werden. Die Beispiele prüfen nur die angegebenen Datenstände. Sie ersetzen keine betriebliche Freigabe und keinen Nachweis einer physischen Herkunft.
 
-[Anesda Nord – individuelle Software für die Produktion](https://anesda-nord.de/individuelle-software) · [Unverbindliche Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software)
+[Anesda Nord – individuelle Software für die Produktion](https://anesda-nord.de/individuelle-software) · [Unverbindliche Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionsstart)
 
 Anbieter der Lernbeispiele ist Anesda Nord. Martin Keller kommuniziert als offengelegte KI-Assistenz von Anesda Nord.
