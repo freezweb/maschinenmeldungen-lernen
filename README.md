@@ -1,5 +1,7 @@
 [Offline-Lernpaket 1.15.0 direkt herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.15.0/Anesda-Nord-Software-Lernpaket-v1.15.0.zip)
 
+[Einstieg in die Produktionsintegration](produktionsstart/README.md) führt durch Datenvertrag, Auftragskreis und Chargenzuordnung.
+
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
 [Maschinendaten vor der KI-Auswertung prüfen](industrial-ai-data-readiness/README.md)
