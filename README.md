@@ -1,8 +1,10 @@
 # [Wareneingänge auf mehrere Materialbedarfe prüfen](wareneingang-bedarf/README.md)
 
+[![Fiktive Zuordnung von zwei Rollen zu drei Bedarfen und einer Mehrmenge](assets/wareneingang-zuordnung.svg)](https://freezweb.github.io/maschinenmeldungen-lernen/wareneingang-bedarf/)
+
 [Im Browser ausprobieren](https://freezweb.github.io/maschinenmeldungen-lernen/wareneingang-bedarf/) – mit erfundenen Rollen, Teilmengen und ausdrücklich ausgewiesener Mehrmenge.
 
-[Offline-Lernpaket 1.15.0 direkt herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.15.0/Anesda-Nord-Software-Lernpaket-v1.15.0.zip)
+[Offline-Lernpaket 1.16.0 direkt herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.16.0/Anesda-Nord-Software-Lernpaket-v1.16.0.zip)
 
 [Einstieg in die Produktionsintegration](produktionsstart/README.md) führt durch Datenvertrag, Auftragskreis und Chargenzuordnung.
 

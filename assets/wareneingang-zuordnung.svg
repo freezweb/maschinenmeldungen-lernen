@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+  <title id="title">Fiktive Wareneingänge auf drei Materialbedarfe verteilen</title>
+  <desc id="desc">Rolle 1 liefert 90 kg, davon 60 kg für Bedarf A und 30 kg für B. Rolle 2 liefert 150 kg, davon 40 kg für B, 50 kg für C und 60 kg Mehrmenge. Insgesamt sind 180 kg zugeordnet und 60 kg als Mehrmenge ausgewiesen.</desc>
+  <rect width="900" height="340" rx="14" fill="#f3f7f9"/>
+  <g font-family="Arial, sans-serif" fill="#173442">
+    <text x="28" y="37" font-size="23" font-weight="700">Wareneingang → Materialbedarf</text>
+    <text x="28" y="62" font-size="15">Fiktives Beispiel · 240 kg bestellt und eingegangen</text>
+    <g fill="#fff" stroke="#7995a3" stroke-width="1.5">
+      <rect x="28" y="84" width="406" height="182" rx="10"/>
+      <rect x="466" y="84" width="406" height="182" rx="10"/>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="46" y="115">Rolle 1 · 90 kg</text>
+      <text x="484" y="115">Rolle 2 · 150 kg</text>
+    </g>
+    <g font-size="17">
+      <text x="46" y="151">60 kg → Bedarf A</text>
+      <text x="46" y="181">30 kg → Bedarf B</text>
+      <text x="484" y="151">40 kg → Bedarf B</text>
+      <text x="484" y="181">50 kg → Bedarf C</text>
+      <text x="484" y="211" fill="#71480b" font-weight="700">60 kg → Mehrmenge</text>
+    </g>
+    <rect x="28" y="282" width="844" height="38" rx="8" fill="#dcecf0"/>
+    <text x="44" y="307" font-size="16" font-weight="700">A: 60 kg · B: 70 kg · C: 50 kg · Mehrmenge: 60 kg</text>
+  </g>
+</svg>
