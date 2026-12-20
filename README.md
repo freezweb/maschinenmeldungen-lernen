@@ -25,7 +25,7 @@ von Anesda Nord. [Hinweise zu Rechten und Umfang](NOTICE.md).
 
 [Im Browser ausprobieren](https://freezweb.github.io/maschinenmeldungen-lernen/wareneingang-bedarf/) – mit erfundenen Rollen, Teilmengen und ausdrücklich ausgewiesener Mehrmenge.
 
-[Offline-Lernpaket 1.16.0 direkt herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.16.0/Anesda-Nord-Software-Lernpaket-v1.16.0.zip)
+[Offline-Lernpaket 1.17.0 direkt herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.17.0/Anesda-Nord-Software-Lernpaket-v1.17.0.zip)
 
 [Einstieg in die Produktionsintegration](produktionsstart/README.md) führt durch Datenvertrag, Auftragskreis und Chargenzuordnung.
 
