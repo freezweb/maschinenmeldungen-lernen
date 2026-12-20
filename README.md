@@ -10,6 +10,12 @@
 
 Die Lernbeispiele stammen von **Anesda Nord**. Wir entwickeln [individuelle Software und Schnittstellen für die Produktion](https://anesda-nord.de/individuelle-software). Die Beispiele verwenden erfundene Daten und führen keine betrieblichen Buchungen aus.
 
+## Einstieg mit Node-RED
+
+[Importierbarer Offline-Flow](node-red-machine-events/README.md) prüft erfundene Maschinenmeldungen auf Wiederholungen und Widersprüche vor einer möglichen ERP-Übergabe. Die Anleitung beschreibt den Import von [flow.json](node-red-machine-events/flow.json). Der Flow verbindet sich mit keiner Maschine oder ERP-Instanz und bucht nichts.
+
+English: [Import the offline Node-RED flow](node-red-machine-events/README.md) to review synthetic machine events before a possible ERP handover. The flow has no machine or ERP connection and books nothing.
+
 [Chargenwege aus einer CSV prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/chargen-csv/) zeigt mit erfundenen Daten, wie ausdrücklich erfasste Materialbeziehungen vorwärts und rückwärts geprüft werden. Unvollständige Paarzuordnungen werden abgewiesen. [Quellen und CLI](chargen-csv/README.md).
 
 ## Drei Einstiege direkt im Browser
