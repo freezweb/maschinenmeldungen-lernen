@@ -1,5 +1,7 @@
 # Production data and batch traceability for small manufacturers
 
+- [Production software project worksheet (German)](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/)
+
 Free offline learning examples from **Anesda Nord** cover production data,
 order handovers and material traceability. All sample data is fictional.
 

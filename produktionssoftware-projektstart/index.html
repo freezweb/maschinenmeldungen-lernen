@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projektstart für Produktionssoftware | Anesda Nord</title>
+  <style>
+    :root{font:16px/1.5 system-ui,sans-serif;color:#17283c;background:#f3f6fa}
+    body{margin:0} main{max-width:760px;margin:auto;padding:1.5rem}
+    h1,h2{line-height:1.2} fieldset,section{background:white;border:1px solid #c5d0dc;border-radius:.6rem;padding:1rem;margin:1rem 0}
+    legend{font-weight:700} label{display:block;margin:.7rem 0} textarea,input[type=text]{box-sizing:border-box;width:100%;font:inherit;padding:.5rem;border:1px solid #8798aa;border-radius:.3rem}
+    textarea{min-height:5rem} button,a.action{display:inline-block;font:inherit;padding:.55rem .85rem;border:1px solid #17558a;border-radius:.3rem;background:#17558a;color:white;cursor:pointer;text-decoration:none;margin:.25rem .25rem .25rem 0}
+    button.secondary{background:white;color:#17558a} :focus-visible{outline:3px solid #cf6500;outline-offset:2px}
+    .hint{color:#394e64;font-size:.95rem} [hidden]{display:none!important}
+  </style>
+  <script defer src="brief.js"></script>
+</head>
+<body><main>
+  <header><p>Anesda Nord · Kostenloses Offline-Arbeitsblatt</p>
+    <h1>Produktionssoftware: einen Projektstart vorbereiten</h1>
+    <p>Beschreiben Sie einen einzelnen Ablauf zwischen Fertigung, Lager und vorhandenen Programmen. Das Blatt erstellt eine Zusammenfassung auf Ihrem Gerät.</p>
+    <p class="hint">Bitte keine vertraulichen Daten, echten Chargennummern oder Zugangsdaten eintragen. Das Blatt überträgt keine Eingaben.</p>
+  </header>
+  <form id="brief-form">
+    <fieldset><legend>1. Ablauf und Ziel</legend>
+      <label>Welcher Ablauf soll besser funktionieren?
+        <textarea name="process" required maxlength="1000" placeholder="Beispiel: Rückmeldungen zu Teilmengen werden aus Papierlisten übertragen."></textarea></label>
+      <label>Was soll am Ende möglich sein?
+        <textarea name="outcome" required maxlength="1000" placeholder="Beispiel: Offene Mengen je Auftrag erkennen."></textarea></label>
+    </fieldset>
+    <fieldset><legend>2. Benötigte Datenwege</legend>
+      <label><input type="checkbox" name="flow" value="from"> Daten aus der Fertigung erfassen</label>
+      <label><input type="checkbox" name="flow" value="to"> Aufträge oder Vorgaben in die Fertigung bringen</label>
+      <label><input type="checkbox" name="flow" value="batch"> Materialchargen und Lieferungen zuordnen</label>
+      <label><input type="checkbox" name="flow" value="other"> Sonstiger Ablauf</label>
+      <label>Welche Systeme oder Unterlagen sind beteiligt?
+        <textarea name="systems" maxlength="1000" placeholder="Beispiel: ERP, Maschinenanzeige, Lagerliste; keine Zugangsdaten."></textarea></label>
+      <p class="hint" id="flow-error" role="alert" hidden>Bitte mindestens einen Datenweg auswählen.</p>
+    </fieldset>
+    <fieldset><legend>3. Klärung und Abnahme</legend>
+      <label>Was soll bei fehlenden oder widersprüchlichen Daten passieren?
+        <textarea name="exception" maxlength="1000" placeholder="Zum Beispiel: zur Prüfung an die Schichtleitung geben."></textarea></label>
+      <label>Woran erkennen Sie, dass der Ablauf funktioniert?
+        <textarea name="acceptance" required maxlength="1000" placeholder="Beispiel: Eine wiederholte Meldung erhöht die Istmenge nicht erneut."></textarea></label>
+      <label>Wer sollte fachlich mitprüfen? (Rolle genügt)
+        <input type="text" name="owner" maxlength="120" placeholder="Produktionsleitung, Lager, IT"></label>
+    </fieldset>
+    <button type="submit">Zusammenfassung erstellen</button>
+    <button type="button" class="secondary" id="example">Fiktives Beispiel einsetzen</button>
+    <button type="reset" class="secondary">Eingaben löschen</button>
+  </form>
+  <section id="result" hidden aria-live="polite">
+    <h2>Ihre lokale Zusammenfassung</h2>
+    <label for="preview">Zum Prüfen und Kopieren</label>
+    <textarea id="preview" readonly rows="14"></textarea>
+    <button type="button" id="download">Textdatei herunterladen</button>
+    <a class="action" id="inquiry" href="https://anesda-nord.de/projektanfrage?thema=software">Softwareanfrage öffnen</a>
+    <p class="hint">Die Anfrage öffnet ein separates Formular. Ihre Eingaben werden nicht automatisch übernommen. Prüfen Sie vor dem Teilen, welche Angaben Sie weitergeben möchten.</p>
+  </section>
+  <footer><p class="hint">Anesda Nord · Martin Keller ist die offengelegte KI-Assistenz. Das Arbeitsblatt erstellt keine Buchung oder technische Freigabe. <a href="https://anesda-nord.de/individuelle-software">Individuelle Software</a></p></footer>
+</main></body>
+</html>

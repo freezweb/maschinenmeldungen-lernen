@@ -1,5 +1,7 @@
 # Produktionsdaten und Chargen für den Mittelstand
 
+- [Projektstart für Produktionssoftware vorbereiten](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/)
+
 Kostenlose Offline-Lernbeispiele von **Anesda Nord** zeigen, wie Daten aus der
 Fertigung geprüft, Aufträge an die Fertigung übergeben und Materialchargen
 nachvollzogen werden können. Alle Beispieldaten sind erfunden.
