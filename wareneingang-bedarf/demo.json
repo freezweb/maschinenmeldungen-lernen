@@ -1,0 +1,14 @@
+{
+  "bestellt_g": 240000,
+  "bedarfe": [
+    {"id":"BED-A","menge_g":60000},
+    {"id":"BED-B","menge_g":70000},
+    {"id":"BED-C","menge_g":50000}
+  ],
+  "lieferungen": [
+    {"id":"WE-1","rolle":"ROLLE-1","menge_g":90000,
+     "zuordnungen":[{"bedarf":"BED-A","menge_g":60000},{"bedarf":"BED-B","menge_g":30000}]},
+    {"id":"WE-2","rolle":"ROLLE-2","menge_g":150000,"mehr_g":60000,
+     "zuordnungen":[{"bedarf":"BED-B","menge_g":40000},{"bedarf":"BED-C","menge_g":50000}]}
+  ]
+}

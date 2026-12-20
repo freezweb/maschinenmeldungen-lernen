@@ -32,3 +32,5 @@ Die Ergänzung `chargenbilanz/` enthält ebenfalls neu erstellten Lerncode, Test
 Der Produktionsdaten-Prüfer unter `produktionsdaten-pruefer/` verwendet den bereits öffentlich bereitgestellten eigenen Lerncode und fiktive CSV-Beispiele. Der vorstehende Rechtevorbehalt gilt unverändert.
 
 Der eigenständige Lerncode unter fertigungsauftrag-uebergabe/ und seine erfundenen Beispiele unterliegen demselben Rechtevorbehalt. Es werden keine echten Aufträge übertragen oder Maschinen angesteuert.
+
+Der eigenständige Lerncode unter `wareneingang-bedarf/` und seine erfundenen Daten unterliegen den vorstehenden Rechte- und Herkunftsgrenzen. Es erfolgt keine Verbindung zu Einkaufs-, Lager- oder Kundensystemen.
