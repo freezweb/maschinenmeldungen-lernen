@@ -18,6 +18,12 @@ Mit Python 3 im Verzeichnis `python pruefen.py` ausführen. Die Datei liest `ere
 
 Identische Zeilen aus Ereigniskennung, Art, Quelle, Ziel und Menge werden abgewiesen. Eine Ereigniskennung darf mehrere unterschiedliche Bewegungen enthalten. Für reale Schnittstellen ist eine eindeutige Bewegungskennung mit eigener Korrekturlogik erforderlich. Tests laufen mit `python -m unittest -v`.
 
+### Erwartetes Ergebnis
+
+Nach `python pruefen.py` zeigt die Ausgabe 140 kg Zugang, 110 kg ausgeliefert, 6 kg Ausschuss und 24 kg Rest in M. Für R2 erscheinen L1 und M als möglicherweise betroffen. L2 erscheint nicht, weil der Pfad von R2 nicht dorthin führt. Die Ausgabe belegt keine genaue Teilmenge von R2 innerhalb der Lieferung L1.
+
+Die vier Tests prüfen den Beispieldatensatz sowie Abgang ohne Bestand, doppelte Ereigniszeile und negative Menge. Unter Windows kann bei einer Python-Installation mit dem Launcher auch `py -3 pruefen.py` verwendet werden.
+
 ## Übertragung in die Praxis
 
 Für eine individuelle Software sollten Ereigniskennung, Zeitpunkt, Auftrag, Quell- und Zielcharge, Menge, Einheit und Buchungsstatus vereinbart werden. Bei Mehrfachmeldungen sind stabile Kennungen und die Behandlung von Korrekturen zu klären. Die Daten können aus vorhandenen Systemen kommen und für die Fertigung oder das ERP bereitgestellt werden. Berechtigungen und tatsächliche Schnittstellen müssen je Betrieb geprüft werden.
