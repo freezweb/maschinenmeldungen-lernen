@@ -164,7 +164,8 @@ Auftragsübergabe, Mehrchargen-Rückmeldung und Lieferzuordnung mit erfundenen D
 | Istmengen und mehrere Eingangschargen zurückmelden | [Auftragskreis](auftragskreis/README.md) und [Mehrchargen-Rückmeldung](mehrchargen-rueckmeldung/README.md) |
 | Negative Zwischensalden trotz gleichem Zeitstempel erkennen | [Chargensaldo nach Belegfolge](chargensaldo-belegfolge/README.md) |
 | Physische Einheiten einer Ladung scannen | [Offline-Verladeprüfung im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/ladepruefung/) und [Quelltext](ladepruefung/README.md) |
-| Materialwege bis zur Lieferung und rückwärts verfolgen | [Chargenprüfung](chargen-pruefung/README.md), [Chargenbilanz](chargenbilanz/README.md) und [Rückrufumfang](rueckruf-umfang/README.md) |
+| Materialwege bis zur Lieferung und rückwärts verfolgen | [Chargenprüfung](chargen-pruefung/README.md), [Chargenbilanz](chargenbilanz/README.md) und [Rückrufumfang](rueckruf-umfang/README.md) | 
+| Chargenbilanz aus einer CSV lokal ausprobieren | [Browser-Lernhilfe](https://freezweb.github.io/maschinenmeldungen-lernen/chargenbilanz/) und [erfundene CSV-Vorlage](https://freezweb.github.io/maschinenmeldungen-lernen/chargenbilanz/demo.csv) – UTF-8, Semikolon, keine Übertragung |
 
 Das Praxisbeispiel [Umpacken in der Fertigung](https://anesdanord.mataroa.blog/blog/umpacken-in-der-fertigung-warum-die-endmenge-nicht-alles-sagt/) erläutert anhand erfundener Mengen, warum eine unveränderte Endmenge die Verfügbarkeit einer späteren Entnahme nicht belegt.
 
