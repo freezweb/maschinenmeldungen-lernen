@@ -1,6 +1,13 @@
 {
-  "updated_utc": "2026-12-21T13:08:33.723670+00:00",
+  "updated_utc": "2026-12-21T13:26:57.878328+00:00",
   "items": [
+    {
+      "slug": "chargenbilanz",
+      "title": "Chargenbilanz und Nachverfolgung",
+      "description": "Erfundene Mengen bei Mischen, Teilen, Nacharbeit und Lieferung lokal prüfen.",
+      "first_commit": "a21fb26368a47e066ed40360bf02d423e1ba0957",
+      "source_date": "2026-12-21T14:26:36+01:00"
+    },
     {
       "slug": "chargennachtrag",
       "title": "Chargennachtrag nach Fertigmeldung",
