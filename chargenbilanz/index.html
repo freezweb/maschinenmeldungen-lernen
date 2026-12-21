@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chargenbilanz prüfen | Anesda Nord</title>
+<style>body{margin:0;background:#f2f6f7;color:#17303c;font:16px/1.5 system-ui,sans-serif}main,footer{max-width:920px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #cbd6da;border-radius:12px;padding:1.2rem;margin:1rem 0}textarea,pre{box-sizing:border-box;width:100%;font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}textarea{min-height:20rem}button,select{font:inherit;padding:.5rem .8rem;margin:.25rem;border-radius:6px}button{background:#125776;color:white;border:0;cursor:pointer}a{color:#125776}:focus-visible{outline:3px solid #c47713;outline-offset:3px}</style>
+</head><body><main><p>Anesda Nord · Individuelle Software</p><h1>Chargenbilanz und Nachverfolgung</h1>
+<p>Offline-Lernbeispiel mit erfundenen Daten. Mengen und Beziehungen lassen sich lokal prüfen. Es werden keine Daten übertragen oder Bestände gebucht.</p>
+<section><h2>1. Beispieldaten prüfen</h2><p>12 kg Eingang verteilen sich auf 10,5 kg Lieferung, 0,5 kg Ausschuss und 1 kg rechnerisch unverwendetes Material. Ändern Sie die JSON-Daten für eigene erfundene Varianten.</p>
+<label for="input">Erfundene Bewegungen (JSON)</label><textarea id="input" spellcheck="false">{
+  "kind": "HYPOTHETISCH",
+  "chargen": [
+    { "id": "DEMO-ROH-A", "art": "material", "einheit": "kg" },
+    { "id": "DEMO-ROH-B", "art": "material", "einheit": "kg" },
+    { "id": "DEMO-ROH-C", "art": "material", "einheit": "kg" },
+    { "id": "DEMO-MIX-01", "art": "zwischenprodukt", "einheit": "kg" },
+    { "id": "DEMO-TEIL-01", "art": "fertigprodukt", "einheit": "kg" },
+    { "id": "DEMO-TEIL-02", "art": "fertigprodukt", "einheit": "kg" },
+    { "id": "DEMO-NACH-01", "art": "fertigprodukt", "einheit": "kg" },
+    { "id": "DEMO-LIEFER-01", "art": "lieferung", "einheit": "kg" },
+    { "id": "DEMO-LIEFER-02", "art": "lieferung", "einheit": "kg" }
+  ],
+  "vorgaenge": [
+    { "id": "DEMO-V01", "folge": 1, "art": "eingang", "eingang": [], "ausgang": [{ "charge": "DEMO-ROH-A", "menge": "6" }], "ausschuss": "0" },
+    { "id": "DEMO-V02", "folge": 2, "art": "eingang", "eingang": [], "ausgang": [{ "charge": "DEMO-ROH-B", "menge": "4" }], "ausschuss": "0" },
+    { "id": "DEMO-V03", "folge": 3, "art": "eingang", "eingang": [], "ausgang": [{ "charge": "DEMO-ROH-C", "menge": "2" }], "ausschuss": "0" },
+    { "id": "DEMO-V04", "folge": 4, "art": "mischen", "eingang": [{ "charge": "DEMO-ROH-A", "menge": "6" }, { "charge": "DEMO-ROH-B", "menge": "4" }], "ausgang": [{ "charge": "DEMO-MIX-01", "menge": "10" }], "ausschuss": "0" },
+    { "id": "DEMO-V05", "folge": 5, "art": "teilen", "eingang": [{ "charge": "DEMO-MIX-01", "menge": "10" }], "ausgang": [{ "charge": "DEMO-TEIL-01", "menge": "6" }, { "charge": "DEMO-TEIL-02", "menge": "4" }], "ausschuss": "0" },
+    { "id": "DEMO-V06", "folge": 6, "art": "nacharbeiten", "eingang": [{ "charge": "DEMO-TEIL-01", "menge": "6" }, { "charge": "DEMO-ROH-C", "menge": "1" }], "ausgang": [{ "charge": "DEMO-NACH-01", "menge": "6.5" }], "ausschuss": "0.5" },
+    { "id": "DEMO-V07", "folge": 7, "art": "liefern", "eingang": [{ "charge": "DEMO-NACH-01", "menge": "6.5" }], "ausgang": [{ "charge": "DEMO-LIEFER-01", "menge": "6.5" }], "ausschuss": "0" },
+    { "id": "DEMO-V08", "folge": 8, "art": "liefern", "eingang": [{ "charge": "DEMO-TEIL-02", "menge": "4" }], "ausgang": [{ "charge": "DEMO-LIEFER-02", "menge": "4" }], "ausschuss": "0" }
+  ]
+}</textarea>
+<label for="query">Charge für die Nachverfolgung</label><select id="query"><option value="">Nur Bilanz</option><option>DEMO-ROH-C</option><option>DEMO-LIEFER-02</option><option>DEMO-ROH-A</option></select>
+<p><button id="check">Prüfen</button><button id="invalid">Widerspruch laden</button><button id="reset">Zurücksetzen</button></p></section>
+<section aria-live="polite"><h2>2. Ergebnis</h2><pre id="output">Noch nicht geprüft.</pre></section>
+<section><h2>Grenzen</h2><p>Die Bilanz prüft angegebene Mengen und Reihenfolgen. Die Beziehungen zeigen mögliche Wege. Einzelne Rohmaterialanteile nach einer Mischung, physische Herkunft und Vollständigkeit sind damit nicht bewiesen.</p>
+<p><a href="README.md">Regeln und Konsolenfassung</a> · <a href="https://anesda-nord.de/individuelle-software">Individuelle Produktionssoftware</a></p></section></main>
+<footer><p>Eigene Anbieterinformation von Anesda Nord UG (haftungsbeschränkt). Martin Keller ist die offengelegte KI-Assistenz.</p><p><a href="mailto:martin.keller@anesda-nord.de">martin.keller@anesda-nord.de</a> · <a href="https://anesda-nord.de/impressum">Impressum</a></p><p>© 2026 Anesda Nord. Rechte vorbehalten.</p></footer>
+<script>const factories={"trace":function(module,require){
+'use strict';
+
+// © 2026 Anesda Nord UG (haftungsbeschränkt). Siehe ../NOTICE.md.
+// Eigenständiges Offline-Lernbeispiel; nur ausdrücklich angegebene Beziehungen.
+const MAX_BYTES = 131072;
+const MAX_ROWS = 200;
+const ID = /^DEMO-[A-Z0-9][A-Z0-9-]{0,40}$/;
+const TYPES = new Set(['material', 'zwischenprodukt', 'fertigprodukt', 'lieferung']);
+const ACTIONS = new Set(['mischen', 'teilen', 'verarbeiten', 'nacharbeiten', 'liefern']);
+const DIRECTIONS = new Set(['beide', 'vorwaerts', 'rueckwaerts']);
+const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+
+class Eingabefehler extends Error {
+  constructor(code) { super(code); this.code = code; }
+}
+function requireRule(value, code) {
+  if (!value) throw new Eingabefehler(code);
+}
+function object(value, keys) {
+  requireRule(value && typeof value === 'object' && !Array.isArray(value)
+    && [Object.prototype, null].includes(Object.getPrototypeOf(value))
+    && Object.keys(value).sort().join('|') === [...keys].sort().join('|'), 'struktur_ungueltig');
+}
+function list(value, nonempty = false) {
+  requireRule(Array.isArray(value) && value.length <= MAX_ROWS
+    && (!nonempty || value.length > 0), 'liste_ungueltig');
+}
+function identifier(value) {
+  requireRule(typeof value === 'string' && value === value.trim() && ID.test(value), 'demo_kennung_erforderlich');
+}
+
+function analyse(input, query, direction = 'beide') {
+  object(input, ['kind', 'chargen', 'vorgaenge']);
+  requireRule(input.kind === 'HYPOTHETISCH', 'hypothetisch_marker_erforderlich');
+  requireRule(DIRECTIONS.has(direction), 'richtung_ungueltig');
+  identifier(query);
+  list(input.chargen, true); list(input.vorgaenge);
+  const nodes = new Map();
+  for (const row of input.chargen) {
+    object(row, ['id', 'art']); identifier(row.id);
+    requireRule(TYPES.has(row.art), 'chargenart_ungueltig');
+    requireRule(!nodes.has(row.id), 'doppelte_chargenkennung');
+    nodes.set(row.id, row.art);
+  }
+  requireRule(nodes.has(query), 'unbekannte_abfragekennung');
+  const forward = new Map([...nodes.keys()].map(id => [id, new Set()]));
+  const backward = new Map([...nodes.keys()].map(id => [id, new Set()]));
+  const operationIds = new Set();
+  const producers = new Map();
+  for (const row of input.vorgaenge) {
+    object(row, ['id', 'art', 'eingang', 'ausgang']); identifier(row.id);
+    requireRule(ACTIONS.has(row.art), 'vorgangsart_ungueltig');
+    requireRule(!operationIds.has(row.id) && !nodes.has(row.id), 'doppelte_vorgangskennung');
+    operationIds.add(row.id);
+    list(row.eingang, true); list(row.ausgang, true);
+    for (const refs of [row.eingang, row.ausgang]) {
+      requireRule(new Set(refs).size === refs.length, 'doppelte_verknuepfung');
+      for (const id of refs) {
+        identifier(id); requireRule(nodes.has(id), 'unbekannte_chargenreferenz');
+      }
+    }
+    for (const out of row.ausgang) {
+      requireRule(!producers.has(out), 'mehrdeutiger_ursprung');
+      producers.set(out, row.id);
+      for (const src of row.eingang) {
+        forward.get(src).add(out); backward.get(out).add(src);
+      }
+    }
+  }
+  // Auch Zyklen außerhalb der abgefragten Teilkette verhindern ein Ergebnis.
+  const degrees = new Map([...backward].map(([id, parents]) => [id, parents.size]));
+  const queue = [...degrees].filter(([, n]) => n === 0).map(([id]) => id);
+  let processed = 0;
+  for (let i = 0; i < queue.length; i++) {
+    processed++;
+    for (const next of forward.get(queue[i])) {
+      degrees.set(next, degrees.get(next) - 1);
+      if (degrees.get(next) === 0) queue.push(next);
+    }
+  }
+  requireRule(processed === nodes.size, 'zyklus_in_verknuepfungen');
+
+  function reachable(edges) {
+    const seen = new Set(); const todo = [query];
+    for (let i = 0; i < todo.length; i++) {
+      for (const next of edges.get(todo[i])) {
+        if (!seen.has(next)) { seen.add(next); todo.push(next); }
+      }
+    }
+    return [...seen].sort(compare).map(id => ({ id, art: nodes.get(id) }));
+  }
+  const result = {
+    kind: 'HYPOTHETISCH', modus: 'bekannte_beziehungen',
+    abfrage: { id: query, art: nodes.get(query), richtung: direction },
+    vollstaendigkeit: 'nicht_bewiesen',
+    hinweis: 'Nur angegebene Beziehungen. Fehlende Vorgänge, Mengen, Zeitfolge, Qualität und reale Rückrufbetroffenheit werden nicht bewertet.',
+  };
+  if (direction !== 'vorwaerts') result.bekannte_herkunft = reachable(backward);
+  if (direction !== 'rueckwaerts') result.bekannte_verwendung = reachable(forward);
+  return result;
+}
+
+module.exports = { analyse, Eingabefehler, MAX_BYTES };
+
+if (require.main === module) {
+  const fs = require('node:fs');
+  try {
+    const args = process.argv.slice(2);
+    requireRule(args.length === 2 || args.length === 3, 'aufruf_ungueltig');
+    const stat = fs.statSync(args[0]);
+    requireRule(stat.isFile() && stat.size <= MAX_BYTES, 'dateigroesse_ungueltig');
+    const raw = fs.readFileSync(args[0]);
+    requireRule(raw.length <= MAX_BYTES, 'dateigroesse_ungueltig');
+    let input;
+    try { input = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw)); }
+    catch { throw new Eingabefehler('utf8_json_ungueltig'); }
+    process.stdout.write(JSON.stringify(analyse(input, args[1], args[2]), null, 2) + '\n');
+  } catch (error) {
+    const code = error instanceof Eingabefehler ? error.code : 'datei_nicht_lesbar';
+    process.stderr.write(JSON.stringify({ fehler: code, ergebnis: 'nicht_erstellt' }) + '\n');
+    process.exitCode = 2;
+  }
+}
+
+},
+"balance":function(module,require){
+'use strict';
+
+// © 2026 Anesda Nord UG (haftungsbeschränkt). Siehe ../NOTICE.md.
+// Rechenprüfung erfundener Bewegungen. Keine Buchung oder Bestandsfreigabe.
+const { analyse: trace } = require('../chargen-pruefung/pruefung.cjs');
+const MAX_BYTES = 131072;
+const MAX_ROWS = 200;
+const ID = /^DEMO-[A-Z0-9][A-Z0-9-]{0,40}$/;
+const TYPES = new Set(['material', 'zwischenprodukt', 'fertigprodukt', 'lieferung']);
+const ACTIONS = new Set(['eingang', 'mischen', 'teilen', 'verarbeiten', 'nacharbeiten', 'liefern']);
+const UNITS = new Set(['kg', 'Stk']);
+const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+
+class Eingabefehler extends Error {
+  constructor(code) { super(code); this.code = code; }
+}
+function rule(value, code) { if (!value) throw new Eingabefehler(code); }
+function object(value, keys) {
+  rule(value && typeof value === 'object' && !Array.isArray(value)
+    && [Object.prototype, null].includes(Object.getPrototypeOf(value))
+    && Object.keys(value).sort().join('|') === [...keys].sort().join('|'), 'struktur_ungueltig');
+}
+function list(value, nonempty = false) {
+  rule(Array.isArray(value) && value.length <= MAX_ROWS
+    && (!nonempty || value.length > 0), 'liste_ungueltig');
+}
+function identifier(value) {
+  rule(typeof value === 'string' && value === value.trim() && ID.test(value), 'demo_kennung_erforderlich');
+}
+function quantity(value, unit, positive = true) {
+  rule(typeof value === 'string' && value === value.trim()
+    && /^(0|[1-9]\d{0,8})(?:\.\d{1,3})?$/.test(value), 'mengenformat_ungueltig');
+  rule(unit !== 'Stk' || !value.includes('.'), 'stueckzahl_muss_ganz_sein');
+  const [whole, fraction = ''] = value.split('.');
+  const n = BigInt(whole) * 1000n + BigInt(fraction.padEnd(3, '0'));
+  rule(!positive || n > 0n, 'positive_menge_erforderlich');
+  return n;
+}
+function format(n, unit) {
+  return unit === 'Stk' ? String(n / 1000n) : `${n / 1000n}.${String(n % 1000n).padStart(3, '0')}`;
+}
+
+function analyse(input, query) {
+  object(input, ['kind', 'chargen', 'vorgaenge']);
+  rule(input.kind === 'HYPOTHETISCH', 'hypothetisch_marker_erforderlich');
+  list(input.chargen, true); list(input.vorgaenge, true);
+  const nodes = new Map();
+  for (const row of input.chargen) {
+    object(row, ['id', 'art', 'einheit']); identifier(row.id);
+    rule(TYPES.has(row.art), 'chargenart_ungueltig'); rule(UNITS.has(row.einheit), 'einheit_ungueltig');
+    rule(!nodes.has(row.id), 'doppelte_chargenkennung');
+    nodes.set(row.id, { ...row, zugang: 0n, abgang: 0n, rest: 0n });
+  }
+  if (query !== undefined) { identifier(query); rule(nodes.has(query), 'unbekannte_abfragekennung'); }
+  const ids = new Set(nodes.keys()), sequences = new Set(), producers = new Set(), operations = [];
+  for (const row of input.vorgaenge) {
+    object(row, ['id', 'folge', 'art', 'eingang', 'ausgang', 'ausschuss']); identifier(row.id);
+    rule(!ids.has(row.id), 'doppelte_vorgangskennung'); ids.add(row.id);
+    rule(Number.isSafeInteger(row.folge) && row.folge > 0 && row.folge <= 100000, 'folge_ungueltig');
+    rule(!sequences.has(row.folge), 'doppelte_folge'); sequences.add(row.folge);
+    rule(ACTIONS.has(row.art), 'vorgangsart_ungueltig'); list(row.eingang); list(row.ausgang, true);
+    const units = new Set();
+    for (const refs of [row.eingang, row.ausgang]) {
+      const seen = new Set();
+      for (const ref of refs) {
+        object(ref, ['charge', 'menge']); identifier(ref.charge);
+        rule(nodes.has(ref.charge), 'unbekannte_chargenreferenz');
+        rule(!seen.has(ref.charge), 'doppelte_verknuepfung'); seen.add(ref.charge);
+        units.add(nodes.get(ref.charge).einheit);
+      }
+    }
+    rule(units.size === 1, 'einheiten_nicht_vereinbar'); const unit = [...units][0];
+    const incoming = row.eingang.map(ref => ({ id: ref.charge, n: quantity(ref.menge, unit) }));
+    const outgoing = row.ausgang.map(ref => ({ id: ref.charge, n: quantity(ref.menge, unit) }));
+    const scrap = quantity(row.ausschuss, unit, false);
+    rule(!incoming.some(a => outgoing.some(b => a.id === b.id)), 'gleiche_ein_und_ausgangscharge');
+    rule(!incoming.some(a => nodes.get(a.id).art === 'lieferung'), 'lieferung_ist_endpunkt');
+    for (const out of outgoing) {
+      rule(!producers.has(out.id), 'mehrdeutiger_ursprung'); producers.add(out.id);
+      rule((nodes.get(out.id).art === 'lieferung') === (row.art === 'liefern'), 'lieferungsart_ungueltig');
+    }
+    if (row.art === 'eingang') {
+      rule(incoming.length === 0 && outgoing.length === 1 && scrap === 0n, 'wareneingang_ungueltig');
+    } else {
+      rule(incoming.length > 0, 'eingang_erforderlich');
+      if (row.art === 'mischen') rule(incoming.length >= 2 && outgoing.length === 1, 'mischform_ungueltig');
+      if (row.art === 'teilen') rule(incoming.length === 1 && outgoing.length >= 2, 'teilform_ungueltig');
+      if (row.art === 'nacharbeiten') rule(outgoing.length === 1, 'nacharbeitsform_ungueltig');
+      if (row.art === 'liefern') rule(outgoing.length === 1 && scrap === 0n, 'lieferform_ungueltig');
+      const total = refs => refs.reduce((sum, ref) => sum + ref.n, 0n);
+      rule(total(incoming) === total(outgoing) + scrap, 'mengenbilanz_widerspruechlich');
+    }
+    operations.push({ ...row, unit, incoming, outgoing, scrap });
+  }
+  rule(producers.size === nodes.size, 'chargenursprung_fehlt');
+  const totals = new Map();
+  for (const op of operations.sort((a, b) => a.folge - b.folge)) {
+    if (!totals.has(op.unit)) totals.set(op.unit, { eingang: 0n, lieferung: 0n, ausschuss: 0n, rest: 0n });
+    const unitTotal = totals.get(op.unit);
+    // Prüfen, bevor diese gesamte Bewegung in der lokalen Vorschau berücksichtigt wird.
+    for (const ref of op.incoming) rule(nodes.get(ref.id).rest >= ref.n, 'mengenbestand_unzureichend');
+    for (const ref of op.incoming) {
+      const node = nodes.get(ref.id); node.rest -= ref.n; node.abgang += ref.n;
+    }
+    for (const ref of op.outgoing) {
+      const node = nodes.get(ref.id); node.rest += ref.n; node.zugang += ref.n;
+    }
+    if (op.art === 'eingang') unitTotal.eingang += op.outgoing[0].n;
+    if (op.art === 'liefern') unitTotal.lieferung += op.outgoing[0].n;
+    unitTotal.ausschuss += op.scrap;
+  }
+  const rows = [...nodes.values()].sort((a, b) => compare(a.id, b.id));
+  for (const node of rows) if (node.art !== 'lieferung') totals.get(node.einheit).rest += node.rest;
+  for (const t of totals.values()) rule(t.eingang === t.lieferung + t.ausschuss + t.rest, 'gesamtbilanz_widerspruechlich');
+  const result = {
+    kind: 'HYPOTHETISCH', modus: 'rechnerische_bewegungsbilanz', vollstaendigkeit: 'nicht_bewiesen',
+    hinweis: 'Nur angegebene Bewegungen in expliziter Folge. Keine realen Bestände, Materialverträglichkeit, Umrechnung, Qualität, Freigabe oder Rückrufentscheidung.',
+    einheiten: [...totals].sort(([a], [b]) => compare(a, b)).map(([unit, t]) => ({
+      einheit: unit, angegebener_eingang: format(t.eingang, unit), zugeordnete_lieferungen: format(t.lieferung, unit),
+      angegebener_ausschuss: format(t.ausschuss, unit), rechnerisch_unverwendet: format(t.rest, unit),
+    })),
+    chargen_bilanz: rows.map(node => ({ id: node.id, art: node.art, einheit: node.einheit,
+      angegebener_zugang: format(node.zugang, node.einheit), angegebener_abgang: format(node.abgang, node.einheit),
+      rechnerische_differenz: format(node.rest, node.einheit),
+    })),
+  };
+  if (query !== undefined) {
+    result.nachverfolgung = trace({ kind: 'HYPOTHETISCH', chargen: rows.map(({ id, art }) => ({ id, art })),
+      vorgaenge: operations.filter(op => op.art !== 'eingang').map(op => ({ id: op.id, art: op.art,
+        eingang: op.incoming.map(ref => ref.id), ausgang: op.outgoing.map(ref => ref.id) })),
+    }, query);
+  }
+  return result;
+}
+module.exports = { analyse, Eingabefehler, MAX_BYTES };
+
+if (require.main === module) {
+  const fs = require('node:fs');
+  try {
+    const args = process.argv.slice(2); rule(args.length === 1 || args.length === 2, 'aufruf_ungueltig');
+    const stat = fs.statSync(args[0]); rule(stat.isFile() && stat.size <= MAX_BYTES, 'dateigroesse_ungueltig');
+    const raw = fs.readFileSync(args[0]); rule(raw.length <= MAX_BYTES, 'dateigroesse_ungueltig');
+    let input;
+    try { input = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw)); }
+    catch { throw new Eingabefehler('utf8_json_ungueltig'); }
+    process.stdout.write(JSON.stringify(analyse(input, args[1]), null, 2) + '\n');
+  } catch (error) {
+    process.stderr.write(JSON.stringify({ fehler: error instanceof Eingabefehler ? error.code : 'datei_nicht_lesbar', ergebnis: 'nicht_erstellt' }) + '\n');
+    process.exitCode = 2;
+  }
+}
+
+}}, cache={};
+function load(id){
+  if(id==='empty')return {};
+  if(cache[id])return cache[id].exports;
+  if(!factories[id])throw Error('Unbekanntes Modul');
+  const m={exports:{}};cache[id]=m;
+  const paths={'node:fs':'empty','../chargen-pruefung/pruefung.cjs':'trace'};
+  factories[id](m,name=>load(paths[name]));return m.exports;
+}
+const {analyse}=load('balance');
+const input=document.getElementById('input'), output=document.getElementById('output'), query=document.getElementById('query');
+const initial=input.value;
+function clear(){output.textContent='Erneute Prüfung erforderlich.';}
+input.addEventListener('input',clear);
+query.addEventListener('change',clear);
+document.getElementById('check').onclick=()=>{
+  try{
+    if(new TextEncoder().encode(input.value).length>131072)throw Error('dateigroesse_ungueltig');
+    const result=analyse(JSON.parse(input.value),query.value||undefined);
+    output.textContent=JSON.stringify(result,null,2);
+  }catch(e){output.textContent='Prüfung abgewiesen: '+(e.code||'utf8_json_ungueltig');}
+};
+document.getElementById('reset').onclick=()=>{input.value=initial;query.value='';clear();};
+document.getElementById('invalid').onclick=()=>{
+  const data=JSON.parse(initial);data.vorgaenge[3].ausgang[0].menge='11';
+  input.value=JSON.stringify(data,null,2);clear();
+};
+</script></body></html>

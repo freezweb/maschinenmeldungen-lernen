@@ -55,3 +55,12 @@ The hand calculation is **12 kg receipts = 10.5 kg assigned to deliveries + 0.5 
 An optional batch argument adds the existing relationship trace. Material C reaches only the rework branch and delivery 1; it is not an ancestor of delivery 2. Relationships do not allocate exact raw-material amounts to individual deliveries.
 
 Quantities are strings with a decimal point and at most three fractional digits for `kg`; `Stk` requires whole-number strings. Units are never converted or mixed within an operation. Explicit unique `folge` numbers order movements. Each batch has one declared origin; duplicated document IDs, unsupported units, overconsumption, missing declared scrap and inconsistent equations reject the whole document. Exit `0` means calculation succeeded within these teaching rules; exit `2` produces a short error and no partial report. Completeness, real stock, timestamps, quality, physical material suitability, returns/corrections and recall decisions remain unproven.
+
+## Browseransicht
+
+Die [lokale Browseransicht](index.html) lässt sich ohne Installation öffnen. Wählen Sie eine Charge, prüfen Sie die erfundenen Bewegungen und vergleichen Sie den absichtlich widersprüchlichen Beispielsatz. Die Seite rechnet im Browser und sendet keine Daten. Der Generator und die Browserprüfungen liegen neben der Seite.
+
+```sh
+node chargenbilanz/build.cjs --check
+node --test chargenbilanz/browser.test.cjs
+```
