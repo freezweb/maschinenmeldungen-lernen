@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbeitspläne je Baugruppe prüfen – Anesda Nord</title>
+<meta name="description" content="Interaktives Offline-Lernbeispiel zur Zuordnung freigegebener Arbeitspläne zu Baugruppen und Revisionen.">
+<style>body{font:1rem/1.55 system-ui,sans-serif;max-width:54rem;margin:2rem auto;padding:0 1rem;color:#173044;background:#f8fafc}h1,h2{line-height:1.2}section{background:white;border:1px solid #cbd5e1;border-radius:.7rem;padding:1rem;margin:1rem 0}button,select{font:inherit;padding:.45rem;margin:.25rem}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:.5rem;border-bottom:1px solid #cbd5e1}.ok{color:#166534}.bad{color:#9a3412}a{color:#075985}</style></head>
+<body><main><p>Anesda Nord · Lernhilfe für die Fertigung</p><h1>Arbeitspläne je Baugruppe prüfen</h1>
+<p>Ein Fertigungsauftrag kann mehrere Baugruppen enthalten. Dieses Beispiel prüft, ob jede Baugruppe einen passenden, freigegebenen Arbeitsplan für ihre Revision hat.</p>
+<section><h2>Beispiel auswählen</h2><label for="scenario">Prüffall</label><select id="scenario"><option value="korrekt">Passende Arbeitspläne</option><option value="fehlend">Arbeitsplan fehlt</option><option value="revision">Falsche Revision und Entwurf</option></select>
+<div id="results" aria-live="polite"></div></section>
+<section><h2>Was die Prüfung zeigt</h2><p>Die Zuordnung erfolgt je Baugruppenknoten. Artikel, Revision, Freigabestatus und mindestens ein Arbeitsgang müssen passen. Mehrdeutige Zuordnungen bleiben zur Klärung offen.</p>
+<p>Alle Daten sind erfunden. Die Prüfung verbindet sich mit keinem ERP und erteilt keine Fertigungsfreigabe. Für einen realen Betrieb müssen Zuständigkeiten und Änderungsregeln vereinbart werden.</p></section>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Projektanfrage</a></p></main>
+<script type="module">
+import {checkRouting,routings,scenarios} from './routing.mjs';
+const select=document.querySelector('#scenario'), results=document.querySelector('#results');
+function render(){
+  const table=document.createElement('table');
+  const head=table.createTHead().insertRow();
+  for(const name of ['Baugruppe','Revision','Arbeitsplan','Ergebnis']){const th=document.createElement('th');th.textContent=name;head.append(th);}
+  const body=table.createTBody(), nodes=scenarios[select.value], checks=checkRouting(nodes,routings);
+  nodes.forEach((n,i)=>{const row=body.insertRow(), c=checks[i];
+    for(const value of [n.id+' · '+n.item,n.revision,n.routing||'—',c.ok?'Passend':c.errors.join('; ')]) row.insertCell().textContent=value;
+    row.lastElementChild.className=c.ok?'ok':'bad';
+  });
+  results.replaceChildren(table);
+}
+select.addEventListener('change',render);render();
+</script></body></html>
