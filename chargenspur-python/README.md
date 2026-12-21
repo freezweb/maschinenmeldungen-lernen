@@ -21,3 +21,9 @@ Mit Python 3 im Verzeichnis `python pruefen.py` ausführen. Die Datei liest `ere
 Für eine individuelle Software sollten Ereigniskennung, Zeitpunkt, Auftrag, Quell- und Zielcharge, Menge, Einheit und Buchungsstatus vereinbart werden. Bei Mehrfachmeldungen sind stabile Kennungen und die Behandlung von Korrekturen zu klären. Die Daten können aus vorhandenen Systemen kommen und für die Fertigung oder das ERP bereitgestellt werden. Berechtigungen und tatsächliche Schnittstellen müssen je Betrieb geprüft werden.
 
 Rechte und Herkunft stehen in [NOTICE](../NOTICE.md). Die Bereitstellung erteilt keine neue Produkt- oder Softwarelizenz.
+
+## Eigenen Ablauf besprechen
+
+[Unverbindliche Projektanfrage zu individueller Software](https://anesda-nord.de/projektanfrage?thema=software)
+
+Bitte keine Passwörter oder vertraulichen Kundendaten mitsenden.
