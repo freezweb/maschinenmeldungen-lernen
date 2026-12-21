@@ -36,3 +36,6 @@ Der eigenständige Lerncode unter fertigungsauftrag-uebergabe/ und seine erfunde
 Der eigenständige Lerncode unter `wareneingang-bedarf/` und seine erfundenen Daten unterliegen den vorstehenden Rechte- und Herkunftsgrenzen. Es erfolgt keine Verbindung zu Einkaufs-, Lager- oder Kundensystemen.
 
 Das Verzeichnis `fertigungsfluss-labor/` enthält eigenständig erstellten Lerncode, Tests und erfundene Daten. Der vorstehende Rechtevorbehalt gilt ebenfalls.
+
+
+Das Verzeichnis `maschinenereignis-uebergabe/` enthält eigenständigen Lerncode und erfundene Daten. Es gibt keine Maschinen- oder ERP-Anbindung. Die vorstehenden Rechte- und Herkunftshinweise gelten auch hierfür.

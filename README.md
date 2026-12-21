@@ -18,6 +18,10 @@
 
 [Produktionsdaten-Prüfer auf Englisch](https://freezweb.github.io/maschinenmeldungen-lernen/produktionsdaten-pruefer/index.en.html)
 
+## Maschinenereignisse nach unklarer Übergabe
+
+[Lokales Lernmodell](maschinenereignis-uebergabe/README.md) prüft Wiederholungen, Konflikte und simulierte Zielquittungen nach einem Neustart mit erfundenen Daten.
+
 ## Nach Aufgabe auswählen
 
 | Ihre Frage | Lokale Lernhilfe |
