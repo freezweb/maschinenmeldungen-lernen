@@ -58,3 +58,6 @@ und erfundener Daten unterliegt denselben Rechte- und Herkunftsgrenzen.
 Es erfolgt keine Verbindung zu Einkaufs-, Lager- oder Kundensystemen.
 
 Das Verzeichnis `chargenspur-python/` enthält eigenständig erstellten Lerncode, Tests und erfundene Daten. Der bestehende Rechtevorbehalt gilt auch hierfür. Es gibt keine Verbindung zu Kunden- oder Produktionssystemen.
+
+
+Das Verzeichnis `maschinenereignis-uebergabe/` enthält eigenständigen Lerncode und erfundene Daten. Es gibt keine Maschinen- oder ERP-Anbindung. Die vorstehenden Rechte- und Herkunftshinweise gelten auch hierfür.
