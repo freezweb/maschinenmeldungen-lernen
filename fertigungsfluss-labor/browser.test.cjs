@@ -5,6 +5,8 @@ test('Gebautes HTML prüft das Beispiel und setzt es zurück',()=>{
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
   assert.equal(scripts.length,3);
+  assert.ok(html.includes('utm_campaign=fertigungsfluss-labor'));
+  assert.ok(html.includes('beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen'));
   const elements=Object.fromEntries(['input','result','check','reset'].map(id=>[id,{
     value:id==='input'?JSON.stringify(require('./beispiel.json')):'',textContent:'',
     addEventListener(name,fn){this[name]=fn}
