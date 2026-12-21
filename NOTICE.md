@@ -56,3 +56,5 @@ Rechte- und Herkunftsgrenzen gelten unverändert.
 Der eigenständige Lerncode unter `wareneingang-bedarf/` einschließlich Tests
 und erfundener Daten unterliegt denselben Rechte- und Herkunftsgrenzen.
 Es erfolgt keine Verbindung zu Einkaufs-, Lager- oder Kundensystemen.
+
+Das Verzeichnis `chargenspur-python/` enthält eigenständig erstellten Lerncode, Tests und erfundene Daten. Der bestehende Rechtevorbehalt gilt auch hierfür. Es gibt keine Verbindung zu Kunden- oder Produktionssystemen.

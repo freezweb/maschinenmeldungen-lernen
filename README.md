@@ -403,3 +403,7 @@ den lokalen Umgang mit mehrzeiligen Feldern, Wiederholungen und Konflikten.
 [Offline-Beispiel](fremdfertigung-zuordnung/README.md) unterscheidet dokumentierte
 und mögliche Chargenwege bei unvollständiger Mengenzuordnung. Die Daten sind
 erfunden; es erfolgen keine Buchungen.
+
+## Chargenspur mit Python prüfen
+
+[Das Offline-Beispiel](chargenspur-python/README.md) verfolgt eine gemischte Charge bis zur Teillieferung und prüft die Mengenbilanz. Python 3 mit Standardbibliothek genügt. Die Daten sind erfunden. [Projektanfrage zu individueller Software](https://anesda-nord.de/projektanfrage?thema=software).

@@ -1,0 +1,11 @@
+ereignis,art,quelle,ziel,kg
+E01,zugang,extern,R1,100
+E02,zugang,extern,R2,40
+E03,transfer,R1,A,60
+E03,transfer,R1,B,40
+E04,transfer,A,C,54
+E04,ausschuss,A,verlust,6
+E05,transfer,C,M,54
+E05,transfer,R2,M,40
+E06,lieferung,M,L1,70
+E07,lieferung,B,L2,40
