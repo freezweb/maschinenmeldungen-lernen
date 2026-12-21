@@ -1,0 +1,44 @@
+[
+  {
+    "id": "EV-1",
+    "order": "WO-1",
+    "lot": "LOT-A",
+    "grams": 4000,
+    "status": "completed"
+  },
+  {
+    "id": "EV-2",
+    "order": "WO-1",
+    "lot": "LOT-B",
+    "grams": 1000,
+    "status": "completed"
+  },
+  {
+    "id": "EV-2",
+    "order": "WO-1",
+    "lot": "LOT-B",
+    "grams": 1000,
+    "status": "completed"
+  },
+  {
+    "id": "EV-2",
+    "order": "WO-1",
+    "lot": "LOT-B",
+    "grams": 1200,
+    "status": "completed"
+  },
+  {
+    "id": "EV-3",
+    "order": "WO-1",
+    "lot": "LOT-A",
+    "grams": 100,
+    "status": "closed"
+  },
+  {
+    "id": "EV-4",
+    "order": "WO-1",
+    "lot": "LOT-A",
+    "grams": 7000,
+    "status": "completed"
+  }
+]

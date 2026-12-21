@@ -9,7 +9,7 @@
 
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
-[Chargennachtrag nach Fertigmeldung prüfen](chargennachtrag/) – Charge, Restbestand und Wiederholungen mit erfundenen Daten.
+[Chargennachtrag nach Fertigmeldung prüfen](chargennachtrag/) – Charge, Restbestand und Wiederholungen mit erfundenen Daten. [Konsolenprüfung mit JSON](chargennachtrag/CLI.md).
 
 
 [Zählerstände beim Auftragswechsel zuordnen](zaehler-auftragswechsel/) – vier lokale Browserfälle mit erfundenen Daten.
