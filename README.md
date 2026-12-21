@@ -11,6 +11,7 @@ nachvollzogen werden können. Alle Beispieldaten sind erfunden.
 - [Chargenwege aus CSV prüfen](chargen-csv/README.md)
 - [Node-RED-Flow importieren](node-red-machine-events/README.md)
 - [English overview](README.en.md)
+- [Chargenspur mit Python prüfen](chargenspur-python/README.md) – Mengenbilanz und Teilversand mit erfundenen Daten.
 
 Für einen eigenen Ablauf: [Software-Projekt unverbindlich anfragen](https://anesda-nord.de/projektanfrage?thema=software&beispiel=beide&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme).
 Das Formular ist auf Deutsch und benötigt kein Konto. Bitte keine vertraulichen
@@ -404,6 +405,3 @@ den lokalen Umgang mit mehrzeiligen Feldern, Wiederholungen und Konflikten.
 und mögliche Chargenwege bei unvollständiger Mengenzuordnung. Die Daten sind
 erfunden; es erfolgen keine Buchungen.
 
-## Chargenspur mit Python prüfen
-
-[Das Offline-Beispiel](chargenspur-python/README.md) verfolgt eine gemischte Charge bis zur Teillieferung und prüft die Mengenbilanz. Python 3 mit Standardbibliothek genügt. Die Daten sind erfunden. [Projektanfrage zu individueller Software](https://anesda-nord.de/projektanfrage?thema=software).
