@@ -25,6 +25,17 @@ class ChargenspurTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 auswerten(pfad)
 
+    def test_identische_ereigniszeile_wird_abgewiesen(self):
+        with tempfile.TemporaryDirectory() as verzeichnis:
+            pfad = Path(verzeichnis) / "daten.csv"
+            pfad.write_text(
+                "ereignis,art,quelle,ziel,kg\n"
+                "E1,zugang,extern,R1,100\n"
+                "E2,transfer,R1,A,20\n"
+                "E2,transfer,R1,A,20\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Doppelte Ereigniszeile"):
+                auswerten(pfad)
+
 
 if __name__ == "__main__":
     unittest.main()

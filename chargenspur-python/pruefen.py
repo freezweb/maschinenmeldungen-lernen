@@ -9,11 +9,16 @@ def auswerten(pfad):
     bestand = defaultdict(int)
     nachfolger = defaultdict(set)
     lieferungen = defaultdict(int)
+    gesehenen_zeilen = set()
     zu = ab = ausschuss = 0
     with pfad.open(encoding="utf-8", newline="") as datei:
         for zeile in csv.DictReader(datei):
             art, quelle, ziel = (zeile[k] for k in ("art", "quelle", "ziel"))
             menge = int(zeile["kg"])
+            schluessel = (zeile["ereignis"], art, quelle, ziel, menge)
+            if schluessel in gesehenen_zeilen:
+                raise ValueError("Doppelte Ereigniszeile")
+            gesehenen_zeilen.add(schluessel)
             if menge <= 0 or quelle == ziel:
                 raise ValueError("Ungültige Menge oder Selbstbezug")
             if art == "zugang":

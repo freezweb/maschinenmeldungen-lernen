@@ -16,6 +16,8 @@ Bei einer Beanstandung von R2 führt die Spur zu M und L1. Auch der Restbestand 
 
 Mit Python 3 im Verzeichnis `python pruefen.py` ausführen. Die Datei liest `ereignisse.csv` in Zeilenreihenfolge und prüft verfügbare Mengen, Gesamtbilanz und die erwartete Spur. Die Bilanz lautet 140 kg Zugang = 110 kg Lieferung + 6 kg Ausschuss + 24 kg Rest. Das Programm verwendet ganze Kilogramm und ein bewusst einfaches Modell ohne Zeitstempel, Rückbuchungen oder reale Chargenfreigaben.
 
+Identische Zeilen aus Ereigniskennung, Art, Quelle, Ziel und Menge werden abgewiesen. Eine Ereigniskennung darf mehrere unterschiedliche Bewegungen enthalten. Für reale Schnittstellen ist eine eindeutige Bewegungskennung mit eigener Korrekturlogik erforderlich. Tests laufen mit `python -m unittest -v`.
+
 ## Übertragung in die Praxis
 
 Für eine individuelle Software sollten Ereigniskennung, Zeitpunkt, Auftrag, Quell- und Zielcharge, Menge, Einheit und Buchungsstatus vereinbart werden. Bei Mehrfachmeldungen sind stabile Kennungen und die Behandlung von Korrekturen zu klären. Die Daten können aus vorhandenen Systemen kommen und für die Fertigung oder das ERP bereitgestellt werden. Berechtigungen und tatsächliche Schnittstellen müssen je Betrieb geprüft werden.
