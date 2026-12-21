@@ -1,5 +1,10 @@
 # Produktionsdaten und Chargen für den Mittelstand
 
+## ERP-Aufträge und Fertigungsquittungen prüfen
+
+Das [Fertigungsfluss-Labor](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsfluss-labor/) ordnet CSV-Auftragsfelder lokal zu und zeigt Empfang, Prüfung und simulierte Anwendung getrennt. Es nutzt erfundene Daten und steuert keine Maschinen. [Offline-Paket 1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0).
+
+
 ## In zwei Schritten ausprobieren
 
 1. [Chargenaufteilung im Browser prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/chargen-aufteilung-55742/) oder [Bestand vor einer Korrektur prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/chargen-bestandsabstimmung/).
