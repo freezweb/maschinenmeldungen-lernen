@@ -5,6 +5,8 @@
 
 [Maschinenstillstände prüfen](stillstand-pruefung/) – lokales Browserbeispiel mit erfundenen Daten.
 
+[Verspätete Maschinenmeldungen und Auftragsfenster prüfen](auftragszeitfenster/README.md) – mit erfundenen Daten und lokalen Zuordnungskandidaten.
+
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
 [Zählerstände beim Auftragswechsel zuordnen](zaehler-auftragswechsel/) – vier lokale Browserfälle mit erfundenen Daten.

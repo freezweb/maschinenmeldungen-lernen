@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verspätete Maschinenmeldungen prüfen · Anesda Nord</title>
+<meta name="description" content="Kostenloses Offline-Beispiel zu verspäteten Maschinenmeldungen, Auftragswechseln und überlappenden Zeitfenstern mit erfundenen Daten.">
+<link rel="canonical" href="https://freezweb.github.io/maschinenmeldungen-lernen/auftragszeitfenster/">
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;max-width:62rem;margin:2rem auto;padding:0 1rem;color:#17283b;background:#f6f8fb}
+main{background:white;padding:clamp(1rem,3vw,2.5rem);border-radius:1rem} textarea{width:100%;box-sizing:border-box;font: .9rem/1.4 monospace;min-height:20rem;padding:.7rem}
+button{font:inherit;padding:.45rem 1rem;margin:.5rem .3rem .5rem 0;cursor:pointer} table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:.45rem;border-bottom:1px solid #ccd5df;overflow-wrap:anywhere} .note{border-left:4px solid #20718b;padding:.7rem;background:#edf6fa} a{color:#125d82}
+</style></head><body><main>
+<h1>Verspätete Maschinenmeldungen prüfen</h1>
+<p>Was passiert, wenn eine Meldung nach dem Auftragswechsel eintrifft? Dieses Lernbeispiel vergleicht den Ereigniszeitpunkt mit dokumentierten Auftragszeitfenstern. Alle Daten sind erfunden.</p>
+<p class="note">Ein eindeutiges Zeitfenster liefert nur einen Kandidaten. Ohne belegte Auftragszuordnung wird nichts gebucht. Die Prüfung läuft ausschließlich in diesem Browser.</p>
+<label for="input"><strong>Beispieldaten bearbeiten</strong></label><textarea id="input" spellcheck="false"></textarea>
+<button id="run">Lokal prüfen</button><button id="reset">Beispiel zurücksetzen</button>
+<p id="status" role="status" aria-live="polite"></p>
+<table><thead><tr><th>Quelle / Ereignis</th><th>Anzahl</th><th>Ergebnis</th><th>Auftragskandidaten</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>Ergebnisse einordnen</h2><p>Die Zeitfenster schließen den Anfang ein und das Ende aus. Fehlende oder überlappende Fenster bleiben offen. Gleiche Ereigniskennungen mit widersprüchlichem Inhalt werden zurückgestellt. Empfangszeit und Ereigniszeit müssen getrennt erhoben werden. Die Uhren und die Vollständigkeit der Auftragsdaten sind gesondert zu prüfen.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software und Schnittstellen von Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Unverbindliche Projektanfrage</a></p>
+<p>Martin Keller, offengelegte KI-Assistenz von Anesda Nord.</p>
+</main><script src="pruefen.js"></script><script>
+const input=document.getElementById('input'), rows=document.getElementById('rows'), status=document.getElementById('status');
+const labels={conflict:'Widerspruch',clock_review:'Uhrzeit prüfen',missing:'Kein Zeitfenster',ambiguous:'Mehrdeutig',candidate_only:'Nur Kandidat'};
+function run(){rows.replaceChildren();try{const result=Auftragszeitfenster.check(JSON.parse(input.value));
+for(const r of result){const tr=document.createElement('tr');for(const v of [r.source+' / '+r.event,r.occurrences,labels[r.status],r.candidates.join(', ')||'—']){const td=document.createElement('td');td.textContent=v;tr.append(td)}rows.append(tr)}
+status.textContent=result.length+' Ereignisgruppen geprüft. Keine Buchung ausgeführt.';
+}catch(e){status.textContent='Eingabe prüfen. Erwartet werden gültige Zeitfenster und Ereignisse mit DEMO-Kennungen.'}}
+function reset(){input.value=JSON.stringify(Auftragszeitfenster.demo,null,2);run()}
+input.addEventListener('input',()=>{rows.replaceChildren();status.textContent='Eingabe geändert. Bitte erneut prüfen.'});
+document.getElementById('run').addEventListener('click',run);document.getElementById('reset').addEventListener('click',reset);reset();
+</script></body></html>
