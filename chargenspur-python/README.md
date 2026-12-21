@@ -32,6 +32,6 @@ Rechte und Herkunft stehen in [NOTICE](../NOTICE.md). Die Bereitstellung erteilt
 
 ## Eigenen Ablauf besprechen
 
-[Unverbindliche Projektanfrage zu individueller Software](https://anesda-nord.de/projektanfrage?thema=software)
+[Unverbindliche Projektanfrage zu individueller Software](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=chargenspur-python)
 
 Bitte keine Passwörter oder vertraulichen Kundendaten mitsenden.
