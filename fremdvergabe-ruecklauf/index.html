@@ -19,7 +19,7 @@ button,select{font:inherit;padding:.45rem .7rem}button:focus-visible,select:focu
 <p>Auftrag, Operation, Lieferant, Ereignis-ID, Gutmenge und Ausschuss müssen zugeordnet sein. Gleiche Ereignis-IDs mit gleichem Inhalt zählen einmal. Widersprüche brauchen Klärung. Ein Storno verweist auf das ursprüngliche Ereignis.</p>
 <p>Die Rechnung betrachtet zwei unabhängige Aufträge beim selben Lieferanten. Eine vollständige Gutmenge ohne Ausschuss macht die Folgeoperation im Beispiel rechnerisch frei. Reale Qualitätsfreigaben, Ersatzlieferungen, Lager- und Finanzbuchungen bleiben gesondert zu prüfen.</p></section>
 <aside><strong>Nur Lernbeispiel.</strong> Alle Kennungen und Mengen sind erfunden. Keine Verbindung zu ERP, keine Buchung, keine Übertragung von Daten. Keine Betriebsdaten eingeben.
-<p>Individuelle Schnittstellen und Software bei <a href="https://anesda-nord.de/individuelle-software">Anesda Nord</a>. Martin Keller kommuniziert als KI-Assistenz.</p></aside>
+<p>Individuelle Schnittstellen und Software bei <a href="https://anesda-nord.de/individuelle-software">Anesda Nord</a>. Martin Keller kommuniziert als KI-Assistenz.</p><p>Sie möchten Ihre eigene Auftrags- und Chargenzuordnung besprechen? <a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=fremdvergabe-ruecklauf">Freiwillige Projektanfrage</a>. Bitte keine vertraulichen Betriebsdaten eingeben.</p></aside>
 </main><script>
 const auswerten = function auswerten(auftraege, ereignisse) {
   const jobs = new Map(), seen = new Map(), receipts = new Map(), reversed = new Set()
