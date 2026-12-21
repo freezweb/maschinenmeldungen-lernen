@@ -1,5 +1,15 @@
 # Produktionsdaten und Chargen für den Mittelstand
 
+## Kostenlos im Browser ausprobieren
+
+[Alle Lernbeispiele öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/)
+
+- [Aufträge an die Fertigung übergeben](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsauftrag-uebergabe/)
+- [Maschinenzähler beim Auftragswechsel zuordnen](https://freezweb.github.io/maschinenmeldungen-lernen/zaehler-auftragswechsel/)
+- [Chargen bis zur Lieferung verfolgen](https://freezweb.github.io/maschinenmeldungen-lernen/produktion-bis-lieferung/)
+
+Alle Beispiele verwenden erfundene Daten. Sie buchen nichts und steuern keine Maschinen. Für einen eigenen Ablauf [unverbindlich Software anfragen](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start).
+
 [Qualitätsprüfung zu Zwischen- und Endprodukten zuordnen](https://freezweb.github.io/maschinenmeldungen-lernen/qualitaetspruefung-zwischenprodukt/) zeigt im Browser mit erfundenen Daten, wie Artikel und Arbeitskartenreferenz geprüft werden. Es erfolgt keine Qualitätsfreigabe oder Buchung.
 [Seriennummern je Maschine zuordnen](https://freezweb.github.io/maschinenmeldungen-lernen/seriengenealogie/) zeigt mit erfundenen Daten den Einbau und Austausch einzelner Bauteile.
 
