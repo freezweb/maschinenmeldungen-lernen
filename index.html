@@ -361,6 +361,12 @@ HYPOTHETISCH;DEMO-E004;DEMO-M02;DEMO-A200;2026-01-15T08:15:00+01:00;8;Stück
       a.href = item.href;
       a.textContent = item.title;
       li.append(a);
+      const inquiry = document.createElement('a');
+      const topic = normalize(item.title).includes('charg') ? 'charge' : 'produktion';
+      inquiry.href = 'https://anesda-nord.de/projektanfrage?thema=software&beispiel=' + topic;
+      inquiry.textContent = 'Datenweg besprechen';
+      inquiry.setAttribute('aria-label', 'Datenweg besprechen: ' + item.title);
+      li.append(' · ', inquiry);
       results.append(li);
     }
   });
