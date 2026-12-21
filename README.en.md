@@ -1,5 +1,10 @@
 # Production data and batch traceability for small manufacturers
 
+## Review ERP orders and production receipts
+
+The [production flow lab](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsfluss-labor/) maps CSV order fields locally and distinguishes receipt, validation and simulated application. It uses fictional data and controls no machines. [Offline package 1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0).
+
+
 ## Try the interactive batch examples
 
 1. [Review batch allocation](https://freezweb.github.io/maschinenmeldungen-lernen/batch-transfer-split/) or [check stock before a correction](https://freezweb.github.io/maschinenmeldungen-lernen/batch-stock-review/).
