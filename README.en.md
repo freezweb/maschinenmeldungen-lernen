@@ -3,7 +3,7 @@
 ## Start with a production task
 
 - [Check machine events before an ERP handover](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/node-red-machine-events/README.md)
-- [Review ERP orders and production receipts](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsfluss-labor/)
+- [Review ERP orders and production receipts (German example)](https://anesda-nord.de/downloads/anesda-nord-auftragskreis-beispiel.html)
 - [Review multiple input batches in a production report](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/mehrfachchargen-45911-20261218/README.en.md)
 
 The examples use fictional data. They do not control machines or post to an ERP. For a real workflow, [describe your software project without obligation](https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en).
@@ -13,12 +13,12 @@ The examples use fictional data. They do not control machines or post to an ERP.
 
 ## Review ERP orders and production receipts
 
-The [production flow lab](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsfluss-labor/) maps CSV order fields locally and distinguishes receipt, validation and simulated application. It uses fictional data and controls no machines. [Offline package 1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0).
+The [order and batch feedback example](https://anesda-nord.de/downloads/anesda-nord-auftragskreis-beispiel.html) lets you review receipt, quantities and conflicts locally. The interface is in German and uses fictional data. It controls no machines. [Source and offline instructions](auftragskreis/README.md).
 
 
-## Try the interactive batch examples
+## Review the offline batch examples
 
-1. [Review batch allocation](https://freezweb.github.io/maschinenmeldungen-lernen/batch-transfer-split/) or [check stock before a correction](https://freezweb.github.io/maschinenmeldungen-lernen/batch-stock-review/).
+1. [Review batch allocation (German instructions)](chargen-aufteilung-55742/README.md) or [check stock before a correction](chargen-bestandsabstimmung/README.md).
 2. The examples use fictional data and make no postings. For your own workflow, [request a discussion about custom software](https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en).
 
 
