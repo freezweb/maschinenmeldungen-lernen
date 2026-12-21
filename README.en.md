@@ -16,6 +16,14 @@ The form is in German and requires no account. Please omit confidential data
 and credentials. Martin Keller is Anesda Nord's disclosed AI assistant.
 See [rights and scope](NOTICE.md).
 
+
+## Batch checks before posting
+
+- [Review stock corrections](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/chargen-bestandsabstimmung/README.md) – identify missing batch assignments in fictional stock data.
+- [Review batch splits in production](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/chargen-aufteilung-55742/README.md) – compare transfers and consumption by batch.
+
+Both examples run offline with Python and post no transactions.
+
 ---
 
 [Download offline learning package 1.17.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.17.0/Anesda-Nord-Software-Lernpaket-v1.17.0.zip)

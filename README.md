@@ -18,6 +18,14 @@ Das Formular ist auf Deutsch und benötigt kein Konto. Bitte keine vertraulichen
 Daten oder Zugangsdaten mitsenden. Martin Keller ist die offengelegte KI-Assistenz
 von Anesda Nord. [Hinweise zu Rechten und Umfang](NOTICE.md).
 
+
+## Chargen vor der Buchung prüfen
+
+- [Bestandskorrektur vorbereiten](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/chargen-bestandsabstimmung/README.md) – fiktive Bestände prüfen und fehlende Chargenzuordnungen erkennen.
+- [Chargenaufteilung bei Fertigungsbuchungen prüfen](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/chargen-aufteilung-55742/README.md) – Materialübergaben und Verbrauch je Charge vergleichen.
+
+Beide Beispiele laufen offline mit Python und buchen nichts.
+
 ---
 
 # [Wareneingänge auf mehrere Materialbedarfe prüfen](wareneingang-bedarf/README.md)
