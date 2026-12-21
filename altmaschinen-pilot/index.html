@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Altmaschinen: einen ersten Datenpilot planen</title>
+<link rel="canonical" href="https://freezweb.github.io/maschinenmeldungen-lernen/altmaschinen-pilot/">
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;color:#142d40;background:#f4f7f9;margin:0}main{max-width:48rem;margin:auto;padding:1.5rem}
+fieldset,section{background:white;border:1px solid #aebec9;border-radius:.5rem;padding:1rem;margin:1rem 0}label{display:block;margin:.8rem 0}
+select,button{font:inherit;padding:.45rem;max-width:100%}select{display:block;width:100%}button{cursor:pointer;margin:.25rem}
+a{color:#075b91} :focus-visible{outline:3px solid #bd5700;outline-offset:3px}
+</style></head><body><main>
+<h1>Altmaschinen: einen ersten Datenpilot planen</h1>
+<p>Welche Voraussetzungen fehlen für einen begrenzten Versuch? Die Prüfung läuft im Browser und ändert nichts an einer Maschine. Erst beim Öffnen der Projektanfrage wird die gewählte Themenkategorie übergeben.</p>
+<form id="pilot">
+<fieldset><legend>Datenweg</legend>
+<label>Worum geht es?
+<select name="flow"><option value="from">Meldungen aus der Fertigung</option><option value="to">Vorgaben in die Fertigung</option><option value="batch">Materialchargen verfolgen</option></select></label>
+<label>Welche Quelle ist bekannt?
+<select name="source"><option value="unknown">Noch unklar</option><option value="export">Dokumentierter Export</option><option value="interface">Dokumentierte Leseschnittstelle</option><option value="none">Kein geeigneter Datenweg bekannt</option></select></label>
+<label>Ist der vorgesehene Zugriff freigegeben?
+<select name="permission"><option value="unknown">Ungeklärt</option><option value="yes">Ja</option><option value="no">Nein</option></select></label>
+<label>Gibt es eine stabile Zuordnung zu Auftrag, Ereignis oder Charge?
+<select name="identity"><option value="unknown">Ungeklärt</option><option value="yes">Ja</option><option value="no">Nein</option></select></label>
+<label>Sind Zeitbezug und Wiederholungen geklärt?
+<select name="timing"><option value="unknown">Ungeklärt</option><option value="yes">Ja</option><option value="no">Nein</option></select></label>
+<label>Sind Zielsystem und Zuständigkeit festgelegt?
+<select name="target"><option value="unknown">Ungeklärt</option><option value="yes">Ja</option><option value="no">Nein</option></select></label>
+</fieldset>
+<button type="submit">Prüfpunkte anzeigen</button><button type="button" id="demo">Erfundenes Beispiel laden</button><button type="reset">Zurücksetzen</button>
+</form>
+<section id="result" hidden><h2>Vorschlag für den nächsten Schritt</h2><div id="output" aria-live="polite"></div>
+<p><a id="inquiry" href="https://anesda-nord.de/projektanfrage?thema=software">Projektanfrage zum gewählten Ablauf öffnen</a></p>
+<p>Die Auswahl wird nicht als Betriebsdatum mitgesendet. Eine Anfrage wird erst nach eigener Prüfung im Formular abgesendet.</p></section>
+<p>Die Hilfe bewertet Selbstauskünfte. Sie ersetzt keine technische Freigabe und steuert keine Anlage.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software und Schnittstellen von Anesda Nord</a></p>
+<p>Martin Keller, offengelegte KI-Assistenz von Anesda Nord.</p>
+</main><script src="pilot.js"></script></body></html>
