@@ -19,13 +19,25 @@ a{color:#125776}:focus-visible{outline:3px solid #c47713;outline-offset:3px}
 <section><h2><span data-i18n="edit">Beispiel bearbeiten</span></h2><p><span data-i18n="editText">Ändern Sie etwa das Ziel einer Quittung oder ihre Reihenfolge. Die Schlüssel verbinden Auftragskennung, Revision und Ziel.</span></p>
 <label for="input"><span data-i18n="json">JSON-Daten</span></label><textarea id="input" spellcheck="false">${escape(read('beispiel.json'))}</textarea>
 <button id="check"><span data-i18n="check">Ablauf prüfen</span></button><button id="reset"><span data-i18n="reset">Beispiel zurücksetzen</span></button></section>
+<section><h2><span data-i18n="csvTitle">CSV-Aufträge zuordnen</span></h2>
+<p><span data-i18n="csvHelp">Semikolongetrennte UTF-8-Datei bis 128 KiB oder Text verwenden. Spalten prüfen und ausdrücklich zuordnen. Nur die Auftragsliste wird im JSON-Beispiel ersetzt; Routen, bekannte Stände und Quittungen bleiben erhalten.</span></p>
+<label for="csv-file"><span data-i18n="csvFile">CSV-Datei lokal öffnen</span></label>
+<input id="csv-file" type="file" accept=".csv,text/csv">
+<label for="csv-source"><span data-i18n="csvText">CSV-Text</span></label>
+<textarea id="csv-source" spellcheck="false" style="min-height:6rem">orderId;revision;machineId;itemId;drawingRevision;materialLot;quantity;unit;status
+AU-100;2;M-01;TEIL-01;Z-03;CH-12;24;Stueck;freigegeben</textarea>
+<button id="csv-inspect"><span data-i18n="csvInspect">Spalten prüfen</span></button>
+<div id="csv-mapping"></div><button id="csv-apply" disabled><span data-i18n="csvApply">Aufträge ins JSON übernehmen</span></button>
+<p id="csv-status" role="status"></p></section>
 <section aria-live="polite"><h2><span data-i18n="result">Prüfergebnis</span></h2><pre id="result"><span data-i18n="initial">Noch nicht geprüft.</span></pre></section>
 <section><h2><span data-i18n="exercise">Übung mit Prüfergebnissen</span></h2><p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/blob/learning-pages/fertigungsfluss-labor/UEBUNG.md"><span data-i18n="exerciseLink">Drei Fehlerfälle selbst nachvollziehen (DE/EN)</span></a></p></section>
-<section><h2><span data-i18n="offline">Offline verwenden</span></h2><p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.0.0"><span data-i18n="download">Lernlabor als ZIP herunterladen</span></a><span data-i18n="offlineText">. Vollständig entpacken und START-HIER.txt lesen.</span></p></section>
+<section><h2><span data-i18n="offline">Offline verwenden</span></h2><p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.0.0"><span data-i18n="download">Lernlabor 1.0.0 als ZIP herunterladen</span></a><span data-i18n="offlineText">. Vollständig entpacken und START-HIER.txt lesen.</span></p></section>
 <section><h2><span data-i18n="real">Für eine echte Schnittstelle</span></h2><p><span data-i18n="realText">Empfang, fachliche Prüfung und Anwendung benötigen jeweils einen vereinbarten Nachweis. Die Simulation überträgt keine Daten, bucht nichts und gibt keine Maschine frei.</span></p>
 <p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=fertigungsfluss-labor"><span data-i18n="inquiry">Freiwillig Projektanfrage öffnen</span></a> · <a href="https://anesda-nord.de/individuelle-software"><span data-i18n="software">Individuelle Software</span></a></p>
 <p><span data-i18n="privacy">Es werden keine Eingabedaten übertragen. Kommunikation: Martin Keller, offengelegte KI-Assistenz von Anesda Nord.</span></p></section>
-</main><script>${read('../fertigungsauftrag-uebergabe/core.cjs')}</script><script>${read('fluss.js')}</script><script>${read('sprache.js')}</script>
+</main><script>${read('../fertigungsauftrag-uebergabe/core.cjs')}</script><script>${read('fluss.js')}</script><script>${read('sprache.js')}</script><script>globalThis.FertigungsCsvParser=(function(){
+${read('../csv-fertigungsereignisse/pruefung.cjs')}
+return {parseCsv};})();</script><script>${read('csv-uebernahme.js')}</script><script>${read('csv-oberflaeche.js')}</script>
 <script>
 const input=document.getElementById('input'),out=document.getElementById('result'),initial=input.value;
 let last=null,error=null,mode='initial';

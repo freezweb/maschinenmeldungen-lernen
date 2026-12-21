@@ -31,9 +31,19 @@ a{color:#125776}:focus-visible{outline:3px solid #c47713;outline-offset:3px}
 }
 </textarea>
 <button id="check"><span data-i18n="check">Ablauf prüfen</span></button><button id="reset"><span data-i18n="reset">Beispiel zurücksetzen</span></button></section>
+<section><h2><span data-i18n="csvTitle">CSV-Aufträge zuordnen</span></h2>
+<p><span data-i18n="csvHelp">Semikolongetrennte UTF-8-Datei bis 128 KiB oder Text verwenden. Spalten prüfen und ausdrücklich zuordnen. Nur die Auftragsliste wird im JSON-Beispiel ersetzt; Routen, bekannte Stände und Quittungen bleiben erhalten.</span></p>
+<label for="csv-file"><span data-i18n="csvFile">CSV-Datei lokal öffnen</span></label>
+<input id="csv-file" type="file" accept=".csv,text/csv">
+<label for="csv-source"><span data-i18n="csvText">CSV-Text</span></label>
+<textarea id="csv-source" spellcheck="false" style="min-height:6rem">orderId;revision;machineId;itemId;drawingRevision;materialLot;quantity;unit;status
+AU-100;2;M-01;TEIL-01;Z-03;CH-12;24;Stueck;freigegeben</textarea>
+<button id="csv-inspect"><span data-i18n="csvInspect">Spalten prüfen</span></button>
+<div id="csv-mapping"></div><button id="csv-apply" disabled><span data-i18n="csvApply">Aufträge ins JSON übernehmen</span></button>
+<p id="csv-status" role="status"></p></section>
 <section aria-live="polite"><h2><span data-i18n="result">Prüfergebnis</span></h2><pre id="result"><span data-i18n="initial">Noch nicht geprüft.</span></pre></section>
 <section><h2><span data-i18n="exercise">Übung mit Prüfergebnissen</span></h2><p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/blob/learning-pages/fertigungsfluss-labor/UEBUNG.md"><span data-i18n="exerciseLink">Drei Fehlerfälle selbst nachvollziehen (DE/EN)</span></a></p></section>
-<section><h2><span data-i18n="offline">Offline verwenden</span></h2><p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.0.0"><span data-i18n="download">Lernlabor als ZIP herunterladen</span></a><span data-i18n="offlineText">. Vollständig entpacken und START-HIER.txt lesen.</span></p></section>
+<section><h2><span data-i18n="offline">Offline verwenden</span></h2><p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.0.0"><span data-i18n="download">Lernlabor 1.0.0 als ZIP herunterladen</span></a><span data-i18n="offlineText">. Vollständig entpacken und START-HIER.txt lesen.</span></p></section>
 <section><h2><span data-i18n="real">Für eine echte Schnittstelle</span></h2><p><span data-i18n="realText">Empfang, fachliche Prüfung und Anwendung benötigen jeweils einen vereinbarten Nachweis. Die Simulation überträgt keine Daten, bucht nichts und gibt keine Maschine frei.</span></p>
 <p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=fertigungsfluss-labor"><span data-i18n="inquiry">Freiwillig Projektanfrage öffnen</span></a> · <a href="https://anesda-nord.de/individuelle-software"><span data-i18n="software">Individuelle Software</span></a></p>
 <p><span data-i18n="privacy">Es werden keine Eingabedaten übertragen. Kommunikation: Martin Keller, offengelegte KI-Assistenz von Anesda Nord.</span></p></section>
@@ -145,19 +155,21 @@ const FertigungsSprache=(()=>{
     de:{brand:'Anesda Nord · Individuelle Software',title:'Vom ERP-Auftrag zur Fertigungsquittung',
       intro:'Prüfen Sie an erfundenen Daten, welche Aufträge zur Übergabe bereitstehen und welche Quittungsstufe gemeldet wurde. Die Prüfung läuft ausschließlich in diesem Browser.',
       edit:'Beispiel bearbeiten',editText:'Ändern Sie etwa das Ziel einer Quittung oder ihre Reihenfolge. Die Schlüssel verbinden Auftragskennung, Revision und Ziel.',
+      csvTitle:'CSV-Aufträge zuordnen',csvHelp:'Semikolongetrennte UTF-8-Datei bis 128 KiB oder Text verwenden. Spalten prüfen und ausdrücklich zuordnen. Nur die Auftragsliste wird im JSON-Beispiel ersetzt; Routen, bekannte Stände und Quittungen bleiben erhalten.',csvFile:'CSV-Datei lokal öffnen',csvText:'CSV-Text',csvInspect:'Spalten prüfen',csvApply:'Aufträge ins JSON übernehmen',
       json:'JSON-Daten',check:'Ablauf prüfen',reset:'Beispiel zurücksetzen',result:'Prüfergebnis',
       initial:'Noch nicht geprüft.',dirty:'Erneute Prüfung erforderlich.',exercise:'Übung mit Prüfergebnissen',
       exerciseLink:'Drei Fehlerfälle selbst nachvollziehen (DE/EN)',offline:'Offline verwenden',
-      download:'Lernlabor als ZIP herunterladen',offlineText:'. Vollständig entpacken und START-HIER.txt lesen.',
+      download:'Lernlabor 1.0.0 als ZIP herunterladen',offlineText:'. Vollständig entpacken und START-HIER.txt lesen.',
       real:'Für eine echte Schnittstelle',realText:'Empfang, fachliche Prüfung und Anwendung benötigen jeweils einen vereinbarten Nachweis. Die Simulation überträgt keine Daten, bucht nichts und gibt keine Maschine frei.',
       inquiry:'Freiwillig Projektanfrage öffnen',software:'Individuelle Software',privacy:'Es werden keine Eingabedaten übertragen. Kommunikation: Martin Keller, offengelegte KI-Assistenz von Anesda Nord.',toggle:'English'},
     en:{brand:'Anesda Nord · Custom software',title:'From ERP order to production receipt',
       intro:'Use fictional data to check which orders are ready for handoff and which receipt stage was reported. The check runs entirely in this browser.',
       edit:'Edit the example',editText:'Change a receipt target or its sequence. The keys connect order ID, revision and target.',
+      csvTitle:'Map CSV orders',csvHelp:'Use a semicolon-separated UTF-8 file up to 128 KiB or paste text. Inspect and explicitly map columns. Only the order list is replaced in the JSON example; routes, known revisions and receipts remain.',csvFile:'Open local CSV file',csvText:'CSV text',csvInspect:'Inspect columns',csvApply:'Import orders into JSON',
       json:'JSON data',check:'Check sequence',reset:'Reset example',result:'Check result',
       initial:'Not checked yet.',dirty:'Check again after editing.',exercise:'Guided exercises',
       exerciseLink:'Explore three error cases (DE/EN)',offline:'Use offline',
-      download:'Download the lab as a ZIP',offlineText:'. Extract all files and read START-HIER.txt.',
+      download:'Download lab 1.0.0 as a ZIP',offlineText:'. Extract all files and read START-HIER.txt.',
       real:'For a real interface',realText:'Receipt, validation and application each require an agreed acknowledgment. This simulation transfers no data, books nothing and authorizes no machine.',
       inquiry:'Open an optional project inquiry',software:'Custom software',privacy:'No input data is transmitted. Contact: Martin Keller, disclosed AI assistant for Anesda Nord.',toggle:'Deutsch'}
   };
@@ -199,6 +211,164 @@ const FertigungsSprache=(()=>{
   }
   document.getElementById('lang-toggle').onclick=()=>apply(lang==='de'?'en':'de');
   return {message,apply,translate,format,onChange:fn=>{redraw=fn}};
+})();
+</script><script>globalThis.FertigungsCsvParser=(function(){
+"use strict";
+
+// Small, strict CSV reader for the documented offline example.
+function parseCsv(input) {
+  if (typeof input !== "string" || new TextEncoder().encode(input).length > 131072) throw new Error("CSV size");
+  const text = input.replace(/^\uFEFF/, "");
+  const rows = [];
+  let row = [], field = "", state = "start", pending = false;
+  const finishField = () => { row.push(field); field = ""; state = "start"; };
+  const finishRow = () => { finishField(); rows.push(row); row = []; pending = false;
+    if (rows.length > 501) throw new Error("CSV row limit"); };
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (state === "quoted") {
+      if (c === '"') {
+        if (text[i+1] === '"') { field += '"'; i++; }
+        else state = "closed";
+      } else field += c;
+      pending = true;
+    } else if (c === ";") { finishField(); pending = true; }
+    else if (c === "\r" || c === "\n") {
+      if (c === "\r" && text[i+1] === "\n") i++;
+      finishRow();
+    } else if (state === "closed") throw new Error("Unexpected character after quote");
+    else if (c === '"') {
+      if (state !== "start") throw new Error("Quote inside unquoted field");
+      state = "quoted"; pending = true;
+    } else { field += c; state = "plain"; pending = true; }
+  }
+  if (state === "quoted") throw new Error("Unclosed quote");
+  if (pending || row.length) finishRow();
+  return rows;
+}
+
+function review(input) {
+  const rows = parseCsv(input);
+  const header = ["event_id", "order_id", "batch", "quantity", "note"];
+  if (!rows.length || JSON.stringify(rows[0]) !== JSON.stringify(header)) throw new Error("Unexpected header");
+  const groups = new Map();
+  for (const [index, row] of rows.slice(1).entries()) {
+    if (row.length !== 5 || !row[0].trim() || !row[1].trim() || !row[2].trim() ||
+        !/^(0|[1-9]\d*)$/.test(row[3]) || !Number.isSafeInteger(Number(row[3]))) {
+      throw new Error(`Invalid record ${index+2}`);
+    }
+    const group = groups.get(row[0]) || [];
+    group.push({record:index+2, values:row}); groups.set(row[0], group);
+  }
+  const accepted = [], duplicates = [], conflicts = [];
+  for (const [id, group] of groups) {
+    const variants = new Set(group.map(x => JSON.stringify(x.values)));
+    if (variants.size > 1) conflicts.push({event_id:id, records:group.map(x=>x.record)});
+    else {
+      const {values:v,record} = group[0];
+      accepted.push({event_id:v[0],order_id:v[1],batch:v[2],quantity:Number(v[3]),note:v[4],record});
+      for (const item of group.slice(1)) duplicates.push({event_id:id,record:item.record});
+    }
+  }
+  return {accepted, duplicates, conflicts};
+}
+
+if (typeof module !== "undefined" && module.exports) module.exports = {parseCsv, review};
+if (typeof require !== "undefined" && require.main === module) {
+  try {
+    const fs = require("node:fs");
+    if (!process.argv[2]) throw new Error("Provide a CSV file");
+    console.log(JSON.stringify(review(fs.readFileSync(process.argv[2], "utf8")), null, 2));
+  } catch (e) { console.error(e.message); process.exitCode = 1; }
+}
+
+return {parseCsv};})();</script><script>(function(root,factory){
+  const api=factory(typeof module==='object'&&module.exports
+    ? require('../csv-fertigungsereignisse/pruefung.cjs').parseCsv : root.FertigungsCsvParser.parseCsv);
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.FertigungsCsvUebernahme=api;
+})(globalThis,function(parseCsv){
+  'use strict';
+  const fields=['orderId','revision','machineId','itemId','drawingRevision','materialLot','quantity','unit','status'];
+  function inspect(text){
+    const rows=parseCsv(text);
+    if(rows.length<2)throw Error('Kopfzeile und mindestens eine Datenzeile erforderlich.');
+    if(rows[0].some(h=>!h.trim())||new Set(rows[0]).size!==rows[0].length)
+      throw Error('Spaltennamen müssen eindeutig und ausgefüllt sein.');
+    return {headers:rows[0],rows:rows.slice(1)};
+  }
+  function convert(text,mapping){
+    const {headers,rows}=inspect(text);
+    const indices=fields.map(f=>mapping[f]);
+    if(indices.some(i=>!Number.isInteger(i)||i<0||i>=headers.length)||new Set(indices).size!==fields.length)
+      throw Error('Jedes Feld benötigt eine eigene Quellspalte.');
+    return rows.map((row,n)=>{
+      if(row.length!==headers.length)throw Error('Ungültige Spaltenzahl in Datensatz '+(n+2)+'.');
+      const o=Object.fromEntries(fields.map((f,i)=>[f,row[indices[i]]]));
+      for(const f of ['orderId','machineId','itemId','drawingRevision','materialLot'])
+        if(!/^[A-Z0-9][A-Z0-9_-]{0,63}$/.test(o[f]))throw Error('Ungültige Kennung in Datensatz '+(n+2)+'.');
+      for(const f of ['revision','quantity']){
+        if(!/^[1-9]\d*$/.test(o[f])||!Number.isSafeInteger(Number(o[f])))
+          throw Error('Ungültige Zahl in Datensatz '+(n+2)+'.');
+        o[f]=Number(o[f]);
+      }
+      if(o.unit!=='Stueck'||o.status!=='freigegeben')
+        throw Error('Einheit oder Freigabestatus in Datensatz '+(n+2)+' muss geprüft werden.');
+      return o;
+    });
+  }
+  return {fields,inspect,convert};
+});
+</script><script>'use strict';
+(function(){
+  const source=document.getElementById('csv-source');
+  if(!source)return;
+  const file=document.getElementById('csv-file'), mapping=document.getElementById('csv-mapping'),
+    apply=document.getElementById('csv-apply'), status=document.getElementById('csv-status');
+  const api=FertigungsCsvUebernahme;
+  let selects=[],ready=false;
+  const say=(de,en)=>{status.textContent=document.documentElement.lang==='en'?en:de};
+  function invalidate(){ready=false;apply.disabled=true;mapping.replaceChildren();selects=[]}
+  function failure(){say('CSV oder Zuordnung prüfen. Es wurde nichts übernommen.',
+    'Check the CSV and column mapping. Nothing was imported.')}
+  source.addEventListener('input',invalidate);
+  file.addEventListener('change',async()=>{
+    invalidate();
+    const f=file.files[0];if(!f)return;
+    try{
+      if(f.size>131072)throw Error();
+      const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+      source.value=text;say('Datei lokal gelesen. Spalten prüfen.','File read locally. Inspect columns.');
+    }catch{failure()}
+  });
+  document.getElementById('csv-inspect').onclick=()=>{
+    invalidate();
+    try{
+      const {headers,rows}=api.inspect(source.value);
+      selects=api.fields.map(field=>{
+        const label=document.createElement('label'),select=document.createElement('select');
+        label.textContent=field+' ';
+        const empty=document.createElement('option');empty.value='';empty.textContent='—';select.append(empty);
+        headers.forEach((h,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=h;select.append(opt)});
+        const exact=headers.indexOf(field);select.value=exact<0?'':String(exact);
+        label.append(select);mapping.append(label);return select;
+      });
+      ready=true;apply.disabled=false;
+      say(rows.length+' Datensätze gefunden. Zuordnung prüfen.','Records found: '+rows.length+'. Review the mapping.');
+    }catch{failure()}
+  };
+  apply.onclick=()=>{
+    if(!ready)return;
+    try{
+      const map=Object.fromEntries(api.fields.map((f,i)=>[f,selects[i].value===''?-1:Number(selects[i].value)]));
+      const orders=api.convert(source.value,map);
+      const input=document.getElementById('input'),context=JSON.parse(input.value);
+      const next={...context,orders};
+      FertigungsFluss.evaluate(next);
+      input.value=JSON.stringify(next,null,2);input.dispatchEvent(new Event('input',{bubbles:true}));
+      say('Aufträge lokal übernommen. Ablauf jetzt prüfen.','Orders imported locally. Check the sequence next.');
+    }catch{failure()}
+  };
 })();
 </script>
 <script>

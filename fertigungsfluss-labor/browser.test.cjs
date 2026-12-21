@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 test('Gebautes HTML prüft das Beispiel und setzt es zurück',()=>{
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
-  assert.equal(scripts.length,4);
+  assert.equal(scripts.length,7);
   assert.ok(html.includes('releases/tag/fertigungsfluss-labor-v1.0.0'));
   assert.ok(html.includes('utm_campaign=fertigungsfluss-labor'));
   assert.ok(html.includes('beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen'));
