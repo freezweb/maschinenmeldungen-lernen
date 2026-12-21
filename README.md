@@ -1,5 +1,11 @@
 # Produktionsdaten und Chargen für den Mittelstand
 
+## In zwei Schritten ausprobieren
+
+1. [Chargenaufteilung im Browser prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/chargen-aufteilung-55742/) oder [Bestand vor einer Korrektur prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/chargen-bestandsabstimmung/).
+2. Die Beispiele verwenden erfundene Daten und buchen nichts. Für einen eigenen Ablauf [eine unverbindliche Softwareanfrage stellen](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start).
+
+
 - [Projektstart für Produktionssoftware vorbereiten](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/)
 
 Kostenlose Offline-Lernbeispiele von **Anesda Nord** zeigen, wie Daten aus der

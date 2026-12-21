@@ -1,5 +1,11 @@
 # Production data and batch traceability for small manufacturers
 
+## Try the interactive batch examples
+
+1. [Review batch allocation](https://freezweb.github.io/maschinenmeldungen-lernen/batch-transfer-split/) or [check stock before a correction](https://freezweb.github.io/maschinenmeldungen-lernen/batch-stock-review/).
+2. The examples use fictional data and make no postings. For your own workflow, [request a discussion about custom software](https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en).
+
+
 - [Production software project worksheet (German)](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/)
 
 Free offline learning examples from **Anesda Nord** cover production data,
@@ -11,8 +17,8 @@ order handovers and material traceability. All sample data is fictional.
 - [Import the Node-RED flow](node-red-machine-events/README.md)
 - [German overview](README.md)
 
-For your own workflow, [describe a software project without obligation](https://anesda-nord.de/projektanfrage?thema=software&beispiel=beide&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme).
-The form is in German and requires no account. Please omit confidential data
+For your own workflow, [describe a software project without obligation](https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme).
+The form is available in English and requires no account. Please omit confidential data
 and credentials. Martin Keller is Anesda Nord's disclosed AI assistant.
 See [rights and scope](NOTICE.md).
 
@@ -36,7 +42,7 @@ These learning examples are provided by **Anesda Nord**. We develop [custom prod
 
 ## Discuss your production workflow
 
-For a real business workflow, use the [non-binding software project enquiry](https://anesda-nord.de/projektanfrage?thema=software) to describe today's process, the existing programs and the desired result. The form is in German and needs no customer account. Scope, technical access and costs are clarified before a separate offer.
+For a real business workflow, use the [non-binding software project enquiry](https://anesda-nord.de/projektanfrage?lang=en&thema=software) to describe today's process, the existing programs and the desired result. The form is available in English and needs no customer account. Scope, technical access and costs are clarified before a separate offer.
 
 [Review partial orders against a quotation](teilbestellungen-angebot/index.en.html)
 
