@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maschinenereignisse nach unklarer Übergabe prüfen | Anesda Nord</title>
+<meta name="description" content="Kostenloses Offline-Beispiel: Wiederholte Fertigmeldungen, Mengenkonflikte und offene Zielquittungen mit erfundenen Daten unterscheiden.">
+<link rel="canonical" href="https://freezweb.github.io/maschinenmeldungen-lernen/maschinenereignis-uebergabe/">
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;color:#17283a;background:#f6f8fb;margin:0}
+main{max-width:52rem;margin:auto;padding:2rem 1rem 4rem}a{color:#07518a}
+section,details{background:white;border:1px solid #cbd6e1;border-radius:.5rem;padding:1rem;margin:1rem 0}
+summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere}
+a:focus-visible,summary:focus-visible{outline:3px solid #1676b7;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<nav><a href="../">Alle Lernhilfen</a></nav>
+<h1>Maschinenereignisse nach unklarer Übergabe prüfen</h1>
+<p>Eine Fertigmeldung kann mehrfach eintreffen. Das lokale Python-Beispiel zeigt mit erfundenen Daten, wie Eingang und simuliertes Ziel getrennt geprüft werden.</p>
+<section><h2>Fälle zum Aufklappen</h2>
+<details><summary>Gleiche Kennung und gleiche Menge</summary><p>Der Eingang behält genau einen Datensatz. Die Wiederholung wird als akzeptiert oder bereits vorhanden behandelt.</p></details>
+<details><summary>Gleiche Kennung, andere Menge</summary><p>Der Eingang meldet einen Konflikt und erhält den zuerst gespeicherten Inhalt.</p></details>
+<details><summary>Neustart vor der Zielannahme</summary><p>Ohne Zielquittung bleibt die Übergabe offen. Eine vorhandene Eingangsmeldung belegt keine Zielbuchung.</p></details>
+<details><summary>Ziel hat angenommen, Rückmeldung fehlt</summary><p>Eine erneut verfügbare Zielabfrage kann die gespeicherte Quittung zuordnen. Ist die Abfrage nicht verfügbar, bleibt der Status offen.</p></details>
+</section>
+<section><h2>Selbst lokal prüfen</h2>
+<p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/tree/learning-pages/maschinenereignis-uebergabe">Python-Modell und Tests auf GitHub</a></p>
+<p>Im Verzeichnis <code>maschinenereignis-uebergabe</code> mit Python 3 ausführen:</p>
+<pre><code>python demo.py
+python -m unittest -v</code></pre>
+<p>Das Modell verbindet keine Maschine und kein ERP. Es weist keine Stromausfallsicherheit oder verteilte Transaktionsgarantie nach.</p>
+</section>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=maschinenereignis-uebergabe">Eigenen Übergabeablauf unverbindlich beschreiben</a></p>
+<p>Anesda Nord · Individuelle Software und Schnittstellen · <a href="https://anesda-nord.de/impressum">Impressum</a></p>
+</main></body></html>
