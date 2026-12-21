@@ -1,6 +1,13 @@
 {
-  "updated_utc": "2026-12-21T10:32:43+00:00",
+  "updated_utc": "2026-12-21T13:08:33.723670+00:00",
   "items": [
+    {
+      "slug": "chargennachtrag",
+      "title": "Chargennachtrag nach Fertigmeldung",
+      "description": "Zusätzlichen Materialverbrauch, Charge, Restbestand und Wiederholungen mit erfundenen Daten lokal prüfen.",
+      "first_commit": "662c94628dcd028b4f74244e87fd694043d8ba4d",
+      "source_date": "2026-12-21T14:04:43+01:00"
+    },
     {
       "slug": "fremdvergabe-ruecklauf",
       "title": "Fremdvergabe und Teilrücklauf",

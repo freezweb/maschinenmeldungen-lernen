@@ -9,6 +9,9 @@
 
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+[Chargennachtrag nach Fertigmeldung prüfen](chargennachtrag/) – Charge, Restbestand und Wiederholungen mit erfundenen Daten.
+
+
 [Zählerstände beim Auftragswechsel zuordnen](zaehler-auftragswechsel/) – vier lokale Browserfälle mit erfundenen Daten.
 
 [Vom Auftrag bis zur Liefercharge im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/produktion-bis-lieferung/) verbindet Auftragsübergabe, Mehrchargen-Rückmeldung und Lieferzuordnung. Alle Daten sind erfunden und bleiben lokal.
