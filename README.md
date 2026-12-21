@@ -1,5 +1,8 @@
 # Produktionsdaten und Chargen für den Mittelstand
 
+[Qualitätsprüfung zu Zwischen- und Endprodukten zuordnen](https://freezweb.github.io/maschinenmeldungen-lernen/qualitaetspruefung-zwischenprodukt/) zeigt im Browser mit erfundenen Daten, wie Artikel und Arbeitskartenreferenz geprüft werden. Es erfolgt keine Qualitätsfreigabe oder Buchung.
+
+
 ## ERP-Aufträge und Fertigungsquittungen prüfen
 
 Das [Fertigungsfluss-Labor](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsfluss-labor/) ordnet CSV-Auftragsfelder lokal zu und zeigt Empfang, Prüfung und simulierte Anwendung getrennt. Es nutzt erfundene Daten und steuert keine Maschinen. [Offline-Paket 1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0).

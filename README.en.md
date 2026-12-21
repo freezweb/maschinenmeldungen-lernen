@@ -1,5 +1,8 @@
 # Production data and batch traceability for small manufacturers
 
+[Review quality-inspection references for intermediate and final products](https://freezweb.github.io/maschinenmeldungen-lernen/qualitaetspruefung-zwischenprodukt/) in the German-language offline example. It checks fictional item and job-card references without posting or granting quality approval.
+
+
 ## Review ERP orders and production receipts
 
 The [production flow lab](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsfluss-labor/) maps CSV order fields locally and distinguishes receipt, validation and simulated application. It uses fictional data and controls no machines. [Offline package 1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0).
