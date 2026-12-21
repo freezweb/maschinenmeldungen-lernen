@@ -2,7 +2,7 @@
 const fs=require('node:fs'), path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8').replace(/\r\n/g,'\n');
-const sources={trace:read('chargen-pruefung/pruefung.cjs'), balance:read('chargenbilanz/pruefung.cjs')};
+const sources={trace:read('chargen-pruefung/pruefung.cjs'), balance:read('chargenbilanz/pruefung.cjs'), csv:read('chargenbilanz/csv.cjs')};
 for(const s of Object.values(sources)) if(/<\/script/i.test(s)) throw Error('Skriptabschluss im Modul');
 const factories=Object.entries(sources).map(([id,s])=>JSON.stringify(id)+':function(module,require){\n'+s+'\n}').join(',\n');
 const app=read('chargenbilanz/browser-app.js');
@@ -17,6 +17,7 @@ function load(id){
   factories[id](m,name=>load(paths[name]));return m.exports;
 }
 const {analyse}=load('balance');
+const {parseCsv}=load('csv');
 `+app;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const html=`<!doctype html>
@@ -26,6 +27,9 @@ const html=`<!doctype html>
 </head><body><main><p>Anesda Nord · Individuelle Software</p><h1>Chargenbilanz und Nachverfolgung</h1>
 <p>Offline-Lernbeispiel mit erfundenen Daten. Mengen und Beziehungen lassen sich lokal prüfen. Es werden keine Daten übertragen oder Bestände gebucht.</p>
 <section><h2>1. Beispieldaten prüfen</h2><p>12 kg Eingang verteilen sich auf 10,5 kg Lieferung, 0,5 kg Ausschuss und 1 kg rechnerisch unverwendetes Material. Ändern Sie die JSON-Daten für eigene erfundene Varianten.</p>
+<p><a href="demo.csv" download>Erfundene CSV-Vorlage herunterladen</a></p>
+<label for="csv-file">Erfundene Semikolon-CSV lokal öffnen (UTF-8, maximal 128 KiB)</label>
+<input id="csv-file" type="file" accept=".csv,text/csv"><p id="csv-status" role="status"></p>
 <label for="input">Erfundene Bewegungen (JSON)</label><textarea id="input" spellcheck="false">${esc(read('chargenbilanz/demo.json').trim())}</textarea>
 <label for="query">Charge für die Nachverfolgung</label><select id="query"><option value="">Nur Bilanz</option><option>DEMO-ROH-C</option><option>DEMO-LIEFER-02</option><option>DEMO-ROH-A</option></select>
 <p><button id="check">Prüfen</button><button id="invalid">Widerspruch laden</button><button id="reset">Zurücksetzen</button></p></section>

@@ -5,6 +5,9 @@
 </head><body><main><p>Anesda Nord · Individuelle Software</p><h1>Chargenbilanz und Nachverfolgung</h1>
 <p>Offline-Lernbeispiel mit erfundenen Daten. Mengen und Beziehungen lassen sich lokal prüfen. Es werden keine Daten übertragen oder Bestände gebucht.</p>
 <section><h2>1. Beispieldaten prüfen</h2><p>12 kg Eingang verteilen sich auf 10,5 kg Lieferung, 0,5 kg Ausschuss und 1 kg rechnerisch unverwendetes Material. Ändern Sie die JSON-Daten für eigene erfundene Varianten.</p>
+<p><a href="demo.csv" download>Erfundene CSV-Vorlage herunterladen</a></p>
+<label for="csv-file">Erfundene Semikolon-CSV lokal öffnen (UTF-8, maximal 128 KiB)</label>
+<input id="csv-file" type="file" accept=".csv,text/csv"><p id="csv-status" role="status"></p>
 <label for="input">Erfundene Bewegungen (JSON)</label><textarea id="input" spellcheck="false">{
   "kind": "HYPOTHETISCH",
   "chargen": [
@@ -317,6 +320,80 @@ if (require.main === module) {
   }
 }
 
+},
+"csv":function(module,require){
+'use strict';
+// © 2026 Anesda Nord UG (haftungsbeschränkt). Siehe ../NOTICE.md.
+// Semikolon-CSV für erfundene Beispiele. Die fachliche Prüfung erfolgt anschließend.
+const HEADER=['typ','id','art','einheit','folge','vorgang','richtung','charge','menge','ausschuss'];
+function fail(){const e=new Error('csv_ungueltig');e.code='csv_ungueltig';throw e;}
+function fields(line){
+  const result=[];let i=0;
+  while(true){
+    let value='';
+    if(line[i]==='"'){
+      i++;let closed=false;
+      while(i<line.length){
+        if(line[i]!=='"'){value+=line[i++];continue;}
+        if(line[i+1]==='"'){value+='"';i+=2;continue;}
+        i++;closed=true;break;
+      }
+      if(!closed || (i<line.length && line[i]!==';'))fail();
+    }else{
+      while(i<line.length && line[i]!==';'){
+        if(line[i]==='"')fail();
+        value+=line[i++];
+      }
+    }
+    result.push(value);
+    if(i===line.length)break;
+    i++;
+  }
+  return result;
+}
+function amount(s){
+  // Genau ein Dezimaltrennzeichen, keine Tausendertrennzeichen oder Rundung.
+  if(!/^(0|[1-9][0-9]{0,8})(?:[.,][0-9]{1,3})?$/.test(s))fail();
+  return s.replace(',','.');
+}
+function parseCsv(text){
+  if(typeof text!=='string' || new TextEncoder().encode(text).length>131072)fail();
+  const lines=text.replace(/^\uFEFF/,'').split(/\r\n|\n|\r/);
+  if(lines[lines.length-1]==='')lines.pop();
+  if(lines.length<2 || lines.length>2001)fail();
+  const header=fields(lines.shift());
+  if(header.length!==HEADER.length || !header.every((v,i)=>v===HEADER[i]))fail();
+  const chargen=[],vorgaenge=[],moves=[];
+  const only=(row,allowed)=>{for(const k of HEADER)if(!allowed.includes(k)&&row[k]!=='')fail();};
+  for(const line of lines){
+    const values=fields(line);
+    if(values.length!==HEADER.length)fail();
+    const row=Object.fromEntries(HEADER.map((k,i)=>[k,values[i]]));
+    if(row.typ==='charge'){
+      only(row,['typ','id','art','einheit']);
+      chargen.push({id:row.id,art:row.art,einheit:row.einheit});
+    }else if(row.typ==='vorgang'){
+      only(row,['typ','id','art','folge','ausschuss']);
+      if(!/^[1-9][0-9]{0,5}$/.test(row.folge) || Number(row.folge)>100000)fail();
+      vorgaenge.push({id:row.id,folge:Number(row.folge),art:row.art,eingang:[],ausgang:[],ausschuss:amount(row.ausschuss)});
+    }else if(row.typ==='bewegung'){
+      only(row,['typ','vorgang','richtung','charge','menge']);
+      if(!['eingang','ausgang'].includes(row.richtung))fail();
+      moves.push({vorgang:row.vorgang,richtung:row.richtung,charge:row.charge,menge:amount(row.menge)});
+    }else fail();
+  }
+  if(chargen.length>200 || vorgaenge.length>200)fail();
+  const index=new Map(vorgaenge.map(v=>[v.id,v]));
+  if(index.size!==vorgaenge.length)fail();
+  for(const m of moves){
+    const v=index.get(m.vorgang);
+    if(!v || v[m.richtung].length>=200)fail();
+    v[m.richtung].push({charge:m.charge,menge:m.menge});
+  }
+  return {kind:'HYPOTHETISCH',chargen,vorgaenge};
+}
+module.exports={parseCsv};
+
 }}, cache={};
 function load(id){
   if(id==='empty')return {};
@@ -327,11 +404,31 @@ function load(id){
   factories[id](m,name=>load(paths[name]));return m.exports;
 }
 const {analyse}=load('balance');
+const {parseCsv}=load('csv');
 const input=document.getElementById('input'), output=document.getElementById('output'), query=document.getElementById('query');
+const fileInput=document.getElementById('csv-file'), csvStatus=document.getElementById('csv-status');
 const initial=input.value;
+let generation=0;
 function clear(){output.textContent='Erneute Prüfung erforderlich.';}
-input.addEventListener('input',clear);
+input.addEventListener('input',()=>{generation++;clear();});
 query.addEventListener('change',clear);
+fileInput.onchange=async()=>{
+  const current=++generation, file=fileInput.files[0];
+  if(!file)return;
+  try{
+    if(file.size>131072)throw Error('csv_ungueltig');
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    const data=parseCsv(text);
+    analyse(data);
+    if(current!==generation)return;
+    input.value=JSON.stringify(data,null,2);query.value='';
+    csvStatus.textContent='CSV lokal übernommen. Wählen Sie bei Bedarf eine Kennung und prüfen Sie erneut.';
+    clear();
+  }catch{
+    if(current!==generation)return;
+    csvStatus.textContent='CSV abgewiesen. UTF-8, Vorlagenformat und Chargenregeln prüfen. Die bisherige Eingabe bleibt erhalten.';
+  }
+};
 document.getElementById('check').onclick=()=>{
   try{
     if(new TextEncoder().encode(input.value).length>131072)throw Error('dateigroesse_ungueltig');
@@ -339,9 +436,9 @@ document.getElementById('check').onclick=()=>{
     output.textContent=JSON.stringify(result,null,2);
   }catch(e){output.textContent='Prüfung abgewiesen: '+(e.code||'utf8_json_ungueltig');}
 };
-document.getElementById('reset').onclick=()=>{input.value=initial;query.value='';clear();};
+document.getElementById('reset').onclick=()=>{generation++;input.value=initial;query.value='';fileInput.value='';csvStatus.textContent='';clear();};
 document.getElementById('invalid').onclick=()=>{
-  const data=JSON.parse(initial);data.vorgaenge[3].ausgang[0].menge='11';
+  generation++;const data=JSON.parse(initial);data.vorgaenge[3].ausgang[0].menge='11';
   input.value=JSON.stringify(data,null,2);clear();
 };
 </script></body></html>

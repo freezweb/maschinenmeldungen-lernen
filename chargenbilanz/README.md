@@ -64,3 +64,18 @@ Die [lokale Browseransicht](index.html) lässt sich ohne Installation öffnen. W
 node chargenbilanz/build.cjs --check
 node --test chargenbilanz/browser.test.cjs
 ```
+
+## CSV im Browser öffnen
+
+Die [erfundene CSV-Vorlage](demo.csv) enthält dieselben Bewegungen wie demo.json. Im Browser wird sie lokal eingelesen und vollständig nach den oben genannten Regeln geprüft. Bei ungültigen Daten bleibt die bisherige Eingabe erhalten. Es findet kein Upload statt. Nur erfundene Daten verwenden.
+
+Die Datei verwendet UTF-8, Semikolon als Trennzeichen und diese feste Kopfzeile:
+
+`typ;id;art;einheit;folge;vorgang;richtung;charge;menge;ausschuss`
+
+- `charge` definiert id, art und einheit.
+- `vorgang` definiert id, art, folge und ausschuss.
+- `bewegung` ordnet vorgang, richtung (eingang oder ausgang), charge und menge zu.
+- Unbenutzte Spalten bleiben leer. Dezimalpunkt oder Dezimalkomma mit höchstens drei Nachkommastellen sind zulässig. Keine Tausendertrennzeichen. Maximal 128 KiB und 2.000 Datenzeilen. Mehrzeilige Felder sind nicht unterstützt.
+
+Die reine Umwandlung lässt sich mit `node --test chargenbilanz/csv.test.cjs` prüfen. Der Browser prüft anschließend auch Mengen, Einheiten, Reihenfolge und Referenzen. Die CSV ist kein ERP-Importformat und erzeugt keine Buchung.
