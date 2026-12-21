@@ -25,6 +25,16 @@
     const form = document.querySelector("[data-batch-guide]");
     if (!form) return;
     const output = document.getElementById("guide-result");
+    const english = document.documentElement.lang === "en";
+    const translate = text => english ? ({
+      "Bitte ganze Stückzahlen zwischen 0 und 1.000.000 eingeben.": "Enter whole quantities from 0 to 1,000,000.",
+      "Ungültige Auswahl.": "Invalid selection.",
+      "Bitte alle Stückzahlen eingeben.": "Enter all quantities.",
+      "Zuordnung prüfen": "Review allocation",
+      "Unverändert": "Unchanged",
+      "Korrekturkandidat": "Correction candidate"
+    }[text] || text) : text;
+
     const number = name => {
       const field = form.querySelector('[name="' + name + '"]');
       if (!field || field.value.trim() === "") throw new Error("Bitte alle Stückzahlen eingeben.");
@@ -35,14 +45,17 @@
         if (form.dataset.batchGuide === "split") {
           const r = split({transferred:number("aTransfer"), consumed:number("aUsed")},
                           {transferred:number("bTransfer"), consumed:number("bUsed")});
-          output.textContent = r.rows.map(x => "Charge " + x.batch + ": " + x.remaining + " Stück Rest").join(" · ") +
-            ". " + (r.review ? "Negative Restmenge: prüfen." : "Mengensummen passen. Belegherkunft bleibt ungeprüft.");
+          output.textContent = english
+            ? r.rows.map(x => "Batch " + x.batch + ": " + x.remaining + " remaining").join(" · ") +
+              ". " + (r.review ? "Negative remainder: review required." : "Quantities agree. Source-row provenance remains unverified.")
+            : r.rows.map(x => "Charge " + x.batch + ": " + x.remaining + " Stück Rest").join(" · ") +
+              ". " + (r.review ? "Negative Restmenge: prüfen." : "Mengensummen passen. Belegherkunft bleibt ungeprüft.");
         } else {
-          output.textContent = stock(number("current"), number("target"),
-            form.querySelector('[name="tracked"]').checked, form.querySelector('[name="reference"]').checked) +
-            ". Keine Buchungsfreigabe.";
+          const result = stock(number("current"), number("target"),
+            form.querySelector('[name="tracked"]').checked, form.querySelector('[name="reference"]').checked);
+          output.textContent = translate(result) + (english ? ". No posting authorization." : ". Keine Buchungsfreigabe.");
         }
-      } catch (e) { output.textContent = e.message; }
+      } catch (e) { output.textContent = translate(e.message); }
     };
     form.addEventListener("input", update);
     form.querySelector("[data-reset]").addEventListener("click", () => {

@@ -221,3 +221,10 @@ For multiple input lots per production report, see the [multi-lot exercise](mehr
 ## Additional offline checks
 
 [Batch splits](chargen-aufteilung-55742/README.md) and [stock reconciliation](chargen-bestandsabstimmung/README.md) use fictional data and do not post transactions.
+
+## Interactive batch examples
+
+- [Batch allocation](https://freezweb.github.io/maschinenmeldungen-lernen/batch-transfer-split/)
+- [Batch stock review](https://freezweb.github.io/maschinenmeldungen-lernen/batch-stock-review/)
+
+Both examples use fictional data locally and do not post to an ERP.

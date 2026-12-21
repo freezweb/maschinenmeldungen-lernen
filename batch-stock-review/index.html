@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch review before stock correction – Anesda Nord</title><meta name="description" content="Distinguish missing allocations, unchanged balances and correction candidates using fictional quantities.">
+<link rel="canonical" href="https://freezweb.github.io/maschinenmeldungen-lernen/batch-stock-review/">
+<style>body{font:1rem/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem;color:#172330}a{color:#12528a}pre{overflow:auto;background:#edf2f6;padding:1rem}h1,h2{line-height:1.2}</style>
+</head><body><nav><a href="../">Learning overview</a> · <a lang="de" href="../chargen-bestandsabstimmung/">Deutsch</a></nav><main>
+<h1>Batch review before stock correction</h1><p>Distinguish missing allocations, unchanged balances and correction candidates using fictional quantities.</p>
+<h2>Try fictional values</h2><fieldset data-batch-guide="stock"><legend>Quantities</legend><p><label>Current balance <input type="number" name="current" min="0" max="1000000" step="1" value="10"></label></p><p><label>Target balance <input type="number" name="target" min="0" max="1000000" step="1" value="0"></label></p><p><label><input type="checkbox" name="tracked" checked> Batch tracked</label></p><p><label><input type="checkbox" name="reference"> Example includes an allocation reference</label></p>
+<p><button type="button" data-reset>Reset example</button></p><p id="guide-result" role="status" aria-live="polite">Enable JavaScript for the local preview.</p></fieldset>
+<p>Values stay in this page. Do not enter real operational data.</p>
+<h2>Expected result</h2><p>A tracked balance of 10 with target 0 and no allocation reference needs review. No posting is authorized.</p>
+<h2>Run offline</h2><p>Download the <a href="../chargen-bestandsabstimmung/sample.json">fictional sample</a>, <a href="../chargen-bestandsabstimmung/stock_review.py">Python program</a> and <a href="../chargen-bestandsabstimmung/README.md">instructions</a>, <a href="../chargen-bestandsabstimmung/test_stock_review.py">unit tests</a> from the repository. Run the program with Python 3 and the sample as standard input. No ERP connection or posting takes place.</p>
+<pre>python stock_review.py &lt; sample.json
+python -m unittest -v</pre>
+<p>Real postings require source references, permissions and current stock checks in the target system. <a href="../NOTICE.md">Rights and scope</a>.</p>
+<h2>Discuss your own workflow</h2><p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=beide&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware&amp;utm_content=batch-guides-en">Request a discussion about custom software and interfaces</a>. The form is in German. Do not send confidential data or credentials.</p>
+<p>Created for Anesda Nord. Martin Keller communicates as a disclosed AI assistant.</p>
+</main><script src="../batch-guide-pruefung.js" defer></script></body></html>
