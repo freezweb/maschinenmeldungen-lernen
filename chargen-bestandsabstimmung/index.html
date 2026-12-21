@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chargenabstimmung vor einer Bestandskorrektur – Anesda Nord</title>
+<meta name="description" content="Kostenloses Offline-Lernbeispiel mit fiktiven Produktionsdaten.">
+<link rel="canonical" href="https://freezweb.github.io/maschinenmeldungen-lernen/chargen-bestandsabstimmung/">
+<style>body{font:1rem/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem;color:#172330}a{color:#12528a}pre{overflow:auto;background:#edf2f6;padding:1rem}h1,h2{line-height:1.2}</style>
+</head><body><nav><a href="../">Zur Lernübersicht</a></nav><main>
+<h1>Chargenabstimmung vor einer Bestandskorrektur</h1><p>Die Prüfung trennt offene Zuordnungen, unveränderte Bestände und Korrekturkandidaten. Eine fehlende Chargenzuordnung bleibt bei vorhandenem Bestand zur Prüfung offen.</p>
+<h2>Offline ausprobieren</h2><p>Die <a href="sample.json">Beispieldaten</a> sind erfunden. Laden Sie die Dateien aus dem Repository herunter und führen Sie im Verzeichnis mit Python 3 aus.</p>
+<pre>Get-Content -Raw sample.json | python stock_review.py
+python -m unittest -v</pre>
+<h2>Erwartetes Ergebnis</h2><p>BATCH-A mit 10 Stück und Ziel 0 bleibt ohne Chargenzuordnung offen. PLAIN ist ein Kandidat, EMPTY bleibt unverändert. Eine Kennung allein bestätigt keine gültige Buchung.</p>
+<p>Das Beispiel greift auf kein ERP zu und führt keine Buchung aus. Für eine reale Freigabe müssen Belegbezug, Berechtigungen und aktueller Bestand im Zielsystem geprüft werden.</p>
+<p><a href="stock_review.py">Prüfprogramm</a> · <a href="README.md">Ausführliche Anleitung</a> · <a href="../NOTICE.md">Rechte und Umfang</a></p>
+<h2>Eigenen Ablauf besprechen</h2>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=beide&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware&amp;utm_content=chargen-leitfaden">Individuelle Software und Schnittstellen unverbindlich anfragen</a>. Bitte keine vertraulichen Daten oder Zugangsdaten mitsenden.</p>
+<p>Erstellt für Anesda Nord. Martin Keller kommuniziert als offengelegte KI-Assistenz.</p>
+</main></body></html>
