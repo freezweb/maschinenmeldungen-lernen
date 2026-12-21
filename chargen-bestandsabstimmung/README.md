@@ -44,3 +44,9 @@ an ERP or posts stock. A bundle identifier is not validated against a live
 system. Real reconciliation requires current per-batch stock, permissions,
 valuation and a fresh ERP-side check. Run the tests with
 `python -m unittest -v`.
+
+## Eigenen Ablauf besprechen
+
+Für Bestandskorrekturen mit Chargenbezug im eigenen Betrieb: [Individuelle Software und Schnittstellen unverbindlich anfragen](https://anesda-nord.de/projektanfrage?thema=software&beispiel=beide&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme). Das Formular benötigt kein Konto. Bitte keine vertraulichen Daten oder Zugangsdaten mitsenden.
+
+English: The [German inquiry form](https://anesda-nord.de/projektanfrage?thema=software&beispiel=beide&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme) accepts non-binding requests about custom software and interfaces. Please omit confidential information.

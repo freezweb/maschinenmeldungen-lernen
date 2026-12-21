@@ -26,3 +26,9 @@ This offline example compares fictional transfers and consumption by item,
 warehouse and batch. It flags negative remaining quantities and explicitly
 leaves source-row provenance unverified. It does not connect to ERPNext or
 post transactions. Run `python -m unittest -v` to test the examples.
+
+## Eigenen Ablauf besprechen
+
+Für Chargenaufteilungen zwischen Fertigung und Lager im eigenen Betrieb: [Individuelle Software und Schnittstellen unverbindlich anfragen](https://anesda-nord.de/projektanfrage?thema=software&beispiel=beide&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme). Das Formular benötigt kein Konto. Bitte keine vertraulichen Daten oder Zugangsdaten mitsenden.
+
+English: The [German inquiry form](https://anesda-nord.de/projektanfrage?thema=software&beispiel=beide&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme) accepts non-binding requests about custom software and interfaces. Please omit confidential information.
