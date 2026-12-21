@@ -19,7 +19,7 @@ Einbauplätze. Das Beispiel prüft keine Vollständigkeit außerhalb der geliefe
 Datei und erzeugt keine ERP-Buchungen. Es ist kein ERPNext-Modul.
 
 Anesda Nord entwickelt individuelle Software für Produktionsdaten und
-Systemübergaben. [Projektanfrage zu Produktionssoftware](https://anesda-nord.de/projektanfrage?thema=software&beispiel=produktion)
+Systemübergaben. [Projektanfrage zu Produktionssoftware](https://anesda-nord.de/projektanfrage?thema=software&beispiel=produktion&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=seriengenealogie)
 
 ## English
 
