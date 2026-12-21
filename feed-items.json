@@ -1,0 +1,61 @@
+{
+  "updated_utc": "2026-12-21T10:32:43+00:00",
+  "items": [
+    {
+      "slug": "fremdvergabe-ruecklauf",
+      "title": "Fremdvergabe und Teilrücklauf",
+      "description": "Versand, Gutmenge und Ausschuss je Auftrag anhand erfundener Daten prüfen.",
+      "first_commit": "ca20f216e47dbfad7052b1f4c47856179a29c885",
+      "source_date": "2026-12-21T10:02:59Z"
+    },
+    {
+      "slug": "baugruppen-arbeitsplan",
+      "title": "Baugruppen und Arbeitsplan",
+      "description": "Zuordnungen zwischen Baugruppen und Arbeitsschritten im Lernbeispiel nachvollziehen.",
+      "first_commit": "de9f8833a8bef568fbed4f4469d7ee71e52de329",
+      "source_date": "2026-12-21T09:44:17Z"
+    },
+    {
+      "slug": "seriengenealogie",
+      "title": "Seriennummern je Maschine",
+      "description": "Einbau und Austausch einzelner Bauteile mit erfundenen Daten verfolgen.",
+      "first_commit": "874b159add3780d2e9a9d7df7a9420f52c40249e",
+      "source_date": "2026-12-21T08:59:09Z"
+    },
+    {
+      "slug": "altmaschinen-pilot",
+      "title": "Datenpilot für Altmaschinen",
+      "description": "Voraussetzungen für einen begrenzten Datenpilot einordnen.",
+      "first_commit": "97e5627bf5182076280e1cb25d9300bbfd69a9a9",
+      "source_date": "2026-12-21T05:58:47Z"
+    },
+    {
+      "slug": "qualitaetspruefung-zwischenprodukt",
+      "title": "Qualitätsprüfung zu Zwischenprodukten",
+      "description": "Prüfergebnisse und Arbeitskarten im Beispiel zuordnen.",
+      "first_commit": "0ffc11aae17f9ca16e3edbfd7bbc23836092c7d3",
+      "source_date": "2026-12-19T01:28:58Z"
+    },
+    {
+      "slug": "fertigungsdaten-lueckencheck",
+      "title": "Schnittstellenlücken in der Fertigung",
+      "description": "Fehlende Zuordnungen für Auftrag, Charge und Zähler prüfen.",
+      "first_commit": "4143956693b43575a1b623a94032d3a1fd13fb35",
+      "source_date": "2026-12-16T23:14:16Z"
+    },
+    {
+      "slug": "produktion-bis-lieferung",
+      "title": "Vom Auftrag bis zur Liefercharge",
+      "description": "Den Weg von Fertigungsauftrag, Rückmeldung und Liefercharge prüfen.",
+      "first_commit": "d120962991ffb8dc91255895a4feabc80cc525cd",
+      "source_date": "2026-12-16T19:21:48Z"
+    },
+    {
+      "slug": "fertigungsauftrag-uebergabe",
+      "title": "Fertigungsauftrag zur Übergabe prüfen",
+      "description": "Voraussetzungen für die Übergabe eines Fertigungsauftrags prüfen.",
+      "first_commit": "a4f893877ae76eac862f5ccaa1702ef0562bd20e",
+      "source_date": "2026-12-16T03:38:38Z"
+    }
+  ]
+}
