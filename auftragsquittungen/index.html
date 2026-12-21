@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auftragsquittungen prüfen · Anesda Nord</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="check.js"></script>
+  <script defer src="demo-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Anesda Nord · Lernbeispiel</p>
+      <h1>Auftragsquittungen prüfen</h1>
+      <p>Unterscheiden Sie Empfang, Prüfung und Anwendung eines Auftragsstands. Die Prüfung läuft ausschließlich in diesem Browser mit Beispieldaten.</p>
+    </header>
+    <section aria-labelledby="input-heading">
+      <h2 id="input-heading">1. Beispieldaten bearbeiten</h2>
+      <p>Ändern Sie eine Revision, eine Quittungs-ID oder die Reihenfolge der Stufen. Verwenden Sie keine echten Betriebsdaten.</p>
+      <label for="scenario">Fehlerfall auswählen</label>
+      <select id="scenario">
+        <option value="standard">Revision und doppelte Quittung</option>
+        <option value="lost">Antwort verloren und erneut gesendet</option>
+        <option value="conflict">Widersprüchliche Quittungs-ID</option>
+        <option value="gap">Anwendung vor Prüfung gemeldet</option>
+      </select>
+      <p id="scenario-help" class="muted"></p>
+      <label for="input">Aufträge und Quittungen als JSON</label>
+      <textarea id="input" rows="19" spellcheck="false" aria-describedby="limits"></textarea>
+      <p id="limits" class="muted">Maximal 100 Auftragsstände und 500 Quittungen. Stufen sind received, validated und applied.</p>
+      <div class="actions">
+        <button id="evaluate" type="button">Auswertung starten</button>
+        <button id="reset" type="button" class="secondary">Beispiel zurücksetzen</button>
+      </div>
+    </section>
+    <section aria-labelledby="result-heading">
+      <h2 id="result-heading">2. Ergebnis</h2>
+      <p id="status" role="status" aria-live="polite"></p>
+      <ol id="results"></ol>
+    </section>
+    <footer>
+      <p>Das Beispiel steuert keine Maschine und prüft keine realen Berechtigungen. Eingaben werden nicht übertragen oder gespeichert.</p>
+      <p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Unverbindliche Projektanfrage</a></p>
+      <p>Martin Keller kommuniziert als offengelegte KI-Assistenz von Anesda Nord.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -2,10 +2,16 @@
 
 Diese lokale Lernhilfe verwendet ausschließlich erfundene Auftragsstände und Quittungen. Sie sendet keine Befehle und verbindet keine Maschine.
 
+[Interaktive Browser-Demo](https://freezweb.github.io/maschinenmeldungen-lernen/auftragsquittungen/) – JSON bearbeiten, Reihenfolge prüfen und das Ergebnis direkt ansehen. Die Seite funktioniert auch lokal durch Öffnen von `index.html`. Eingaben bleiben im Arbeitsspeicher des Browsers.
+
 ```sh
 node --test pruefung.test.cjs
+node --test app.test.cjs
+node build-browser.cjs --check
 node pruefung.cjs demo.json
 ```
+
+Nach Änderungen an Prüflogik oder Beispieldaten die statischen Browserdateien mit `node build-browser.cjs` neu erzeugen. CLI und Browser verwenden dieselbe Prüflogik. Die Szenarien zeigen verlorene Antworten, widersprüchliche IDs und übersprungene Prüfschritte.
 
 Eine Quittung kann im Beispiel den Empfang, die Prüfung oder die Anwendung eines bestimmten Auftragsstands melden. Ein Empfang allein belegt keine Anwendung. Auftragskennung und Revision müssen bekannt sein. Eine ältere Revision, eine widersprüchlich wiederverwendete Quittungs-ID und eine übersprungene Stufe werden gesondert angezeigt. Identische Wiederholungen verändern den simulierten Stand nicht.
 
