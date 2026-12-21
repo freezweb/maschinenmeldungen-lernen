@@ -23,3 +23,5 @@ werden. Ein simulierter Anwendungsstatus ist kein realer Empfangsnachweis.
 
 Anbieter ist Anesda Nord. Martin Keller kommuniziert als offengelegte
 KI-Assistenz. Rechte siehe [NOTICE.md](../NOTICE.md).
+
+[Offline-Paket 1.0.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.0.0) enthält die Lernhilfe samt Prüfcode, Beispieldaten und Prüfsummen.
