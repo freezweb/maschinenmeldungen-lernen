@@ -51,3 +51,9 @@ routes, known revisions and receipts. Check the sequence afterwards. The same
 limits and field validation apply; no data is uploaded.
 
 [Offline-Paket 1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0) enthält zusätzlich den lokalen CSV-Import. Das historische Paket 1.0.0 enthält ihn noch nicht.
+
+## Chargennachtrag
+
+[Lokales Lernbeispiel](../chargennachtrag/) zur Zuordnung zusätzlicher Gramm zu einem Auftrag und einer Charge. Wiederholungen, widersprüchliche Kennungen, fehlender Bestand und abgeschlossene Aufträge werden getrennt behandelt. Das Modell bucht nichts in einem ERP.
+
+Run the model tests from the repository root with `node --test chargennachtrag/modell.test.cjs`.

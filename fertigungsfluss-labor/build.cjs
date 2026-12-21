@@ -29,6 +29,7 @@ AU-100;2;M-01;TEIL-01;Z-03;CH-12;24;Stueck;freigegeben</textarea>
 <button id="csv-inspect"><span data-i18n="csvInspect">Spalten prüfen</span></button>
 <div id="csv-mapping"></div><button id="csv-apply" disabled><span data-i18n="csvApply">Aufträge ins JSON übernehmen</span></button>
 <p id="csv-status" role="status"></p></section>
+<section><h2>Chargennachtrag / Late consumption</h2><p><a href="../chargennachtrag/">Nachträglichen Materialverbrauch lokal prüfen / Check late material consumption locally</a></p></section>
 <section aria-live="polite"><h2><span data-i18n="result">Prüfergebnis</span></h2><pre id="result"><span data-i18n="initial">Noch nicht geprüft.</span></pre></section>
 <section><h2><span data-i18n="exercise">Übung mit Prüfergebnissen</span></h2><p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/blob/learning-pages/fertigungsfluss-labor/UEBUNG.md"><span data-i18n="exerciseLink">Drei Fehlerfälle selbst nachvollziehen (DE/EN)</span></a></p></section>
 <section><h2><span data-i18n="offline">Offline verwenden</span></h2><p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0"><span data-i18n="download">Lernlabor 1.1.0 als ZIP herunterladen</span></a><span data-i18n="offlineText">. Vollständig entpacken und START-HIER.txt lesen.</span></p></section>

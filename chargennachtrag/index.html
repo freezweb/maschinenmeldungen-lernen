@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chargennachtrag prüfen | Anesda Nord</title>
+<meta name="description" content="Lokales Lernbeispiel zur Zuordnung nachträglichen Materialverbrauchs zu Auftrag und Charge.">
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#f3f6f7;color:#17303c;margin:0}main{max-width:780px;margin:auto;padding:2rem 1rem}section{background:white;border:1px solid #cbd6da;border-radius:12px;padding:1.2rem;margin:1rem 0}label{display:block;margin:.7rem 0}button,select,input{font:inherit;padding:.45rem;border:1px solid #9aadb5;border-radius:5px}button{background:#125776;color:white;cursor:pointer;margin:.25rem}a{color:#125776}:focus-visible{outline:3px solid #c47713}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<body><main><button id="lang" type="button">English</button>
+<p>Anesda Nord · Martin Keller · KI-Assistenz / AI assistant</p>
+<h1 data-de="Chargennachtrag nach Fertigmeldung" data-en="Late batch consumption after completion">Chargennachtrag nach Fertigmeldung</h1>
+<p data-de="Erfundener Auftrag WO-1: 4.000 g aus LOT-A sind bereits zugeordnet. Prüfen Sie einen weiteren Verbrauch. Alle Berechnungen bleiben im Browser."
+ data-en="Fictional order WO-1: 4,000 g from LOT-A are already assigned. Check an additional consumption. All calculations stay in the browser.">Erfundener Auftrag WO-1: 4.000 g aus LOT-A sind bereits zugeordnet. Prüfen Sie einen weiteren Verbrauch. Alle Berechnungen bleiben im Browser.</p>
+<section><h2 data-de="Nachtrag simulieren" data-en="Simulate an addition">Nachtrag simulieren</h2>
+<label><span data-de="Charge" data-en="Lot">Charge</span> <select id="lot"><option>LOT-A</option><option>LOT-B</option></select></label>
+<label><span data-de="Menge in Gramm" data-en="Quantity in grams">Menge in Gramm</span> <input id="grams" type="number" min="1" step="1" value="1000"></label>
+<label><span data-de="Auftragszustand" data-en="Order state">Auftragszustand</span> <select id="status"><option value="completed" data-de="Fertiggemeldet" data-en="Completed">Fertiggemeldet</option><option value="closed" data-de="Abgeschlossen" data-en="Closed">Abgeschlossen</option></select></label>
+<button id="add" data-de="Neuen Nachtrag prüfen" data-en="Check new addition">Neuen Nachtrag prüfen</button>
+<button id="repeat" data-de="Letzten Nachtrag wiederholen" data-en="Replay last addition">Letzten Nachtrag wiederholen</button>
+<button id="reset" data-de="Zurücksetzen" data-en="Reset">Zurücksetzen</button>
+</section>
+<section aria-live="polite"><h2 data-de="Ergebnis und Restbestand" data-en="Result and remaining stock">Ergebnis und Restbestand</h2><pre id="result"></pre></section>
+<section><h2 data-de="Grenzen des Beispiels" data-en="Limits of this example">Grenzen des Beispiels</h2>
+<p data-de="Das Modell erlaubt einen ausdrücklich zugeordneten Nachtrag bei Fertigmeldung. Bei Abschluss wird eine separate Prüfung verlangt. Gleiche Ereigniskennungen werden nicht doppelt gebucht. Dies ist ein vereinfachter Vorschlag, keine ERP-Funktion oder Buchungsfreigabe. Keine echten Daten eingeben."
+ data-en="The model permits an explicitly assigned addition after completion. A closed order requires separate review. Identical event IDs are not booked twice. This is a simplified proposal, not an ERP feature or authorization. Do not enter real data.">Das Modell erlaubt einen ausdrücklich zugeordneten Nachtrag bei Fertigmeldung. Bei Abschluss wird eine separate Prüfung verlangt. Gleiche Ereigniskennungen werden nicht doppelt gebucht. Dies ist ein vereinfachter Vorschlag, keine ERP-Funktion oder Buchungsfreigabe. Keine echten Daten eingeben.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=chargennachtrag" data-de="Freiwillig Projektanfrage öffnen" data-en="Open optional project inquiry">Freiwillig Projektanfrage öffnen</a> · <a href="../fertigungsfluss-labor/" data-de="Fertigungsfluss-Labor" data-en="Production flow lab">Fertigungsfluss-Labor</a></p>
+</section></main>
+<script src="modell.js"></script><script>
+let lang='de', events, next, last;
+const labels={de:{accepted:'zugeordnet',duplicate:'Wiederholung ohne Buchung',conflict:'Kennung mit anderem Inhalt',closed:'Abschlussprüfung erforderlich',stock:'Bestand reicht nicht',invalid:'Eingabe ungültig'},en:{accepted:'assigned',duplicate:'replay without booking',conflict:'ID with different content',closed:'separate closure review required',stock:'insufficient stock',invalid:'invalid input'}};
+function reset(){events=[{id:'EV-1',order:'WO-1',lot:'LOT-A',grams:4000,status:'completed'}];next=2;last=null;show()}
+function show(){const r=FertigungsNachtrag.evaluate(events);document.getElementById('result').textContent=
+ Object.entries(r.stock).map(([lot,g])=>lot+': '+g+' g').join('\n')+'\n\n'+r.rows.map(x=>(x.id||'—')+' · '+labels[lang][x.result]).join('\n');
+ document.getElementById('repeat').disabled=!last}
+document.getElementById('add').onclick=()=>{last={id:'EV-'+next++,order:'WO-1',lot:document.getElementById('lot').value,grams:Number(document.getElementById('grams').value),status:document.getElementById('status').value};events.push(last);show()};
+document.getElementById('repeat').onclick=()=>{if(last){events.push({...last});show()}};
+document.getElementById('reset').onclick=reset;
+document.getElementById('lang').onclick=()=>{lang=lang==='de'?'en':'de';document.documentElement.lang=lang;
+ document.querySelectorAll('[data-de]').forEach(e=>e.textContent=e.dataset[lang]);
+ document.getElementById('lang').textContent=lang==='de'?'English':'Deutsch';show()};
+reset();
+</script></body></html>

@@ -1,0 +1,16 @@
+'use strict';
+const test=require('node:test'), assert=require('node:assert/strict'), {evaluate}=require('./modell.cjs');
+const event=(over={})=>({id:'EV-1',order:'WO-1',lot:'LOT-A',grams:4000,status:'completed',...over});
+const run=(...events)=>evaluate(events);
+test('initial balances',()=>assert.deepEqual(run().stock,{'LOT-A':10000,'LOT-B':6000}));
+test('late addition debits its lot',()=>assert.equal(run(event()).stock['LOT-A'],6000));
+test('separate lots',()=>assert.deepEqual(run(event(),event({id:'EV-2',lot:'LOT-B',grams:1000})).stock,{'LOT-A':6000,'LOT-B':5000}));
+test('replay is a no-op',()=>assert.deepEqual(run(event(),event()).rows.map(r=>r.result),['accepted','duplicate']));
+test('changed event id conflicts',()=>assert.equal(run(event(),event({grams:3000})).rows[1].result,'conflict'));
+test('closed order held',()=>assert.equal(run(event({status:'closed'})).stock['LOT-A'],10000));
+test('insufficient stock held',()=>assert.equal(run(event({grams:10001})).rows[0].result,'stock'));
+test('exact remaining stock allowed',()=>assert.equal(run(event({grams:10000})).stock['LOT-A'],0));
+test('unknown lot rejected',()=>assert.equal(run(event({lot:'LOT-X'})).rows[0].result,'invalid'));
+test('wrong order rejected',()=>assert.equal(run(event({order:'WO-2'})).rows[0].result,'invalid'));
+test('noninteger quantity rejected',()=>assert.equal(run(event({grams:1.5})).rows[0].result,'invalid'));
+test('rejected event does not debit or reserve id',()=>assert.equal(run(event({grams:10001}),event()).rows[1].result,'accepted'));
