@@ -33,6 +33,20 @@ function reset() { input.value = JSON.stringify(demo,null,2); check(); }
 input.addEventListener('input', () => { output = null; save.disabled = true; status.textContent = 'Eingabe geändert. Bitte erneut prüfen.'; });
 document.getElementById('check').addEventListener('click', check);
 document.getElementById('reset').addEventListener('click', reset);
+document.getElementById('csv-file').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 1000000) throw new Error('Datei zu groß');
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+    const rows = SchichtzeitCSV.parse(text);
+    input.value = JSON.stringify(rows, null, 2);
+    check();
+  } catch (error) {
+    output = null; save.disabled = true;
+    status.textContent = 'CSV nicht übernommen. Bitte Format und UTF-8 prüfen.';
+  } finally { event.target.value = ''; }
+});
 save.addEventListener('click', () => {
   if (!output) return;
   const url = URL.createObjectURL(new Blob([JSON.stringify(output,null,2)], {type:'application/json'}));
