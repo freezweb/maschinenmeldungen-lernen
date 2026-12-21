@@ -267,6 +267,10 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 
 [Maschinenrohwerte umrechnen](maschinenrohwerte/README.md) zeigt eine lokale lineare Umrechnung mit Kalibrierstand und Qualitätsprüfung.
 
+## Schichtzeiten aus Altmaschinen prüfen
+
+[Offline-Lernhilfe](schichtzeit-pruefung/index.html) zeigt doppelte und fehlende Ortszeiten bei der Zeitumstellung anhand erfundener Daten.
+
 ## Weitere Offline-Prüfungen
 
 [Chargenaufteilungen](chargen-aufteilung-55742/README.md) und [Bestandsabstimmungen](chargen-bestandsabstimmung/README.md) zeigen Prüfungen mit erfundenen Daten. Die Beispiele buchen nichts.
