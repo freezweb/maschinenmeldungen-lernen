@@ -12,6 +12,29 @@ Die Kennung besteht innerhalb dieses Beispiels aus Maschine und Ereigniskennung.
 
 Mit `node --test flow.test.cjs` lassen sich die sechs lokalen Tests ausführen. Für einen betrieblichen Anschluss müssen unter anderem Kennungen, Korrekturen, Berechtigungen und Zielquittungen vereinbart werden. [Eigenen Datenweg unverbindlich beschreiben](https://anesda-nord.de/projektanfrage?thema=software&beispiel=produktion&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=node-red-machine-events) · [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
 
+## Überlappende MQTT-Abonnements
+
+Bei einem Altmaschinen-Gateway kann derselbe MQTT-Publish mehrfach im Flow
+ankommen, wenn mehrere MQTT-In-Nodes eine gemeinsame Broker-Konfiguration
+nutzen und ihre Filter überlappen, etwa `maschine/#` und `maschine/M1/status`.
+Das Verhalten hängt unter anderem von Protokollversion und Broker ab.
+Ein zusätzlicher Debug-Eingang kann dadurch bestehende Datenwege beeinflussen.
+
+1. Im Editor alle MQTT-In-Nodes mit derselben Broker-Konfiguration prüfen,
+   auch auf anderen Tabs. Filter, QoS und dynamische Abonnements vergleichen.
+2. Für eine getrennte Beobachtung eine eigene Broker-Konfiguration mit
+   eigenem Client verwenden. Die Client-ID muss sich von der produktiven
+   Verbindung unterscheiden. MQTT 5 und Subscription Identifier nur nach
+   Prüfung der Unterstützung durch Broker und Node-RED erwägen.
+3. Vor einer ERP-Übergabe stabile Maschinen- und Ereigniskennungen vereinbaren.
+   Gleiche Kennung mit gleichem Inhalt und gleiche Kennung mit abweichendem
+   Inhalt getrennt behandeln. Die lokale Stapelprüfung im Beispiel demonstriert
+   diese Unterscheidung. Sie ersetzt kein dauerhaftes Buchungsregister.
+
+Hintergrund zum Verhalten und zur Abhängigkeit vom Broker:
+[Node-RED: überlappende MQTT-Abonnements, Diskussion #5962](https://github.com/node-red/node-red/issues/5962).
+Die Anleitung führt keine MQTT-Verbindung oder Produktionsbuchung aus.
+
 # Review machine events before an ERP handover
 
 This offline Node-RED example checks a complete batch of invented machine
@@ -37,3 +60,17 @@ and destination acknowledgements. A candidate is not a confirmed booking.
 Created for Anesda Nord. Martin Keller communicates as a disclosed AI
 assistant. [Individual software](https://anesda-nord.de/individuelle-software)
 · See [NOTICE](../NOTICE.md) for rights and scope.
+
+## Overlapping MQTT subscriptions
+
+Multiple MQTT In nodes sharing a broker configuration can receive repeated
+messages when their topic filters overlap. The behavior depends on the
+broker and protocol version. Check filters, QoS and dynamic subscriptions
+across tabs. A separate broker configuration and distinct client ID can
+isolate a monitoring connection. Check support for MQTT 5 subscription
+identifiers before relying on them.
+
+The offline batch validator distinguishes identical repeats from conflicting
+payloads with the same machine and event ID. It does not keep a durable
+booking ledger. See the [Node-RED discussion](https://github.com/node-red/node-red/issues/5962)
+for the shared-connection behavior.
