@@ -22,13 +22,40 @@ const FertigungsSprache=(()=>{
   };
   let lang='de';
   const message=key=>words[lang][key];
+  const translations={
+    'Pflichtfelder, Freigabe, Kennungen oder Stückzahl ungültig.':'Required fields, release, IDs or quantity are invalid.',
+    'Widersprüchliche Inhalte für denselben Auftragsstand.':'Conflicting content for the same order revision.',
+    'Identischer bekannter oder bereits geprüfter Stand.':'Identical to a known or previously checked revision.',
+    'Älterer Auftragsstand.':'Older order revision.',
+    'Maschinenziel fehlt oder ist mehrdeutig.':'Machine target is missing or ambiguous.',
+    'Nur lokale Übergabevorschau.':'Local handoff preview only.',
+    'Simulation ohne Übertragung, Buchung oder Maschinenfreigabe.':'Simulation without transmission, booking or machine authorization.',
+    'receipts muss eine Liste mit höchstens 500 Einträgen sein.':'receipts must be a list with at most 500 entries.',
+    'routes, known und orders müssen Listen sein.':'routes, known and orders must be lists.',
+    'Die Beispielgrenze für die Anzahl der Datensätze ist überschritten.':'The example record limit has been exceeded.',
+    'Ungültige Maschinenzuordnung.':'Invalid machine mapping.',
+    'Ungültiger bekannter Auftragsstand.':'Invalid known order revision.',
+    'Widersprüchlicher bekannter Auftragsstand.':'Conflicting known order revision.'
+  };
+  let redraw=()=>{};
+  const translate=text=>lang==='en'?(translations[text]||text):text;
+  function format(result){
+    if(lang==='de')return result;
+    const copy=JSON.parse(JSON.stringify(result));
+    const states={bereit:'ready',klaeren:'review',wiederholung:'repeat'};
+    copy.orders.forEach(order=>{order.reason=translate(order.reason);order.state=states[order.state]||order.state});
+    copy.limitation=translate(copy.limitation);
+    return copy;
+  }
+
   function apply(next){
     if(next!=='de'&&next!=='en')throw Error('Unsupported language');
     lang=next;
     document.documentElement.lang=lang;
     document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=message(el.dataset.i18n)});
     document.getElementById('lang-toggle').textContent=message('toggle');
+    redraw();
   }
   document.getElementById('lang-toggle').onclick=()=>apply(lang==='de'?'en':'de');
-  return {message,apply};
+  return {message,apply,translate,format,onChange:fn=>{redraw=fn}};
 })();

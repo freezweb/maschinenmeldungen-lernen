@@ -28,9 +28,12 @@ a{color:#125776}:focus-visible{outline:3px solid #c47713;outline-offset:3px}
 </main><script>${read('../fertigungsauftrag-uebergabe/core.cjs')}</script><script>${read('fluss.js')}</script><script>${read('sprache.js')}</script>
 <script>
 const input=document.getElementById('input'),out=document.getElementById('result'),initial=input.value;
-input.addEventListener('input',()=>{out.textContent=FertigungsSprache.message('dirty')});
-document.getElementById('reset').onclick=()=>{input.value=initial;out.textContent=FertigungsSprache.message('initial')};
-document.getElementById('check').onclick=()=>{try{out.textContent=JSON.stringify(FertigungsFluss.evaluate(JSON.parse(input.value)),null,2)}catch(e){out.textContent=e.message}};
+let last=null,error=null,mode='initial';
+function show(){out.textContent=mode==='result'?JSON.stringify(FertigungsSprache.format(last),null,2):mode==='error'?FertigungsSprache.translate(error):FertigungsSprache.message(mode)}
+FertigungsSprache.onChange(show);
+input.addEventListener('input',()=>{mode='dirty';show()});
+document.getElementById('reset').onclick=()=>{input.value=initial;mode='initial';show()};
+document.getElementById('check').onclick=()=>{try{last=FertigungsFluss.evaluate(JSON.parse(input.value));mode='result'}catch(e){error=e.message;mode='error'}show()};
 </script></body></html>
 `;
 const file=path.join(__dirname,'index.html');

@@ -23,6 +23,13 @@ test('Gebautes HTML prüft das Beispiel und setzt es zurück',()=>{
   assert.equal(document.documentElement.lang,'de');
   elements.check.onclick();
   assert.equal(JSON.parse(elements.result.textContent).candidates[0].simulatedStage,'applied');
+  elements['lang-toggle'].onclick();
+  const english=JSON.parse(elements.result.textContent);
+  assert.equal(english.orders[0].state,'ready');
+  assert.equal(english.orders[1].reason,'Machine target is missing or ambiguous.');
+  assert.match(english.limitation,/Simulation without/);
+  elements['lang-toggle'].onclick();
+  assert.equal(JSON.parse(elements.result.textContent).orders[0].state,'bereit');
   elements.input.value='{';elements.input.input();elements.check.onclick();
   assert.ok(elements.result.textContent);
   elements.reset.onclick();elements.check.onclick();
