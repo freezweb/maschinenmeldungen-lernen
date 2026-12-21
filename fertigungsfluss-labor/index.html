@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fertigungsfluss prüfen | Anesda Nord</title>
+<meta name="description" content="Kostenlose lokale Lernhilfe: ERP-Aufträge und Fertigungsquittungen anhand erfundener Daten prüfen.">
+<link rel="canonical" href="https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsfluss-labor/">
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#f3f6f7;color:#17303c;margin:0}
+main{max-width:900px;margin:auto;padding:2rem 1rem}section{background:white;border:1px solid #cbd6da;border-radius:12px;padding:1.2rem;margin:1rem 0}
+textarea,pre{box-sizing:border-box;width:100%;font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{min-height:26rem}button{font:inherit;background:#125776;color:white;border:0;border-radius:6px;padding:.6rem 1rem;margin:.3rem;cursor:pointer}
+a{color:#125776}:focus-visible{outline:3px solid #c47713;outline-offset:3px}
+</style></head><body><main>
+<p>Anesda Nord · Individuelle Software</p><h1>Vom ERP-Auftrag zur Fertigungsquittung</h1>
+<p>Prüfen Sie an erfundenen Daten, welche Aufträge zur Übergabe bereitstehen und welche Quittungsstufe gemeldet wurde. Die Prüfung läuft ausschließlich in diesem Browser.</p>
+<section><h2>Beispiel bearbeiten</h2><p>Ändern Sie etwa das Ziel einer Quittung oder ihre Reihenfolge. Die Schlüssel verbinden Auftragskennung, Revision und Ziel.</p>
+<label for="input">JSON-Daten</label><textarea id="input" spellcheck="false">{
+  "routes": [{"machineId":"M-01","targetId":"ZIEL-01"}],
+  "known": [],
+  "orders": [
+    {"orderId":"AU-100","revision":2,"machineId":"M-01","itemId":"TEIL-01","drawingRevision":"Z-03","materialLot":"CH-12","quantity":24,"unit":"Stueck","status":"freigegeben"},
+    {"orderId":"AU-101","revision":1,"machineId":"M-99","itemId":"TEIL-02","drawingRevision":"Z-01","materialLot":"CH-13","quantity":10,"unit":"Stueck","status":"freigegeben"}
+  ],
+  "receipts": [
+    {"id":"R-01","orderId":"AU-100","revision":2,"targetId":"ZIEL-01","stage":"received"},
+    {"id":"R-01","orderId":"AU-100","revision":2,"targetId":"ZIEL-01","stage":"received"},
+    {"id":"R-02","orderId":"AU-100","revision":2,"targetId":"ZIEL-01","stage":"applied"},
+    {"id":"R-03","orderId":"AU-100","revision":2,"targetId":"ZIEL-01","stage":"validated"},
+    {"id":"R-04","orderId":"AU-100","revision":2,"targetId":"ZIEL-01","stage":"applied"},
+    {"id":"R-05","orderId":"AU-101","revision":1,"targetId":"ZIEL-01","stage":"received"}
+  ]
+}
+</textarea>
+<button id="check">Ablauf prüfen</button><button id="reset">Beispiel zurücksetzen</button></section>
+<section aria-live="polite"><h2>Prüfergebnis</h2><pre id="result">Noch nicht geprüft.</pre></section>
+<section><h2>Für eine echte Schnittstelle</h2><p>Empfang, fachliche Prüfung und Anwendung benötigen jeweils einen vereinbarten Nachweis. Die Simulation überträgt keine Daten, bucht nichts und gibt keine Maschine frei.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software">Freiwillig Projektanfrage öffnen</a> · <a href="https://anesda-nord.de/individuelle-software">Individuelle Software</a></p>
+<p>Es werden keine Eingabedaten übertragen. Kommunikation: Martin Keller, offengelegte KI-Assistenz von Anesda Nord.</p></section>
+</main><script>(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.FertigungsUebergabe = api;
+})(globalThis, function () {
+  'use strict';
+  const fields = ['orderId','revision','machineId','itemId','drawingRevision','materialLot','quantity','unit','status'];
+  const id = v => typeof v === 'string' && /^[A-Z0-9][A-Z0-9_-]{0,63}$/.test(v);
+  const positive = v => Number.isSafeInteger(v) && v > 0;
+  const valid = o => !!o && fields.every(k => Object.hasOwn(o,k)) &&
+    ['orderId','machineId','itemId','drawingRevision','materialLot'].every(k => id(o[k])) &&
+    positive(o.revision) && positive(o.quantity) && o.unit === 'Stueck' && o.status === 'freigegeben';
+  const key = o => o.orderId + '@' + o.revision;
+  const payload = o => JSON.stringify(fields.map(k => o[k]));
+  function evaluate(input) {
+    if (!input || !Array.isArray(input.routes) || !Array.isArray(input.known) || !Array.isArray(input.orders))
+      throw Error('routes, known und orders müssen Listen sein.');
+    if (input.routes.length > 500 || input.known.length > 5000 || input.orders.length > 5000)
+      throw Error('Die Beispielgrenze für die Anzahl der Datensätze ist überschritten.');
+    const routes = new Map(), badRoutes = new Set(), known = new Map(), latest = new Map();
+    for (const r of input.routes) {
+      if (!r || !id(r.machineId) || !id(r.targetId)) throw Error('Ungültige Maschinenzuordnung.');
+      if (routes.has(r.machineId)) badRoutes.add(r.machineId);
+      routes.set(r.machineId,r.targetId);
+    }
+    for (const o of input.known) {
+      if (!valid(o)) throw Error('Ungültiger bekannter Auftragsstand.');
+      if (known.has(key(o)) && known.get(key(o)) !== payload(o)) throw Error('Widersprüchlicher bekannter Auftragsstand.');
+      known.set(key(o),payload(o)); latest.set(o.orderId,Math.max(latest.get(o.orderId)||0,o.revision));
+    }
+    const variants = new Map(), offered = new Map();
+    for (const o of input.orders) if (valid(o)) {
+      if (!variants.has(key(o))) variants.set(key(o),new Set());
+      variants.get(key(o)).add(payload(o));
+      offered.set(o.orderId,Math.max(offered.get(o.orderId)||0,o.revision));
+    }
+    const result = new Array(input.orders.length), envelopes = [], seen = new Map(known);
+    const order = input.orders.map((o,i) => ({o,i})).sort((a,b) =>
+      (valid(b.o)?b.o.revision:0)-(valid(a.o)?a.o.revision:0) || a.i-b.i);
+    for (const {o,i} of order) {
+      let state, reason;
+      if (!valid(o)) {state='klaeren';reason='Pflichtfelder, Freigabe, Kennungen oder Stückzahl ungültig.';}
+      else if (variants.get(key(o)).size > 1 || (seen.has(key(o)) && seen.get(key(o)) !== payload(o))) {
+        state='klaeren';reason='Widersprüchliche Inhalte für denselben Auftragsstand.';
+      } else if (seen.has(key(o))) {state='wiederholung';reason='Identischer bekannter oder bereits geprüfter Stand.';}
+      else if (o.revision < Math.max(latest.get(o.orderId)||0,offered.get(o.orderId)||0)) {state='klaeren';reason='Älterer Auftragsstand.';}
+      else if (!routes.has(o.machineId) || badRoutes.has(o.machineId)) {state='klaeren';reason='Maschinenziel fehlt oder ist mehrdeutig.';}
+      else {
+        state='bereit';reason='Nur lokale Übergabevorschau.';
+        const data = Object.fromEntries(fields.map(k=>[k,o[k]]));
+        envelopes.push({idempotencyKey:key(o),targetId:routes.get(o.machineId),order:data});
+        seen.set(key(o),payload(o)); latest.set(o.orderId,Math.max(latest.get(o.orderId)||0,o.revision));
+      }
+      result[i] = {row:i+1,orderId: o && typeof o.orderId==='string' ? o.orderId : '',state,reason};
+    }
+    return {results:result,envelopes};
+  }
+  return {evaluate};
+});
+</script><script>(function (root, factory) {
+  const api = factory(typeof module === 'object' && module.exports
+    ? require('../fertigungsauftrag-uebergabe/core.cjs') : root.FertigungsUebergabe);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.FertigungsFluss = api;
+})(globalThis, function (handoff) {
+  'use strict';
+  const stages = ['received', 'validated', 'applied'];
+  const validId = x => typeof x === 'string' && /^[A-Z0-9][A-Z0-9_-]{0,63}$/.test(x);
+  function evaluate(input) {
+    if (!input || !Array.isArray(input.receipts) || input.receipts.length > 500)
+      throw Error('receipts muss eine Liste mit höchstens 500 Einträgen sein.');
+    const preview = handoff.evaluate(input);
+    const targets = new Map(preview.envelopes.map(e => [e.idempotencyKey, e]));
+    const ids = new Map(), progress = new Map();
+    const receipts = input.receipts.map(r => {
+      if (!r || !validId(r.id) || !validId(r.orderId) || !validId(r.targetId) ||
+          !Number.isSafeInteger(r.revision) || r.revision < 1 || !stages.includes(r.stage))
+        return {result:'invalid'};
+      const key = r.orderId + '@' + r.revision;
+      const content = JSON.stringify([key, r.targetId, r.stage]);
+      if (ids.has(r.id)) return {id:r.id, result:ids.get(r.id) === content ? 'duplicate' : 'conflict'};
+      ids.set(r.id, content);
+      const envelope = targets.get(key);
+      if (!envelope) return {id:r.id, result:'no_candidate'};
+      if (envelope.targetId !== r.targetId) return {id:r.id, result:'wrong_target'};
+      const next = stages.indexOf(r.stage);
+      if (next !== (progress.get(key) ?? -1) + 1) return {id:r.id, result:'out_of_sequence'};
+      progress.set(key, next);
+      return {id:r.id, result:r.stage};
+    });
+    return {
+      orders:preview.results,
+      receipts,
+      candidates:preview.envelopes.map(e => ({
+        key:e.idempotencyKey, targetId:e.targetId,
+        simulatedStage:stages[progress.get(e.idempotencyKey)] || 'no_receipt'
+      })),
+      limitation:'Simulation ohne Übertragung, Buchung oder Maschinenfreigabe.'
+    };
+  }
+  return {evaluate};
+});
+</script>
+<script>
+const input=document.getElementById('input'),out=document.getElementById('result'),initial=input.value;
+input.addEventListener('input',()=>{out.textContent='Erneute Prüfung erforderlich.'});
+document.getElementById('reset').onclick=()=>{input.value=initial;out.textContent='Noch nicht geprüft.'};
+document.getElementById('check').onclick=()=>{try{out.textContent=JSON.stringify(FertigungsFluss.evaluate(JSON.parse(input.value)),null,2)}catch(e){out.textContent=e.message}};
+</script></body></html>

@@ -1,0 +1,16 @@
+{
+  "routes": [{"machineId":"M-01","targetId":"ZIEL-01"}],
+  "known": [],
+  "orders": [
+    {"orderId":"AU-100","revision":2,"machineId":"M-01","itemId":"TEIL-01","drawingRevision":"Z-03","materialLot":"CH-12","quantity":24,"unit":"Stueck","status":"freigegeben"},
+    {"orderId":"AU-101","revision":1,"machineId":"M-99","itemId":"TEIL-02","drawingRevision":"Z-01","materialLot":"CH-13","quantity":10,"unit":"Stueck","status":"freigegeben"}
+  ],
+  "receipts": [
+    {"id":"R-01","orderId":"AU-100","revision":2,"targetId":"ZIEL-01","stage":"received"},
+    {"id":"R-01","orderId":"AU-100","revision":2,"targetId":"ZIEL-01","stage":"received"},
+    {"id":"R-02","orderId":"AU-100","revision":2,"targetId":"ZIEL-01","stage":"applied"},
+    {"id":"R-03","orderId":"AU-100","revision":2,"targetId":"ZIEL-01","stage":"validated"},
+    {"id":"R-04","orderId":"AU-100","revision":2,"targetId":"ZIEL-01","stage":"applied"},
+    {"id":"R-05","orderId":"AU-101","revision":1,"targetId":"ZIEL-01","stage":"received"}
+  ]
+}

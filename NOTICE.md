@@ -34,3 +34,5 @@ Der Produktionsdaten-Prüfer unter `produktionsdaten-pruefer/` verwendet den ber
 Der eigenständige Lerncode unter fertigungsauftrag-uebergabe/ und seine erfundenen Beispiele unterliegen demselben Rechtevorbehalt. Es werden keine echten Aufträge übertragen oder Maschinen angesteuert.
 
 Der eigenständige Lerncode unter `wareneingang-bedarf/` und seine erfundenen Daten unterliegen den vorstehenden Rechte- und Herkunftsgrenzen. Es erfolgt keine Verbindung zu Einkaufs-, Lager- oder Kundensystemen.
+
+Das Verzeichnis `fertigungsfluss-labor/` enthält eigenständig erstellten Lerncode, Tests und erfundene Daten. Der vorstehende Rechtevorbehalt gilt ebenfalls.
