@@ -1,0 +1,5 @@
+[
+  {"id":"E1","sequence":1,"kind":"install","unit":"M-001","slot":"Motor","component":"S-101"},
+  {"id":"E2","sequence":2,"kind":"install","unit":"M-002","slot":"Motor","component":"S-102"},
+  {"id":"E3","sequence":3,"kind":"replace","unit":"M-001","slot":"Motor","previous":"S-101","component":"S-103"}
+]
