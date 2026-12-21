@@ -19,3 +19,16 @@ test('Browser und Konsolenmodell stimmen überein',()=>{
   elements.check.onclick();assert.match(elements.output.textContent,/abgewiesen/);
   assert.doesNotMatch(html,/<script[^>]+src=|\bfetch\s*\(/i);
 });
+
+test('Freiwilliger Anfrageweg nutzt den bekannten Chargen-Einstieg',()=>{
+  const html=fs.readFileSync(require.resolve('./index.html'),'utf8');
+  const match=html.match(/<a href="([^"]+)">Projektanfrage zu Chargen öffnen<\/a>/);
+  assert.ok(match);
+  const url=new URL(match[1].replace(/&amp;/g,'&'));
+  assert.equal(url.origin,'https://anesda-nord.de');
+  assert.equal(url.pathname,'/projektanfrage');
+  assert.equal(url.searchParams.get('thema'),'software');
+  assert.equal(url.searchParams.get('beispiel'),'charge');
+  assert.equal(url.searchParams.get('utm_source'),'maschinenmeldungen-lernen');
+  assert.equal(url.searchParams.get('utm_medium'),'lernwerkzeug');
+});
