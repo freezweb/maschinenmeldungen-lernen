@@ -1,0 +1,7 @@
+[
+  {"item":"BATCH-A","warehouse":"W1","batch_tracked":true,"current":10,"target":0,"bundle":null},
+  {"item":"PLAIN","warehouse":"W1","batch_tracked":false,"current":0,"target":5},
+  {"item":"EMPTY","warehouse":"W1","batch_tracked":true,"current":0,"target":0,"bundle":null},
+  {"item":"BATCH-B","warehouse":"W1","batch_tracked":true,"current":8,"target":0,"bundle":"DEMO-B"},
+  {"item":"UNKNOWN","warehouse":"W1","batch_tracked":true,"current":null,"target":0}
+]

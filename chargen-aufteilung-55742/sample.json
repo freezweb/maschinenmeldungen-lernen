@@ -1,0 +1,9 @@
+{
+  "transfers": [
+    {"item": "PART-A", "warehouse": "WIP", "batch": "A", "qty": 5},
+    {"item": "PART-A", "warehouse": "WIP", "batch": "B", "qty": 5}
+  ],
+  "consumption": [
+    {"item": "PART-A", "warehouse": "WIP", "batch": "A", "qty": 4}
+  ]
+}

@@ -255,3 +255,7 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 [Modbus-Wortfolge mit Referenzen prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/modbus-wortfolge/) – lokale Lernhilfe mit zwei Proben und erfundenen Daten.
 
 [Maschinenrohwerte umrechnen](maschinenrohwerte/README.md) zeigt eine lokale lineare Umrechnung mit Kalibrierstand und Qualitätsprüfung.
+
+## Weitere Offline-Prüfungen
+
+[Chargenaufteilungen](chargen-aufteilung-55742/README.md) und [Bestandsabstimmungen](chargen-bestandsabstimmung/README.md) zeigen Prüfungen mit erfundenen Daten. Die Beispiele buchen nichts.
