@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Match an inspection to the right production step | Anesda Nord</title>
+<meta name="description" content="Offline example for matching quality inspections to intermediate and final products using fictional production data.">
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;color:#17252d;max-width:52rem;margin:2rem auto;padding:0 1rem}
+h1{line-height:1.2}fieldset,section{border:1px solid #aebdc5;border-radius:.5rem;padding:1rem;margin:1rem 0}
+label{display:block;font-weight:650;margin:.7rem 0 .2rem}select,button{font:inherit;padding:.45rem;max-width:100%}
+button{cursor:pointer;background:#006883;color:white;border:0;border-radius:.3rem}
+:focus-visible{outline:3px solid #007a9e;outline-offset:3px}output{display:block;font-weight:700}
+small{color:#40535d}li{margin:.35rem 0}
+</style>
+</head>
+<body>
+<header><small>Anesda Nord · Offline learning example · fictional data</small>
+<h1>Match an inspection to the right production step</h1></header>
+<p lang="de"><a href="index.html">Deutsche Version</a></p>
+<p>An operation may produce an intermediate item. The inspection must then match that item and the specific job card. Without an intermediate item, this example uses the final article.</p>
+<fieldset><legend>Try a production scenario</legend>
+<label for="job">Job card</label>
+<select id="job"><option value="intermediate">JC-17 · Cutting → ZUSCHNITT-A</option><option value="final">JC-18 · Assembly → FERTIG-B</option></select>
+<label for="item">Inspected item</label>
+<select id="item"><option>ZUSCHNITT-A</option><option>FERTIG-B</option><option>ANDERER-C</option></select>
+<label for="reference">Inspection reference</label>
+<select id="reference"><option value="matching">Matching job card</option><option value="other">Different job card</option><option value="order">Work order instead of job card</option></select>
+<button id="check" type="button">Check matching references</button>
+<button id="reset" type="button">Reset example</button>
+</fieldset>
+<section aria-live="polite"><h2>Check result</h2><output id="result"></output><ul id="details"></ul></section>
+<h2>What the check establishes</h2>
+<p>The example compares only the item, reference type and reference identifier. It cannot establish whether an inspection was approved or passed, or whether posting is permitted. It transfers no data and creates no ERP postings.</p>
+<p>For custom software, Anesda Nord connects such checks to the production and feedback data used by the business. <a href="https://anesda-nord.de/individuelle-software">Custom software from Anesda Nord</a></p>
+<script id="rules">
+function assess(job, inspection) {
+  const expected = job.finishedGood || job.productionItem;
+  const errors = [];
+  if (!expected || !job.name) errors.push('The job card is incomplete.');
+  if (inspection.referenceType !== 'Job Card') errors.push('The reference type is not a job card.');
+  if (inspection.referenceName !== job.name) errors.push('The reference identifier does not match the job card.');
+  if (inspection.item !== expected) errors.push('The item does not match the expected production output ' + expected + '.');
+  return {expected, matches: errors.length === 0, errors};
+}
+</script>
+<script>
+const jobs = {
+  intermediate: {name:'JC-17',finishedGood:'ZUSCHNITT-A',productionItem:'FERTIG-B'},
+  final: {name:'JC-18',finishedGood:null,productionItem:'FERTIG-B'}
+};
+const el = id => document.getElementById(id);
+function run() {
+  const job = jobs[el('job').value], ref = el('reference').value;
+  const result = assess(job, {item:el('item').value, referenceType:ref === 'order' ? 'Work Order' : 'Job Card',
+    referenceName:ref === 'matching' ? job.name : ref === 'other' ? 'JC-99' : 'WO-42'});
+  el('result').textContent = result.matches ? 'The references match.' : 'Review the references.';
+  el('details').replaceChildren();
+  for (const text of ['Expected item: ' + result.expected, ...result.errors]) {
+    const li = document.createElement('li'); li.textContent = text; el('details').append(li);
+  }
+}
+el('check').addEventListener('click',run);
+el('reset').addEventListener('click',() => {
+  el('job').value='intermediate'; el('item').value='ZUSCHNITT-A'; el('reference').value='matching'; run();
+});
+run();
+</script>
+</body>
+</html>
