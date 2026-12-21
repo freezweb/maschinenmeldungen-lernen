@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seriennummern je Maschine zuordnen</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;max-width:48rem;margin:auto;padding:1.5rem;color:#17263a;background:#fff}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #bac7d5;text-align:left;padding:.5rem}
+select{font:inherit;padding:.4rem;max-width:100%}pre{overflow:auto;background:#edf2f7;padding:1rem}
+a{color:#1454a0}section{margin:1rem 0}summary{cursor:pointer}
+</style></head><body>
+<p>Offline-Lernbeispiel · erfundene Daten</p>
+<h1>Seriennummern je Maschine zuordnen</h1>
+<p>Zwei Maschinen entstehen im selben Fertigungsauftrag. Später wird ein Motor ausgetauscht.
+Die Meldungen müssen zum richtigen Gerät und Einbauplatz passen.</p>
+<label for="scenario">Situation auswählen</label>
+<select id="scenario"><option value="0">Nach Fertigung</option><option value="1">Nach Austausch</option><option value="2">Falsche Austauschmeldung</option></select>
+<section id="case0"><table><thead><tr><th>Maschine</th><th>Einbauplatz</th><th>Bauteil</th></tr></thead><tbody><tr><td>M-001</td><td>Motor</td><td>S-101</td></tr><tr><td>M-002</td><td>Motor</td><td>S-102</td></tr></tbody></table><details><summary>Meldungen anzeigen</summary><pre>[
+  {
+    &quot;id&quot;: &quot;E1&quot;,
+    &quot;sequence&quot;: 1,
+    &quot;kind&quot;: &quot;install&quot;,
+    &quot;unit&quot;: &quot;M-001&quot;,
+    &quot;slot&quot;: &quot;Motor&quot;,
+    &quot;component&quot;: &quot;S-101&quot;
+  },
+  {
+    &quot;id&quot;: &quot;E2&quot;,
+    &quot;sequence&quot;: 2,
+    &quot;kind&quot;: &quot;install&quot;,
+    &quot;unit&quot;: &quot;M-002&quot;,
+    &quot;slot&quot;: &quot;Motor&quot;,
+    &quot;component&quot;: &quot;S-102&quot;
+  }
+]</pre></details></section>
+<section id="case1"><table><thead><tr><th>Maschine</th><th>Einbauplatz</th><th>Bauteil</th></tr></thead><tbody><tr><td>M-001</td><td>Motor</td><td>S-103</td></tr><tr><td>M-002</td><td>Motor</td><td>S-102</td></tr></tbody></table><details><summary>Meldungen anzeigen</summary><pre>[
+  {
+    &quot;id&quot;: &quot;E1&quot;,
+    &quot;sequence&quot;: 1,
+    &quot;kind&quot;: &quot;install&quot;,
+    &quot;unit&quot;: &quot;M-001&quot;,
+    &quot;slot&quot;: &quot;Motor&quot;,
+    &quot;component&quot;: &quot;S-101&quot;
+  },
+  {
+    &quot;id&quot;: &quot;E2&quot;,
+    &quot;sequence&quot;: 2,
+    &quot;kind&quot;: &quot;install&quot;,
+    &quot;unit&quot;: &quot;M-002&quot;,
+    &quot;slot&quot;: &quot;Motor&quot;,
+    &quot;component&quot;: &quot;S-102&quot;
+  },
+  {
+    &quot;id&quot;: &quot;E3&quot;,
+    &quot;sequence&quot;: 3,
+    &quot;kind&quot;: &quot;replace&quot;,
+    &quot;unit&quot;: &quot;M-001&quot;,
+    &quot;slot&quot;: &quot;Motor&quot;,
+    &quot;previous&quot;: &quot;S-101&quot;,
+    &quot;component&quot;: &quot;S-103&quot;
+  }
+]</pre></details></section>
+<section id="case2"><p><strong>Zuordnung prüfen</strong> Ausgebautes Bauteil passt nicht zum Einbauplatz</p><details><summary>Meldungen anzeigen</summary><pre>[
+  {
+    &quot;id&quot;: &quot;E1&quot;,
+    &quot;sequence&quot;: 1,
+    &quot;kind&quot;: &quot;install&quot;,
+    &quot;unit&quot;: &quot;M-001&quot;,
+    &quot;slot&quot;: &quot;Motor&quot;,
+    &quot;component&quot;: &quot;S-101&quot;
+  },
+  {
+    &quot;id&quot;: &quot;E2&quot;,
+    &quot;sequence&quot;: 2,
+    &quot;kind&quot;: &quot;install&quot;,
+    &quot;unit&quot;: &quot;M-002&quot;,
+    &quot;slot&quot;: &quot;Motor&quot;,
+    &quot;component&quot;: &quot;S-102&quot;
+  },
+  {
+    &quot;id&quot;: &quot;E3&quot;,
+    &quot;sequence&quot;: 3,
+    &quot;kind&quot;: &quot;replace&quot;,
+    &quot;unit&quot;: &quot;M-001&quot;,
+    &quot;slot&quot;: &quot;Motor&quot;,
+    &quot;previous&quot;: &quot;S-102&quot;,
+    &quot;component&quot;: &quot;S-103&quot;
+  }
+]</pre></details></section>
+<p>Die lokale Prüfung erhält auch frühere Zuordnungen. Sie prüft ausschließlich die
+gelieferten Meldungen und erzeugt keine ERP-Buchungen.</p>
+<p>Individuelle Produktionssoftware von Anesda Nord ·
+<a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion">Projektanfrage</a></p>
+<script>
+const select=document.getElementById('scenario');
+function show(){for(let i=0;i<3;i++)document.getElementById('case'+i).hidden=String(i)!==select.value;}
+select.addEventListener('change',show);show();
+</script></body></html>

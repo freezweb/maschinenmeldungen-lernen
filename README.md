@@ -1,6 +1,7 @@
 # Produktionsdaten und Chargen für den Mittelstand
 
 [Qualitätsprüfung zu Zwischen- und Endprodukten zuordnen](https://freezweb.github.io/maschinenmeldungen-lernen/qualitaetspruefung-zwischenprodukt/) zeigt im Browser mit erfundenen Daten, wie Artikel und Arbeitskartenreferenz geprüft werden. Es erfolgt keine Qualitätsfreigabe oder Buchung.
+[Seriennummern je Maschine zuordnen](https://freezweb.github.io/maschinenmeldungen-lernen/seriengenealogie/) zeigt mit erfundenen Daten den Einbau und Austausch einzelner Bauteile.
 
 
 ## ERP-Aufträge und Fertigungsquittungen prüfen
