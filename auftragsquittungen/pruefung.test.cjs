@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { check } = require('./check.js');
+const { check } = require('./pruefung.cjs');
 const orders = [{order:'DEMO-A',revision:1},{order:'DEMO-A',revision:2}];
 const receipt = (id, revision, stage) => ({id,order:'DEMO-A',revision,stage});
 test('Empfang und Anwendung bleiben getrennt', () => {

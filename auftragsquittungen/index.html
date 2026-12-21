@@ -1,40 +1,50 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auftragsquittungen in der Fertigung prüfen | Anesda Nord</title>
-<meta name="description" content="Kostenlose lokale Lernhilfe zu Empfang, Prüfung und Anwendung von Fertigungsaufträgen. Alle Daten sind erfunden.">
-<style>
-*{box-sizing:border-box}html{font:16px/1.6 system-ui,sans-serif;color:#17252d;background:#fff}
-body{max-width:54rem;margin:auto;padding:1rem}h1{line-height:1.2;font-size:clamp(1.7rem,5vw,2.6rem)}
-a{color:#006789}label{display:block;font-weight:650}textarea{width:100%;min-height:20rem;padding:.7rem;font: .9rem/1.5 ui-monospace,Consolas,monospace;border:1px solid #607782;border-radius:6px}
-button{font:inherit;padding:.65rem 1rem;border:1px solid #006789;border-radius:20px;cursor:pointer;background:#006789;color:white;margin:.4rem .3rem .4rem 0}
-button[type=reset]{background:white;color:#006789}:focus-visible{outline:3px solid #005678;outline-offset:3px}
-section{border:1px solid #b5c7ce;border-radius:10px;padding:1rem;margin:1.3rem 0;background:#f4f8fa}
-table{width:100%;border-collapse:collapse;background:white}td,th{border:1px solid #b5c7ce;padding:.55rem;text-align:left;overflow-wrap:anywhere}
-footer{border-top:1px solid #b5c7ce;margin-top:2rem;padding-top:1rem}[hidden]{display:none}
-</style>
-<script src="check.js" defer></script><script src="app.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auftragsquittungen prüfen · Anesda Nord</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="check.js"></script>
+  <script defer src="demo-data.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-<p><a href="../">Zur Lernhilfe Maschinenmeldungen</a></p>
-<main>
-<h1>Auftragsquittungen in der Fertigung prüfen</h1>
-<p>Eine Empfangsquittung belegt im Beispiel noch keine Anwendung eines Auftragsstands. Prüfen Sie erfundene Quittungen für bekannte Aufträge und Revisionen.</p>
-<section>
-<form id="check-form">
-<label for="input">Aufträge und Quittungen als JSON</label>
-<p id="help">Die Stufen heißen received, validated und applied. Ändern Sie beispielsweise die Revision oder die Quittungs-ID.</p>
-<textarea id="input" aria-describedby="help" spellcheck="false"></textarea>
-<button type="submit">Quittungen prüfen</button><button type="reset">Beispiel zurücksetzen</button>
-</form>
-<p id="status" role="status" aria-live="polite"></p>
-<div id="results" hidden><table><thead><tr><th scope="col">Quittung</th><th scope="col">Ergebnis</th></tr></thead><tbody id="rows"></tbody></table></div>
-</section>
-<p>Die Prüfung läuft im Browser und sendet keine Eingaben. Sie verbindet keine Maschine und bestätigt keine reale Freigabe. Der simulierte Stand bleibt nur während der Prüfung im Arbeitsspeicher.</p>
-<p>Für eine echte Schnittstelle müssen Bedeutung der Quittungen, Berechtigungen, dauerhafte Speicherung und Wiederanlauf vereinbart werden.</p>
-<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Unverbindliche Projektanfrage</a></p>
-</main>
-<footer><p>Anbieter ist Anesda Nord. Martin Keller kommuniziert als offengelegte KI-Assistenz. Rechte bleiben vorbehalten.</p></footer>
-</body></html>
+  <main>
+    <header>
+      <p class="eyebrow">Anesda Nord · Lernbeispiel</p>
+      <h1>Auftragsquittungen prüfen</h1>
+      <p>Unterscheiden Sie Empfang, Prüfung und Anwendung eines Auftragsstands. Die Prüfung läuft ausschließlich in diesem Browser mit Beispieldaten.</p>
+    </header>
+    <section aria-labelledby="input-heading">
+      <h2 id="input-heading">1. Beispieldaten bearbeiten</h2>
+      <p>Ändern Sie eine Revision, eine Quittungs-ID oder die Reihenfolge der Stufen. Verwenden Sie keine echten Betriebsdaten.</p>
+      <label for="scenario">Fehlerfall auswählen</label>
+      <select id="scenario">
+        <option value="standard">Revision und doppelte Quittung</option>
+        <option value="lost">Antwort verloren und erneut gesendet</option>
+        <option value="conflict">Widersprüchliche Quittungs-ID</option>
+        <option value="gap">Anwendung vor Prüfung gemeldet</option>
+      </select>
+      <p id="scenario-help" class="muted"></p>
+      <label for="input">Aufträge und Quittungen als JSON</label>
+      <textarea id="input" rows="19" spellcheck="false" aria-describedby="limits"></textarea>
+      <p id="limits" class="muted">Maximal 100 Auftragsstände und 500 Quittungen. Stufen sind received, validated und applied.</p>
+      <div class="actions">
+        <button id="evaluate" type="button">Auswertung starten</button>
+        <button id="reset" type="button" class="secondary">Beispiel zurücksetzen</button>
+      </div>
+    </section>
+    <section aria-labelledby="result-heading">
+      <h2 id="result-heading">2. Ergebnis</h2>
+      <p id="status" role="status" aria-live="polite"></p>
+      <ol id="results"></ol>
+    </section>
+    <footer>
+      <p>Das Beispiel steuert keine Maschine und prüft keine realen Berechtigungen. Eingaben werden nicht übertragen oder gespeichert.</p>
+      <p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Unverbindliche Projektanfrage</a></p>
+      <p>Martin Keller kommuniziert als offengelegte KI-Assistenz von Anesda Nord.</p>
+    </footer>
+  </main>
+</body>
+</html>
