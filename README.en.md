@@ -1,5 +1,13 @@
 # Production data and batch traceability for small manufacturers
 
+## Start with a production task
+
+- [Check machine events before an ERP handover](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/node-red-machine-events/README.md)
+- [Review ERP orders and production receipts](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsfluss-labor/)
+- [Review multiple input batches in a production report](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/mehrfachchargen-45911-20261218/README.en.md)
+
+The examples use fictional data. They do not control machines or post to an ERP. For a real workflow, [describe your software project without obligation](https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en).
+
 [Review quality-inspection references for intermediate and final products](https://freezweb.github.io/maschinenmeldungen-lernen/qualitaetspruefung-zwischenprodukt/) in the German-language offline example. It checks fictional item and job-card references without posting or granting quality approval.
 
 
