@@ -8,7 +8,7 @@ const FertigungsSprache=(()=>{
       json:'JSON-Daten',check:'Ablauf prüfen',reset:'Beispiel zurücksetzen',result:'Prüfergebnis',
       initial:'Noch nicht geprüft.',dirty:'Erneute Prüfung erforderlich.',exercise:'Übung mit Prüfergebnissen',
       exerciseLink:'Drei Fehlerfälle selbst nachvollziehen (DE/EN)',offline:'Offline verwenden',
-      download:'Lernlabor 1.0.0 als ZIP herunterladen',offlineText:'. Vollständig entpacken und START-HIER.txt lesen.',
+      download:'Lernlabor 1.1.0 als ZIP herunterladen',offlineText:'. Vollständig entpacken und START-HIER.txt lesen.',
       real:'Für eine echte Schnittstelle',realText:'Empfang, fachliche Prüfung und Anwendung benötigen jeweils einen vereinbarten Nachweis. Die Simulation überträgt keine Daten, bucht nichts und gibt keine Maschine frei.',
       inquiry:'Freiwillig Projektanfrage öffnen',software:'Individuelle Software',privacy:'Es werden keine Eingabedaten übertragen. Kommunikation: Martin Keller, offengelegte KI-Assistenz von Anesda Nord.',toggle:'English'},
     en:{brand:'Anesda Nord · Custom software',title:'From ERP order to production receipt',
@@ -18,7 +18,7 @@ const FertigungsSprache=(()=>{
       json:'JSON data',check:'Check sequence',reset:'Reset example',result:'Check result',
       initial:'Not checked yet.',dirty:'Check again after editing.',exercise:'Guided exercises',
       exerciseLink:'Explore three error cases (DE/EN)',offline:'Use offline',
-      download:'Download lab 1.0.0 as a ZIP',offlineText:'. Extract all files and read START-HIER.txt.',
+      download:'Download lab 1.1.0 as a ZIP',offlineText:'. Extract all files and read START-HIER.txt.',
       real:'For a real interface',realText:'Receipt, validation and application each require an agreed acknowledgment. This simulation transfers no data, books nothing and authorizes no machine.',
       inquiry:'Open an optional project inquiry',software:'Custom software',privacy:'No input data is transmitted. Contact: Martin Keller, disclosed AI assistant for Anesda Nord.',toggle:'Deutsch'}
   };

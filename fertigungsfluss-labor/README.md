@@ -50,4 +50,4 @@ are suggested. The import replaces orders in the visible JSON while keeping
 routes, known revisions and receipts. Check the sequence afterwards. The same
 limits and field validation apply; no data is uploaded.
 
-Das Offline-Paket 1.0.0 enthält noch keinen CSV-Import. Der CSV-Import ist im aktuellen Weblabor und Quellstand verfügbar.
+[Offline-Paket 1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0) enthält zusätzlich den lokalen CSV-Import. Das historische Paket 1.0.0 enthält ihn noch nicht.
