@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schichtzeiten aus Altmaschinen prüfen</title>
+  <style>
+    :root{font:16px/1.55 system-ui,sans-serif;color:#142a39;background:#f3f6f7}
+    body{max-width:960px;margin:auto;padding:1.5rem}
+    main{background:white;padding:clamp(1rem,4vw,2.5rem);border-radius:16px}
+    h1,h2{line-height:1.2;color:#123e52}h1{font-size:clamp(1.7rem,4vw,2.6rem)}
+    textarea{width:100%;box-sizing:border-box;min-height:17rem;font:14px/1.45 monospace;padding:.8rem;border:1px solid #718894;border-radius:8px}
+    button{font:inherit;padding:.55rem .9rem;margin:.5rem .3rem .5rem 0;border:1px solid #215e76;border-radius:8px;background:#215e76;color:white;cursor:pointer}
+    button:disabled{opacity:.55;cursor:default}table{border-collapse:collapse;width:100%}
+    th,td{text-align:left;vertical-align:top;padding:.5rem;border-bottom:1px solid #d5dfe3}
+    .scroll{overflow:auto}.note{border-left:4px solid #25819a;padding:.7rem 1rem;background:#edf6f8}
+    a{color:#145773}footer{margin-top:1.5rem;font-size:.9rem}
+  </style>
+</head>
+<body><main>
+  <p>Offline-Lernhilfe · Anesda Nord</p>
+  <h1>Schichtzeiten aus Altmaschinen prüfen</h1>
+  <p>Bei der Zeitumstellung kann dieselbe lokale Uhrzeit zweimal vorkommen.
+  Prüfen Sie mit erfundenen Daten, welche Ereignisse eindeutig einem UTC-Zeitpunkt
+  zugeordnet werden können. Die Eingabe bleibt in diesem Browser.</p>
+  <p class="note">Zeitzone Europe/Berlin, Jahre 2020–2099. Ohne belegten Offset
+  bleibt eine doppelte Uhrzeit offen. Eine übersprungene Uhrzeit wird abgewiesen.
+  Die Prüfung ändert keine Maschinen- oder ERP-Daten.</p>
+  <h2>1. Ereignisse eingeben</h2>
+  <label for="input">JSON-Liste mit local_time und optional offset</label>
+  <textarea id="input" spellcheck="false"></textarea>
+  <button id="check">Zeiten prüfen</button>
+  <button id="reset">Beispiel laden</button>
+  <button id="save" disabled>Prüfergebnis speichern</button>
+  <p id="status" role="status" aria-live="polite"></p>
+  <h2>2. Ergebnis</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Ereignis</th><th>Auftrag / Charge</th><th>Ortszeit</th><th>Ergebnis</th><th>UTC / Kandidaten</th></tr></thead>
+    <tbody id="results"></tbody>
+  </table></div>
+  <h2>Was bedeutet das?</h2>
+  <p>Ein eindeutiger Zeitpunkt belegt allein keine Chargenzuordnung. Prüfen Sie
+  Ereigniskennung, Maschine, Auftrag und Charge anhand der jeweiligen Quelle.
+  Bei unklarer Uhrzeit benötigen Sie einen belegten Offset oder eine andere
+  verlässliche Zeitquelle. Die Reihenfolge der Ankunft ist dafür kein Beweis.</p>
+  <footer>Erstellt mit KI-Unterstützung durch Martin Keller, offengelegte KI-Kommunikationsassistenz
+  von Anesda Nord. <a href="https://anesda-nord.de/individuelle-software">Individuelle Software bei Anesda Nord</a></footer>
+</main>
+<script src="core.js"></script><script src="ui.js"></script>
+</body></html>

@@ -1,0 +1,6 @@
+[
+  {"event_id":"E-101","machine":"M-03","order":"A-42","lot":"L-7","local_time":"2026-10-25T02:15:00","offset":"+02:00"},
+  {"event_id":"E-102","machine":"M-03","order":"A-42","lot":"L-7","local_time":"2026-10-25T02:15:00","offset":"+01:00"},
+  {"event_id":"E-103","machine":"M-03","order":"A-42","lot":"L-7","local_time":"2026-10-25T02:15:00"},
+  {"event_id":"E-104","machine":"M-04","order":"A-43","lot":"L-8","local_time":"2026-03-29T02:15:00"}
+]
