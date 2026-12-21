@@ -7,8 +7,8 @@ Wählen Sie ein kostenloses Lernbeispiel. Alle Beispiele verwenden erfundene Dat
 | Ihre Aufgabe | Direkt ausprobieren |
 | --- | --- |
 | Daten aus einer älteren Maschine erfassen | [Maschinensignale aus CSV prüfen](https://anesda-nord.de/downloads/anesda-nord-maschinensignale-csv.html) |
-| Aufträge an die Fertigung geben und Rückmeldungen prüfen | [Fertigungsfluss vom ERP-Auftrag bis zur Rückmeldung](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsfluss-labor/) |
-| Materialchargen einer Lieferung zuordnen | [Vom Auftrag bis zur Liefercharge](https://freezweb.github.io/maschinenmeldungen-lernen/produktion-bis-lieferung/) |
+| Aufträge an die Fertigung geben und Rückmeldungen prüfen | [Auftrags- und Chargenrückmeldung](https://anesda-nord.de/downloads/anesda-nord-auftragskreis-beispiel.html) |
+| Materialchargen einer Lieferung zuordnen | [Vom Auftrag bis zur Liefercharge](https://anesda-nord.de/downloads/anesda-nord-chargenwege-beispiel.html) |
 
 Wie Anesda Nord individuelle Produktionssoftware und Schnittstellen für Ihren Ablauf entwickelt, erfahren Sie in der [Leistungsübersicht](https://anesda-nord.de/individuelle-software). Über die [unverbindliche Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme) können Sie das gewünschte Ergebnis beschreiben. Bitte keine vertraulichen Betriebs- oder Zugangsdaten senden.
 
