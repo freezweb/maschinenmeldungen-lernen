@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fertigung: verfügbare Menge im Folgegang prüfen</title>
+<style>body{font:1rem/1.55 system-ui,sans-serif;max-width:52rem;margin:auto;padding:1.5rem;color:#17283b;background:#f8fafc}h1{line-height:1.15}fieldset,section{border:1px solid #aebccd;border-radius:.6rem;padding:1rem;margin:1rem 0;background:white}label{display:block;margin:.7rem 0}input{display:block;font:inherit;padding:.45rem;width:9rem}button{font:inherit;padding:.5rem .9rem;margin:.3rem;cursor:pointer}a{color:#174f86}output{display:block;white-space:pre-line}small{color:#40546a}</style>
+<script defer src="core.js"></script><script defer src="ui.js"></script></head>
+<body><main><h1>Welche Menge darf in den Folgegang?</h1>
+<p>Fiktives Beispiel für zwei aufeinanderfolgende Fertigungsschritte. Prüfen Sie, wie Teilmengen und Ausschuss die verfügbare Menge verändern. Alle Eingaben bleiben in diesem Browser.</p>
+<fieldset><legend>Mengen in Stück</legend>
+<label>Auftragsmenge<input id="order" type="number" min="1" step="1" value="100"></label>
+<label>Gutmenge im Vorgang davor<input id="previousGood" type="number" min="0" step="1" value="82"></label>
+<label>Ausschuss im Vorgang davor<input id="previousScrap" type="number" min="0" step="1" value="8"></label>
+<label>Bereits gute Stücke im Folgegang<input id="currentGood" type="number" min="0" step="1" value="35"></label>
+<label>Bereits Ausschuss im Folgegang<input id="currentScrap" type="number" min="0" step="1" value="2"></label>
+<label>Zusätzlich gewünschte Menge<input id="requested" type="number" min="0" step="1" value="50"></label>
+<button id="check" type="button">Menge prüfen</button><button id="reset" type="button">Beispiel zurücksetzen</button></fieldset>
+<section aria-live="polite"><h2>Prüfergebnis</h2><output id="result"></output></section>
+<p>Die verfügbare Menge ist die Gutmenge des Vorgangs davor abzüglich aller bereits im Folgegang bearbeiteten Stücke. Offene Vormengen und Ausschuss stehen noch nicht zur Verfügung.</p>
+<small>Vereinfachtes Beispiel für eine lineare Folge ohne Nacharbeit, Parallelgänge oder Materialwechsel. Es bucht keine Mengen und verbindet sich mit keiner Maschine.</small>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware&amp;utm_content=vorgangsmengen">Eigenen Fertigungsablauf unverbindlich beschreiben</a></p>
+<small>Anesda Nord · Redaktionelle Vorbereitung durch Martin Keller, offengelegte KI-Assistenz.</small>
+</main></body></html>
