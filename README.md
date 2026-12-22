@@ -1,5 +1,13 @@
 # Produktionsdaten und Chargen für den Mittelstand
 
+Für Fertigungsbetriebe mit älteren Maschinen: Die Beispiele zeigen, wie
+Auftragsdaten zur Fertigung gelangen und wie Rückmeldungen und Materialchargen
+wieder einem Auftrag oder einer Lieferung zugeordnet werden. Beginnen Sie unten
+mit der Frage, bei der heute Informationen zwischen Maschine, ERP und Lager
+fehlen. Alle Prüfungen verwenden erfundene Daten und lösen keine Buchung aus.
+
+Für einen eigenen Ablauf [unverbindlich Software anfragen](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-einstieg). Bitte keine vertraulichen Betriebsdaten mitsenden.
+
 ## Welchen Ablauf möchten Sie prüfen?
 
 Wählen Sie ein kostenloses Lernbeispiel. Alle Beispiele verwenden erfundene Daten und führen keine Buchungen oder Maschinensteuerung aus.
