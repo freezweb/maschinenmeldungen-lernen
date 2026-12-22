@@ -459,3 +459,8 @@ den lokalen Umgang mit mehrzeiligen Feldern, Wiederholungen und Konflikten.
 und mögliche Chargenwege bei unvollständiger Mengenzuordnung. Die Daten sind
 erfunden; es erfolgen keine Buchungen.
 
+
+## Datenweg-Kostenvergleich
+
+Interaktive, lokale Entscheidungshilfe mit frei änderbaren Beispieldaten: [Kostenvergleich öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/datenweg-kostenvergleich/).
+

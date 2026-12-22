@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenweg oder Systemwechsel? Kostenvergleich | Anesda Nord</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#182c38;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:64rem;margin:auto;padding:1.5rem}h1{line-height:1.15;font-size:clamp(2rem,5vw,3rem)}h2{line-height:1.25}
+section,fieldset{background:white;border:1px solid #b7c8ce;border-radius:.65rem;padding:1.2rem;margin:1rem 0;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+label{display:block;margin:.65rem 0}input{display:block;width:100%;padding:.55rem;border:1px solid #718590;border-radius:.3rem;font:inherit}
+button,a{font:inherit}button{padding:.55rem .9rem;margin:.25rem;border:1px solid #205b6b;background:white;color:#174757;border-radius:.35rem;cursor:pointer}
+a{color:#145366}strong{font-weight:700}.result{border-left:.35rem solid #21687a;padding-left:1rem}.muted{color:#435b67} :focus-visible{outline:3px solid #007b9e;outline-offset:3px}
+@media print{body{background:white}button,.no-print{display:none}section,fieldset{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<p class="muted">Anesda Nord · Individuelle Software · Kostenlose lokale Entscheidungshilfe</p>
+<h1>Begrenzter Datenweg oder Systemwechsel?</h1>
+<p>Vergleichen Sie einmalige und laufende Kosten für zwei Wege. Der erste verbindet beispielsweise einen Fertigungsauftrag mit einer Maschinenrückmeldung. Der zweite ersetzt einen größeren Systemumfang. Die Vorgaben sind erfunden und können vollständig geändert werden.</p>
+<section>
+<h2>Gemeinsamer Zeitraum</h2>
+<label for="years">Betrachtung in Jahren</label>
+<input id="years" type="number" min="1" max="20" step="1" value="3">
+</section>
+<form id="comparison">
+<div class="grid">
+<fieldset><legend><strong>Begrenzter Datenweg</strong></legend>
+<label>Einrichtung und Anbindung (€)<input id="a-setup" type="number" min="0" max="1000000000" step=".01" value="18000"></label>
+<label>Datenaufbereitung und Schulung (€)<input id="a-data" type="number" min="0" max="1000000000" step=".01" value="4000"></label>
+<label>Betrieb und Pflege pro Jahr (€)<input id="a-run" type="number" min="0" max="1000000000" step=".01" value="3600"></label>
+<label>Weitere jährliche Kosten (€)<input id="a-extra" type="number" min="0" max="1000000000" step=".01" value="1200"></label>
+</fieldset>
+<fieldset><legend><strong>Größerer Systemwechsel</strong></legend>
+<label>Einführung und Anbindung (€)<input id="b-setup" type="number" min="0" max="1000000000" step=".01" value="65000"></label>
+<label>Datenmigration und Schulung (€)<input id="b-data" type="number" min="0" max="1000000000" step=".01" value="14000"></label>
+<label>Betrieb und Pflege pro Jahr (€)<input id="b-run" type="number" min="0" max="1000000000" step=".01" value="10800"></label>
+<label>Weitere jährliche Kosten (€)<input id="b-extra" type="number" min="0" max="1000000000" step=".01" value="2400"></label>
+</fieldset>
+</div>
+<section class="result" aria-live="polite">
+<h2>Rechnerischer Vergleich</h2>
+<p id="result">Berechnung wird geladen.</p>
+<p class="muted">Summe aus einmaligen Kosten und jährlichen Kosten mal Zeitraum. Keine Abzinsung, Steuern, Ausfallrisiken oder Nutzenbewertung. Unterschiedliche Leistungsumfänge sind gesondert zu prüfen. Dies ist kein Angebot.</p>
+<button type="reset">Beispiel zurücksetzen</button><button type="button" id="print">Vergleich drucken</button>
+</section>
+</form>
+<section>
+<h2>Vor einer Entscheidung klären</h2>
+<ul><li>Welche Auftragsdaten gehen zur Maschine und welche Rückmeldungen kommen zurück?</li>
+<li>Wie werden fehlende Kennungen, Wiederholungen und Chargenwechsel behandelt?</li>
+<li>Wer verantwortet Schnittstelle, Betrieb, Freigabe und spätere Änderungen?</li>
+<li>Welche Leistungen fehlen im kleineren Umfang und welche Kosten entstehen bei einer Erweiterung?</li></ul>
+<p class="no-print"><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion">Eigenen Fertigungsablauf unverbindlich beschreiben →</a></p>
+<p class="muted">Die Eingaben bleiben in dieser Seite und werden nicht übertragen oder gespeichert. Redaktionelle Vorbereitung durch Martin Keller, offengelegte KI-Assistenz von Anesda Nord.</p>
+</section>
+</main>
+<script id="core">
+function compareCosts(years, a, b) {
+  const valid = n => Number.isFinite(n) && n >= 0 && n <= 1000000000;
+  if (!Number.isInteger(years) || years < 1 || years > 20 ||
+      !Array.isArray(a) || !Array.isArray(b) || a.length !== 4 || b.length !== 4 ||
+      !a.every(valid) || !b.every(valid)) return null;
+  const total = x => Math.round(x[0]*100) + Math.round(x[1]*100) +
+    years * (Math.round(x[2]*100) + Math.round(x[3]*100));
+  const first = total(a), second = total(b);
+  return {first, second, difference: second - first};
+}
+</script>
+<script>
+const form = document.getElementById('comparison');
+const ids = prefix => ['setup','data','run','extra'].map(k => document.getElementById(prefix+'-'+k).valueAsNumber);
+const euros = cents => new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(cents/100);
+function update() {
+  const years = document.getElementById('years').valueAsNumber;
+  const r = compareCosts(years,ids('a'),ids('b'));
+  const out = document.getElementById('result');
+  if (!r || ![...form.querySelectorAll('input'), document.getElementById('years')].every(e=>e.validity.valid)) {
+    out.textContent = 'Bitte alle Beträge und den Zeitraum im erlaubten Bereich eingeben.'; return;
+  }
+  const diff = r.difference === 0 ? 'Beide Wege haben dieselbe Kostensumme.' :
+    (r.difference > 0 ? 'Der Systemwechsel liegt' : 'Der begrenzte Datenweg liegt')+
+    ' um '+euros(Math.abs(r.difference))+' höher.';
+  out.textContent = 'Über '+years+' Jahr(e): begrenzter Datenweg '+euros(r.first)+
+    ', Systemwechsel '+euros(r.second)+'. '+diff;
+}
+document.addEventListener('input',update);
+form.addEventListener('reset',()=>{document.getElementById('years').value='3';setTimeout(update,0)});
+document.getElementById('print').addEventListener('click',()=>window.print());
+update();
+</script>
+</body>
+</html>
