@@ -472,3 +472,8 @@ erfunden; es erfolgen keine Buchungen.
 
 Interaktive, lokale Entscheidungshilfe mit frei änderbaren Beispieldaten: [Kostenvergleich öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/datenweg-kostenvergleich/).
 
+
+
+## Mengen im Folgegang
+
+[Lokale Mengenprüfung für aufeinanderfolgende Fertigungsschritte](https://freezweb.github.io/maschinenmeldungen-lernen/vorgangsmengen/). Fiktive Stückzahlen, keine Buchung oder Maschinenanbindung.
