@@ -47,6 +47,7 @@ AU-100;2;M-01;TEIL-01;Z-03;CH-12;24;Stueck;freigegeben</textarea>
 <section><h2><span data-i18n="offline">Offline verwenden</span></h2><p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0"><span data-i18n="download">Lernlabor 1.1.0 als ZIP herunterladen</span></a><span data-i18n="offlineText">. Vollständig entpacken und START-HIER.txt lesen.</span></p></section>
 <section><h2><span data-i18n="real">Für eine echte Schnittstelle</span></h2><p><span data-i18n="realText">Empfang, fachliche Prüfung und Anwendung benötigen jeweils einen vereinbarten Nachweis. Die Simulation überträgt keine Daten, bucht nichts und gibt keine Maschine frei.</span></p>
 <p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=fertigungsfluss-labor"><span data-i18n="inquiry">Freiwillig Projektanfrage öffnen</span></a> · <a href="https://anesda-nord.de/individuelle-software"><span data-i18n="software">Individuelle Software</span></a></p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=systeme&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=fertigungsfluss-labor"><span data-i18n="systemsInquiry">Eigene Systeme verbinden lassen</span></a></p>
 <p><span data-i18n="privacy">Es werden keine Eingabedaten übertragen. Kommunikation: Martin Keller, offengelegte KI-Assistenz von Anesda Nord.</span></p></section>
 </main><script>(function (root, factory) {
   const api = factory();
@@ -153,7 +154,7 @@ AU-100;2;M-01;TEIL-01;Z-03;CH-12;24;Stueck;freigegeben</textarea>
 </script><script>'use strict';
 const FertigungsSprache=(()=>{
   const words={
-    de:{brand:'Anesda Nord · Individuelle Software',title:'Vom ERP-Auftrag zur Fertigungsquittung',
+    de:{systemsInquiry:'Eigene Systeme verbinden lassen',brand:'Anesda Nord · Individuelle Software',title:'Vom ERP-Auftrag zur Fertigungsquittung',
       intro:'Prüfen Sie an erfundenen Daten, welche Aufträge zur Übergabe bereitstehen und welche Quittungsstufe gemeldet wurde. Die Prüfung läuft ausschließlich in diesem Browser.',
       edit:'Beispiel bearbeiten',editText:'Ändern Sie etwa das Ziel einer Quittung oder ihre Reihenfolge. Die Schlüssel verbinden Auftragskennung, Revision und Ziel.',
       csvTitle:'CSV-Aufträge zuordnen',csvHelp:'Semikolongetrennte UTF-8-Datei bis 128 KiB oder Text verwenden. Spalten prüfen und ausdrücklich zuordnen. Nur die Auftragsliste wird im JSON-Beispiel ersetzt; Routen, bekannte Stände und Quittungen bleiben erhalten.',csvFile:'CSV-Datei lokal öffnen',csvText:'CSV-Text',csvInspect:'Spalten prüfen',csvApply:'Aufträge ins JSON übernehmen',
@@ -163,7 +164,7 @@ const FertigungsSprache=(()=>{
       download:'Lernlabor 1.1.0 als ZIP herunterladen',offlineText:'. Vollständig entpacken und START-HIER.txt lesen.',
       real:'Für eine echte Schnittstelle',realText:'Empfang, fachliche Prüfung und Anwendung benötigen jeweils einen vereinbarten Nachweis. Die Simulation überträgt keine Daten, bucht nichts und gibt keine Maschine frei.',
       inquiry:'Freiwillig Projektanfrage öffnen',software:'Individuelle Software',privacy:'Es werden keine Eingabedaten übertragen. Kommunikation: Martin Keller, offengelegte KI-Assistenz von Anesda Nord.',toggle:'English'},
-    en:{brand:'Anesda Nord · Custom software',title:'From ERP order to production receipt',
+    en:{systemsInquiry:'Discuss connecting your own systems',brand:'Anesda Nord · Custom software',title:'From ERP order to production receipt',
       intro:'Use fictional data to check which orders are ready for handoff and which receipt stage was reported. The check runs entirely in this browser.',
       edit:'Edit the example',editText:'Change a receipt target or its sequence. The keys connect order ID, revision and target.',
       csvTitle:'Map CSV orders',csvHelp:'Use a semicolon-separated UTF-8 file up to 128 KiB or paste text. Inspect and explicitly map columns. Only the order list is replaced in the JSON example; routes, known revisions and receipts remain.',csvFile:'Open local CSV file',csvText:'CSV text',csvInspect:'Inspect columns',csvApply:'Import orders into JSON',
