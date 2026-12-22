@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nacharbeit oder doppelte Meldung?</title>
+<style>body{font:1rem/1.55 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#173044}button,a{font:inherit}button{padding:.5rem;margin:.2rem}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #bbb;text-align:left;padding:.4rem}pre{white-space:pre-wrap}a{color:#075b85}</style>
+<h1>Nacharbeit oder doppelte Meldung?</h1>
+<p>Fiktive Werkstücke und Meldungen. Die Prüfung läuft lokal im Browser und bucht nichts.</p>
+<p><button id="full">Alle Fälle</button><button id="repeat">Nur Wiederholung</button><button id="conflict">Nur Konflikt</button></p>
+<h2>Eingang</h2><table><thead><tr><th>Quelle / ID</th><th>Stück</th><th>Versuch</th><th>Ergebnis</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>Prüfergebnis</h2><p id="summary" aria-live="polite"></p><ul id="results"></ul>
+<p>Eine wiederholte Übertragung behält dieselbe Ereigniskennung. Ein neuer Versuch benötigt eine eigene Kennung und eine dokumentierte Nacharbeit. Fehlende Zuordnungen bleiben offen.</p>
+<p><a href="README.md">Anleitung und Grenzen</a> · <a href="https://anesda-nord.de/individuelle-software?utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=nacharbeit-meldung">Individuelle Software und Schnittstellen</a></p>
+<p>Erstellt mit KI-Unterstützung für Anesda Nord. <a href="../NOTICE.md">Rechte und Herkunft</a></p>
+<script src="pruefung.js"></script>
+<script>
+const data = [
+  {source:'M1',id:'E1',piece:'P1',attempt:1,result:'rework'},
+  {source:'M1',id:'E1',piece:'P1',attempt:1,result:'rework'},
+  {source:'M1',id:'E2',piece:'P1',attempt:2,result:'pass'},
+  {source:'M1',id:'E2',piece:'P1',attempt:2,result:'pass'},
+  {source:'M1',id:'E3',piece:'P2',attempt:1,result:'scrap'},
+  {source:'M1',id:'E4',piece:'P3',attempt:1,result:'rework'},
+  {source:'M1',id:'E5',piece:'P4',attempt:1,result:'pass'},
+  {source:'M1',id:'E5',piece:'P4',attempt:1,result:'scrap'}
+];
+const labels = {rework:'Nacharbeit',pass:'Gut',scrap:'Ausschuss',good:'Gut',open:'Offen',conflict:'Konflikt'};
+function show(rows) {
+  const table=document.getElementById('rows'), list=document.getElementById('results');
+  table.replaceChildren(); list.replaceChildren();
+  for (const r of rows) {
+    const tr=document.createElement('tr');
+    for (const v of [r.source+' / '+r.id,r.piece,r.attempt,labels[r.result]]) {
+      const td=document.createElement('td'); td.textContent=v; tr.append(td);
+    }
+    table.append(tr);
+  }
+  const r=Nacharbeit.pruefen(rows);
+  document.getElementById('summary').textContent=`Gut ${r.good} · Ausschuss ${r.scrap} · Offen ${r.open} · Konflikte ${r.conflict} · Wiederholungen ${r.repeats}`;
+  for (const p of r.results) { const li=document.createElement('li'); li.textContent=p.piece+' – '+labels[p.state]; list.append(li); }
+}
+document.getElementById('full').onclick=()=>show(data);
+document.getElementById('repeat').onclick=()=>show(data.slice(0,4));
+document.getElementById('conflict').onclick=()=>show(data.slice(6));
+show(data);
+</script></html>

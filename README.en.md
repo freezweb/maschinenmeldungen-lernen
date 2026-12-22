@@ -1,5 +1,7 @@
 [Download offline learning package 1.14.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.14.0/Anesda-Nord-Software-Lernpaket-v1.14.0.zip)
 
+[Rework or retransmission?](nacharbeit-meldung/README.en.md) – local checks with fictional pieces.
+
 # Understanding machine events and gaps between systems
 
 [Production data checker in English](https://freezweb.github.io/maschinenmeldungen-lernen/produktionsdaten-pruefer/index.en.html)

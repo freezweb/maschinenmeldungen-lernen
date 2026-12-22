@@ -39,3 +39,5 @@ Das Verzeichnis `fertigungsfluss-labor/` enthält eigenständig erstellten Lernc
 
 
 Das Verzeichnis `maschinenereignis-uebergabe/` enthält eigenständigen Lerncode und erfundene Daten. Es gibt keine Maschinen- oder ERP-Anbindung. Die vorstehenden Rechte- und Herkunftshinweise gelten auch hierfür.
+
+Das Verzeichnis `nacharbeit-meldung/` enthält eigenständigen Lerncode, Tests und erfundene Daten ohne Maschinen- oder ERP-Anbindung. Die vorstehenden Rechte- und Herkunftshinweise gelten auch hierfür.
