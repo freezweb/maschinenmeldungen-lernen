@@ -12,10 +12,11 @@
 <label>Bereits gute Stücke im Folgegang<input id="currentGood" type="number" min="0" step="1" value="35"></label>
 <label>Bereits Ausschuss im Folgegang<input id="currentScrap" type="number" min="0" step="1" value="2"></label>
 <label>Zusätzlich gewünschte Menge<input id="requested" type="number" min="0" step="1" value="50"></label>
-<button id="check" type="button">Menge prüfen</button><button id="reset" type="button">Beispiel zurücksetzen</button></fieldset>
+<button id="check" type="button">Menge prüfen</button><button id="reset" type="button">Beispiel zurücksetzen</button><button id="export" type="button">CSV lokal herunterladen</button></fieldset>
 <section aria-live="polite"><h2>Prüfergebnis</h2><output id="result"></output></section>
 <p>Die verfügbare Menge ist die Gutmenge des Vorgangs davor abzüglich aller bereits im Folgegang bearbeiteten Stücke. Offene Vormengen und Ausschuss stehen noch nicht zur Verfügung.</p>
 <small>Vereinfachtes Beispiel für eine lineare Folge ohne Nacharbeit, Parallelgänge oder Materialwechsel. Es bucht keine Mengen und verbindet sich mit keiner Maschine.</small>
+<p>Der CSV-Download enthält die geprüften Eingabemengen und das Ergebnis zur eigenen Weiterverarbeitung. Die Datei wird lokal erstellt und nirgendwo hochgeladen.</p>
 <p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=vorgangsmengen-lernhilfe&amp;utm_medium=lernwerkzeug&amp;utm_campaign=vorgangsmengen-folgegang">Eigenen Fertigungsablauf unverbindlich beschreiben</a></p>
 <small>Anesda Nord · Redaktionelle Vorbereitung durch Martin Keller, offengelegte KI-Assistenz.</small>
 </main></body></html>
