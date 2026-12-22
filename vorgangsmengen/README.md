@@ -8,4 +8,8 @@ Die Prüfung nimmt eine lineare Folge an. Nacharbeit, parallele Vorgänge, Menge
 
 Tests: `node --test core.test.cjs`.
 
+Der Button „CSV lokal herunterladen“ exportiert die geprüften Eingabemengen und
+das Ergebnis mit festen Spalten, Semikolon und UTF-8-BOM. Die Datei entsteht
+im Browser. Es werden keine Daten übertragen oder Buchungen ausgelöst.
+
 Anesda Nord, redaktionell vorbereitet durch Martin Keller (KI-Assistenz). [Eigenen Fertigungsablauf beschreiben](https://anesda-nord.de/projektanfrage?thema=software&beispiel=produktion).

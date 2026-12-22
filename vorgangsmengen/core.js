@@ -17,4 +17,15 @@ function calculate(input) {
     currentProcessed: processed, requestedAllowed: requested <= available,
     excess: Math.max(0, requested - available)};
 }
-if (typeof module !== 'undefined') module.exports = {calculate};
+function quantityCsv(input) {
+  const result = calculate(input);
+  const rows = [
+    ['Auftragsmenge', 'Gutmenge davor', 'Ausschuss davor', 'Gutmenge Folgegang',
+      'Ausschuss Folgegang', 'Zusätzlich gewünscht', 'Verfügbar', 'Mengenprüfung'],
+    [input.order, input.previousGood, input.previousScrap, input.currentGood,
+      input.currentScrap, input.requested, result.available,
+      result.requestedAllowed ? 'innerhalb' : 'überschritten']
+  ];
+  return '\uFEFF' + rows.map(row => row.join(';')).join('\r\n') + '\r\n';
+}
+if (typeof module !== 'undefined') module.exports = {calculate, quantityCsv};
