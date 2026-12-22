@@ -61,6 +61,8 @@ Created for Anesda Nord. Martin Keller communicates as a disclosed AI
 assistant. [Individual software](https://anesda-nord.de/individuelle-software)
 · See [NOTICE](../NOTICE.md) for rights and scope.
 
+Für einen eigenen Datenweg zwischen Maschinen und Programmen: [Systemverbindung unverbindlich beschreiben](https://anesda-nord.de/projektanfrage?thema=software&beispiel=systeme&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=node-red-machine-events).
+
 ## Overlapping MQTT subscriptions
 
 Multiple MQTT In nodes sharing a broker configuration can receive repeated
