@@ -83,7 +83,7 @@ Beide Beispiele laufen offline mit Python und buchen nichts.
 
 ## Ihren eigenen Fertigungsablauf beschreiben
 
-Fehlen zwischen Maschine, ERP und Lager Auftrags-, Mengen- oder Chargenangaben? [Beschreiben Sie Ihren Ablauf unverbindlich](https://anesda-nord.de/projektanfrage?thema=software). Für die Anfrage genügen eine E-Mail-Adresse und Ihr Anliegen. Bitte keine Passwörter oder vertraulichen Kundendaten mitsenden.
+Fehlen zwischen Maschine, ERP und Lager Auftrags-, Mengen- oder Chargenangaben? [Beschreiben Sie Ihren Ablauf unverbindlich](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme). Für die Anfrage genügen eine E-Mail-Adresse und Ihr Anliegen. Bitte keine Passwörter oder vertraulichen Kundendaten mitsenden.
 
 Die Lernbeispiele stammen von **Anesda Nord**. Wir entwickeln [individuelle Software und Schnittstellen für die Produktion](https://anesda-nord.de/individuelle-software). Die Beispiele verwenden erfundene Daten und führen keine betrieblichen Buchungen aus.
 
@@ -201,7 +201,7 @@ Die [Maschinenanbindungs-Checkliste](https://anesda-nord.de/maschinenanbindung-c
 
 ### Einen betrieblichen Datenweg besprechen
 
-Fehlt zwischen Maschine, ERP und Lager eine Zuordnung? Beschreiben Sie in der [unverbindlichen Software-Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software) den heutigen Ablauf, die beteiligten Systeme und die Information, die künftig ankommen soll. Bitte zunächst keine echten Produktions- oder Zugangsdaten eintragen. Anesda Nord klärt den möglichen ersten Umsetzungsschritt und den Umfang vor einem gesonderten Angebot.
+Fehlt zwischen Maschine, ERP und Lager eine Zuordnung? Beschreiben Sie in der [unverbindlichen Software-Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme) den heutigen Ablauf, die beteiligten Systeme und die Information, die künftig ankommen soll. Bitte zunächst keine echten Produktions- oder Zugangsdaten eintragen. Anesda Nord klärt den möglichen ersten Umsetzungsschritt und den Umfang vor einem gesonderten Angebot.
 
 ## Nach Aufgabe auswählen
 
@@ -385,7 +385,7 @@ Redaktionelle Vorbereitung und Kommunikation: **Martin Keller, offengelegte KI-A
 
 Welche Aufgaben Anesda Nord übernimmt und wie wir einen ersten Umsetzungsschritt abgrenzen, erläutert der [Überblick zur individuellen Software](https://anesda-nord.de/individuelle-software): Daten aus der Produktion nutzen, Auftrags- und Materialdaten zurück in die Fertigung bringen sowie Chargenwege verknüpfen. Das Lernbeispiel ist keine fertige betriebliche Anbindung.
 
-Sie möchten eine solche Lücke in Ihrem Betrieb schließen? Beschreiben Sie in der [unverbindlichen Software-Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software) kurz den heutigen Ablauf, die beteiligten Programme und das gewünschte Ergebnis. Das Formular ist deutschsprachig und benötigt kein Kundenkonto. Umfang, technische Zugänge und Kosten klären wir vor einem gesonderten Angebot.
+Sie möchten eine solche Lücke in Ihrem Betrieb schließen? Beschreiben Sie in der [unverbindlichen Software-Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme) kurz den heutigen Ablauf, die beteiligten Programme und das gewünschte Ergebnis. Das Formular ist deutschsprachig und benötigt kein Kundenkonto. Umfang, technische Zugänge und Kosten klären wir vor einem gesonderten Angebot.
 
 Bitte keine echten Kunden-, Auftrags-, Maschinen- oder Zugangsdaten in öffentliche Issues einstellen. Einen realen Anwendungsfall zunächst ohne vertrauliche Daten über das gemeinsame Postfach schildern. [Impressum](https://anesda-nord.de/impressum)
 
