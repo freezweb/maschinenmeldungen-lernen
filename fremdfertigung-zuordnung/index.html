@@ -33,6 +33,10 @@ li{overflow-wrap:anywhere}footer{border-top:1px solid #c5d5dc;padding-top:1rem;f
 <div><h2>Dokumentierte Wege</h2><ul id="known"></ul></div>
 <div><h2>Weitere mögliche Wege</h2><ul id="possible"></ul></div>
 </div>
+<h2>Einzelweg ansehen</h2>
+<label>Zielcharge<select id="target"></select></label>
+<p>Die Schritte zeigen die ursprüngliche Materialrichtung. Ein möglicher Schritt nennt die offene Eingangsmenge, keine bestätigte Ausgangsmenge.</p>
+<ol id="path" aria-live="polite"></ol>
 <h2>Offene Zuordnungen im Beispiel</h2><ul id="warnings"></ul>
 </section>
 <section class="panel"><h2>Was die Prüfung aussagt</h2>
@@ -42,7 +46,7 @@ li{overflow-wrap:anywhere}footer{border-top:1px solid #c5d5dc;padding-top:1rem;f
 </main>
 <footer>© 2026 Anesda Nord · Martin Keller kommuniziert als KI-Assistenz. Ausschließlich erfundene Beispieldaten.</footer>
 <script>
-const analyse = (() => {
+const { analyse, explain } = (() => {
 'use strict'
 
 // © 2026 Anesda Nord UG (haftungsbeschränkt). Siehe ../NOTICE.md.
@@ -139,7 +143,54 @@ function analyse(data, start, direction = 'rueckwaerts') {
   return { kind: data.kind, start, direction, documented: known, possibleOnly: candidates,
     warnings, completeness: 'nicht_bewiesen' }
 }
-return analyse
+function explain(data, start, target, direction = 'rueckwaerts') {
+  const result = analyse(data, start, direction)
+  id(target)
+  check(data.lots.some(lot => lot.id === target), 'ziel_unbekannt')
+  if (target === start) return { status: 'start', path: [] }
+  if (![...result.documented, ...result.possibleOnly].includes(target)) return { status: 'kein_weg', path: [] }
+  const units = new Map(data.lots.map(lot => [lot.id, lot.unit]))
+  const edges = []
+  for (const step of data.steps) {
+    const allocated = new Map(step.inputs.map(input => [input.lot, 0n]))
+    const explicit = new Set()
+    for (const a of step.allocations) {
+      allocated.set(a.from, allocated.get(a.from) + qty(a.qty))
+      explicit.add(a.from + '|' + a.to)
+      edges.push({ step: step.id, from: a.from, to: a.to, kind: 'dokumentiert', qty: a.qty, unit: units.get(a.from) })
+    }
+    for (const input of step.inputs) {
+      const rest = qty(input.qty) - allocated.get(input.lot)
+      if (rest > 0n) for (const to of step.outputs) {
+        if (!explicit.has(input.lot + '|' + to)) edges.push({ step: step.id, from: input.lot, to, kind: 'moeglich', unassignedInput: format(rest), unit: units.get(input.lot) })
+      }
+    }
+  }
+  const search = allowPossible => {
+    const adjacency = new Map(data.lots.map(lot => [lot.id, []]))
+    for (const edge of edges) {
+      if (!allowPossible && edge.kind !== 'dokumentiert') continue
+      const from = direction === 'vorwaerts' ? edge.from : edge.to
+      const to = direction === 'vorwaerts' ? edge.to : edge.from
+      adjacency.get(from).push({ to, edge })
+    }
+    const previous = new Map([[start, null]]), queue = [start]
+    for (let i = 0; i < queue.length; i++) for (const item of adjacency.get(queue[i])) {
+      if (previous.has(item.to)) continue
+      previous.set(item.to, { from: queue[i], edge: item.edge })
+      if (item.to === target) {
+        const path = []; let current = target
+        while (current !== start) { const p = previous.get(current); path.unshift(p.edge); current = p.from }
+        return path
+      }
+      queue.push(item.to)
+    }
+    return null
+  }
+  const documented = search(false)
+  return documented ? { status: 'dokumentiert', path: documented } : { status: 'moeglich', path: search(true) || [] }
+}
+return { analyse, explain }
 
 })();
 
@@ -159,11 +210,28 @@ function list(id, values) {
 function render() {
   const r = analyse(data, byId('lot').value, byId('direction').value);
   list('known', r.documented); list('possible', r.possibleOnly);
+  const target = byId('target');
+  const previous = target.value;
+  target.replaceChildren();
+  for (const id of [...r.documented, ...r.possibleOnly].sort()) {
+    const option = document.createElement('option'); option.value = id; option.textContent = id; target.append(option);
+  }
+  const choices = [...r.documented, ...r.possibleOnly].sort();
+  target.value = choices.includes(previous) ? previous : (choices[0] || '');
+  renderPath();
   list('warnings', r.warnings.map(w => w.step + ': ' + w.lot + ' – ' + w.unassigned + ' ' + w.unit + ' ohne Zuordnung'));
   byId('summary').textContent = 'Nur angegebene Beziehungen. Vollständigkeit nicht belegt.';
 }
+function renderPath() {
+  const target = byId('target').value;
+  if (!target) { list('path', []); return; }
+  const r = explain(data, byId('lot').value, target, byId('direction').value);
+  list('path', r.path.map(e => e.step + ': ' + e.from + ' → ' + e.to + ' · ' +
+    (e.kind === 'dokumentiert' ? 'dokumentiert ' + e.qty : 'möglich, offener Eingang ' + e.unassignedInput) + ' ' + e.unit));
+}
 byId('lot').addEventListener('change', render);
 byId('direction').addEventListener('change', render);
+byId('target').addEventListener('change', renderPath);
 render();
 
 </script>

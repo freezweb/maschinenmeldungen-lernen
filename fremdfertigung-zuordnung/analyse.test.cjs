@@ -1,7 +1,7 @@
 'use strict'
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { analyse } = require('./analyse.cjs')
+const { analyse, explain } = require('./analyse.cjs')
 const demo = require('./demo.json')
 const copy = () => structuredClone(demo)
 
@@ -63,4 +63,26 @@ test('unknown start and a second producer are rejected', () => {
   assert.throws(() => analyse(demo, 'DEMO-UNBEKANNT'), /start_unbekannt/)
   const d = copy(); d.steps[2].outputs.push('DEMO-HART-B')
   assert.throws(() => analyse(d, 'DEMO-HART-A'), /ausgang_ungueltig/)
+})
+
+test('explanation preserves material direction when tracing backwards', () => {
+  const r = explain(demo, 'DEMO-LIEFERUNG', 'DEMO-ROH-A')
+  assert.equal(r.status, 'dokumentiert')
+  assert.deepEqual(r.path.map(x => x.step), ['DEMO-VERSAND', 'DEMO-BESCHICHTEN', 'DEMO-HARTEN', 'DEMO-SAEGEN'])
+  assert.equal(r.path[0].to, 'DEMO-LIEFERUNG')
+  assert.equal(r.path[0].qty, '4')
+})
+
+test('possible explanation identifies unassigned input without inventing output quantity', () => {
+  const r = explain(demo, 'DEMO-HART-B', 'DEMO-ROH-A')
+  assert.equal(r.status, 'moeglich')
+  assert.deepEqual(r.path[0], { step: 'DEMO-HARTEN', from: 'DEMO-FRAESEN', to: 'DEMO-HART-B', kind: 'moeglich', unassignedInput: '6', unit: 'kg' })
+  assert.equal(r.path[1].kind, 'dokumentiert')
+  assert.equal(r.path[0].qty, undefined)
+})
+
+test('explanation handles disconnected, identical and unknown targets', () => {
+  assert.equal(explain(demo, 'DEMO-HART-A', 'DEMO-HART-B', 'vorwaerts').status, 'kein_weg')
+  assert.equal(explain(demo, 'DEMO-HART-A', 'DEMO-HART-A').status, 'start')
+  assert.throws(() => explain(demo, 'DEMO-HART-A', 'DEMO-FEHLT'), /ziel_unbekannt/)
 })

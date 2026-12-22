@@ -2,6 +2,8 @@
 
 ## Start with a production task
 
+- [Review batch allocation across subcontracting stages](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/fremdfertigung-zuordnung/README.en.md)
+
 - [Check machine events before an ERP handover](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/node-red-machine-events/README.md)
 - [Review ERP orders and production receipts (German example)](https://anesda-nord.de/downloads/anesda-nord-auftragskreis-beispiel.html)
 - [Review multiple input batches in a production report](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/mehrfachchargen-45911-20261218/README.en.md)
