@@ -26,3 +26,5 @@ Für eine individuelle Anbindung siehe [Software für die Produktion](https://an
 ## Eigene Eingabe
 
 Die Browseransicht enthält ein lokales JSON-Feld. Über „Beispiel einsetzen“ lässt sich das Format übernehmen. Aufträge benötigen eindeutige Kennungen und die UTC-Felder `from` und `to`; Zählerstände benötigen `at` und `count`. Die Daten werden weder übertragen noch gespeichert. Die Prüfung akzeptiert höchstens 1.000 Aufträge, 5.000 Zählerstände und 200.000 Zeichen.
+
+Zum Unterschied zwischen Stückzählern und Energiezählern: [Energie pro Fertigungsauftrag](https://anesdanord.mataroa.blog/blog/energie-pro-fertigungsauftrag-zahlerstande-richtig-zuordnen/).
