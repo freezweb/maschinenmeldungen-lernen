@@ -80,9 +80,9 @@
 <h2 id="software-anfrage-titel">Den eigenen Produktionsablauf beschreiben</h2>
 <p>Wenn zwischen ERP und Fertigung Daten fehlen, können Sie eine unverbindliche Anfrage vorbereiten. Sie entscheiden selbst, ob Sie diese absenden. Verwenden Sie keine vertraulichen Produktionsdaten im Lernbeispiel.</p>
 <ul>
-<li><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion">Auftrags- und Produktionsdaten beschreiben</a></li>
-<li><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=charge">Chargenrückverfolgung beschreiben</a></li>
-<li><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=beide">Fertigung und Chargen gemeinsam beschreiben</a></li>
+<li><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=lerneinstieg">Auftrags- und Produktionsdaten beschreiben</a></li>
+<li><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=charge&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=lerneinstieg">Chargenrückverfolgung beschreiben</a></li>
+<li><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=beide&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=lerneinstieg">Fertigung und Chargen gemeinsam beschreiben</a></li>
 </ul>
 <p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software und Schnittstellen bei Anesda Nord</a></p>
 </section>
@@ -371,7 +371,7 @@ HYPOTHETISCH;DEMO-E004;DEMO-M02;DEMO-A200;2026-01-15T08:15:00+01:00;8;Stück
       li.append(a);
       const inquiry = document.createElement('a');
       const topic = normalize(item.title).includes('charg') ? 'charge' : 'produktion';
-      inquiry.href = 'https://anesda-nord.de/projektanfrage?thema=software&beispiel=' + topic;
+      inquiry.href = 'https://anesda-nord.de/projektanfrage?thema=software&beispiel=' + topic + '&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=lerneinstieg';
       inquiry.textContent = 'Datenweg besprechen';
       inquiry.setAttribute('aria-label', 'Datenweg besprechen: ' + item.title);
       li.append(' · ', inquiry);
