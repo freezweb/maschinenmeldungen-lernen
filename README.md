@@ -28,7 +28,7 @@ Alle Beispiele verwenden erfundene Daten. Sie buchen nichts und steuern keine Ma
 
 ## ERP-Aufträge und Fertigungsquittungen prüfen
 
-Das [Fertigungsfluss-Labor](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsfluss-labor/) ordnet CSV-Auftragsfelder lokal zu und zeigt Empfang, Prüfung und simulierte Anwendung getrennt. Es nutzt erfundene Daten und steuert keine Maschinen. [Offline-Paket 1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0).
+Das [Fertigungsfluss-Labor](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0) ordnet CSV-Auftragsfelder lokal zu und zeigt Empfang, Prüfung und simulierte Anwendung getrennt. Es nutzt erfundene Daten und steuert keine Maschinen. [Offline-Paket 1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0).
 
 
 ## In zwei Schritten ausprobieren
@@ -177,7 +177,7 @@ Auftragsübergabe, Mehrchargen-Rückmeldung und Lieferzuordnung mit erfundenen D
 | Negative Zwischensalden trotz gleichem Zeitstempel erkennen | [Chargensaldo nach Belegfolge](chargensaldo-belegfolge/README.md) |
 | Physische Einheiten einer Ladung scannen | [Offline-Verladeprüfung im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/ladepruefung/) und [Quelltext](ladepruefung/README.md) |
 | Materialwege bis zur Lieferung und rückwärts verfolgen | [Chargenprüfung](chargen-pruefung/README.md), [Chargenbilanz](chargenbilanz/README.md) und [Rückrufumfang](rueckruf-umfang/README.md) | 
-| Chargenbilanz aus einer CSV lokal ausprobieren | [Browser-Lernhilfe](https://freezweb.github.io/maschinenmeldungen-lernen/chargenbilanz/) und [erfundene CSV-Vorlage](https://freezweb.github.io/maschinenmeldungen-lernen/chargenbilanz/demo.csv) – UTF-8, Semikolon, keine Übertragung  [Offline-ZIP 1.0.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/chargenbilanz-v1.0.0/Anesda-Nord-Chargenbilanz-v1.0.0.zip) |
+| Chargenbilanz aus JSON lokal ausprobieren | [Offline-Anleitung](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/chargenbilanz/README.md) und [erfundene JSON-Vorlage](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/chargenbilanz/demo.json) – UTF-8, keine Übertragung  [Offline-ZIP 1.0.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/chargenbilanz-v1.0.0/Anesda-Nord-Chargenbilanz-v1.0.0.zip) |
 
 Das Praxisbeispiel [Umpacken in der Fertigung](https://anesdanord.mataroa.blog/blog/umpacken-in-der-fertigung-warum-die-endmenge-nicht-alles-sagt/) erläutert anhand erfundener Mengen, warum eine unveränderte Endmenge die Verfügbarkeit einer späteren Entnahme nicht belegt.
 
