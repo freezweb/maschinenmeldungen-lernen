@@ -21,3 +21,5 @@ For a real workflow, [describe your software project without obligation](https:/
 Please omit passwords and confidential business data.
 
 [Deutsch](README.md) · [Rights and provenance](NOTICE.md)
+
+[Review partial production and pending quantities in ERPNext](vorgangsmengen/ERPNext-partial-production.en.md)

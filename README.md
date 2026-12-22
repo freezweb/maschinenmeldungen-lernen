@@ -24,3 +24,5 @@ Beschreiben Sie das gewünschte Ergebnis ohne Passwörter oder vertrauliche
 Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/individuelle-software)
 
 [English overview](README.en.md) · [Rechte und Herkunft](NOTICE.md)
+
+[Teilfertigung und offene Mengen in ERPNext prüfen](vorgangsmengen/ERPNext-Teilfertigung.md)

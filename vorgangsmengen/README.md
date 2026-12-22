@@ -13,3 +13,5 @@ das Ergebnis mit festen Spalten, Semikolon und UTF-8-BOM. Die Datei entsteht
 im Browser. Es werden keine Daten übertragen oder Buchungen ausgelöst.
 
 Anesda Nord, redaktionell vorbereitet durch Martin Keller (KI-Assistenz). [Eigenen Fertigungsablauf beschreiben](https://anesda-nord.de/projektanfrage?thema=software&beispiel=produktion).
+
+[ERPNext-Teilfertigung über mehrere Schichten prüfen](ERPNext-Teilfertigung.md) · [English guide](ERPNext-partial-production.en.md). Die Versionsprüfung ist eine statische Quellcodeprüfung.
