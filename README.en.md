@@ -14,9 +14,9 @@ between older machines, ERP and inventory systems.
 
 | Task | Example |
 | --- | --- |
-| Review machine events | [Check events before ERP handover](maschinenereignis-uebergabe/README.md) |
-| Send production orders | [Check order handover and receipts](fertigungsauftrag-uebergabe/README.md) |
-| Trace material to shipment | [Review batch relationships](produktion-bis-lieferung/README.md) |
+| Review machine events | [Check events before ERP handover](maschinenereignis-uebergabe/README.en.md) |
+| Review order handover | [Check order handover and receipts](fertigungsauftrag-uebergabe/README.en.md) |
+| Trace material to shipment | [Review batch relationships](produktion-bis-lieferung/README.en.md) |
 | Review subcontracting | [Distinguish documented and possible batch paths](fremdfertigung-zuordnung/README.en.md) |
 
 [Open the browser examples](https://freezweb.github.io/maschinenmeldungen-lernen/)
@@ -25,6 +25,7 @@ control machines or post transactions.
 
 For a real workflow, [describe your software project without obligation](https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en).
 Please omit passwords and confidential business data.
+For general technical questions, use the [public discussion](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3). English questions are welcome. Share only fictional examples.
 
 [Deutsch](README.md) · [Rights and provenance](NOTICE.md)
 
