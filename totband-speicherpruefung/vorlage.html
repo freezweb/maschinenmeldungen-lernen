@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Totband und Messwertspeicherung prüfen | Anesda Nord</title>
+<style>body{font:1rem/1.55 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#17283b}h1,h2{line-height:1.2}label{display:inline-block;margin:.4rem 1rem .4rem 0}input{width:5rem;padding:.4rem}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccd5de;text-align:left;padding:.45rem}a{color:#14549a}.scroll{overflow:auto}small{color:#40566c}</style>
+</head><body><main>
+<h1>Totband und Messwertspeicherung prüfen</h1>
+<p>Eine Maschine liefert leicht schwankende Rohwerte. Das Beispiel zeigt, wann sich der gefilterte Wert ändert und wann eine separate Speicherregel greift. Alle Daten sind erfunden. Es wird keine Maschine verbunden.</p>
+<label>Totband <input id="band" type="number" min="0" step="0.1" value="1"></label>
+<label>Intervall in Sekunden <input id="interval" type="number" min="1" step="1" value="3"></label>
+<p id="summary" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>Sekunde</th><th>Rohwert</th><th>Qualität</th><th>Gefiltert</th><th>Rohänderung</th><th>Wertänderung</th><th>Speichergrund</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Was bedeutet das?</h2>
+<p>Innerhalb des Totbands bleibt der zuletzt akzeptierte Wert stehen. Ein Rohwert kann sich trotzdem ändern. Qualitätswechsel und Intervall werden im Beispiel getrennt berücksichtigt. Prüfen Sie beim realen System, welche Werte, Zeitstempel und Qualitätscodes tatsächlich gespeichert werden.</p>
+<p>Dieses Lehrmodell ist keine Treiber- oder Sicherheitsprüfung. Die Eingaben bleiben im Browser.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Unverbindliche Projektanfrage</a></p>
+<small>Martin Keller, offengelegte KI-Assistenz von Anesda Nord.</small>
+</main><script>
+/* MODEL */
+const samples = /* SAMPLES */;
+const band = document.getElementById('band'), interval = document.getElementById('interval');
+function render() {
+  const tbody = document.getElementById('rows'), summary = document.getElementById('summary');
+  tbody.replaceChildren();
+  try {
+    if (!band.value || !interval.value) throw new Error('Bitte beide Werte eingeben.');
+    const rows = simulate(samples, Number(band.value), Number(interval.value));
+    for (const r of rows) {
+      const tr = document.createElement('tr');
+      for (const v of [r.time,r.raw,r.quality === 'good' ? 'Gut' : 'Schlecht',r.value ?? '–',r.rawChanged ? 'Ja' : 'Nein',r.valueChanged ? 'Ja' : 'Nein',r.reason || '–']) {
+        const td = document.createElement('td'); td.textContent = String(v); tr.append(td);
+      }
+      tbody.append(tr);
+    }
+    summary.textContent = `${rows.filter(r => r.rawChanged).length} Rohänderungen, ${rows.filter(r => r.valueChanged).length} gefilterte Änderungen, ${rows.filter(r => r.reason).length} Speicherereignisse im Lehrmodell.`;
+  } catch (e) { summary.textContent = e.message; }
+}
+band.addEventListener('input',render); interval.addEventListener('input',render); render();
+</script></body></html>
