@@ -1,0 +1,7 @@
+[
+  {"id":"E1","kind":"release","lot":"L1","good":8},
+  {"id":"E2","kind":"reserve","lot":"L1","reservation":"R1","quantity":6},
+  {"id":"E3","kind":"reserve","lot":"L1","reservation":"R2","quantity":2},
+  {"id":"E4","kind":"finish","reservation":"R1","good":5,"scrap":1},
+  {"id":"E5","kind":"cancel","reservation":"R2"}
+]
