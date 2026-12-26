@@ -32,6 +32,8 @@ keine Maschinensteuerung und keine Buchungen aus.
 
 ## Einen eigenen Ablauf besprechen
 
+Allgemeine Fachfragen zu Auftragskennungen, Maschinenmeldungen oder Chargen können Sie in der [öffentlichen Diskussion](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3) stellen. Bitte nur erfundene Beispiele verwenden und keine vertraulichen Betriebsdaten teilen.
+
 Für einen konkreten Fertigungsablauf können Sie [unverbindlich Software anfragen](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start).
 Beschreiben Sie das gewünschte Ergebnis ohne Passwörter oder vertrauliche
 Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/individuelle-software)
