@@ -46,7 +46,7 @@ function build(page) {
 <section aria-live="polite"><h2>Result</h2><p id="summary">Not checked yet.</p><details><summary>Detailed result (original JSON schema)</summary><pre id="output"></pre></details></section>
 <section><h2>Scope and limitations</h2><p>${page.extra} Real integration requires agreed data contracts, permissions, durable receipts and correction rules.</p>
 <p><a href="README.en.md">English guide</a> · <a href="https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3">Public technical discussion</a></p>
-<p><a href="https://anesda-nord.de/projektanfrage?lang=en&amp;thema=software&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware&amp;utm_content=readme-start-en">Describe a real software project voluntarily</a>. No input is transmitted by this example.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?lang=en&amp;thema=software&amp;utm_source=${page.entry === 'handover' ? 'maschinenmeldungen-auftrag-en' : 'maschinenmeldungen-lieferung-en'}&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware&amp;utm_content=${page.entry === 'handover' ? 'learning-order-en' : 'learning-delivery-en'}">Describe a real software project voluntarily</a>. No input is transmitted by this example.</p>
 <p>Martin Keller communicates as a disclosed AI assistant for Anesda Nord.</p></section>
 <script>
 const factories={${factories}}, cache={}, paths=${JSON.stringify(paths)};

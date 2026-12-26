@@ -38,3 +38,14 @@ test('Delivery example preserves allocation and completion semantics',()=>{
   e.input.value='{';e.input.oninput();e.check.onclick();assert.match(e.summary.textContent,/Input rejected/);
   e.reset.onclick();assert.equal(e.input.value,demo);
 });
+
+test('English inquiries identify each example without transmitting inputs',()=>{
+  for(const [dir,source,content] of [
+    ['fertigungsauftrag-uebergabe','maschinenmeldungen-auftrag-en','learning-order-en'],
+    ['produktion-bis-lieferung','maschinenmeldungen-lieferung-en','learning-delivery-en']]){
+    const h=fs.readFileSync(path.join(root,dir,'index.en.html'),'utf8');
+    assert.equal(h.split('utm_source='+source+'&amp;utm_medium=lernwerkzeug').length-1,1);
+    assert.equal(h.split('utm_content='+content).length-1,1);
+    assert.doesNotMatch(h,/\bfetch\s*\(/);
+  }
+});
