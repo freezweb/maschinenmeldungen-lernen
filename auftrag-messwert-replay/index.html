@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verspätete Maschinenwerte zum Auftrag zuordnen</title>
+<style>body{font:1rem/1.55 system-ui,sans-serif;max-width:52rem;margin:auto;padding:1.4rem;color:#17283b;background:#f8fafc}section{background:white;border:1px solid #aebccd;border-radius:.6rem;padding:1rem;margin:1rem 0}button{font:inherit;padding:.45rem;margin:.25rem;cursor:pointer}pre,output{white-space:pre-wrap;overflow-wrap:anywhere;display:block}a{color:#174f86}</style>
+<script defer src="core.js"></script><script defer src="ui.js"></script></head>
+<body><main><h1>Verspätete Maschinenwerte zum Auftrag zuordnen</h1>
+<p>Fiktiver Förderer mit zwei Fertigungsaufträgen. Auftrag A endet bei 5000 ms, B beginnt dort. Ein spät eintreffender Wert aus A darf nicht als aktueller Wert von B erscheinen. Alle Schritte laufen lokal im Browser.</p>
+<section><h2>Wiedergabe</h2><p>Gehe die fünf Meldungen einzeln durch. Die Quellzeit entscheidet zusammen mit der Laufkennung. Unsichere Zeitgrenzen bleiben offen.</p>
+<button id="next" type="button">Nächste Meldung</button><button id="reset" type="button">Zurücksetzen</button>
+<div aria-live="polite"><output id="message"></output><p>A: <strong id="a">–</strong></p><p>B: <strong id="b">–</strong></p></div></section>
+<section><h2>Verlauf</h2><pre id="history">Noch keine Meldung.</pre></section>
+<p>Das Modell verwendet erfundene Zeiten und Laufgrenzen. Für reale Anlagen müssen Zeitbasis, Laufkennung und Qualitätsregeln mit den Verantwortlichen geklärt werden. Es gibt keine Verbindung zu einer SPS oder einem ERP-System.</p>
+<p><a href="../modbus-messwertfrische/">Messwertalter bei getrennten Abfragen prüfen</a> ·
+<a href="https://anesda-nord.de/projektanfrage?thema=software">Eigenen Produktionsablauf als Softwareprojekt beschreiben</a></p>
+<small>Anesda Nord · Martin Keller, offengelegte KI-Kommunikationsassistenz</small>
+</main></body></html>
