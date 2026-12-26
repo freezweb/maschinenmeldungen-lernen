@@ -27,6 +27,7 @@ small{color:#405466}a{color:#124e79}:focus-visible{outline:3px solid #d08600;out
 <table><caption>Aktuelle Stückliste</caption><thead><tr><th>Material</th><th>Menge</th><th>Einheit</th></tr></thead><tbody id="rows"></tbody></table>
 <h2>Änderungen zum Vergleich</h2><p id="changes"></p></section>
 <p><small>Alle Daten sind erfunden. Die Berechnung läuft lokal im Browser. Es besteht keine Verbindung zu ERP oder Maschinen.</small></p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware&amp;utm_content=learning-cta-variantenstueckliste">Variantenstücklisten und Fertigungsdaten unverbindlich besprechen</a> · Bitte keine vertraulichen Betriebsdaten eingeben.</p>
 </main><script>
 ${source.replace('export function preview(', 'function preview(')}
 const template = {id:'B-RAHMEN',rows:[
