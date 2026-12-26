@@ -16,7 +16,7 @@ export function formatReport(report) {
     return (o.status === "review" ? "Flag deviation for review. " : "Within the demo range. ") +
       "Reference " + o.expected_kw.toFixed(2) + " kW, difference " + o.residual_kw.toFixed(2) + " kW.";
   });
-  for (const r of report.rejected) parts.push(labels[r.reason] || r.reason);
+  for (const reason of new Set(report.rejected.map(r => r.reason))) parts.push(labels[reason] || reason);
   return parts.join(" ");
 }
 

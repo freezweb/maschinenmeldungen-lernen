@@ -14,6 +14,7 @@ test("invalid inputs do not produce a score", () => {
   assert.equal(formatReport(evaluate("normal", 101, 5)), "Invalid measurement.");
 });
 test("conflicts never display a reference score", () => {
+  assert.equal(text("conflict"), "Conflicting events excluded.");
   assert.ok(!text("conflict").includes("Reference"));
 });
 
