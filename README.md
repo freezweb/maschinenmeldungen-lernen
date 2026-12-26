@@ -17,6 +17,8 @@ Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 oder die [vollständige Lernübersicht](LERNWEGE.md) lesen. Die Beispiele führen
 keine Maschinensteuerung und keine Buchungen aus.
 
+- [Chargenkosten nach Menge prüfen](chargenkosten/README.md) – Einzelwerte und gewogenen Preis mit erfundenen Daten vergleichen.
+
 ## Offline lernen
 
 [Offline-Lernpaket v1.18.0 als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.18.0/Anesda-Nord-Software-Lernpaket-v1.18.0.zip) – vollständig entpacken und START-HIER.txt öffnen. Die Arbeitsblätter funktionieren lokal mit erfundenen Daten.
