@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messwertalter bei Modbus prüfen</title>
+<style>body{font:1rem/1.55 system-ui,sans-serif;max-width:52rem;margin:auto;padding:1.4rem;color:#17283b;background:#f8fafc}h1{line-height:1.2}fieldset,section{background:white;border:1px solid #aebccd;border-radius:.6rem;padding:1rem;margin:1rem 0}label{display:block;margin:.6rem 0}input,button,select{font:inherit;padding:.45rem}button{margin:.25rem;cursor:pointer}pre,output{white-space:pre-wrap;overflow-wrap:anywhere;display:block}a{color:#174f86}</style>
+<script defer src="core.js"></script><script defer src="ui.js"></script></head>
+<body><main><h1>Messwertalter bei Modbus prüfen</h1>
+<p>Fiktives Beispiel für ältere Maschinen mit getrennten Registerabfragen. Ein aktueller gemeinsamer Zeitstempel kann einen alten Einzelwert verdecken. Alle Eingaben bleiben im Browser. Es wird keine SPS angesprochen.</p>
+<fieldset><legend>Abfrage simulieren</legend>
+<p>Simulierte Zeit: <strong id="clock"></strong> ms</p>
+<label>Maximales Messwertalter <select id="age"><option value="500">500 ms</option><option value="1000">1000 ms</option><option value="3000">3000 ms</option></select></label>
+<label>Neuer Messwert <input id="value" type="number" value="42"></label>
+<button id="advance" type="button">Zeit + 1000 ms</button><br>
+<button id="goodA" type="button">A erfolgreich lesen</button><button id="timeoutA" type="button">A Timeout</button><br>
+<button id="goodB" type="button">B erfolgreich lesen</button><button id="timeoutB" type="button">B Timeout</button>
+<button id="reset" type="button">Zurücksetzen</button></fieldset>
+<section aria-live="polite"><h2>Prüfergebnis</h2><p>Gemeinsamer letzter Erfolg: <strong id="shared"></strong> ms</p>
+<p>A: <output id="pointA"></output></p><p>B: <output id="pointB"></output></p><output id="message"></output></section>
+<section><h2>Ereignisse</h2><pre id="history"></pre></section>
+<p>Ein Timeout erhält den letzten Wert zur Diagnose und macht ihn nicht verwendbar. Das Lernmodell legt keine produktive Gerätezeit, Registerbelegung oder Freigaberegel fest.</p>
+<p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/tree/main/modbus-cache-frische">Technisches Python-Beispiel und Tests</a> ·
+<a href="https://anesda-nord.de/projektanfrage?thema=software">Eigenen Produktionsablauf als Softwareprojekt beschreiben</a></p>
+<small>Anesda Nord · Martin Keller, offengelegte KI-Kommunikationsassistenz</small></main></body></html>
