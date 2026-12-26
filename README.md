@@ -17,6 +17,10 @@ Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 oder die [vollständige Lernübersicht](LERNWEGE.md) lesen. Die Beispiele führen
 keine Maschinensteuerung und keine Buchungen aus.
 
+## Datenweg zwischen Maschine und ERP prüfen
+
+[Kostenloses Fertigungsdaten-Arbeitsblatt öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsdaten-lueckencheck/) – für Aufträge, Stückzähler und Chargenrückmeldungen. Das Ergebnis lässt sich lokal als Text speichern. Die Auswahl wird nicht übertragen.
+
 ## Einen eigenen Ablauf besprechen
 
 Für einen konkreten Fertigungsablauf können Sie [unverbindlich Software anfragen](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start).
