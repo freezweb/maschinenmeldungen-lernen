@@ -49,6 +49,7 @@ a{color:#125776}:focus-visible{outline:3px solid #a85808;outline-offset:3px}
 <section>
 <h2>2. Ergebnis für die interne Abstimmung</h2>
 <p class="note">Das Ergebnis ist eine Prüfhilfe. Es bewertet keine Maschine und erteilt keine Freigabe.</p>
+<button id="download" type="button" disabled>Arbeitsblatt als Textdatei speichern</button>
 <textarea id="result" readonly aria-label="Erstelltes Arbeitsblatt" placeholder="Noch kein Arbeitsblatt erstellt."></textarea>
 </section>
 <section><h2>Was bleibt zu prüfen?</h2>
@@ -93,5 +94,27 @@ document.getElementById("reset").addEventListener("click",()=>{
   for(const id of ids) document.getElementById(id).selectedIndex=0;
   result.value="";
 });
+</script>
+<script>
+(() => {
+  const button = document.getElementById("download");
+  const result = document.getElementById("result");
+  const check = document.getElementById("check");
+  const reset = document.getElementById("reset");
+  check.addEventListener("click", () => { button.disabled = !result.value; });
+  reset.addEventListener("click", () => { button.disabled = true; });
+  for (const id of ["flow", "coverage", "identity", "receipt", "repeat"]) {
+    document.getElementById(id).addEventListener("change", () => { button.disabled = true; });
+  }
+  button.addEventListener("click", () => {
+    if (!result.value) return;
+    const url = URL.createObjectURL(new Blob([result.value + "\n"], {type:"text/plain;charset=utf-8"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "fertigungsdaten-arbeitsblatt.txt";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+})();
 </script>
 </body></html>
