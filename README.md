@@ -18,6 +18,7 @@ oder die [vollständige Lernübersicht](LERNWEGE.md) lesen. Die Beispiele führe
 keine Maschinensteuerung und keine Buchungen aus.
 
 - [Chargenkosten nach Menge prüfen](chargenkosten/README.md) – Einzelwerte und gewogenen Preis mit erfundenen Daten vergleichen.
+- [Teil-Demontage und Materialherkunft prüfen](demontage-zuordnung/README.md) – Rückgaben je Fertigungseintrag und Quellcharge nachvollziehen.
 
 ## Offline lernen
 

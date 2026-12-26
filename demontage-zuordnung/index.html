@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teil-Demontage und Materialherkunft | Anesda Nord</title>
+<meta name="description" content="Kostenloses Beispiel für die Chargenzuordnung bei Teil-Demontagen mit erfundenen Daten.">
+<style>body{font:1rem/1.6 system-ui,sans-serif;color:#17252d;max-width:52rem;margin:auto;padding:1rem}a{color:#006c89}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aebfc6;text-align:left;padding:.6rem}section{margin:1.5rem 0}code{overflow-wrap:anywhere}.scroll{overflow:auto}</style></head>
+<body><p><a href="../">Zur Lernübersicht</a> · Anesda Nord</p>
+<h1>Teil-Demontage und Materialherkunft prüfen</h1>
+<p>Ein Fertigungseintrag kann Material aus einer bestimmten Charge enthalten. Bei einer Teil-Demontage ist diese Herkunft wichtig. Eine passende Gesamtmenge allein belegt die richtige Charge nicht.</p>
+<section><h2>Fiktives Rechenbeispiel</h2><p>FERTIG-1 enthält für vier Teile 8 kg aus Charge A zu 4 €/kg. FERTIG-2 enthält für sechs Teile 12 kg aus Charge B zu 7 €/kg. Innerhalb jedes Eintrags wird gleichmäßiger Verbrauch angenommen.</p>
+<div class="scroll"><table><thead><tr><th>Rückgabe</th><th>Quellcharge</th><th>Material</th><th>Wert</th></tr></thead><tbody><tr><td>2 aus FERTIG-1</td><td>A</td><td>4 kg</td><td>16 €</td></tr><tr><td>3 aus FERTIG-2</td><td>B</td><td>6 kg</td><td>42 €</td></tr></tbody></table></div></section>
+<section><h2>Welche Daten werden benötigt?</h2><ul><li>Fertigungseintrag und erzeugte Stückzahl</li><li>Verbrauchszeile mit Charge, Menge und Preis je kg</li><li>Explizite Zuordnung der Verbrauchszeile zum Fertigungseintrag</li><li>Bereits zurückgegebene Stückzahlen je Fertigungseintrag</li></ul>
+<p>Fehlt die Zuordnung, wird sie im Offline-Prüfprogramm nicht aus dem Gesamtauftrag geschätzt. Wiederholte Rückgaben dürfen die erzeugte Stückzahl nicht überschreiten.</p></section>
+<p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/tree/main/demontage-zuordnung">Offline-Prüfprogramm, Beispieldaten und Tests öffnen</a></p>
+<p>Keine ERP-Verbindung oder Buchung. Abweichender Verbrauch innerhalb eines Eintrags, Stornos und parallele Buchungen brauchen zusätzliche Systemprüfungen.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware&amp;utm_content=demontage-zuordnung">Individuelle Software unverbindlich anfragen</a></p>
+</body></html>

@@ -1,0 +1,11 @@
+{
+  "sources": {
+    "DEMO-CHARGE-A": {"kg": "8", "eur_per_kg": "4"},
+    "DEMO-CHARGE-B": {"kg": "12", "eur_per_kg": "7"}
+  },
+  "outputs": {
+    "FERTIG-1": {"units": 4, "sources": {"DEMO-CHARGE-A": "8"}},
+    "FERTIG-2": {"units": 6, "sources": {"DEMO-CHARGE-B": "12"}}
+  },
+  "returns": [{"output": "FERTIG-1", "units": 2}, {"output": "FERTIG-2", "units": 3}]
+}
