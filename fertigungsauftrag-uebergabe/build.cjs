@@ -5,7 +5,7 @@ const escape=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'
 const html='<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
 '<title>Fertigungsauftrag zur Übergabe prüfen | Anesda Nord</title>'+
 '<style>body{font:16px/1.5 system-ui,sans-serif;background:#f3f6f7;color:#17303c;margin:0}main{max-width:900px;margin:auto;padding:2rem 1rem}section{background:white;border:1px solid #cbd6da;border-radius:12px;padding:1.2rem;margin:1rem 0}textarea,pre{box-sizing:border-box;width:100%;font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}textarea{min-height:22rem}button{font:inherit;background:#125776;color:white;border:0;border-radius:6px;padding:.6rem 1rem;margin:.3rem;cursor:pointer}button:disabled{opacity:.5;cursor:default}a{color:#125776}:focus-visible{outline:3px solid #c47713;outline-offset:3px}</style></head>'+
-'<body><main><p>Anesda Nord · Individuelle Software</p><h1>Fertigungsauftrag zur Übergabe prüfen</h1>'+
+'<body><main><p><a href="index.en.html" lang="en" hreflang="en">English</a></p><p>Anesda Nord · Individuelle Software</p><h1>Fertigungsauftrag zur Übergabe prüfen</h1>'+
 '<p>Eine lokale Lernhilfe für die Übergabe vom ERP an eine Fertigungsanwendung. Alle Beispieldaten sind erfunden. Es wird nichts an Maschinen oder Systeme gesendet.</p>'+
 '<section><h2>Eingabe</h2><p>Maschinenziele, bekannte Auftragsstände und neue Freigaben als JSON. Ändern Sie beispielsweise die Revision oder die Maschinenkennung.</p>'+
 '<label for="input">JSON-Daten</label><textarea id="input" spellcheck="false">'+escape(demo)+'</textarea>'+
