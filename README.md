@@ -9,6 +9,12 @@
 
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
+**Schnelleinstieg für Produktionsbetriebe mit älteren Maschinen**
+
+[Welche Daten fehlen zwischen Maschine und ERP? Arbeitsblatt öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsdaten-lueckencheck/) – Auftrag, Stückzähler und Chargenrückmeldung anhand eigener Prüffragen einordnen. Das Ergebnis lässt sich lokal als Text speichern. Die Auswahl wird nicht übertragen.
+
+[Individuelle Software und Schnittstellen von Anesda Nord](https://anesda-nord.de/individuelle-software) – für die Prüfung eines konkreten Datenwegs im Betrieb.
+
 [Chargennachtrag nach Fertigmeldung prüfen](chargennachtrag/) – Charge, Restbestand und Wiederholungen mit erfundenen Daten. [Konsolenprüfung mit JSON](chargennachtrag/CLI.md).
 
 
