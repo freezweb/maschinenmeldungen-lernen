@@ -1,5 +1,7 @@
 # Production data and batch traceability for small manufacturers
 
+[Interactive machine-event AI readiness example](https://freezweb.github.io/maschinenmeldungen-lernen/industrial-ai-data-readiness/en/)
+
 **Anesda Nord** develops custom software and interfaces for production.
 These free learning examples use fictional data to explore information flows
 between older machines, ERP and inventory systems.

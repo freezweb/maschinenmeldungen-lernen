@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check machine events before AI analysis | Anesda Nord</title>
+  <style>
+    :root{font:17px/1.55 system-ui,sans-serif;color:#142c38;background:#f2f6f7}
+    body{margin:0}main{max-width:62rem;margin:auto;padding:1.5rem}
+    h1,h2{line-height:1.2}h1{font-size:clamp(2rem,5vw,3.2rem);margin:.4em 0}
+    section,header,footer{margin-bottom:1.5rem}section{background:white;border:1px solid #c8d6dc;border-radius:12px;padding:1.25rem}
+    a{color:#075b85}button,input{font:inherit}button{background:#e5f1f5;color:#123440;border:1px solid #7295a4;border-radius:6px;padding:.45rem .8rem;cursor:pointer}
+    button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #0879aa;outline-offset:3px}
+    button[aria-pressed=true]{background:#164c62;color:white}input{width:7rem;padding:.35rem}
+    .buttons{display:flex;flex-wrap:wrap;gap:.5rem}.muted{color:#405c68}.result{border-left:4px solid #23758a;padding:.7rem 1rem;background:#edf5f7}
+    table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #d5e0e4}
+    .scroll{overflow-x:auto}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="muted">Anesda Nord · Free offline learning example</p>
+    <h1>Check machine events before AI analysis</h1>
+    <p>What happens when an event is repeated, its quality flag is missing or poor, or a reading falls outside the known range? Explore the fictional data locally in your browser.</p>
+    <p><a href="../" lang="de">Deutsche Version</a></p>
+  </header>
+  <section aria-labelledby="try">
+    <h2 id="try">Try the example</h2>
+    <p>Select a case and change the load or power reading. All calculations run in this browser.</p>
+    <div class="buttons" id="choices">
+      <button type="button" data-case="normal" aria-pressed="true">Normal reading</button>
+      <button type="button" data-case="duplicate" aria-pressed="false">Repeated event</button>
+      <button type="button" data-case="conflict" aria-pressed="false">Conflicting event</button>
+      <button type="button" data-case="quality" aria-pressed="false">Poor quality</button>
+      <button type="button" data-case="deviation" aria-pressed="false">Power deviation</button>
+      <button type="button" data-case="outside" aria-pressed="false">Unknown range</button>
+    </div>
+    <p><label>Load (%) <input id="load" type="number" min="0" max="100" step="1" value="50"></label>
+      <label>Power (kW) <input id="power" type="number" min="0" step="0.1" value="6.1"></label></p>
+    <p id="result" class="result" role="status" aria-live="polite"></p>
+    <div class="scroll"><table><caption>Example events</caption><thead><tr><th>Event</th><th>Load</th><th>Power</th><th>Quality</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+  <section>
+    <h2>What the check does</h2>
+    <p>A simple linear reference is fitted to four fictional readings from one machine. Identical repeats count once, conflicting events are excluded, and unknown load ranges are not scored.</p>
+    <p>The deviation threshold is a teaching value. It is not a validated safety limit and does not control machinery. A real application requires reviewed time bases, units, operating states and thresholds.</p>
+  </section>
+  <footer>
+    <p>Anesda Nord develops custom software and production integrations.</p>
+    <p><a href="https://anesda-nord.de/individuelle-software">Custom software from Anesda Nord</a> ·
+      <a href="https://github.com/freezweb/maschinenmeldungen-lernen/tree/main/industrial-ai-data-readiness">Source and tests</a></p>
+  </footer>
+</main>
+<script type="module" src="./browser.mjs"></script>
+</body>
+</html>
