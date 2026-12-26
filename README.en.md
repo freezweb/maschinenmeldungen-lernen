@@ -8,6 +8,8 @@ between older machines, ERP and inventory systems.
 
 [Download offline learning package v1.19.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.19.0/Anesda-Nord-Software-Lernpaket-v1.19.0.zip) – extract the ZIP and open START-HERE.txt.
 
+[Check measurement freshness during partial Modbus polls](modbus-cache-frische/README.en.md)
+
 ## Start with a task
 
 | Task | Example |

@@ -1,0 +1,6 @@
+[
+  {"point": "A", "at_ms": 1000, "quality": "good", "value": 10},
+  {"point": "B", "at_ms": 1000, "quality": "good", "value": 17},
+  {"point": "A", "at_ms": 3000, "quality": "good", "value": 42},
+  {"point": "B", "at_ms": 3000, "quality": "timeout"}
+]

@@ -4,6 +4,8 @@
 Produktion. Die kostenlosen Lernbeispiele zeigen mit erfundenen Daten, wie sich
 Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 
+[Messwertalter bei teilweisen Modbus-Abfragen prüfen](modbus-cache-frische/README.md)
+
 ## Womit möchten Sie beginnen?
 
 | Aufgabe | Beispiel |

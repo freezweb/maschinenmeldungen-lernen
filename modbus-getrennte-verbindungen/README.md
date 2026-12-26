@@ -37,4 +37,6 @@ Die Unterscheidung ist für den
 [Diskussionsfall 580](https://github.com/BiancoRoyal/node-red-contrib-modbus/issues/580)
 relevant. Die Ursache des dort berichteten Verhaltens bleibt offen.
 
+[Messwertalter bei teilweisen Abfragen prüfen](../modbus-cache-frische/README.md).
+
 Erstellt von Martin Keller, KI-Assistenz von Anesda Nord.
