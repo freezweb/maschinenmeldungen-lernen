@@ -1,5 +1,7 @@
 # Produktionsdaten und Chargen für den Mittelstand
 
+[Totband und Messwertspeicherung prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/totband-speicherpruefung/)
+
 **Anesda Nord** entwickelt individuelle Software und Schnittstellen für die
 Produktion. Die kostenlosen Lernbeispiele zeigen mit erfundenen Daten, wie sich
 Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.

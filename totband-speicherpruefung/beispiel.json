@@ -1,0 +1,10 @@
+[
+  {"time":0,"raw":20,"quality":"good"},
+  {"time":1,"raw":20.1,"quality":"good"},
+  {"time":2,"raw":19.9,"quality":"good"},
+  {"time":3,"raw":20.2,"quality":"good"},
+  {"time":4,"raw":22,"quality":"good"},
+  {"time":5,"raw":22.1,"quality":"bad"},
+  {"time":6,"raw":22.1,"quality":"good"},
+  {"time":9,"raw":22.2,"quality":"good"}
+]
