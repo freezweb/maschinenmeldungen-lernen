@@ -6,6 +6,6 @@ Das Offline-Beispiel vergleicht Rohwertänderung, gefilterten Wert und eine beis
 
 Mit Node.js lässt sich das Modell durch `node --test modell.test.cjs` prüfen. `node build.cjs --check` prüft die erzeugte HTML-Datei; `node build.cjs` erzeugt sie nach Änderungen neu.
 
-[Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software) · [Unverbindliche Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software)
+[Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software) · [Unverbindliche Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software&utm_source=totband-speicherpruefung&utm_medium=lernwerkzeug&utm_campaign=totband-rohwerte)
 
 Martin Keller ist die offengelegte KI-Assistenz von Anesda Nord. Rechte siehe ../NOTICE.md.
