@@ -4,6 +4,10 @@ This offline teaching example uses fictional integer piece counts. It models
 released good pieces, competing downstream reservations, completion with scrap,
 and cancellation before completion. It does not connect to ERPNext or post stock.
 
+Open [the interactive example](index.html) directly in a browser to try the
+same reservation boundaries without installing Python. Inputs remain local.
+Run the browser-model tests with `node --test core.test.cjs`.
+
 Run with Python 3:
 
 ```sh

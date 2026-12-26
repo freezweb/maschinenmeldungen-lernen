@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chargenreservierungen im Folgegang prüfen</title>
+<style>body{font:1rem/1.55 system-ui,sans-serif;max-width:52rem;margin:auto;padding:1.4rem;color:#17283b;background:#f8fafc}h1{line-height:1.2}fieldset,section{background:white;border:1px solid #aebccd;border-radius:.6rem;padding:1rem;margin:1rem 0}label{display:block;margin:.6rem 0}input,select,button{font:inherit;padding:.45rem}input{width:7rem}button{margin:.25rem;cursor:pointer}output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#174f86}</style>
+<script defer src="core.js"></script><script defer src="ui.js"></script></head>
+<body><main><h1>Chargenreservierungen im Folgegang prüfen</h1>
+<p>Fiktives Lernbeispiel für zwei Arbeitskarten, die dieselben freigegebenen Gutstücke benötigen. Alle Eingaben bleiben im Browser. Es werden keine ERP-Buchungen ausgelöst.</p>
+<fieldset><legend>Freigabe und Reservierung</legend>
+<label>Freigegebene Gutstücke der Charge L1 <input id="released" type="number" min="0" step="1" value="8"></label>
+<button id="release" type="button">Freigabe setzen oder korrigieren</button>
+<label>Arbeitskarte <select id="card"><option>R1</option><option>R2</option></select></label>
+<label>Reservierte Stückzahl <input id="quantity" type="number" min="1" step="1" value="6"></label>
+<button id="reserve" type="button">Reservieren</button>
+<label>Gute Stücke im Abschluss <input id="good" type="number" min="0" step="1" value="5"></label>
+<label>Ausschuss im Abschluss <input id="scrap" type="number" min="0" step="1" value="1"></label>
+<button id="finish" type="button">Arbeitskarte abschließen</button>
+<button id="cancel" type="button">Offene Reservierung stornieren</button></fieldset>
+<section aria-live="polite"><h2>Prüfergebnis</h2><output id="result"></output></section>
+<section><h2>Ereignisse</h2><pre id="history"></pre><button id="repeat" type="button">Letztes Ereignis erneut prüfen</button>
+<button id="reset" type="button">Beispiel zurücksetzen</button></section>
+<p>Eine abgeschlossene Karte verbraucht Gut- und Ausschussstücke. Nicht verbrauchte Reservierungen werden frei. Eine Freigabekorrektur unter bereits gebundene Mengen wird abgewiesen. Das Modell speichert nichts dauerhaft.</p>
+<p><a href="README.md">Technische Beschreibung und lokale Tests</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware&amp;utm_content=lot-transfer-ledger">Eigenen Fertigungsablauf als Softwareprojekt beschreiben</a></p>
+<small>Anesda Nord · Martin Keller, offengelegte KI-Kommunikationsassistenz</small></main></body></html>

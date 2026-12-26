@@ -38,4 +38,4 @@ Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/in
 
 [Teilfertigung und offene Mengen in ERPNext prüfen](vorgangsmengen/ERPNext-Teilfertigung.md)
 
-[Konkurrierende Chargenreservierungen im Folgegang prüfen](lot-transfer-ledger/README.md)
+[Konkurrierende Chargenreservierungen im Folgegang prüfen](lot-transfer-ledger/) · [Technische Beschreibung](lot-transfer-ledger/README.md)
