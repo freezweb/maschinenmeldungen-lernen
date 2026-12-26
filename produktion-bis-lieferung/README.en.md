@@ -6,7 +6,7 @@ All data is fictional. No machines, ERP or inventory systems are connected and
 no transactions are posted.
 
 Open `index.html` locally or use the [browser example](https://freezweb.github.io/maschinenmeldungen-lernen/produktion-bis-lieferung/).
-The browser interface and command output are currently in German.
+The [English browser example](index.en.html) runs locally. JSON field names, codes and detailed results retain the original schema. The command output is in German.
 From the repository root, run:
 
 ```sh

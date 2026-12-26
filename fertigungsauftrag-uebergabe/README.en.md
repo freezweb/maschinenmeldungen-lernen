@@ -2,7 +2,7 @@
 
 This offline example models a handover from ERP to a production application.
 Open `index.html` locally or run `node pruefen.cjs demo.json` in this directory.
-The browser interface and command output are currently in German.
+The [English browser example](index.en.html) runs locally. JSON field names, codes and detailed results retain the original schema. The command output is in German.
 The JSON is fictional. Nothing connects to machines or company systems.
 
 `routes` explicitly maps machine identifiers to destinations. `known` contains

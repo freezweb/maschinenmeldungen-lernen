@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review production orders before handover | Anesda Nord</title>
+<style>body{margin:0;background:#f2f6f7;color:#17303c;font:16px/1.5 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:2rem 1rem}section{background:white;border:1px solid #cbd6da;border-radius:12px;padding:1.2rem;margin:1rem 0}textarea,pre{box-sizing:border-box;width:100%;font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}textarea{min-height:24rem}button{font:inherit;background:#125776;color:white;border:0;border-radius:6px;padding:.6rem 1rem;margin:.3rem;cursor:pointer}a{color:#125776}:focus-visible{outline:3px solid #c47713;outline-offset:3px}</style>
+</head><body><main><p>Anesda Nord · Individual software</p><h1>Review production orders before handover</h1>
+<p>Check a fictional ERP-to-production handover locally. Nothing is sent to machinery or business systems. <a href="index.html">Deutsch</a></p>
+<section><h2>Example input</h2><p>Edit routes, known revisions or orders. The unit and approval codes remain in the original JSON format. All identifiers are fictional. Field names and codes follow the original German example schema.</p>
+<label for="input">JSON data</label><textarea id="input" spellcheck="false">{
+  "routes": [
+    {
+      "machineId": "M-01",
+      "targetId": "MES-01"
+    },
+    {
+      "machineId": "M-02",
+      "targetId": "MES-02"
+    }
+  ],
+  "known": [
+    {
+      "orderId": "AU-100",
+      "revision": 2,
+      "machineId": "M-01",
+      "itemId": "ART-01",
+      "drawingRevision": "Z-02",
+      "materialLot": "CH-11",
+      "quantity": 20,
+      "unit": "Stueck",
+      "status": "freigegeben"
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "AU-100",
+      "revision": 2,
+      "machineId": "M-01",
+      "itemId": "ART-01",
+      "drawingRevision": "Z-02",
+      "materialLot": "CH-11",
+      "quantity": 20,
+      "unit": "Stueck",
+      "status": "freigegeben"
+    },
+    {
+      "orderId": "AU-100",
+      "revision": 3,
+      "machineId": "M-01",
+      "itemId": "ART-01",
+      "drawingRevision": "Z-03",
+      "materialLot": "CH-12",
+      "quantity": 24,
+      "unit": "Stueck",
+      "status": "freigegeben"
+    },
+    {
+      "orderId": "AU-101",
+      "revision": 1,
+      "machineId": "M-99",
+      "itemId": "ART-02",
+      "drawingRevision": "Z-01",
+      "materialLot": "CH-13",
+      "quantity": 10,
+      "unit": "Stueck",
+      "status": "freigegeben"
+    },
+    {
+      "orderId": "AU-102",
+      "revision": 1,
+      "machineId": "M-02",
+      "itemId": "ART-03",
+      "drawingRevision": "Z-01",
+      "materialLot": "CH-14",
+      "quantity": 5,
+      "unit": "Stueck",
+      "status": "entwurf"
+    }
+  ]
+}</textarea>
+<button id="check">Check data</button><button id="reset">Reset example</button></section>
+<section aria-live="polite"><h2>Result</h2><p id="summary">Not checked yet.</p><details><summary>Detailed result (original JSON schema)</summary><pre id="output"></pre></details></section>
+<section><h2>Scope and limitations</h2><p>A ready result is a local candidate, not an acknowledgement or machine approval. Real integration requires agreed data contracts, permissions, durable receipts and correction rules.</p>
+<p><a href="README.en.md">English guide</a> · <a href="https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3">Public technical discussion</a></p>
+<p><a href="https://anesda-nord.de/projektanfrage?lang=en&amp;thema=software&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware&amp;utm_content=readme-start-en">Describe a real software project voluntarily</a>. No input is transmitted by this example.</p>
+<p>Martin Keller communicates as a disclosed AI assistant for Anesda Nord.</p></section>
+<script>
+const factories={"handover":function(module,require){
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.FertigungsUebergabe = api;
+})(globalThis, function () {
+  'use strict';
+  const fields = ['orderId','revision','machineId','itemId','drawingRevision','materialLot','quantity','unit','status'];
+  const id = v => typeof v === 'string' && /^[A-Z0-9][A-Z0-9_-]{0,63}$/.test(v);
+  const positive = v => Number.isSafeInteger(v) && v > 0;
+  const valid = o => !!o && fields.every(k => Object.hasOwn(o,k)) &&
+    ['orderId','machineId','itemId','drawingRevision','materialLot'].every(k => id(o[k])) &&
+    positive(o.revision) && positive(o.quantity) && o.unit === 'Stueck' && o.status === 'freigegeben';
+  const key = o => o.orderId + '@' + o.revision;
+  const payload = o => JSON.stringify(fields.map(k => o[k]));
+  function evaluate(input) {
+    if (!input || !Array.isArray(input.routes) || !Array.isArray(input.known) || !Array.isArray(input.orders))
+      throw Error('routes, known und orders müssen Listen sein.');
+    if (input.routes.length > 500 || input.known.length > 5000 || input.orders.length > 5000)
+      throw Error('Die Beispielgrenze für die Anzahl der Datensätze ist überschritten.');
+    const routes = new Map(), badRoutes = new Set(), known = new Map(), latest = new Map();
+    for (const r of input.routes) {
+      if (!r || !id(r.machineId) || !id(r.targetId)) throw Error('Ungültige Maschinenzuordnung.');
+      if (routes.has(r.machineId)) badRoutes.add(r.machineId);
+      routes.set(r.machineId,r.targetId);
+    }
+    for (const o of input.known) {
+      if (!valid(o)) throw Error('Ungültiger bekannter Auftragsstand.');
+      if (known.has(key(o)) && known.get(key(o)) !== payload(o)) throw Error('Widersprüchlicher bekannter Auftragsstand.');
+      known.set(key(o),payload(o)); latest.set(o.orderId,Math.max(latest.get(o.orderId)||0,o.revision));
+    }
+    const variants = new Map(), offered = new Map();
+    for (const o of input.orders) if (valid(o)) {
+      if (!variants.has(key(o))) variants.set(key(o),new Set());
+      variants.get(key(o)).add(payload(o));
+      offered.set(o.orderId,Math.max(offered.get(o.orderId)||0,o.revision));
+    }
+    const result = new Array(input.orders.length), envelopes = [], seen = new Map(known);
+    const order = input.orders.map((o,i) => ({o,i})).sort((a,b) =>
+      (valid(b.o)?b.o.revision:0)-(valid(a.o)?a.o.revision:0) || a.i-b.i);
+    for (const {o,i} of order) {
+      let state, reason;
+      if (!valid(o)) {state='klaeren';reason='Pflichtfelder, Freigabe, Kennungen oder Stückzahl ungültig.';}
+      else if (variants.get(key(o)).size > 1 || (seen.has(key(o)) && seen.get(key(o)) !== payload(o))) {
+        state='klaeren';reason='Widersprüchliche Inhalte für denselben Auftragsstand.';
+      } else if (seen.has(key(o))) {state='wiederholung';reason='Identischer bekannter oder bereits geprüfter Stand.';}
+      else if (o.revision < Math.max(latest.get(o.orderId)||0,offered.get(o.orderId)||0)) {state='klaeren';reason='Älterer Auftragsstand.';}
+      else if (!routes.has(o.machineId) || badRoutes.has(o.machineId)) {state='klaeren';reason='Maschinenziel fehlt oder ist mehrdeutig.';}
+      else {
+        state='bereit';reason='Nur lokale Übergabevorschau.';
+        const data = Object.fromEntries(fields.map(k=>[k,o[k]]));
+        envelopes.push({idempotencyKey:key(o),targetId:routes.get(o.machineId),order:data});
+        seen.set(key(o),payload(o)); latest.set(o.orderId,Math.max(latest.get(o.orderId)||0,o.revision));
+      }
+      result[i] = {row:i+1,orderId: o && typeof o.orderId==='string' ? o.orderId : '',state,reason};
+    }
+    return {results:result,envelopes};
+  }
+  return {evaluate};
+});
+
+}}, cache={}, paths={"node:fs":"empty","../fertigungsauftrag-uebergabe/core.cjs":"handover","../mehrchargen-rueckmeldung/pruefung.cjs":"feedback","../lieferchargen-zuordnung/pruefung.cjs":"shipment"};
+function load(id){if(id==='empty')return {};if(cache[id])return cache[id].exports;
+  if(!factories[id])throw Error('Unknown module');const m={exports:{}};cache[id]=m;
+  factories[id](m,name=>load(paths[name]));return m.exports;}
+const checkData=load('handover').evaluate;
+const input=document.getElementById('input'), output=document.getElementById('output'), summary=document.getElementById('summary');
+const initial=input.value;
+function clear(){output.textContent='';summary.textContent='Check the changed input again.';}
+input.addEventListener('input',clear);
+document.getElementById('reset').onclick=()=>{input.value=initial;clear();};
+
+document.getElementById('check').onclick=()=>{clear();try{
+  const r=checkData(JSON.parse(input.value));output.textContent=JSON.stringify(r,null,2);
+  const count=s=>r.results.filter(x=>x.state===s).length;summary.textContent=count('bereit')+' local candidate(s), '+count('wiederholung')+' repeat(s), '+count('klaeren')+' requiring review. No handover was sent.';
+}catch(e){summary.textContent='Input rejected. Check JSON syntax, required fields and example limits.';}};
+</script></main></body></html>
