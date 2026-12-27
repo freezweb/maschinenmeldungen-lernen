@@ -5,6 +5,7 @@
 Diese lokale Lernhilfe verwendet ausschließlich erfundene Auftragsstände und Quittungen. Sie sendet keine Befehle und verbindet keine Maschine.
 
 [Interaktive Browser-Demo](https://freezweb.github.io/maschinenmeldungen-lernen/auftragsquittungen/) – JSON bearbeiten, Reihenfolge prüfen und das Ergebnis direkt ansehen. Die Seite funktioniert auch lokal durch Öffnen von `index.html`. Eingaben bleiben im Arbeitsspeicher des Browsers.
+[Deutsche Übung mit fünf Quittungsfällen auf der Anesda-Nord-Website](https://anesda-nord.de/downloads/anesda-nord-erp-quittung-pruefen.html) – Eingaben bleiben im Browser.
 
 ```sh
 node --test pruefung.test.cjs

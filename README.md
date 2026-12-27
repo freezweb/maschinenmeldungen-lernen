@@ -22,6 +22,7 @@ Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 | --- | --- |
 | Maschinendaten erfassen | [Maschinenmeldungen vor der ERP-Übergabe prüfen](maschinenereignis-uebergabe/README.md) |
 | Aufträge in die Fertigung bringen | [Fertigungsauftrag und Rückmeldung prüfen](fertigungsauftrag-uebergabe/README.md) |
+| Fehlende ERP-Quittung prüfen | [Fünf Fälle lokal durchspielen](https://anesda-nord.de/downloads/anesda-nord-erp-quittung-pruefen.html) |
 | Chargen bis zur Lieferung verfolgen | [Material- und Lieferchargen zuordnen](produktion-bis-lieferung/README.md) |
 | Etiketten und Teilmengen prüfen | [Code-39-Etiketten drucken und lokal erfassen](batch-label-scan-lab/README.md) |
 | MQTT-Filter vergleichen | [Überschneidungen im Browser prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/mqtt-filter-audit/) |
