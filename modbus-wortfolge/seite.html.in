@@ -35,6 +35,7 @@ fieldset{border:1px solid #9aadb6;border-radius:.5rem;margin:.7rem 0;padding:1re
 <h2>Ergebnis</h2>
 <p id="resultat" role="status" aria-live="polite"></p><p id="fehler" role="alert"></p>
 <table><thead><tr><th>Folge</th><th>Probe 1</th><th id="kopf2" hidden>Probe 2</th><th>Referenzen</th></tr></thead><tbody id="werte"></tbody></table>
+<p><a href="https://freezweb.github.io/maschinenmeldungen-lernen/modbus-rtu-antwortpruefung/">Modbus-RTU-Leseantwort mit CRC und Geräteadresse prüfen</a> – lokales Beispiel ohne Gerätezugriff.</p>
 <p>Die Toleranz ist eine absolute Differenz in derselben Einheit wie die Referenz. Ein einzelner Treffer ist ein Kandidat unter diesen vier Dekodierungen. Registeradresse, Datentyp, Skalierung und Gerätespezifikation bleiben gesondert zu prüfen.</p>
 <p>Alle Berechnungen laufen lokal. Es werden keine Geräte abgefragt, Daten übertragen oder Einstellungen geändert.</p>
 </main>
