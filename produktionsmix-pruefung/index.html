@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produktionsmix bei Engpässen prüfen · Anesda Nord</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;max-width:62rem;margin:auto;padding:1.5rem;color:#182b39;background:#f6f9fa}
+section{background:white;border:1px solid #cedae1;border-radius:.6rem;padding:1rem;margin:1rem 0}
+fieldset{border:1px solid #cedae1;margin:.7rem 0} label{display:inline-flex;flex-direction:column;margin:.4rem .8rem .4rem 0}
+input{font:inherit;width:7rem;padding:.3rem} button{font:inherit;padding:.45rem .8rem;cursor:pointer}
+output{display:block;font-weight:650} a{color:#145686} .note{color:#405767}
+</style>
+</head>
+<body>
+<h1>Welcher Produktionsmix passt zu Zeit und Material?</h1>
+<p>Ein lokales Lernbeispiel von Anesda Nord mit erfundenen Daten. Es vergleicht zwei Produkte anhand ganzer Stückzahlen. Eingaben bleiben im Browser.</p>
+<section>
+<h2>Verfügbare Ressourcen</h2>
+<label>Maschinenzeit in Minuten <input id="minutes" type="number" min="0" max="1000000" step="1" value="100"></label>
+<label>Material in kg <input id="material" type="number" min="0" max="1000000" step="1" value="15"></label>
+</section>
+<section>
+<h2>Produkte und Mindestmengen</h2>
+<div id="products"></div>
+<button id="reset" type="button">Beispiel zurücksetzen</button>
+</section>
+<section>
+<h2>Vorschlag für die Planung</h2>
+<output id="result" aria-live="polite"></output>
+<p id="details"></p>
+<p class="note">Das Modell maximiert den angegebenen Deckungsbeitrag unter Zeit- und Materialgrenzen. Es berücksichtigt keine Rüstzeiten, Schichten, Liefertermine oder Qualitätsfreigaben. Es bucht keine Aufträge.</p>
+</section>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionsmix">Datenweg besprechen</a> · <a href="../">Weitere Lernbeispiele</a></p>
+<script type="module">
+import { optimize } from './mix.mjs';
+const initial = [
+  {min:0,max:10,minutes:20,material:2,margin:30},
+  {min:0,max:10,minutes:10,material:3,margin:25}
+];
+const labels = {min:'Mindestmenge',max:'Höchstmenge',minutes:'Minuten je Stück',material:'kg je Stück',margin:'Deckungsbeitrag € je Stück'};
+const container = document.getElementById('products');
+function fields() {
+  container.replaceChildren();
+  initial.forEach((p,i)=>{
+    const box=document.createElement('fieldset'), legend=document.createElement('legend');
+    legend.textContent='Produkt '+(i?'B':'A'); box.append(legend);
+    for (const key of Object.keys(labels)) {
+      const label=document.createElement('label'), input=document.createElement('input');
+      label.textContent=labels[key]; input.type='number'; input.min=0; input.step=1;
+      input.max=key==='min'||key==='max'?200:key==='margin'?100000:1000;
+      input.dataset.key=key; input.value=p[key]; label.append(input); box.append(label);
+    }
+    container.append(box);
+  });
+}
+const number = el => el.value.trim()===''?NaN:Number(el.value);
+function calculate() {
+  const result=document.getElementById('result'), details=document.getElementById('details');
+  details.textContent='';
+  try {
+    const minutes=number(document.getElementById('minutes')), material=number(document.getElementById('material'));
+    const products=[...container.querySelectorAll('fieldset')].map(box=>
+      Object.fromEntries([...box.querySelectorAll('input')].map(el=>[el.dataset.key,number(el)])));
+    const {best,feasible}=optimize({minutes,material,products});
+    if (!best) { result.textContent='Keine zulässige Kombination für die Mindestmengen.'; return; }
+    result.textContent='A: '+best.quantities[0]+' · B: '+best.quantities[1]+' · '+best.contribution+' € Deckungsbeitrag';
+    details.textContent=best.time+' von '+minutes+' Minuten, '+best.stock+' von '+material+
+      ' kg belegt. '+feasible+' zulässige Kombinationen geprüft.';
+  } catch (e) { result.textContent=e.message; }
+}
+document.addEventListener('input',calculate);
+document.getElementById('reset').addEventListener('click',()=>{
+  document.getElementById('minutes').value=100; document.getElementById('material').value=15;
+  fields(); calculate();
+});
+fields(); calculate();
+</script>
+</body>
+</html>
