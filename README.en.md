@@ -21,6 +21,7 @@ between older machines, ERP and inventory systems.
 | Task | Example |
 | --- | --- |
 | Review machine events | [Check events before ERP handover](maschinenereignis-uebergabe/README.en.md) |
+| Practise the receipt decision in a browser | [Five fictional ERP cases](https://freezweb.github.io/maschinenmeldungen-lernen/erp-ack-check/) |
 | Decide whether to resend after a timeout | [Missing ERP acknowledgement](maschinenereignis-uebergabe/ERP-acknowledgement.en.md) |
 | Review order handover | [Check order handover and receipts](fertigungsauftrag-uebergabe/README.en.md) |
 | Trace material to shipment | [Review batch relationships](produktion-bis-lieferung/README.en.md) |
