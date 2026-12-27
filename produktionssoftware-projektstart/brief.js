@@ -26,8 +26,10 @@
     ].join('\n');
   }
   function inquiryUrl(flows) {
-    const example = flows.includes('batch') ? (flows.includes('from') || flows.includes('to') ? 'beide' : 'charge') : 'produktion';
-    return 'https://anesda-nord.de/projektanfrage?thema=software&beispiel=' + example +
+    const production = flows.includes('from') || flows.includes('to');
+    const batch = flows.includes('batch');
+    const example = batch ? (production ? 'beide' : 'charge') : (production ? 'produktion' : null);
+    return 'https://anesda-nord.de/projektanfrage?thema=software' + (example ? '&beispiel=' + example : '') +
       '&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware-projektstart';
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = {buildBrief, inquiryUrl};
