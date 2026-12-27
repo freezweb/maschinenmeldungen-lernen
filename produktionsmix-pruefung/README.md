@@ -10,7 +10,7 @@ Mit 100 Minuten und 15 kg ergeben die Beispielwerte vier Stück A und zwei Stüc
 Sie benötigen 100 Minuten und 14 kg bei 170 Euro Deckungsbeitrag. Werden Mindestmengen
 unvereinbar mit den Ressourcen, gibt es keinen zulässigen Vorschlag.
 
-Die HTML-Seite benötigt einen lokalen HTTP-Server für JavaScript-Module, etwa
-python -m http.server 8000. Die Logik lässt sich mit node --test mix.test.mjs
+Die HTML-Seite kann direkt aus dem entpackten Ordner geöffnet werden. Das klassische
+Browser-Skript funktioniert auch über file://. Die Logik lässt sich mit node --test mix.test.mjs
 prüfen. Es werden keine Daten übertragen und keine ERP-Buchungen vorgenommen. Rüstzeiten,
 Liefertermine und Qualitätsfreigaben sind nicht Teil dieses Modells.
