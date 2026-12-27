@@ -42,7 +42,7 @@ units, calculate yields or establish recall completeness. Use fictional data
 when discussing examples publicly. The [German guide](README.md) describes
 the input format and further limitations.
 
-For a real integration project, the [Anesda Nord project inquiry form](https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=fremdfertigung-zuordnung-en)
+For a real integration project, the [Anesda Nord project inquiry form](https://anesda-nord.de/projektanfrage?thema=software&beispiel=beide&utm_source=fremdfertigung-lernhilfe&utm_medium=lernwerkzeug&utm_campaign=fremdfertigung-chargenspur&lang=en)
 opens in English with software selected. Describe the batch-tracking systems
 and the missing relationship without including confidential production data.
 Submitting the form is optional and does not require an account.

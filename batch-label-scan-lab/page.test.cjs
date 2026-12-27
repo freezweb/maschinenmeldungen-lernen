@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 test('generated page handles scans and rejects duplicates offline', () => {
-  const html = fs.readFileSync('batch-label-lab.html', 'utf8');
+  const html = fs.readFileSync(require('node:path').join(__dirname, 'batch-label-lab.html'), 'utf8');
   const elements = new Map();
   const document = { getElementById(id) {
     if (!elements.has(id)) elements.set(id, { value: '', textContent: '', handlers: {},
