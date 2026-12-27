@@ -37,5 +37,11 @@ Aufbewahrung und ein vollständiges Konfliktprotokoll sind nicht nachgewiesen.
 Für einen realen Einsatz müssen Datenvertrag, Zielquittung und
 Wiederholungsregeln separat vereinbart und geprüft werden.
 
+## Weiterführender Praxisbeitrag
+
+[ERP-Quittung fehlt: Wann darf eine Maschinenmeldung erneut gesendet werden?](https://anesdanord.mataroa.blog/blog/erp-quittung-fehlt-wann-darf-eine-maschinenmeldung-erneut-gesendet-werden/)
+
+Der Beitrag erläutert den Unterschied zwischen einer fehlenden Antwort und einer nachweislich fehlenden Buchung. Das lokale Modell oben bleibt eine Simulation.
+
 Rechte und Herkunft stehen in [NOTICE](../NOTICE.md). Erstellt für Anesda Nord.
 [Individuelle Software und Schnittstellen](https://anesda-nord.de/individuelle-software?utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=maschinenereignis-uebergabe)
