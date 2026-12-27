@@ -12,6 +12,8 @@ between older machines, ERP and inventory systems.
 
 [Check measurement freshness during partial Modbus polls](modbus-cache-frische/README.en.md)
 
+[Validate Modbus RTU read responses offline](modbus-rtu-antwortpruefung/README.en.md)
+
 ## Start with a task
 
 | Task | Example |

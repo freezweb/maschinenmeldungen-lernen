@@ -310,3 +310,7 @@ For multiple input lots per production report, see the [multi-lot exercise](mehr
 ## Offline learning package 1.10.0
 
 [Download version 1.10.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/v1.10.0) – exercises covering multiple input lots per production report, CSV measurements, sample planning and shift handover. All data is fictional; no machine connection.
+
+## Modbus RTU read responses
+
+[Check a function 03 request and response offline](modbus-rtu-antwortpruefung/README.en.md). The exercise validates frame structure and CRC using fictional data; it does not connect to equipment.
