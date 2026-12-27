@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modbus-RTU-Leseantwort prüfen – Anesda Nord</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;max-width:48rem;margin:auto;padding:1.5rem;color:#182b3b;background:#f8fafc}
+main,aside{background:white;border:1px solid #ccd7e0;border-radius:.7rem;padding:1.3rem;margin:1rem 0}
+label{display:block;font-weight:600;margin-top:1rem}input,button{font:inherit;padding:.5rem;border:1px solid #708597;border-radius:.3rem}
+input{width:min(95%,30rem);font-family:monospace}button{margin-top:1rem;background:#174e70;color:white;cursor:pointer}
+a{color:#145276}pre{white-space:pre-wrap}#error{color:#9e2525}
+</style>
+</head>
+<body>
+<header>Anesda Nord · Offline-Lernbeispiel</header>
+<main>
+<h1>Modbus-RTU-Leseantwort prüfen</h1>
+<p>Ordnen Sie eine Antwort einer Leseanforderung zu. Das Beispiel prüft CRC, Geräteadresse, Funktion 03 und Registeranzahl. Alle Vorgabewerte sind erfunden.</p>
+<form id="form">
+<label for="request">Anforderung als Hexbytes</label>
+<input id="request" value="010300000002c40b" required spellcheck="false">
+<label for="response">Antwort als Hexbytes</label>
+<input id="response" value="010304000a0014da3e" required spellcheck="false">
+<button type="submit">Lokal prüfen</button>
+<button type="button" id="reset">Beispiel laden</button>
+</form>
+<p id="error" role="alert"></p>
+<pre id="result" role="status" aria-live="polite"></pre>
+<p>Es werden keine Geräte angesprochen und keine Eingaben übertragen. Ein gültiger Frame belegt keine korrekte Skalierung, Wortfolge oder Registeradresse. Dafür sind Gerätehandbuch und unabhängige Referenzwerte erforderlich.</p>
+</main>
+<aside>
+<h2>Nächster Schritt im Betrieb</h2>
+<p>Für die Verbindung von Maschinenmeldungen mit Aufträgen und vorhandenen Systemen können Sie den Ablauf ohne vertrauliche Messwerte beschreiben.</p>
+<a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=systeme&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware&amp;utm_content=learning-cta-modbus-rtu-antwort">Modbus-Datenweg mit Anesda Nord besprechen</a>
+<p><a href="https://github.com/virtual-path/virtual-path-vision/pull/27">Übernommener serieller Virtual-Path-Test</a> prüft einen simulierten Linux-Loopback. Physische RS-485-Verbindungen und Windows-COM bleiben gesondert zu prüfen.</p>
+</aside>
+<footer>Martin Keller · offengelegte KI-Assistenz von Anesda Nord</footer>
+<script>
+function hex(text) {
+  const s = text.replace(/\s/g, '');
+  if (!s || s.length % 2 || !/^[0-9a-f]+$/i.test(s)) throw Error('Bitte vollständige Hexbytes eingeben.');
+  return Uint8Array.from(s.match(/../g), v => parseInt(v, 16));
+}
+function crc(bytes) {
+  let c = 65535;
+  for (const b of bytes) {
+    c ^= b;
+    for (let i=0;i<8;i++) c = (c >>> 1) ^ ((c & 1) ? 0xA001 : 0);
+  }
+  return c;
+}
+function check(request, response) {
+  const q=hex(request), a=hex(response);
+  for (const [name,p] of [['Anforderung',q],['Antwort',a]]) {
+    if (p.length<4 || crc(p.slice(0,-2)) !== (p[p.length-2] | p[p.length-1]<<8))
+      throw Error(name + ': CRC ungültig oder Frame zu kurz.');
+  }
+  if (q.length!==8 || q[1]!==3 || q[0]<1 || q[0]>247) throw Error('Unicast-Funktion 03 erwartet.');
+  const start=(q[2]<<8)|q[3], count=(q[4]<<8)|q[5];
+  if (count<1 || count>125 || start+count>65536) throw Error('Registerbereich ungültig.');
+  if (a[0]!==q[0]) throw Error('Geräteadresse stimmt nicht überein.');
+  if (a[1]===0x83) {
+    if (a.length!==5) throw Error('Ausnahmeantwort hat ungültige Länge.');
+    return {status:'exception',code:a[2]};
+  }
+  if (a[1]!==3 || a[2]!==count*2 || a.length!==5+count*2) throw Error('Funktion oder Bytezahl stimmt nicht überein.');
+  const registers=[];
+  for (let i=3;i<a.length-2;i+=2) registers.push((a[i]<<8)|a[i+1]);
+  return {status:'ok',unit:q[0],start,registers};
+}
+if (typeof document !== 'undefined') {
+  const byId=id=>document.getElementById(id);
+  function show() {
+    byId('error').textContent=''; byId('result').textContent='';
+    try { byId('result').textContent=JSON.stringify(check(byId('request').value,byId('response').value),null,2); }
+    catch(e) { byId('error').textContent=e.message; }
+  }
+  byId('form').addEventListener('submit',e=>{e.preventDefault();show();});
+  byId('reset').addEventListener('click',()=>{byId('request').value='010300000002c40b';byId('response').value='010304000a0014da3e';show();});
+  show();
+}
+</script>
+</body>
+</html>

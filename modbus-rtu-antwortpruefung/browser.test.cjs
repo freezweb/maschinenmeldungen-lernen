@@ -1,0 +1,13 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const html=fs.readFileSync(__dirname+'/index.html','utf8');
+const ctx={};
+vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
+const q='010300000002c40b',a='010304000a0014da3e';
+test('known CRC vector',()=>assert.equal(ctx.crc(Buffer.from('123456789')),0x4b37));
+test('decode registers',()=>assert.equal(JSON.stringify(ctx.check(q,a)),JSON.stringify({status:'ok',unit:1,start:0,registers:[10,20]})));
+test('reject invalid CRC',()=>assert.throws(()=>ctx.check(q,a.slice(0,-2)+'00')));
+test('reject invalid hex',()=>assert.throws(()=>ctx.check(q,'xyz')));
+test('no network calls',()=>assert.doesNotMatch(html,/\b(?:fetch|XMLHttpRequest|sendBeacon)\s*\(/));

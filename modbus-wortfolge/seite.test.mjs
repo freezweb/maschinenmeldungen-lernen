@@ -28,3 +28,8 @@ test('Anfrageweg ist fest zugeordnet und enthält keine Messwerte', () => {
   assert.match(href,/beispiel=systeme/);
   assert.match(href,/utm_source=maschinenmeldungen-lernen/);
 });
+
+test("RTU-Leseprüfung ist verlinkt",()=>{
+ const html=readFileSync(new URL("index.html",import.meta.url),"utf8");
+ assert.match(html,/modbus-rtu-antwortpruefung\//);
+});
