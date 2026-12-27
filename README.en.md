@@ -235,3 +235,8 @@ For multiple input lots per production report, see the [multi-lot exercise](mehr
 - [Batch stock review](https://freezweb.github.io/maschinenmeldungen-lernen/batch-stock-review/)
 
 Both examples use fictional data locally and do not post to an ERP.
+
+
+## Offline Modbus RTU read-response validation (German)
+
+[Offline Modbus RTU read-response validation (German)](modbus-rtu-antwortpruefung/README.md)

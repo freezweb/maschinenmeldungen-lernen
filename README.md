@@ -284,3 +284,8 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 ## Weitere Offline-Prüfungen
 
 [Chargenaufteilungen](chargen-aufteilung-55742/README.md) und [Bestandsabstimmungen](chargen-bestandsabstimmung/README.md) zeigen Prüfungen mit erfundenen Daten. Die Beispiele buchen nichts.
+
+
+## Modbus-RTU-Leseantworten offline prüfen
+
+[Modbus-RTU-Leseantworten offline prüfen](modbus-rtu-antwortpruefung/README.md)
