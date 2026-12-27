@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fehlende ERP-Quittung prüfen | Anesda Nord</title>
+<meta name="description" content="Fünf erfundene Produktionsfälle zeigen, wann eine Maschinenmeldung offen bleibt, bestätigt oder auf Konflikte geprüft wird.">
+<link rel="canonical" href="https://anesda-nord.de/downloads/anesda-nord-erp-quittung-pruefen.html">
+<style>html{font:17px/1.6 system-ui,sans-serif;color:#17252d;background:#fff}body{max-width:48rem;margin:auto;padding:1.2rem}a{color:#006e92}fieldset,select,button{font:inherit}fieldset{border:1px solid #879ba5;border-radius:8px;margin:1rem 0;padding:1rem}label{display:block;margin:.4rem 0}select{max-width:100%;padding:.4rem}button{background:#006e92;color:white;border:0;border-radius:1rem;padding:.6rem 1rem;cursor:pointer}:focus-visible{outline:3px solid #007ca6;outline-offset:3px}#feedback{font-weight:600;min-height:2em}aside{background:#eef5f7;padding:1rem;border-radius:8px}</style>
+</head><body><main><h1>Fehlende ERP-Quittung prüfen</h1>
+<p>Eine ältere Maschine meldet eine Fertigmenge. Die Antwort des ERP kann verloren gehen. Üben Sie anhand erfundener Daten, wie Sie den nächsten Schritt wählen. Alle Eingaben bleiben in dieser Seite.</p>
+<noscript>Für die Übung ist JavaScript erforderlich. Der Fachbeitrag ist auch ohne JavaScript lesbar.</noscript>
+<section id="exercise" hidden><label for="scenario">Beobachtung auswählen</label>
+<select id="scenario"><option value="timeout">Antwort ausgeblieben</option><option value="matched">Passende Zielquittung gefunden</option><option value="conflict">Gleicher Schlüssel, andere Menge</option><option value="unavailable">Zielabfrage nicht erreichbar</option><option value="absent">Fehlen zuverlässig bestätigt</option></select>
+<p id="observation"></p>
+<form id="check"><fieldset><legend>Was ist der nächste Schritt?</legend>
+<label><input required type="radio" name="choice" value="pending"> Offen lassen</label>
+<label><input type="radio" name="choice" value="confirm"> Zielquittung erfassen</label>
+<label><input type="radio" name="choice" value="review"> Konflikt untersuchen</label>
+<label><input type="radio" name="choice" value="retry"> Nach vereinbarter Regel erneut senden</label>
+</fieldset><button type="submit">Entscheidung prüfen</button></form>
+<p id="feedback" role="status" aria-live="polite"></p></section>
+<aside><strong>Für eine echte Schnittstelle</strong><p>Schlüsselbereich, Aufbewahrungsdauer, Bedeutung der Quittung und Zuständigkeit für offene Fälle vereinbaren. Ein HTTP-Erfolg allein belegt keine fachliche Buchung. Die Übung greift auf keine Maschine und kein ERP zu.</p></aside>
+<p><a href="https://anesdanord.mataroa.blog/blog/erp-quittung-fehlt-wann-darf-eine-maschinenmeldung-erneut-gesendet-werden/">Fachbeitrag zur fehlenden ERP-Quittung</a></p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=erp-quittung-lernhilfe&amp;utm_medium=lernwerkzeug&amp;utm_campaign=erp-quittung-pruefen">Softwareprojekt unverbindlich beschreiben</a>. Bitte keine vertraulichen Daten angeben.</p>
+<p><small>Anesda Nord · Martin Keller, KI-Assistenz für Kommunikation</small></p>
+</main><script>
+(function(){'use strict';
+const cases = {
+ timeout: ['M-42 meldet 12 Stück für A-17. Die Antwort bleibt aus.', 'pending', 'Ein Timeout beweist keine Buchung und kein Fehlen. Originalschlüssel und Inhalt erhalten.'],
+ matched: ['Die zuverlässige Abfrage findet M-42 mit gleichem Auftrag und gleicher Menge.', 'confirm', 'Zielquittung erfassen. Die Menge nicht erneut buchen.'],
+ conflict: ['Zum selben Schlüssel stehen im ERP 15 statt 12 Stück.', 'review', 'Der Inhalt widerspricht der Meldung. Nicht überschreiben und keinen neuen Schlüssel erfinden.'],
+ unavailable: ['Die Zielabfrage ist nach dem Timeout nicht erreichbar.', 'pending', 'Der Ausgang bleibt unbekannt. Den offenen Vorgang erhalten und untersuchen.'],
+ absent: ['Die vereinbarte zuverlässige Abfrage bestätigt, dass die Buchung fehlt.', 'retry', 'Nur nach dem vereinbarten Verfahren mit demselben Schlüssel und unverändertem Inhalt erneut senden.']
+};
+const select=document.querySelector('#scenario'), feedback=document.querySelector('#feedback');
+function show(){document.querySelector('#observation').textContent=cases[select.value][0];feedback.textContent='';document.querySelectorAll('input[name="choice"]').forEach(x=>{x.checked=false;});}
+select.addEventListener('change',show);
+document.querySelector('#check').addEventListener('submit',e=>{e.preventDefault();const choice=document.querySelector('input[name="choice"]:checked');if(!choice)return;const item=cases[select.value];feedback.textContent=(choice.value===item[1]?'Richtig. ':'Bitte prüfen Sie die Entscheidung. ')+item[2];});
+document.querySelector('#exercise').hidden=false;show();
+if(typeof module!=='undefined'&&module.exports)module.exports=cases;
+})();
+</script></body></html>
