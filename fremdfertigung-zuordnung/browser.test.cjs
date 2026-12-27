@@ -13,7 +13,7 @@ test('generated browser view renders and responds to selection', () => {
     replaceChildren () { this.children = [] }
     addEventListener (name, fn) { this.events[name] = fn }
   }
-  const elements = Object.fromEntries(['lot', 'direction', 'known', 'possible', 'warnings', 'summary', 'target', 'path'].map(x => [x, new Element()]))
+  const elements = Object.fromEntries(['lot', 'direction', 'known', 'possible', 'warnings', 'summary', 'target', 'path', 'export'].map(x => [x, new Element()]))
   elements.direction.value = 'rueckwaerts'
   const document = { getElementById: id => elements[id], createElement: () => new Element() }
   vm.runInNewContext(script, { document })
@@ -25,3 +25,39 @@ test('generated browser view renders and responds to selection', () => {
   assert.ok(elements.known.children.some(x => x.textContent === 'DEMO-LIEFERUNG'))
   assert.match(elements.summary.textContent, /nicht belegt/)
 })
+
+test('export preserves uncertainty and does not upload', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8')
+  assert.match(html, /möglich, offener Eingang/);
+  assert.match(html, /Vollständigkeit: nicht belegt/);
+  assert.match(html, /URL.revokeObjectURL/);
+  assert.doesNotMatch(html, /\bfetch\s*\(/);
+})
+
+test('download contains the selected uncertain path and releases its object URL', async () => {
+  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  class Element {
+    constructor () { this.children = []; this.events = {}; this.value = ''; }
+    append (child) { this.children.push(child); }
+    replaceChildren () { this.children = []; }
+    addEventListener (name, fn) { this.events[name] = fn; }
+    click () { this.clicked = true; }
+  }
+  const elements = Object.fromEntries(['lot','direction','known','possible','warnings','summary','target','path','export'].map(x => [x,new Element()]));
+  elements.direction.value = 'rueckwaerts';
+  let blob, anchor, revoked;
+  const document = { getElementById: id => elements[id], createElement: tag => {
+    const el = new Element(); if (tag === 'a') anchor = el; return el;
+  }};
+  const URL = { createObjectURL: b => { blob = b; return 'blob:example'; }, revokeObjectURL: u => { revoked = u; } };
+  vm.runInNewContext(script, { document, URL, Blob });
+  elements.lot.value = 'DEMO-HART-B'; elements.target.value = 'DEMO-ROH-A';
+  elements.export.events.click();
+  const text = await blob.text();
+  assert.match(text, /Status: moeglich/);
+  assert.match(text, /möglich, offener Eingang 6 kg/);
+  assert.match(text, /Vollständigkeit: nicht belegt/);
+  assert.equal(anchor.download, 'chargenweg-beispiel.txt');
+  assert.ok(anchor.clicked); assert.equal(revoked, 'blob:example');
+});
