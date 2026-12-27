@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check order receipts · Anesda Nord</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="check.js"></script>
+  <script defer src="demo-data.js"></script>
+  <script defer src="app.en.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Anesda Nord · Learning example</p>
+      <p><a href="index.html" lang="de">Deutsch</a></p>
+      <h1>Check order receipts</h1>
+      <p>Distinguish receipt, validation and application of an order revision. The check runs entirely in this browser using example data.</p>
+    </header>
+    <section aria-labelledby="input-heading">
+      <h2 id="input-heading">1. Edit example data</h2>
+      <p>Change a revision, receipt ID or stage order. Do not enter real operational data.</p>
+      <label for="scenario">Select a scenario</label>
+      <select id="scenario">
+        <option value="standard">Revision and duplicate receipt</option>
+        <option value="lost">Lost response and retransmission</option>
+        <option value="conflict">Conflicting receipt ID</option>
+        <option value="gap">Application reported before validation</option>
+      </select>
+      <p id="scenario-help" class="muted"></p>
+      <label for="input">Orders and receipts as JSON</label>
+      <textarea id="input" rows="19" spellcheck="false" aria-describedby="limits"></textarea>
+      <p id="limits" class="muted">At most 100 order revisions and 500 receipts. Stages are received, validated and applied.</p>
+      <div class="actions">
+        <button id="evaluate" type="button">Run check</button>
+        <button id="reset" type="button" class="secondary">Reset example</button>
+      </div>
+    </section>
+    <section aria-labelledby="result-heading">
+      <h2 id="result-heading">2. Results</h2>
+      <p id="status" role="status" aria-live="polite"></p>
+      <ol id="results"></ol>
+    </section>
+    <footer>
+      <p>This example controls no machine and checks no real permissions. Inputs are not transmitted or stored.</p>
+      <p><a href="https://anesda-nord.de/individuelle-software">Anesda Nord individual software</a> · <a href="https://anesda-nord.de/projektanfrage?lang=en&amp;thema=software&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=auftragsquittungen-en">Open a software inquiry</a></p>
+      <p>Martin Keller communicates as the disclosed AI assistant of Anesda Nord.</p>
+    </footer>
+  </main>
+</body>
+</html>
