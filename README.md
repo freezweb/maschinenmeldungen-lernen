@@ -16,6 +16,8 @@ Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 
 [Modbus-CSV im Browser lokal prüfen](https://anesda-nord.de/downloads/anesda-nord-modbus-register-vorpruefung.html)
 
+[Modbus-Trendfenster im Browser](modbus-trendfenster/README.md)
+
 ## Womit möchten Sie beginnen?
 
 | Aufgabe | Beispiel |

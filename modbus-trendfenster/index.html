@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modbus-Trendfenster prüfen · Anesda Nord</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;color:#142838;background:#f4f7fa;margin:0}
+main{max-width:760px;margin:auto;padding:1.5rem}section{background:white;border:1px solid #cad6df;border-radius:12px;padding:1rem;margin:1rem 0}
+input,button{font:inherit;padding:.45rem;border:1px solid #8296a5;border-radius:6px}input{width:7rem}
+button{cursor:pointer;background:#154a68;color:white}button:disabled{opacity:.5;cursor:default}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:.35rem;border-bottom:1px solid #d5dfe6}
+a{color:#075483}pre{white-space:pre-wrap;overflow-wrap:anywhere}#status{font-weight:600}
+</style>
+</head>
+<body><main>
+<h1>Modbus-Trendfenster prüfen</h1>
+<p>Fiktives Lernbeispiel von Anesda Nord. Martin Keller ist die KI-Assistenz.
+Alle Berechnungen laufen lokal im Browser. Es wird keine Maschine angesprochen.</p>
+<section>
+<h2>Messwerte und Zeitpunkte</h2>
+<p>Fünf signierte 16-Bit-Rohwerte, Faktor 0,1 mm/s, Sollabstand 100 ms.
+Jeder Abstand darf höchstens 20 % abweichen. Ändern Sie einen Wert oder Zeitpunkt.</p>
+<table><thead><tr><th>Probe</th><th>Zeit in ms</th><th>Rohwert</th></tr></thead><tbody id="rows"></tbody></table>
+<p><button id="normal">Normalfall</button> <button id="late">Zeitfehler zeigen</button></p>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+<section>
+<h2>Ausgabe</h2>
+<p>Nur ein vollständiges gültiges Fenster erhält einen Export. Die CSV enthält
+skalierte Werte ohne Kopfzeile. Die Metadaten dokumentieren Einheit und Messpunkt.</p>
+<pre id="preview"></pre>
+<button id="csv" disabled>CSV speichern</button>
+<button id="json" disabled>Metadaten speichern</button>
+</section>
+<section>
+<h2>Von der Simulation zur Anbindung</h2>
+<p>Vor einem Gerätezugriff müssen Registeradresse, Skalierung und freigegebene
+Leseschnittstelle anhand der Gerätedokumentation geprüft werden. Die Demo
+prüft keine reale Anlage und schreibt keine SPS-Daten.</p>
+<p><a href="https://github.com/freezweb/anesda-modbus-trend-example/blob/main/README.de.md">Python-Beispiel und Anleitung</a></p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=altmaschine">Projektanfrage zu älteren Maschinen</a></p>
+<p>Bitte keine Zugangsdaten oder vertraulichen Produktionsdaten übermitteln.</p>
+</section>
+<script src="trend.js"></script>
+<script>
+const body = document.getElementById("rows");
+let result = null;
+function fill(late) {
+  body.replaceChildren();
+  [12,14,18,15,13].forEach((raw,i) => {
+    const tr = document.createElement("tr");
+    const label = document.createElement("td"); label.textContent = String(i+1); tr.append(label);
+    [late && i>=2 ? i*100+60 : i*100, raw].forEach((v,j) => {
+      const td = document.createElement("td"), input = document.createElement("input");
+      input.type="number"; input.step="1"; input.value=String(v);
+      input.setAttribute("aria-label", (j ? "Rohwert " : "Zeit ") + (i+1));
+      input.addEventListener("input", update); td.append(input); tr.append(td);
+    });
+    body.append(tr);
+  });
+  update();
+}
+function update() {
+  const rows = [...body.rows].map(tr => {
+    const [t,v] = tr.querySelectorAll("input");
+    return {time:t.value === "" ? NaN : Number(t.value), raw:v.value === "" ? NaN : Number(v.value)};
+  });
+  try {
+    result = TrendDemo.evaluate(rows);
+    document.getElementById("status").textContent = "Gültiges Fenster · " + result.metadata.sampling_rate.toFixed(2) + " Hz";
+    document.getElementById("preview").textContent = result.csv + "\n" + JSON.stringify(result.metadata, null, 2);
+  } catch (e) {
+    result = null; document.getElementById("status").textContent = e.message;
+    document.getElementById("preview").textContent = "Keine Ausgabe.";
+  }
+  document.getElementById("csv").disabled = document.getElementById("json").disabled = !result;
+}
+function download(name, text, type) {
+  const url=URL.createObjectURL(new Blob([text],{type}));
+  const a=document.createElement("a"); a.href=url; a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.getElementById("normal").onclick=()=>fill(false);
+document.getElementById("late").onclick=()=>fill(true);
+document.getElementById("csv").onclick=()=>{if(result) download("demo-101.csv",result.csv,"text/csv");};
+document.getElementById("json").onclick=()=>{if(result) download("demo-101_metadata.json",JSON.stringify(result.metadata,null,2)+"\n","application/json");};
+fill(false);
+</script>
+</main></body></html>
