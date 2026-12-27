@@ -1,0 +1,4 @@
+{
+  "filters": ["machine/#", "machine/+/status", "$SYS/#"],
+  "topics": ["machine/M1/status", "machine/M1/count", "$SYS/ready"]
+}
