@@ -5,6 +5,8 @@ ERP oder eine andere Anwendung. Die Beispieldaten sind erfunden.
 Das Programm liest ausschließlich eine lokale CSV-Datei. Es öffnet keine
 Netzverbindung, liest keine SPS aus und schreibt keine Register.
 
+[Offline-Paket als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/modbus-register-vorpruefung-v1.0.0)
+
 ## Ausführen
 
 Mit Python 3 aus diesem Ordner:

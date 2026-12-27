@@ -10,6 +10,8 @@ Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 
 [Modbus-Registerliste vor der Übergabe prüfen](modbus-register-vorpruefung/README.md)
 
+[Offline-Paket als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/modbus-register-vorpruefung-v1.0.0)
+
 ## Womit möchten Sie beginnen?
 
 | Aufgabe | Beispiel |
