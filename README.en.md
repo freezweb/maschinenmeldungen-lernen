@@ -19,6 +19,7 @@ between older machines, ERP and inventory systems.
 | Task | Example |
 | --- | --- |
 | Review machine events | [Check events before ERP handover](maschinenereignis-uebergabe/README.en.md) |
+| Decide whether to resend after a timeout | [Missing ERP acknowledgement](maschinenereignis-uebergabe/ERP-acknowledgement.en.md) |
 | Review order handover | [Check order handover and receipts](fertigungsauftrag-uebergabe/README.en.md) |
 | Trace material to shipment | [Review batch relationships](produktion-bis-lieferung/README.en.md) |
 | Review subcontracting | [Distinguish documented and possible batch paths](fremdfertigung-zuordnung/README.en.md) |
