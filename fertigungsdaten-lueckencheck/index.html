@@ -50,6 +50,8 @@ a{color:#125776}:focus-visible{outline:3px solid #a85808;outline-offset:3px}
 <h2>2. Ergebnis für die interne Abstimmung</h2>
 <p class="note">Das Ergebnis ist eine Prüfhilfe. Es bewertet keine Maschine und erteilt keine Freigabe.</p>
 <button id="download" type="button" disabled>Arbeitsblatt als Textdatei speichern</button>
+<button id="copy-result" type="button" disabled>Arbeitsblatt kopieren</button>
+<p id="copy-status" role="status" aria-live="polite" class="note"></p>
 <textarea id="result" readonly aria-label="Erstelltes Arbeitsblatt" placeholder="Noch kein Arbeitsblatt erstellt."></textarea>
 </section>
 <section><h2>Was bleibt zu prüfen?</h2>
@@ -94,6 +96,31 @@ document.getElementById("reset").addEventListener("click",()=>{
   for(const id of ids) document.getElementById(id).selectedIndex=0;
   result.value="";
 });
+</script>
+<script id="copy-ui">
+(() => {
+  const get = id => document.getElementById(id);
+  const button = get("copy-result"), result = get("result"), status = get("copy-status");
+  get("check").addEventListener("click", () => {
+    button.disabled = !result.value;
+    status.textContent = "";
+  });
+  const clear = () => { button.disabled = true; status.textContent = ""; };
+  get("reset").addEventListener("click", clear);
+  for (const id of ["flow", "coverage", "identity", "receipt", "repeat"])
+    get(id).addEventListener("change", clear);
+  button.addEventListener("click", async () => {
+    if (!result.value) return;
+    try {
+      await navigator.clipboard.writeText(result.value);
+      status.textContent = "Kopiert. Sie können das Arbeitsblatt in die Projektanfrage einfügen.";
+    } catch {
+      result.focus();
+      result.select();
+      status.textContent = "Text markiert. Bitte manuell kopieren und in die Projektanfrage einfügen.";
+    }
+  });
+})();
 </script>
 <script>
 (() => {
