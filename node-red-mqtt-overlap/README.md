@@ -2,6 +2,8 @@
 
 Zwei getrennte Flows können dieselbe Nachricht erhalten, wenn ihre MQTT-Eingänge dieselbe Broker-Konfiguration und überlappende Filter verwenden. Ob zusätzliche Kopien eintreffen, hängt unter anderem vom Broker und den Abonnements ab. Der gemeinsame Node-RED-Client verteilt empfangene Nachrichten an die passenden Eingänge.
 
+[English instructions](README.en.md)
+
 ## Sicher ausprobieren
 
 Die Dateien [shared.json](shared.json) und [separate.json](separate.json) enthalten jeweils einen deaktivierten Beispiel-Tab mit zwei MQTT-Eingängen und Debug-Ausgaben. Es gibt keine Ausgänge zu Maschinen. Die Filter `demo/press01/#` und `demo/press01/state` treffen beide auf `demo/press01/state` zu. Die Eingänge verwenden QoS 0 und 1.
