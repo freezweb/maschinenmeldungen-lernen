@@ -15,6 +15,7 @@ Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 | Maschinendaten erfassen | [Maschinenmeldungen vor der ERP-Übergabe prüfen](maschinenereignis-uebergabe/README.md) |
 | Aufträge in die Fertigung bringen | [Fertigungsauftrag und Rückmeldung prüfen](fertigungsauftrag-uebergabe/README.md) |
 | Chargen bis zur Lieferung verfolgen | [Material- und Lieferchargen zuordnen](produktion-bis-lieferung/README.md) |
+| Etiketten und Teilmengen prüfen | [Code-39-Etiketten drucken und lokal erfassen](batch-label-scan-lab/README.md) |
 | Fremdfertigung nachvollziehen | [Dokumentierte und mögliche Chargenwege unterscheiden](fremdfertigung-zuordnung/README.md) |
 
 [Alle Beispiele im Browser öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/)

@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Batch label scan lab</title>
+<style>body{font:16px system-ui;max-width:760px;margin:2em auto;color:#17212b}.labels{display:flex;gap:12px;flex-wrap:wrap}.label{border:1px dashed #555;padding:8px;display:grid;justify-items:center;gap:3px;break-inside:avoid}.label svg{display:block}input,button{font:inherit;padding:.45em;margin:.2em}#status{min-height:1.5em}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #999}@media print{body{margin:8mm}.screen{display:none}.label{border:1px dashed black}}</style>
+<h1>Batch label scan lab</h1><p class="screen">Print at 100% scale. Scan a label with a keyboard-wedge scanner or type its ID. No network or ERP connection.</p>
+<div class="labels"><section class="label"><strong>LOT-A · 60 pieces</strong><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Code 39 A01" viewBox="0 0 103 45" width="39.14mm" height="17.1mm" shape-rendering="crispEdges"><rect width="103" height="45" fill="white"/><rect x="12" y="0" width="1" height="45"/><rect x="16" y="0" width="1" height="45"/><rect x="18" y="0" width="3" height="45"/><rect x="22" y="0" width="3" height="45"/><rect x="26" y="0" width="1" height="45"/><rect x="28" y="0" width="3" height="45"/><rect x="32" y="0" width="1" height="45"/><rect x="34" y="0" width="1" height="45"/><rect x="38" y="0" width="1" height="45"/><rect x="40" y="0" width="3" height="45"/><rect x="44" y="0" width="1" height="45"/><rect x="46" y="0" width="1" height="45"/><rect x="50" y="0" width="3" height="45"/><rect x="54" y="0" width="3" height="45"/><rect x="58" y="0" width="1" height="45"/><rect x="60" y="0" width="3" height="45"/><rect x="64" y="0" width="1" height="45"/><rect x="68" y="0" width="1" height="45"/><rect x="70" y="0" width="1" height="45"/><rect x="72" y="0" width="3" height="45"/><rect x="76" y="0" width="1" height="45"/><rect x="80" y="0" width="1" height="45"/><rect x="82" y="0" width="3" height="45"/><rect x="86" y="0" width="3" height="45"/><rect x="90" y="0" width="1" height="45"/></svg><span>A01</span></section><section class="label"><strong>LOT-A · 40 pieces</strong><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Code 39 A02" viewBox="0 0 103 45" width="39.14mm" height="17.1mm" shape-rendering="crispEdges"><rect width="103" height="45" fill="white"/><rect x="12" y="0" width="1" height="45"/><rect x="16" y="0" width="1" height="45"/><rect x="18" y="0" width="3" height="45"/><rect x="22" y="0" width="3" height="45"/><rect x="26" y="0" width="1" height="45"/><rect x="28" y="0" width="3" height="45"/><rect x="32" y="0" width="1" height="45"/><rect x="34" y="0" width="1" height="45"/><rect x="38" y="0" width="1" height="45"/><rect x="40" y="0" width="3" height="45"/><rect x="44" y="0" width="1" height="45"/><rect x="46" y="0" width="1" height="45"/><rect x="50" y="0" width="3" height="45"/><rect x="54" y="0" width="3" height="45"/><rect x="58" y="0" width="1" height="45"/><rect x="60" y="0" width="1" height="45"/><rect x="62" y="0" width="3" height="45"/><rect x="68" y="0" width="1" height="45"/><rect x="70" y="0" width="1" height="45"/><rect x="72" y="0" width="3" height="45"/><rect x="76" y="0" width="1" height="45"/><rect x="80" y="0" width="1" height="45"/><rect x="82" y="0" width="3" height="45"/><rect x="86" y="0" width="3" height="45"/><rect x="90" y="0" width="1" height="45"/></svg><span>A02</span></section><section class="label"><strong>LOT-B · 25 pieces</strong><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Code 39 B01" viewBox="0 0 103 45" width="39.14mm" height="17.1mm" shape-rendering="crispEdges"><rect width="103" height="45" fill="white"/><rect x="12" y="0" width="1" height="45"/><rect x="16" y="0" width="1" height="45"/><rect x="18" y="0" width="3" height="45"/><rect x="22" y="0" width="3" height="45"/><rect x="26" y="0" width="1" height="45"/><rect x="28" y="0" width="1" height="45"/><rect x="30" y="0" width="3" height="45"/><rect x="34" y="0" width="1" height="45"/><rect x="38" y="0" width="1" height="45"/><rect x="40" y="0" width="3" height="45"/><rect x="44" y="0" width="1" height="45"/><rect x="46" y="0" width="1" height="45"/><rect x="50" y="0" width="3" height="45"/><rect x="54" y="0" width="3" height="45"/><rect x="58" y="0" width="1" height="45"/><rect x="60" y="0" width="3" height="45"/><rect x="64" y="0" width="1" height="45"/><rect x="68" y="0" width="1" height="45"/><rect x="70" y="0" width="1" height="45"/><rect x="72" y="0" width="3" height="45"/><rect x="76" y="0" width="1" height="45"/><rect x="80" y="0" width="1" height="45"/><rect x="82" y="0" width="3" height="45"/><rect x="86" y="0" width="3" height="45"/><rect x="90" y="0" width="1" height="45"/></svg><span>B01</span></section></div><div class="screen"><h2>Scan worksheet</h2>
+<form id="scan"><label>Label ID <input id="labelId" required autocomplete="off" autofocus></label>
+<label>Quantity <input id="qty" type="number" min="1" step="1" required></label><button>Record scan</button></form>
+<p id="status" role="status" aria-live="polite"></p><h3>Lot totals</h3><div id="totals"></div>
+<h3>Accepted scans</h3><div id="records"></div><button id="export" type="button">Download CSV</button>
+<p>Records live only in this page. Export before closing or reloading. This is a teaching worksheet, not a production ledger.</p></div>
+<script>(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.BatchLedger = api;
+})(globalThis, function () {
+  'use strict';
+  const labels = Object.freeze({
+    A01: Object.freeze({ lot: 'LOT-A', quantity: 60 }),
+    A02: Object.freeze({ lot: 'LOT-A', quantity: 40 }),
+    B01: Object.freeze({ lot: 'LOT-B', quantity: 25 })
+  });
+  const expected = Object.freeze({ 'LOT-A': 100, 'LOT-B': 25 });
+  function add(records, rawId, rawQuantity) {
+    const id = String(rawId).trim().toUpperCase();
+    if (!Object.hasOwn(labels, id)) return { error: 'Unknown label' };
+    if (records.some(r => r.id === id)) return { error: 'Label already scanned' };
+    const quantity = Number(rawQuantity);
+    if (!Number.isSafeInteger(quantity) || quantity <= 0 || quantity !== labels[id].quantity)
+      return { error: 'Quantity does not match the label' };
+    return { records: [...records, { id, lot: labels[id].lot, quantity }] };
+  }
+  function totals(records) {
+    return Object.fromEntries(Object.entries(expected).map(([lot, target]) => {
+      const actual = records.filter(r => r.lot === lot).reduce((n, r) => n + r.quantity, 0);
+      return [lot, { actual, target, remaining: target - actual }];
+    }));
+  }
+  function csv(records) {
+    return ['label_id,lot,quantity', ...records.map(r => `${r.id},${r.lot},${r.quantity}`)].join('\n') + '\n';
+  }
+  return { labels, expected, add, totals, csv };
+});
+</script><script>
+let records=[]; const L=BatchLedger, id=document.getElementById('labelId'), qty=document.getElementById('qty'), status=document.getElementById('status');
+function render(){document.getElementById('totals').textContent=Object.entries(L.totals(records)).map(([k,v])=>`${k}: ${v.actual}/${v.target}, remaining ${v.remaining}`).join(' | ');
+document.getElementById('records').textContent=records.map(r=>`${r.id} · ${r.lot} · ${r.quantity}`).join(' | ');}
+id.addEventListener('input',()=>{const l=L.labels[id.value.trim().toUpperCase()];qty.value=l?l.quantity:'';});
+document.getElementById('scan').addEventListener('submit',e=>{e.preventDefault();const result=L.add(records,id.value,qty.value);
+if(result.error){status.textContent=result.error;return;}records=result.records;status.textContent='Scan recorded';id.value='';qty.value='';id.focus();render();});
+document.getElementById('export').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([L.csv(records)],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='batch-scan.csv';a.click();URL.revokeObjectURL(url);});render();
+</script></html>
