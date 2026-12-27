@@ -43,6 +43,19 @@ function renderPath() {
 byId('lot').addEventListener('change', render);
 byId('direction').addEventListener('change', render);
 byId('target').addEventListener('change', renderPath);
+byId('export').addEventListener('click', () => {
+  const start = byId('lot').value, target = byId('target').value, direction = byId('direction').value;
+  if (!target) return;
+  const result = explain(data, start, target, direction);
+  const lines = ['Anesda Nord – hypothetischer Chargenweg', 'Start: ' + start,
+    'Ziel: ' + target, 'Richtung: ' + direction, 'Status: ' + result.status,
+    'Vollständigkeit: nicht belegt', '', ...result.path.map(e => e.step + ': ' + e.from + ' → ' + e.to + ' · ' +
+      (e.kind === 'dokumentiert' ? 'dokumentierter Eingang ' + e.qty : 'möglich, offener Eingang ' + e.unassignedInput) + ' ' + e.unit),
+    '', 'Nur Beispieldaten. Keine Mengenfortschreibung, Buchung oder Freigabe.'];
+  const url = URL.createObjectURL(new Blob([lines.join('\\n') + '\\n'], { type: 'text/plain;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = 'chargenweg-beispiel.txt';
+  a.click(); URL.revokeObjectURL(url);
+});
 render();
 `
 const html = read('template.html').replace('<!-- GENERATED_SCRIPT -->',

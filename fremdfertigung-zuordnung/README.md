@@ -36,7 +36,8 @@ und weitere mögliche Chargen. Sie berechnet keine durchgängigen Mengen,
 Ausbeuten oder Umrechnungen. Eine dokumentierte Verbindung kann weitere
 unbekannte Alternativwege haben. Warnungen gelten für alle Vorgänge im
 Beispiel. Zeitfolge, Lagerbestand, Stornos, reale Belege und Rückrufumfang
-werden nicht geprüft. Die Ausgabe belegt keine Vollständigkeit und löst keine
+werden nicht geprüft. Der ausgewählte Beispielweg kann als lokale Textdatei gespeichert werden. Sie enthält Richtung, Status und einzelne Schritte.
+Die Ausgabe belegt keine Vollständigkeit und löst keine
 Buchung oder Freigabe aus. Nur erfundene Daten verwenden und keine
 Betriebsdaten öffentlich teilen.
 
