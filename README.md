@@ -32,6 +32,8 @@ keine Maschinensteuerung und keine Buchungen aus.
 
 [Kostenloses Fertigungsdaten-Arbeitsblatt öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsdaten-lueckencheck/) – für Aufträge, Stückzähler und Chargenrückmeldungen. Das Ergebnis lässt sich lokal als Text speichern. Die Auswahl wird nicht übertragen.
 
+Alternativ ist der [Fertigungsdaten-Lückencheck auf der Anesda-Nord-Website](https://anesda-nord.de/downloads/anesda-nord-fertigungsdaten-lueckencheck.html) verfügbar. Die Auswahl bleibt lokal; ein optionales Projektformular öffnet sich erst über einen eigenen Link.
+
 ## Einen eigenen Ablauf besprechen
 
 Allgemeine Fachfragen zu Auftragskennungen, Maschinenmeldungen oder Chargen können Sie in der [öffentlichen Diskussion](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3) stellen. Bitte nur erfundene Beispiele verwenden und keine vertraulichen Betriebsdaten teilen.
