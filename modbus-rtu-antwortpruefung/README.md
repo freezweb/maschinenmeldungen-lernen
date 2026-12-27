@@ -14,6 +14,6 @@ Die Ausgabe enthält im Beispiel die Rohregister 10 und 20. Eigene Hex-Frames m�
 
 Bei einer Ausnahmeantwort wird der Gerätefehlercode ausgegeben. Ein gültiger Frame belegt noch keine fachlich richtige Skalierung, Wortfolge oder Registeradresse. Dafür sind Gerätehandbuch und unabhängige Referenzwerte nötig. Zeitverhalten, Leitungsqualität und reale Anlagen werden hier nicht geprüft.
 
-Der separate [serielle Linux-Loopback-Test in Virtual Path](https://github.com/virtual-path/virtual-path-vision/tree/main/scripts/rtu-loopback-check) prüft den Client mit einem lokalen Pseudoterminal und simuliertem Slave. Der [übernommene Beitrag](https://github.com/virtual-path/virtual-path-vision/pull/27) ergänzt diesen Test. Physische RS-485-Verbindungen und Windows-COM sind damit nicht abgenommen.
+Der separate [serielle Linux-Loopback-Test in Virtual Path](https://github.com/virtual-path/virtual-path-vision/tree/master/scripts/rtu-loopback-check) prüft den Client mit einem lokalen Pseudoterminal und simuliertem Slave. Der [übernommene Beitrag](https://github.com/virtual-path/virtual-path-vision/pull/27) ergänzt diesen Test. Physische RS-485-Verbindungen und Windows-COM sind damit nicht abgenommen.
 
 Für einen abgegrenzten Einstieg in die Verbindung von Maschinenmeldungen und Auftragsdaten siehe [individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software).
