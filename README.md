@@ -12,6 +12,8 @@ Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 
 [Offline-Paket als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/modbus-register-vorpruefung-v1.0.0)
 
+[English version](https://anesda-nord.de/downloads/anesda-nord-modbus-register-precheck-en.html)
+
 [Modbus-CSV im Browser lokal prüfen](https://anesda-nord.de/downloads/anesda-nord-modbus-register-vorpruefung.html)
 
 ## Womit möchten Sie beginnen?

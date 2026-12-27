@@ -10,6 +10,8 @@ between older machines, ERP and inventory systems.
 
 [Test overlapping Node-RED MQTT inputs](node-red-mqtt-overlap/README.en.md)
 
+[Check Modbus register CSV locally in your browser](https://anesda-nord.de/downloads/anesda-nord-modbus-register-precheck-en.html)
+
 [Check measurement freshness during partial Modbus polls](modbus-cache-frische/README.en.md)
 
 [Validate Modbus RTU read responses offline](modbus-rtu-antwortpruefung/README.en.md)
