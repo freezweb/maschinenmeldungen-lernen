@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missing ERP acknowledgement – offline decision exercise | Anesda Nord</title>
+<meta name="description" content="Explore five fictional machine-event handover cases and decide when an ERP receipt can be recorded or a retry needs review.">
+<link rel="canonical" href="https://freezweb.github.io/maschinenmeldungen-lernen/erp-ack-check/">
+<style>html{font:17px/1.6 system-ui,sans-serif;color:#17252d;background:#fff}body{max-width:48rem;margin:auto;padding:1.2rem}a{color:#006e92}fieldset,select,button{font:inherit}fieldset{border:1px solid #879ba5;border-radius:8px;margin:1rem 0;padding:1rem}label{display:block;margin:.4rem 0}select{max-width:100%;padding:.4rem}button{background:#006e92;color:white;border:0;border-radius:1rem;padding:.6rem 1rem;cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #007ca6;outline-offset:3px}#feedback{font-weight:600;min-height:2em}aside{background:#eef5f7;padding:1rem;border-radius:8px}</style>
+<script defer src="check.js"></script></head><body>
+<main><h1>Missing ERP acknowledgement</h1>
+<p>Free offline decision exercise from Anesda Nord. An older machine reports a completed quantity, but the ERP reply may be lost. Choose what to do next using fictional examples.</p>
+<label for="scenario">Select an observation</label>
+<select id="scenario"><option value="timeout">Reply timed out</option><option value="matched">Matching receipt found</option><option value="conflict">Same key, different quantity</option><option value="unavailable">Lookup unavailable</option><option value="absent">Absence reliably confirmed</option></select>
+<p id="observation"></p>
+<noscript>This interactive exercise requires JavaScript. The technical guide below is available without it.</noscript>
+<form id="check" hidden><fieldset><legend>What is the next step?</legend>
+<label><input required type="radio" name="choice" value="pending"> Keep pending</label>
+<label><input type="radio" name="choice" value="confirm"> Record receipt</label>
+<label><input type="radio" name="choice" value="review"> Investigate conflict</label>
+<label><input type="radio" name="choice" value="retry"> Retry under the agreed contract</label>
+</fieldset><button type="submit">Check decision</button></form>
+<p id="feedback" role="status" aria-live="polite"></p>
+<aside><strong>For a real integration</strong><p>Agree on stable event keys, their retention, receipt meaning and responsibility for uncertain outcomes. An HTTP success alone does not prove a business booking. This exercise runs in your browser and does not connect to machinery or an ERP.</p></aside>
+<p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/maschinenereignis-uebergabe/ERP-acknowledgement.en.md">Read the technical guide and offline example</a></p>
+<p><a href="https://anesda-nord.de/projektanfrage?lang=en&amp;thema=software&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=auftragsquittungen-en">Describe a software project without obligation</a>. Please omit confidential information.</p>
+<p><a href="../">All learning examples</a></p></main></body></html>
