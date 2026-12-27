@@ -13,7 +13,7 @@ test('generated browser view renders and responds to selection', () => {
     replaceChildren () { this.children = [] }
     addEventListener (name, fn) { this.events[name] = fn }
   }
-  const elements = Object.fromEntries(['lot', 'direction', 'known', 'possible', 'warnings', 'summary', 'target', 'path', 'export'].map(x => [x, new Element()]))
+  const elements = Object.fromEntries(['lot', 'direction', 'known', 'possible', 'warnings', 'summary', 'target', 'path', 'export','editor','editor-status','apply-editor','reset-editor'].map(x => [x, new Element()]))
   elements.direction.value = 'rueckwaerts'
   const document = { getElementById: id => elements[id], createElement: () => new Element() }
   vm.runInNewContext(script, { document })
@@ -44,7 +44,7 @@ test('download contains the selected uncertain path and releases its object URL'
     addEventListener (name, fn) { this.events[name] = fn; }
     click () { this.clicked = true; }
   }
-  const elements = Object.fromEntries(['lot','direction','known','possible','warnings','summary','target','path','export'].map(x => [x,new Element()]));
+  const elements = Object.fromEntries(['lot','direction','known','possible','warnings','summary','target','path','export','editor','editor-status','apply-editor','reset-editor'].map(x => [x,new Element()]));
   elements.direction.value = 'rueckwaerts';
   let blob, anchor, revoked;
   const document = { getElementById: id => elements[id], createElement: tag => {

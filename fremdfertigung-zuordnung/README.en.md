@@ -1,5 +1,12 @@
 # Batch allocation across subcontracting stages
 
+## Edit a fictional example locally
+
+The browser now includes a JSON editor for `DEMO-` identifiers. Apply the
+edited example to validate it before tracing a lot. Invalid or pending edits
+disable the path export. The editor sends and stores no data; reloading the
+page restores the example. Existing limitations still apply.
+
 This offline exercise from Anesda Nord distinguishes a documented batch
 relationship from a possible one. All identifiers and quantities are fictional.
 The [browser exercise](https://freezweb.github.io/maschinenmeldungen-lernen/fremdfertigung-zuordnung/)

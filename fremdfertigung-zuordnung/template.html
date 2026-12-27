@@ -23,6 +23,14 @@ li{overflow-wrap:anywhere}footer{border-top:1px solid #c5d5dc;padding-top:1rem;f
 <h1>Chargen bei Fremdfertigung nachvollziehen</h1>
 <p>Eine Charge geht zum Härten und wird in zwei Lose aufgeteilt. Die Zuordnung ist nur für einen Teil der Menge dokumentiert. Prüfen Sie, welche Wege belegt sind und welche offen bleiben.</p>
 <section class="panel">
+<h2>Eigenes erfundenes Beispiel prüfen</h2>
+<p>Die Eingabe bleibt in diesem Tab. Bearbeiten Sie die JSON-Beispieldaten und übernehmen Sie sie zur Prüfung. Verwenden Sie nur erfundene DEMO-Kennungen. Es werden keine Daten übertragen oder gespeichert.</p>
+<label for="editor">JSON-Beispiel</label>
+<textarea id="editor" rows="12" spellcheck="false" style="width:100%;font:14px/1.4 monospace"></textarea>
+<p><button id="apply-editor" type="button">Beispiel prüfen und übernehmen</button> <button id="reset-editor" type="button">Originalbeispiel zurücksetzen</button></p>
+<p id="editor-status" role="status" aria-live="polite"></p>
+</section>
+<section class="panel">
 <h2>Beispiel abfragen</h2>
 <div class="grid">
 <label>Startcharge<select id="lot"></select></label>
