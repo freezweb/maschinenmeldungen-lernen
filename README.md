@@ -28,6 +28,8 @@
 
 [Nacharbeit oder doppelte Meldung?](nacharbeit-meldung/) – lokale Prüfung mit erfundenen Werkstücken.
 
+[Modbus-Trendfenster im Browser](modbus-trendfenster/README.md)
+
 ## Maschinenereignisse nach unklarer Übergabe
 
 [Lokales Lernmodell](maschinenereignis-uebergabe/README.md) prüft Wiederholungen, Konflikte und simulierte Zielquittungen nach einem Neustart mit erfundenen Daten.
