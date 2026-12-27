@@ -51,3 +51,8 @@ Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/in
 [Konkurrierende Chargenreservierungen im Folgegang prüfen](lot-transfer-ledger/) · [Technische Beschreibung](lot-transfer-ledger/README.md)
 
 [Node-RED: überlappende MQTT-Eingänge im lokalen Test](node-red-mqtt-overlap/) – mit zwei Broker-Konfigurationen.
+
+
+## Modbus-RTU-Leseantworten offline prüfen
+
+[Modbus-RTU-Leseantworten offline prüfen](modbus-rtu-antwortpruefung/README.md)

@@ -32,3 +32,8 @@ For general technical questions, use the [public discussion](https://github.com/
 [Deutsch](README.md) · [Rights and provenance](NOTICE.md)
 
 [Review partial production and pending quantities in ERPNext](vorgangsmengen/ERPNext-partial-production.en.md)
+
+
+## Offline Modbus RTU read-response validation (German)
+
+[Offline Modbus RTU read-response validation (German)](modbus-rtu-antwortpruefung/README.md)
