@@ -1,3 +1,4 @@
+(function () {
 // Small, exact two-product teaching model. No ERP writes or external services.
 function optimize({ minutes, material, products }) {
   const integer = (n, max, label) => {
@@ -29,3 +30,4 @@ function optimize({ minutes, material, products }) {
 }
 
 globalThis.ProductionMix = { optimize };
+})();
