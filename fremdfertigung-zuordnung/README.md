@@ -70,3 +70,5 @@ Im JSON-Editor lassen sich die DEMO-Daten ändern und lokal prüfen. Änderungen
 müssen vor einer neuen Auswertung übernommen werden. Ungültige Eingaben sperren
 den Export. Der Editor sendet oder speichert keine Daten. Nach einem Neuladen
 gilt wieder das Originalbeispiel. Die bisherigen Modellgrenzen bleiben bestehen.
+
+[Eigenen Software- oder Schnittstellenbedarf bei Fremdfertigung beschreiben](https://anesda-nord.de/projektanfrage?thema=software&beispiel=beide&utm_source=fremdfertigung-lernhilfe&utm_medium=lernwerkzeug&utm_campaign=fremdfertigung-chargenspur). Bitte keine vertraulichen Produktionsdaten oder Zugangsdaten mitsenden.
