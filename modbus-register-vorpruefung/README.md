@@ -7,6 +7,8 @@ Netzverbindung, liest keine SPS aus und schreibt keine Register.
 
 [Offline-Paket als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/modbus-register-vorpruefung-v1.0.0)
 
+[Modbus-CSV im Browser lokal prüfen](https://anesda-nord.de/downloads/anesda-nord-modbus-register-vorpruefung.html)
+
 ## Ausführen
 
 Mit Python 3 aus diesem Ordner:
