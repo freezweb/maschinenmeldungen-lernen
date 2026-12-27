@@ -16,6 +16,14 @@ The paper/scanner step depends on printer scale, contrast, scanner configuration
 
 Run `python -m unittest test_labels.py`, then `python make_labels.py` and `node --test ledger.test.cjs page.test.cjs`. The page test exercises the generated interface in a simulated DOM. Regenerate the page after editing `ledger.js` or `make_labels.py`.
 
+## Optional transport-failure exercise
+
+To explore a lost scanner response separately from this keyboard-wedge label exercise,
+see the [merged VirtRig ASCII scanner simulation](https://github.com/WIKKIwk/VirtRig/pull/39).
+It models a valid second-request trigger whose response is dropped after the scan count
+increments. Check status before retrying. It uses TCP or a POSIX pseudo-terminal and
+does not emulate USB HID or prove a physical scan on your equipment.
+
 ## Production boundary
 
 These IDs and quantities are invented. A real system needs unique label issuance, durable storage, correction and reprint rules, access control, and reconciliation with the receiving system. A repeated label is rejected only within the current page session. See [NOTICE](NOTICE.md) for rights and scope.
