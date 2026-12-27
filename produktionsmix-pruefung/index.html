@@ -32,8 +32,9 @@ output{display:block;font-weight:650} a{color:#145686} .note{color:#405767}
 <p class="note">Das Modell maximiert den angegebenen Deckungsbeitrag unter Zeit- und Materialgrenzen. Es berücksichtigt keine Rüstzeiten, Schichten, Liefertermine oder Qualitätsfreigaben. Es bucht keine Aufträge.</p>
 </section>
 <p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionsmix">Datenweg besprechen</a> · <a href="../">Weitere Lernbeispiele</a></p>
-<script type="module">
-import { optimize } from './mix.mjs';
+<script src="./mix.js"></script>
+<script>
+const { optimize } = globalThis.ProductionMix;
 const initial = [
   {min:0,max:10,minutes:20,material:2,margin:30},
   {min:0,max:10,minutes:10,material:3,margin:25}
