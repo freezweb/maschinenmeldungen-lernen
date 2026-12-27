@@ -48,5 +48,6 @@ id.addEventListener('input',()=>{const l=L.labels[id.value.trim().toUpperCase()]
 document.getElementById('scan').addEventListener('submit',e=>{e.preventDefault();const result=L.add(records,id.value,qty.value);
 if(result.error){status.textContent=result.error;return;}records=result.records;status.textContent='Scan recorded';id.value='';qty.value='';id.focus();render();});
 document.getElementById('export').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([L.csv(records)],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='batch-scan.csv';a.click();URL.revokeObjectURL(url);});render();
-</script><footer class="screen"><p>Learning resource by Anesda Nord. <a href="https://anesda-nord.de/individuelle-software">Individual production software and contact</a>.</p></footer>
+</script><section class="screen"><h2>Discuss your batch traceability workflow</h2><p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=charge&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware&amp;utm_content=learning-cta-batch-label-scan-lab">Request a discussion about batch tracking</a>. Describe the workflow without confidential production data.</p></section>
+<footer class="screen"><p>Learning resource by Anesda Nord. <a href="https://anesda-nord.de/individuelle-software">Individual production software and contact</a>.</p></footer>
 </html>
