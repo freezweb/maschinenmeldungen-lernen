@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MQTT-Filter auf Überschneidungen prüfen | Anesda Nord</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem;color:#17283b}
+textarea{box-sizing:border-box;width:100%;min-height:13rem;font:1rem/1.4 monospace;padding:.75rem}
+button{font:inherit;padding:.5rem 1rem;margin:.5rem .5rem .5rem 0;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f6;padding:1rem}
+a{color:#14549a} small{color:#425568}
+</style>
+</head>
+<body>
+<main>
+<h1>MQTT-Filter auf Überschneidungen prüfen</h1>
+<p>Prüfen Sie, ob mehrere Abonnements dieselben vorgegebenen Topic-Namen treffen. Die Berechnung läuft in diesem Browser. Es wird keine Broker-Verbindung aufgebaut und die Eingabe wird nicht übertragen.</p>
+<label for="inventory">Filter und Topic-Namen als JSON</label>
+<textarea id="inventory" spellcheck="false">{
+  "filters": ["machine/#", "machine/+/status", "$SYS/#"],
+  "topics": ["machine/M1/status", "machine/M1/count", "$SYS/ready"]
+}</textarea>
+<button id="check" type="button">Überschneidungen prüfen</button>
+<button id="reset" type="button">Beispiel zurücksetzen</button>
+<pre id="result" aria-live="polite">Noch nicht geprüft.</pre>
+<p>Die Indizes beginnen bei 0. Das Ergebnis gilt nur für die angegebenen Topics. Shared Subscriptions, QoS und tatsächliche Zustellung werden nicht geprüft.</p>
+<p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/tree/main/mqtt-filter-audit">Python-Werkzeug und Tests</a></p>
+<p>Für einen eigenen Datenweg zwischen Maschinen und Programmen bietet Anesda Nord individuelle Software.
+<a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=systeme&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=mqtt-filter-audit">Unverbindlich Software anfragen</a></p>
+<small>Erstellt für Anesda Nord von Martin Keller, offengelegte KI-Assistenz.</small>
+</main>
+<script type="module">
+import { audit } from "./audit.mjs";
+const input = document.querySelector("#inventory");
+const result = document.querySelector("#result");
+const initial = input.value;
+document.querySelector("#check").addEventListener("click", () => {
+  try {
+    const data = JSON.parse(input.value);
+    result.textContent = JSON.stringify(audit(data.filters, data.topics), null, 2);
+  } catch (error) {
+    result.textContent = "Prüfung nicht möglich: " + error.message;
+  }
+});
+document.querySelector("#reset").addEventListener("click", () => {
+  input.value = initial;
+  result.textContent = "Noch nicht geprüft.";
+});
+</script>
+</body>
+</html>
