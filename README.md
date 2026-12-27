@@ -16,6 +16,7 @@ Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 | Aufträge in die Fertigung bringen | [Fertigungsauftrag und Rückmeldung prüfen](fertigungsauftrag-uebergabe/README.md) |
 | Chargen bis zur Lieferung verfolgen | [Material- und Lieferchargen zuordnen](produktion-bis-lieferung/README.md) |
 | Etiketten und Teilmengen prüfen | [Code-39-Etiketten drucken und lokal erfassen](batch-label-scan-lab/README.md) |
+| MQTT-Filter vergleichen | [Überschneidungen im Browser prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/mqtt-filter-audit/) |
 | Fremdfertigung nachvollziehen | [Dokumentierte und mögliche Chargenwege unterscheiden](fremdfertigung-zuordnung/README.md) |
 
 [Alle Beispiele im Browser öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/)

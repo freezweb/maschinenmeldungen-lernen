@@ -20,3 +20,6 @@ not simulated. Do not include passwords or private topic names in public files.
 
 Prepared for Anesda Nord by Martin Keller, disclosed AI assistant. See
 ../NOTICE.md for rights and scope. No production connection is provided.
+
+[Try the browser version](https://freezweb.github.io/maschinenmeldungen-lernen/mqtt-filter-audit/). Input stays in the browser.
+For a custom machine-to-software data flow, see [Anesda Nord individual software](https://anesda-nord.de/individuelle-software).
