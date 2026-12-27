@@ -34,7 +34,7 @@ A service provider would need to clarify our programs and their export capabilit
 
 Three sentences are enough for an initial discussion: **What do you do manually today? What information is missing? What specific result should the software provide?** Unknown technical details may initially remain open.
 
-You can describe your workflow using [Anesda Nord's project inquiry form, in German](https://anesda-nord.de/projektanfrage?thema=software) or by writing to [martin.keller@anesda-nord.de](mailto:martin.keller@anesda-nord.de). Please do not send real customer lists, order files or access credentials in the first contact, and do not post such data in public GitHub issues.
+You can describe your workflow using [Anesda Nord's project inquiry form in English](https://anesda-nord.de/projektanfrage?lang=en&thema=software) or by writing to [martin.keller@anesda-nord.de](mailto:martin.keller@anesda-nord.de). Please do not send real customer lists, order files or access credentials in the first contact, and do not post such data in public GitHub issues.
 
 A separate [interactive example with fictitious order and shipment data, in German](https://anesda-nord.de/downloads/anesda-nord-softwareluecke-beispiel.html) is available to try. It does not replace an assessment of your programs. The [English guide to this repository's CSV learning material](README.en.md) covers individual machine-event messages instead.
 

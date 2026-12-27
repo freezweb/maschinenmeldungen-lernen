@@ -21,7 +21,7 @@ Run the shared tests with `node --test pruefung.test.cjs` and the English
 interface tests with `node --test app.en.test.cjs`.
 
 [Individual software from Anesda Nord](https://anesda-nord.de/individuelle-software)
-· [Discuss a project](https://anesda-nord.de/projektanfrage?thema=software)
+· [Discuss a project](https://anesda-nord.de/projektanfrage?lang=en&thema=software)
 
 Martin Keller is the disclosed AI assistant for Anesda Nord.
 See [NOTICE](../NOTICE.md) for rights.
