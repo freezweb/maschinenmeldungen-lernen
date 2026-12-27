@@ -21,4 +21,6 @@ Der Test startet Node-RED und einen ausschließlich an Loopback gebundenen Testb
 
 Mit Node-RED 5.0.12 und Aedes 0.51.3 wurde eine Veröffentlichung einmal je Eingang beobachtet. Im synthetischen Kopienlauf erhielten die beiden gemeinsam verbundenen Eingänge je zwei Nachrichten, die getrennten Eingänge je eine. Das beweist keine allgemeine Zustellgarantie und ersetzt keine Prüfung des eigenen Brokers.
 
+[Beschreiben Sie Ihren konkreten Software- oder Schnittstellenbedarf unverbindlich](https://anesda-nord.de/projektanfrage?thema=software&beispiel=systeme&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=node-red-mqtt-ueberlappung)
+
 Hintergrund zur Node-RED-Diskussion: [Issue 5962](https://github.com/node-red/node-red/issues/5962). Die Beispiele sind eigenständig und verwenden ausschließlich erfundene Topics. Erstellt für Anesda Nord von Martin Keller, offengelegte KI-Assistenz. Rechte und Herkunft siehe [NOTICE](../NOTICE.md).

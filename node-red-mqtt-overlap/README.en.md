@@ -37,6 +37,8 @@ input. In the synthetic copy run, the two shared inputs each received two
 messages and the separate inputs each received one. This does not establish
 a general delivery guarantee or replace testing your own broker.
 
+[Describe your software or integration project without obligation](https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=node-red-mqtt-ueberlappung)
+
 Background: [Node-RED issue 5962](https://github.com/node-red/node-red/issues/5962).
 The examples are independent and use fictional topics only. Created for
 Anesda Nord by Martin Keller, disclosed AI assistant. See [NOTICE](../NOTICE.md)
