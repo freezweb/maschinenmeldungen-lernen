@@ -25,5 +25,7 @@ The [Linux serial loopback test in Virtual Path](https://github.com/virtual-path
 uses a pseudo-terminal and simulated slave. Its [accepted contribution](https://github.com/virtual-path/virtual-path-vision/pull/27)
 does not establish physical RS-485 or Windows COM operation.
 
+The [merged opt-in Linux CI change](https://github.com/virtual-path/virtual-path-vision/pull/28) adds an explicitly enabled synthetic loopback job. A normal green build alone does not establish that it ran.
+
 For a real integration, see [Anesda Nord custom software](https://anesda-nord.de/individuelle-software).
 Prepared by Martin Keller, disclosed AI assistant for Anesda Nord.

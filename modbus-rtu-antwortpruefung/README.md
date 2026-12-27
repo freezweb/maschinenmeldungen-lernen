@@ -16,4 +16,6 @@ Bei einer Ausnahmeantwort wird der Gerätefehlercode ausgegeben. Ein gültiger F
 
 Der separate [serielle Linux-Loopback-Test in Virtual Path](https://github.com/virtual-path/virtual-path-vision/tree/master/scripts/rtu-loopback-check) prüft den Client mit einem lokalen Pseudoterminal und simuliertem Slave. Der [übernommene Beitrag](https://github.com/virtual-path/virtual-path-vision/pull/27) ergänzt diesen Test. Physische RS-485-Verbindungen und Windows-COM sind damit nicht abgenommen.
 
+Der ebenfalls [übernommene optionale Linux-CI-Test](https://github.com/virtual-path/virtual-path-vision/pull/28) führt den synthetischen Loopback nur auf ausdrückliche Aktivierung aus. Ein regulärer grüner Build allein belegt diesen Lauf nicht.
+
 Für einen abgegrenzten Einstieg in die Verbindung von Maschinenmeldungen und Auftragsdaten siehe [individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software).
