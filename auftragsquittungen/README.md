@@ -1,5 +1,7 @@
 # Auftragsquittungen für die Fertigung unterscheiden
 
+[English guide](README.en.md) - [English browser example](index.en.html)
+
 Diese lokale Lernhilfe verwendet ausschließlich erfundene Auftragsstände und Quittungen. Sie sendet keine Befehle und verbindet keine Maschine.
 
 [Interaktive Browser-Demo](https://freezweb.github.io/maschinenmeldungen-lernen/auftragsquittungen/) – JSON bearbeiten, Reihenfolge prüfen und das Ergebnis direkt ansehen. Die Seite funktioniert auch lokal durch Öffnen von `index.html`. Eingaben bleiben im Arbeitsspeicher des Browsers.
