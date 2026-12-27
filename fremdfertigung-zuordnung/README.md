@@ -63,3 +63,10 @@ Die öffentlichen PRs sind offen und nicht zusammengeführt. Prüfen Sie die ins
 - [#72181](https://github.com/frappe/erpnext/pull/72181) Geschätzte Mengen kennzeichnen
 - [#72182](https://github.com/frappe/erpnext/pull/72182) Material Fertigwarenpositionen zuordnen
 - [#72183](https://github.com/frappe/erpnext/pull/72183) Rohmaterialcharge auf Fertigwaren aufteilen
+
+## Eigene erfundene Beispiele im Browser
+
+Im JSON-Editor lassen sich die DEMO-Daten ändern und lokal prüfen. Änderungen
+müssen vor einer neuen Auswertung übernommen werden. Ungültige Eingaben sperren
+den Export. Der Editor sendet oder speichert keine Daten. Nach einem Neuladen
+gilt wieder das Originalbeispiel. Die bisherigen Modellgrenzen bleiben bestehen.
