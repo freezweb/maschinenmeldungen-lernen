@@ -10,7 +10,7 @@ page restores the example. Existing limitations still apply.
 This offline exercise from Anesda Nord distinguishes a documented batch
 relationship from a possible one. All identifiers and quantities are fictional.
 The [browser exercise](https://freezweb.github.io/maschinenmeldungen-lernen/fremdfertigung-zuordnung/)
-uses fixed example data and makes no production bookings.
+uses editable fictional example data and makes no production bookings.
 
 ## Try the example
 

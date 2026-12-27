@@ -1,7 +1,7 @@
 # Chargenzuordnung bei Fremdfertigung
 
 Kostenlose Offline-Lernhilfe von Anesda Nord. Alle Kennungen und Mengen sind
-erfunden. Der Browser zeigt feste Beispieldaten ohne Import, Speicherung oder
+erfunden. Der Browser zeigt bearbeitbare DEMO-Beispieldaten ohne Speicherung oder
 Netzwerkzugriff. Die Konsole liest eine lokale JSON-Datei und schreibt das
 Ergebnis auf die Standardausgabe.
 
