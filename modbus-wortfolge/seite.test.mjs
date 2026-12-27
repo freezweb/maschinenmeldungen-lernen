@@ -20,3 +20,11 @@ test('Offline-Seite zeigt Mehrdeutigkeit und zweite Probe', () => {
   elements.w1.value='oops'; handlers.submit({preventDefault(){}});
   assert.equal(result.textContent,''); assert.match(error.textContent,/Hexziffern/);
 });
+
+test('Anfrageweg ist fest zugeordnet und enthält keine Messwerte', () => {
+  const html=readFileSync(new URL('index.html',import.meta.url),'utf8');
+  const href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=systeme&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware&amp;utm_content=learning-cta-modbus-wortfolge";
+  assert.equal(html.split(href).length-1,1);
+  assert.match(href,/beispiel=systeme/);
+  assert.match(href,/utm_source=maschinenmeldungen-lernen/);
+});
