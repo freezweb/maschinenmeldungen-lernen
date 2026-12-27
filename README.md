@@ -8,6 +8,8 @@ Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 
 [Messwertalter bei teilweisen Modbus-Abfragen prüfen](modbus-cache-frische/README.md)
 
+[Modbus-Registerliste vor der Übergabe prüfen](modbus-register-vorpruefung/README.md)
+
 ## Womit möchten Sie beginnen?
 
 | Aufgabe | Beispiel |

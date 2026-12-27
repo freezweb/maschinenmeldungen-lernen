@@ -1,0 +1,4 @@
+tag,device,unit,function,address_format,address,type,order,scale,unit_label,raw_hex,reference,tolerance
+temperature,simulator,1,03,reference5,40001,f32,ABCD,1,degC,41a0 0000,20,0.01
+counter,simulator,1,03,offset0,2,u16,AB,0.1,pieces,0064,10,0
+pressure,simulator,1,04,reference5,30001,i16,AB,0.1,bar,ff9c,-10,0.01
