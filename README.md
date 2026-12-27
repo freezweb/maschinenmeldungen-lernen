@@ -20,6 +20,7 @@ Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 
 | Aufgabe | Beispiel |
 | --- | --- |
+| OCR-Anzeigen prüfen | [Wiederholte Ziffernlesungen vor der ERP-Übergabe prüfen](ocr-anzeige-pruefen/README.md) |
 | Maschinendaten erfassen | [Maschinenmeldungen vor der ERP-Übergabe prüfen](maschinenereignis-uebergabe/README.md) |
 | Aufträge in die Fertigung bringen | [Fertigungsauftrag und Rückmeldung prüfen](fertigungsauftrag-uebergabe/README.md) |
 | Fehlende ERP-Quittung prüfen | [Fünf Fälle lokal durchspielen](https://anesda-nord.de/downloads/anesda-nord-erp-quittung-pruefen.html) |
