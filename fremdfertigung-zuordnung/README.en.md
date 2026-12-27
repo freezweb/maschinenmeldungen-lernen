@@ -58,3 +58,5 @@ These public PRs are open and unmerged. Check the installed version, document ty
 - [#72181](https://github.com/frappe/erpnext/pull/72181) Mark estimated quantities
 - [#72182](https://github.com/frappe/erpnext/pull/72182) Map supplied materials to finished goods
 - [#72183](https://github.com/frappe/erpnext/pull/72183) Split a raw material batch between finished goods
+
+[Describe a software or integration need for subcontracted production](https://anesda-nord.de/projektanfrage?thema=software&beispiel=beide&utm_source=fremdfertigung-lernhilfe&utm_medium=lernwerkzeug&utm_campaign=fremdfertigung-chargenspur). Please do not include confidential production data or credentials.
