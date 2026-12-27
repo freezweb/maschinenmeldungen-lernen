@@ -42,8 +42,8 @@ units, calculate yields or establish recall completeness. Use fictional data
 when discussing examples publicly. The [German guide](README.md) describes
 the input format and further limitations.
 
-For a real integration project, the [Anesda Nord project inquiry form](https://anesda-nord.de/projektanfrage?thema=software&beispiel=charge&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=fremdfertigung-zuordnung-en)
-opens in German with the batch-tracking topic selected. Describe the systems
+For a real integration project, the [Anesda Nord project inquiry form](https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=fremdfertigung-zuordnung-en)
+opens in English with software selected. Describe the batch-tracking systems
 and the missing relationship without including confidential production data.
 Submitting the form is optional and does not require an account.
 
@@ -59,4 +59,4 @@ These public PRs are open and unmerged. Check the installed version, document ty
 - [#72182](https://github.com/frappe/erpnext/pull/72182) Map supplied materials to finished goods
 - [#72183](https://github.com/frappe/erpnext/pull/72183) Split a raw material batch between finished goods
 
-[Describe a software or integration need for subcontracted production](https://anesda-nord.de/projektanfrage?thema=software&beispiel=beide&utm_source=fremdfertigung-lernhilfe&utm_medium=lernwerkzeug&utm_campaign=fremdfertigung-chargenspur). Please do not include confidential production data or credentials.
+[Describe a software or integration need for subcontracted production](https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=fremdfertigung-lernhilfe&utm_medium=lernwerkzeug&utm_campaign=fremdfertigung-chargenspur). Please do not include confidential production data or credentials.
