@@ -1,0 +1,15 @@
+{
+  "name": "anesda-mqtt-overlap-lab",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "generate": "node generate.cjs",
+    "test": "node test-runtime.cjs && node test-runtime.cjs --split"
+  },
+  "dependencies": {
+    "aedes": "0.51.3",
+    "mqtt": "5.18.1",
+    "mqtt-packet": "9.0.2",
+    "node-red": "5.0.12"
+  }
+}

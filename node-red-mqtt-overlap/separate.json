@@ -1,0 +1,97 @@
+[
+  {
+    "id": "sep-tab",
+    "type": "tab",
+    "label": "Separate connections",
+    "disabled": true,
+    "info": "Synthetic test only. Enable only with an isolated broker."
+  },
+  {
+    "id": "sep-broker-a",
+    "type": "mqtt-broker",
+    "name": "Isolated test broker a",
+    "broker": "127.0.0.1",
+    "port": "1883",
+    "clientid": "",
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "usetls": false
+  },
+  {
+    "id": "sep-broker-b",
+    "type": "mqtt-broker",
+    "name": "Isolated test broker b",
+    "broker": "127.0.0.1",
+    "port": "1883",
+    "clientid": "",
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "usetls": false
+  },
+  {
+    "id": "sep-in-a",
+    "type": "mqtt in",
+    "z": "sep-tab",
+    "name": "demo/press01/#",
+    "topic": "demo/press01/#",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "sep-broker-a",
+    "inputs": 0,
+    "x": 180,
+    "y": 100,
+    "wires": [
+      [
+        "sep-debug-a"
+      ]
+    ]
+  },
+  {
+    "id": "sep-debug-a",
+    "type": "debug",
+    "z": "sep-tab",
+    "name": "Observe a",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "true",
+    "x": 430,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "sep-in-b",
+    "type": "mqtt in",
+    "z": "sep-tab",
+    "name": "demo/press01/state",
+    "topic": "demo/press01/state",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "sep-broker-b",
+    "inputs": 0,
+    "x": 180,
+    "y": 180,
+    "wires": [
+      [
+        "sep-debug-b"
+      ]
+    ]
+  },
+  {
+    "id": "sep-debug-b",
+    "type": "debug",
+    "z": "sep-tab",
+    "name": "Observe b",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "true",
+    "x": 430,
+    "y": 180,
+    "wires": []
+  }
+]

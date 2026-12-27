@@ -1,0 +1,30 @@
+{
+  "checked_at_utc": "2026-12-27T10:18:27.933895+00:00",
+  "clean_npm_ci": true,
+  "runs": [
+    {
+      "nodeRed": "5.0.12",
+      "broker": "aedes 0.51.3",
+      "published": 1,
+      "received": {
+        "shared-debug-a": 1,
+        "shared-debug-b": 1,
+        "sep-debug-a": 1,
+        "sep-debug-b": 1
+      },
+      "limitation": "Observed with this test broker and configuration only."
+    },
+    {
+      "nodeRed": "5.0.12",
+      "broker": "synthetic per-subscription copies",
+      "published": 1,
+      "received": {
+        "shared-debug-a": 2,
+        "shared-debug-b": 2,
+        "sep-debug-a": 1,
+        "sep-debug-b": 1
+      },
+      "limitation": "Observed with this test broker and configuration only."
+    }
+  ]
+}

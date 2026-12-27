@@ -1,0 +1,84 @@
+[
+  {
+    "id": "shared-tab",
+    "type": "tab",
+    "label": "Shared connection",
+    "disabled": true,
+    "info": "Synthetic test only. Enable only with an isolated broker."
+  },
+  {
+    "id": "shared-broker-a",
+    "type": "mqtt-broker",
+    "name": "Isolated test broker a",
+    "broker": "127.0.0.1",
+    "port": "1883",
+    "clientid": "",
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "usetls": false
+  },
+  {
+    "id": "shared-in-a",
+    "type": "mqtt in",
+    "z": "shared-tab",
+    "name": "demo/press01/#",
+    "topic": "demo/press01/#",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "shared-broker-a",
+    "inputs": 0,
+    "x": 180,
+    "y": 100,
+    "wires": [
+      [
+        "shared-debug-a"
+      ]
+    ]
+  },
+  {
+    "id": "shared-debug-a",
+    "type": "debug",
+    "z": "shared-tab",
+    "name": "Observe a",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "true",
+    "x": 430,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "shared-in-b",
+    "type": "mqtt in",
+    "z": "shared-tab",
+    "name": "demo/press01/state",
+    "topic": "demo/press01/state",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "shared-broker-a",
+    "inputs": 0,
+    "x": 180,
+    "y": 180,
+    "wires": [
+      [
+        "shared-debug-b"
+      ]
+    ]
+  },
+  {
+    "id": "shared-debug-b",
+    "type": "debug",
+    "z": "shared-tab",
+    "name": "Observe b",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "true",
+    "x": 430,
+    "y": 180,
+    "wires": []
+  }
+]

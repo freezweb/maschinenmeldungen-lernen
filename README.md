@@ -49,3 +49,5 @@ Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/in
 [Teilfertigung und offene Mengen in ERPNext prüfen](vorgangsmengen/ERPNext-Teilfertigung.md)
 
 [Konkurrierende Chargenreservierungen im Folgegang prüfen](lot-transfer-ledger/) · [Technische Beschreibung](lot-transfer-ledger/README.md)
+
+[Node-RED: überlappende MQTT-Eingänge im lokalen Test](node-red-mqtt-overlap/) – mit zwei Broker-Konfigurationen.
