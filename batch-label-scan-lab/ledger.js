@@ -28,5 +28,23 @@
   function csv(records) {
     return ['label_id,lot,quantity', ...records.map(r => `${r.id},${r.lot},${r.quantity}`)].join('\n') + '\n';
   }
-  return { labels, expected, add, totals, csv };
+  function restoreCsv(text) {
+    if (typeof text !== 'string' || text.length > 4096) return { error: 'CSV is too large' };
+    const lines = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').split('\n');
+    if (lines.at(-1) === '') lines.pop();
+    if (lines.shift() !== 'label_id,lot,quantity' || lines.length > Object.keys(labels).length)
+      return { error: 'Invalid CSV header or row count' };
+    let records = [];
+    for (const line of lines) {
+      const fields = line.split(',');
+      if (fields.length !== 3 || !/^[1-9][0-9]*$/.test(fields[2])) return { error: 'Invalid CSV row' };
+      const [id, lot, quantity] = fields;
+      if (!Object.hasOwn(labels, id) || labels[id].lot !== lot) return { error: 'Unknown label or lot' };
+      const result = add(records, id, quantity);
+      if (result.error) return result;
+      records = result.records;
+    }
+    return { records };
+  }
+  return { labels, expected, add, totals, csv, restoreCsv };
 });

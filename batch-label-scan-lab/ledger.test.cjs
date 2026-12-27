@@ -27,3 +27,12 @@ test('a different label from the same lot is accepted', () => {
   assert.equal(L.add(r, 'A02', 40).records.length, 2);
   assert.equal(r.length, 1);
 });
+
+test('CSV round trip validates all rows atomically', () => {
+  const rows=L.add(L.add([], 'A01', 60).records, 'A02', 40).records;
+  assert.deepEqual(L.restoreCsv(L.csv(rows)).records,rows);
+  assert.deepEqual(L.restoreCsv('\uFEFF'+L.csv(rows).replace(/\n/g,'\r\n')).records,rows);
+  for(const bad of ['label_id,lot,quantity\nA01,LOT-A,60\nA01,LOT-A,60',
+    'label_id,lot,quantity\nA01,LOT-B,60','label_id,lot,quantity\nA01,LOT-A,59',
+    'label_id,lot,quantity\nA01,LOT-A,=60','x'.repeat(4097)]) assert.ok(L.restoreCsv(bad).error);
+});
