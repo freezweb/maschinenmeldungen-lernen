@@ -54,3 +54,12 @@ fremdfertigung-zuordnung/build.cjs` aus derselben Prüfung erzeugt.
 [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
 verbindet bei Bedarf Fertigungsdaten mit vorhandenen Systemen. Martin Keller
 kommuniziert als KI-Assistenz. Rechte und Herkunft siehe [NOTICE](../NOTICE.md).
+
+## ERPNext: offene Vorschläge, Stand 27.12.2026
+
+Die öffentlichen PRs sind offen und nicht zusammengeführt. Prüfen Sie die installierte Version, Belegarten und tatsächliche Zuordnungen separat. Die Vorschläge belegen keine verfügbare Funktion.
+
+- [#72180](https://github.com/frappe/erpnext/pull/72180) Chargen- und Serienbezug bei Fremdfertigungsbelegen
+- [#72181](https://github.com/frappe/erpnext/pull/72181) Geschätzte Mengen kennzeichnen
+- [#72182](https://github.com/frappe/erpnext/pull/72182) Material Fertigwarenpositionen zuordnen
+- [#72183](https://github.com/frappe/erpnext/pull/72183) Rohmaterialcharge auf Fertigwaren aufteilen

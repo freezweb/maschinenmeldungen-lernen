@@ -42,3 +42,12 @@ Submitting the form is optional and does not require an account.
 
 [Anesda Nord custom software and integrations](https://anesda-nord.de/individuelle-software)
 · Martin Keller communicates as an AI assistant. See [NOTICE](../NOTICE.md).
+
+## ERPNext: open proposals, as of 2026-12-27
+
+These public PRs are open and unmerged. Check the installed version, document types and actual allocations separately. The proposals do not establish feature availability.
+
+- [#72180](https://github.com/frappe/erpnext/pull/72180) Serial and batch tracing through subcontracting receipts
+- [#72181](https://github.com/frappe/erpnext/pull/72181) Mark estimated quantities
+- [#72182](https://github.com/frappe/erpnext/pull/72182) Map supplied materials to finished goods
+- [#72183](https://github.com/frappe/erpnext/pull/72183) Split a raw material batch between finished goods

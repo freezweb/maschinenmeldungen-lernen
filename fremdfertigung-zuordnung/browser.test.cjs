@@ -61,3 +61,9 @@ test('download contains the selected uncertain path and releases its object URL'
   assert.equal(anchor.download, 'chargenweg-beispiel.txt');
   assert.ok(anchor.clicked); assert.equal(revoked, 'blob:example');
 });
+
+test('upstream proposals are labelled open and linked', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  for (const n of [72180, 72181, 72182, 72183]) assert.ok(html.includes('https://github.com/frappe/erpnext/pull/' + n));
+  assert.ok(html.includes('offen und nicht zusammengeführt'));
+});
