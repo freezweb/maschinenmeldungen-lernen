@@ -35,3 +35,12 @@ test('page uses local script and no submitting form action', () => {
   assert.match(html, /<form id="brief-form">/);
   assert.doesNotMatch(html, /<form[^>]+action=/i);
 });
+
+test('other-only inquiry does not claim a production or batch category', () => {
+  for (const flows of [['other'], [], ['unknown']]) {
+    const url = new URL(inquiryUrl(flows));
+    assert.equal(url.searchParams.get('thema'), 'software');
+    assert.equal(url.searchParams.has('beispiel'), false);
+    assert.deepEqual([...url.searchParams.keys()], ['thema','utm_source','utm_medium','utm_campaign']);
+  }
+});
