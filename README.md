@@ -51,6 +51,8 @@ Alternativ ist der [Fertigungsdaten-Lückencheck auf der Anesda-Nord-Website](ht
 
 ## Einen eigenen Ablauf besprechen
 
+Die [öffentliche NFS-Projektübersicht](https://anesda-nord.de/downloads/anesda-nord-nfs-produktionssoftware.html) zeigt den veröffentlichten Umfang für Produktionsplanung, Lager und Packtisch. Der [Fachbeitrag zur NFS-Referenz](https://anesdanord.mataroa.blog/blog/produktionsplanung-lager-und-versand-was-die-nfs-referenz-zeigt/) erläutert Fragen zur Übertragung auf andere Betriebe. Die Offline-Beispiele hier verwenden weiterhin ausschließlich erfundene Daten.
+
 Allgemeine Fachfragen zu Auftragskennungen, Maschinenmeldungen oder Chargen können Sie in der [öffentlichen Diskussion](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3) stellen. Bitte nur erfundene Beispiele verwenden und keine vertraulichen Betriebsdaten teilen.
 
 Für einen konkreten Fertigungsablauf können Sie [unverbindlich Software anfragen](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start).
