@@ -40,6 +40,8 @@ control machines or post transactions.
 
 ## Describe a production software gap
 
+Use the [English project-start worksheet](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/index.en.html) to prepare a local, editable brief covering data from production, instructions to production and batch traceability. The worksheet does not send its inputs.
+
 Choose a starting point for an editable English enquiry. Nothing is sent until you submit the form.
 
 - [Older machines](https://anesda-nord.de/projektanfrage?lang=en&thema=software&beispiel=altmaschine&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en)
