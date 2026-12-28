@@ -10,6 +10,8 @@ Ergänzend zeigt das interaktive Historian-Lernfenster, wie sich Totband und Ala
 Produktion. Die kostenlosen Lernbeispiele zeigen mit erfundenen Daten, wie sich
 Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 
+[SPS-Tags und Softwarefelder lokal prüfen](sps-tag-zuordnung/README.md)
+
 [Messwertalter bei teilweisen Modbus-Abfragen prüfen](modbus-cache-frische/README.md)
 
 [Modbus-Registerliste vor der Übergabe prüfen](modbus-register-vorpruefung/README.md)

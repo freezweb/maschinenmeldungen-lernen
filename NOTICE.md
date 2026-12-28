@@ -1,5 +1,7 @@
 # Rechte und Herkunft
 
+`sps-tag-zuordnung/` enthält eigenständigen Lerncode, Tests und erfundene Daten ohne Maschinenanbindung. Die nachfolgenden Rechte- und Herkunftshinweise gelten auch dafür.
+
 `chargen-csv/` enthält eigenständig erstellten Lerncode, Tests und erfundene Daten. Es gelten die nachstehenden Rechte- und Herkunftshinweise. Eine Verbindung zu Produktionssystemen besteht nicht.
 
 `chargen-fefo/` enthält eigenständig erstellten Lerncode, Tests und erfundene Daten. Die folgenden Rechte- und Herkunftshinweise gelten auch dafür.
