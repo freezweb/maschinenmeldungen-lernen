@@ -11,6 +11,8 @@
 
 [Maschinenstillstände prüfen](stillstand-pruefung/) – lokales Browserbeispiel mit erfundenen Daten.
 
+[Maschinenzeiten vergleichen](maschinenzeit-abgleich/) – strikte Reihenfolge bei begründeten Offsetgrenzen prüfen.
+
 [Verspätete Maschinenmeldungen und Auftragsfenster prüfen](auftragszeitfenster/README.md) – mit erfundenen Daten und lokalen Zuordnungskandidaten.
 
 # Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
