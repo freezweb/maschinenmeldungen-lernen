@@ -4,6 +4,8 @@
 
 [Totband und Messwertspeicherung prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/totband-speicherpruefung/)
 
+[Historian: Totband und Alarmdauer offline vergleichen](historian-alarmdauer/README.md) · [Deutsch im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/historian-alarmdauer/index.html) · [English](https://freezweb.github.io/maschinenmeldungen-lernen/historian-alarmdauer/index.en.html)
+
 
 [Öffentliche Fragen zu Produktionsdaten stellen](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3) – bitte nur erfundene Beispiele, keine Betriebs- oder Zugangsdaten.
 
