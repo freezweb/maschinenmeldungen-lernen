@@ -10,6 +10,8 @@ Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 
 [Modbus-Registerliste vor der Übergabe prüfen](modbus-register-vorpruefung/README.md)
 
+[Geräteverfügbarkeit und Datenfrische mit OpenTelemetry prüfen](otlp-device-freshness/README.md)
+
 [Offline-Paket als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/modbus-register-vorpruefung-v1.0.0)
 
 [English version](https://anesda-nord.de/downloads/anesda-nord-modbus-register-precheck-en.html)
