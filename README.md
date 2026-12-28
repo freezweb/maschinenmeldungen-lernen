@@ -1,5 +1,7 @@
 # Produktionsdaten und Chargen für den Mittelstand
 
+[Maschinenzeiten vergleichen](maschinenzeit-abgleich/) – Reihenfolge bei begrenzter Zeitunsicherheit prüfen.
+
 [Totband und Messwertspeicherung prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/totband-speicherpruefung/)
 
 [Historian: Totband und Alarmdauer offline vergleichen](historian-alarmdauer/README.md) · [Deutsch im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/historian-alarmdauer/index.html) · [English](https://freezweb.github.io/maschinenmeldungen-lernen/historian-alarmdauer/index.en.html)
