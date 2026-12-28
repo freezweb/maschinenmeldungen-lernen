@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nacharbeit, Sperrmenge und Ausschuss prüfen | Anesda Nord</title>
+<meta name="description" content="Lokale Lernhilfe für die Fertigung. Beanstandete Mengen auf Nacharbeit, Sperrung, Ausschuss und freigegebene Abweichungen verteilen.">
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;background:#f3f6f8;color:#182b3b;margin:auto;max-width:62rem;padding:clamp(1rem,4vw,2.5rem)}
+h1,h2{line-height:1.2}section{background:white;border:1px solid #c9d5df;border-radius:.7rem;padding:1.2rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem}label{display:block;font-weight:600}
+input{font:inherit;padding:.45rem;max-width:100%;box-sizing:border-box}input[type=number]{width:100%}
+button{font:inherit;padding:.6rem .9rem;background:#15476e;color:white;border:1px solid #15476e;border-radius:.35rem;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #b45b00;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+#result{background:#e8f1f8;padding:1rem;border-radius:.4rem;min-height:2rem}.muted{color:#40566a}
+</style>
+</head>
+<body>
+<main>
+<p class="muted">Anesda Nord · Lokale Lernhilfe · Erfundenes Beispiel</p>
+<h1>Beanstandete Mengen am Arbeitsgang unterscheiden</h1>
+<p>Von 100 Teilen sind 95 gut und 5 beanstandet. Verteilen Sie die 5 auf Nacharbeit, Sperrung, Ausschuss oder eine ausdrücklich freigegebene Abweichung. Die Übung überträgt keine Daten.</p>
+<section>
+<h2>Prüfvorgang</h2>
+<form id="form">
+<label for="id">Vorgangskennung</label>
+<input id="id" value="JC-42/Pruefung-1" required>
+<div class="grid">
+<label>Eingangsmenge <input id="input" type="number" min="0" step="1" value="100" required></label>
+<label>Gutmenge <input id="good" type="number" min="0" step="1" value="95" required></label>
+<label>Beanstandet <input id="rejected" type="number" min="0" step="1" value="5" required></label>
+<label>Nacharbeit <input id="rework" type="number" min="0" step="1" value="2" required></label>
+<label>Gesperrt <input id="hold" type="number" min="0" step="1" value="2" required></label>
+<label>Ausschuss <input id="scrap" type="number" min="0" step="1" value="1" required></label>
+<label>Unter Abweichung akzeptiert <input id="accepted" type="number" min="0" step="1" value="0" required></label>
+</div>
+<p><label><input id="approved" type="checkbox"> Freigabe der Abweichung dokumentiert</label></p>
+<div class="actions">
+<button type="submit">Vorgang lokal prüfen</button>
+<button id="reset" type="button">Übungsstand zurücksetzen</button>
+</div>
+</form>
+<p id="result" role="status" aria-live="polite">Noch kein Vorgang geprüft.</p>
+</section>
+<section>
+<h2>Was bleibt offen?</h2>
+<p>Nacharbeit braucht einen eigenen Rückbezug und eine erneute Prüfung. Sperrmenge bleibt bis zur Entscheidung gesperrt. Ausschuss wird erst nach Entscheidung gebucht. Eine identische Wiederholung derselben Kennung darf die Menge nicht nochmals erhöhen.</p>
+<p>Diese Übung prüft nur Mengen und Wiederholungen im Browser. Sie ist keine ERPNext-Buchung und keine Qualitätsfreigabe. Beim Neuladen wird der Übungsstand verworfen.</p>
+</section>
+</main>
+<script src="disposition.js"></script>
+<script>
+const ledger = new Map(), form = document.getElementById('form'), result = document.getElementById('result');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const record = {id:document.getElementById('id').value.trim(), approved:document.getElementById('approved').checked};
+  for (const field of Disposition.fields) record[field] = document.getElementById(field).valueAsNumber;
+  const checked = Disposition.apply(ledger, record);
+  result.textContent = checked.reason + (checked.ok && !checked.duplicate
+    ? ' Freigegeben im Beispiel: ' + checked.released + ', offen: ' + checked.open + ', Ausschuss: ' + checked.scrap + '.' : '');
+});
+document.getElementById('reset').addEventListener('click', () => {
+  ledger.clear(); form.reset(); result.textContent = 'Lokaler Übungsstand zurückgesetzt.';
+});
+</script>
+</body>
+</html>
