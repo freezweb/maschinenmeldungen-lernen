@@ -40,6 +40,7 @@
   const error = document.getElementById('flow-error');
   function clearResult() {
     result.hidden = true; preview.value = ''; error.hidden = true;
+    document.body.classList.remove('printing-brief'); document.getElementById('print-brief').textContent = '';
     error.textContent = 'Bitte mindestens einen Datenweg auswählen.';
   }
   form.addEventListener('input', clearResult);
@@ -69,6 +70,17 @@
     document.getElementById('inquiry').href = inquiryUrl(values.flow);
     result.hidden = false;
     result.scrollIntoView({block:'nearest'});
+  });
+  const printBrief = document.getElementById('print-brief');
+  function finishPrint() {
+    document.body.classList.remove('printing-brief'); printBrief.textContent = '';
+  }
+  window.addEventListener('afterprint', finishPrint);
+  document.getElementById('print').addEventListener('click', () => {
+    if (result.hidden || !preview.value) return;
+    printBrief.textContent = preview.value;
+    document.body.classList.add('printing-brief');
+    try { window.print(); } catch (error) { finishPrint(); throw error; }
   });
   document.getElementById('download').addEventListener('click', () => {
     if (result.hidden || !preview.value) return;
