@@ -1,5 +1,7 @@
 [Download offline learning package 1.14.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.14.0/Anesda-Nord-Software-Lernpaket-v1.14.0.zip)
 
+[Check device availability and data freshness with OpenTelemetry](otlp-device-freshness/README.en.md)
+
 [Interactive machine-event AI readiness example](https://freezweb.github.io/maschinenmeldungen-lernen/industrial-ai-data-readiness/en/)
 
 [Rework or retransmission?](nacharbeit-meldung/README.en.md) – local checks with fictional pieces.

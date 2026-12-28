@@ -1,5 +1,7 @@
 [Offline-Lernpaket 1.14.0 direkt herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.14.0/Anesda-Nord-Software-Lernpaket-v1.14.0.zip)
 
+[Geräteverfügbarkeit und Datenfrische mit OpenTelemetry prüfen](otlp-device-freshness/README.md)
+
 [Totband und Messwertspeicherung prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/totband-speicherpruefung/)
 
 
