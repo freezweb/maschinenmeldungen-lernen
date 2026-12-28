@@ -173,6 +173,8 @@ The [rounding example](fertigung-rundung/README.en.md) uses fictional quantities
 
 ## Turn a learning question into a bounded software request
 
+Use the [English project-start worksheet](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/index.en.html) to prepare a local brief for production data, instructions and batch traceability. The worksheet does not send your inputs.
+
 The [English fictitious request example](ANFRAGEBEISPIEL.en.md) shows how a small business can describe a gap between order and shipment lists. The English request is included in v1.3.0 alongside the German original; older ZIP versions remain unchanged. For an initial discussion, describe:
 
 - What is compared or copied manually today, and what result would help?

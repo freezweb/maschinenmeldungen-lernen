@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Production software project start | Anesda Nord</title>
+  <style>
+    :root{font:16px/1.5 system-ui,sans-serif;color:#17283c;background:#f3f6fa}
+    body{margin:0} main{max-width:760px;margin:auto;padding:1.5rem}
+    h1,h2{line-height:1.2} fieldset,section{background:white;border:1px solid #c5d0dc;border-radius:.6rem;padding:1rem;margin:1rem 0}
+    legend{font-weight:700} label{display:block;margin:.7rem 0}
+    textarea,input[type=text]{box-sizing:border-box;width:100%;font:inherit;padding:.5rem;border:1px solid #8798aa;border-radius:.3rem}
+    textarea{min-height:5rem} button,a.action{display:inline-block;font:inherit;padding:.55rem .85rem;border:1px solid #17558a;border-radius:.3rem;background:#17558a;color:white;cursor:pointer;text-decoration:none;margin:.25rem .25rem .25rem 0}
+    button.secondary{background:white;color:#17558a} .hint{color:#394e64;font-size:.95rem}
+    [hidden]{display:none!important} :focus-visible{outline:3px solid #cf6500;outline-offset:2px}
+  </style>
+  <script defer src="brief.en.js"></script>
+</head>
+<body><main>
+  <header>
+    <p>Anesda Nord · Free offline worksheet · <a href="index.html" lang="de">Deutsch</a></p>
+    <h1>Prepare a production software project</h1>
+    <p>Describe one workflow between production, inventory and existing software. The worksheet creates a summary on your device.</p>
+    <p class="hint">Do not enter confidential data, real batch numbers or credentials. The worksheet does not transmit your inputs.</p>
+  </header>
+  <form id="brief-form">
+    <fieldset><legend>1. Workflow and outcome</legend>
+      <label>What workflow should improve?
+        <textarea name="process" required maxlength="1000" placeholder="For example, partial quantities are copied from paper lists."></textarea></label>
+      <label>What should be possible afterwards?
+        <textarea name="outcome" required maxlength="1000" placeholder="For example, see the open quantity per order."></textarea></label>
+    </fieldset>
+    <fieldset><legend>2. Data flows</legend>
+      <label><input type="checkbox" name="flow" value="from"> Capture data from production</label>
+      <label><input type="checkbox" name="flow" value="to"> Send orders or instructions to production</label>
+      <label><input type="checkbox" name="flow" value="batch"> Associate material batches and shipments</label>
+      <label><input type="checkbox" name="flow" value="other"> Other workflow</label>
+      <label>Which systems or documents are involved?
+        <textarea name="systems" maxlength="1000" placeholder="For example, ERP, machine display and inventory list; no credentials."></textarea></label>
+      <p class="hint" id="flow-error" role="alert" hidden>Please select at least one data flow.</p>
+    </fieldset>
+    <fieldset><legend>3. Open questions and acceptance</legend>
+      <label>What should happen when data is missing or inconsistent?
+        <textarea name="exception" maxlength="1000" placeholder="For example, refer the case to the shift lead."></textarea></label>
+      <label>How will you know the workflow works?
+        <textarea name="acceptance" required maxlength="1000" placeholder="For example, a repeated message does not count twice."></textarea></label>
+      <label>Who should review it? Roles are sufficient.
+        <input type="text" name="owner" maxlength="120" placeholder="Production planning, inventory, IT"></label>
+    </fieldset>
+    <button type="submit">Create summary</button>
+    <button type="button" class="secondary" id="example">Insert fictional example</button>
+    <button type="reset" class="secondary">Clear inputs</button>
+  </form>
+  <section id="result" hidden aria-live="polite">
+    <h2>Your local summary</h2>
+    <label for="preview">Review and copy</label>
+    <textarea id="preview" readonly rows="14"></textarea>
+    <button type="button" id="download">Download text file</button>
+    <a class="action" id="inquiry" href="https://anesda-nord.de/projektanfrage?lang=en&amp;thema=software">Open software enquiry</a>
+    <p class="hint">The enquiry opens a separate form. Your worksheet inputs are not transferred automatically. Review what you wish to share.</p>
+  </section>
+  <footer><p class="hint">Anesda Nord · Martin Keller is the disclosed AI assistant. This worksheet creates no booking or technical approval. <a href="https://anesda-nord.de/en/production-software">Production software</a></p></footer>
+</main></body>
+</html>
