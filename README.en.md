@@ -1,5 +1,7 @@
 # Production data and batch traceability for small manufacturers
 
+[Modbus trend window](https://freezweb.github.io/maschinenmeldungen-lernen/modbus-trend-window/) — fictional readings, timing validation and CSV/metadata export.
+
 [Interactive machine-event AI readiness example](https://freezweb.github.io/maschinenmeldungen-lernen/industrial-ai-data-readiness/en/)
 
 **Anesda Nord** develops custom software and interfaces for production.
