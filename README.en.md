@@ -12,7 +12,7 @@ between older machines, ERP and inventory systems.
 
 [Explore the production software service](https://anesda-nord.de/en/production-software) for machine data, work orders, batch traceability and system connections.
 
-[Download offline learning package v1.19.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.19.0/Anesda-Nord-Software-Lernpaket-v1.19.0.zip) – extract the ZIP and open START-HERE.txt.
+[Download offline learning package v1.22.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.22.0/Anesda-Nord-Software-Lernpaket-v1.22.0.zip) – extract the ZIP and open START-HERE.txt.
 
 [Test overlapping Node-RED MQTT inputs](node-red-mqtt-overlap/README.en.md)
 
