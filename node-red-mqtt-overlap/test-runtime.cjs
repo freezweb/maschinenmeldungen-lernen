@@ -6,7 +6,7 @@ const path = require('node:path')
 const net = require('node:net')
 const http = require('node:http')
 const RED = require('node-red')
-const aedesFactory = require('aedes')
+const { Aedes } = require('aedes')
 const mqtt = require('mqtt')
 
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms))
@@ -20,7 +20,7 @@ async function until (predicate, label) {
 async function main () {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'anesda-nodered-test-'))
   const split = process.argv.includes('--split')
-  const broker = split ? require('./split-broker.cjs')() : aedesFactory()
+  const broker = split ? require('./split-broker.cjs')() : await Aedes.createBroker()
   const tcp = net.createServer(broker.handle)
   let publisher, started = false
   const received = {}
@@ -69,7 +69,7 @@ async function main () {
       assert.equal(received['shared-debug-b'], 2)
     }
     console.log(JSON.stringify({ nodeRed: require('node-red/package.json').version,
-      broker: split ? 'synthetic per-subscription copies' : 'aedes 0.51.3', published: 1, received,
+      broker: split ? 'synthetic per-subscription copies' : 'aedes 1.1.1', published: 1, received,
       limitation: 'Observed with this test broker and configuration only.' }, null, 2))
   } finally {
     if (publisher) await new Promise(resolve => publisher.end(true, {}, resolve))

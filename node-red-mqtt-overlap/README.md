@@ -17,6 +17,6 @@ Mit Node.js 24 und npm aus diesem Verzeichnis:
 
 Der Test startet Node-RED und einen ausschließlich an Loopback gebundenen Testbroker auf einem freien Port. Er verwendet ein temporäres Benutzerverzeichnis und schließt die Instanzen anschließend. Die Debug-Knoten werden im Test durch einen Zähler ersetzt. Der erste Lauf verwendet Aedes, der zweite einen bewusst kleinen synthetischen MQTT-3.1.1-Testbroker, der je passendem Abonnement eine Kopie liefert. Dieser Testbroker unterstützt nur die hier benötigten Protokollteile und ist nicht für Produktion geeignet.
 
-Mit Node-RED 5.0.12 und Aedes 0.51.3 wurde eine Veröffentlichung einmal je Eingang beobachtet. Im synthetischen Kopienlauf erhielten die beiden gemeinsam verbundenen Eingänge je zwei Nachrichten, die getrennten Eingänge je eine. Das beweist keine allgemeine Zustellgarantie und ersetzt keine Prüfung des eigenen Brokers.
+Mit Node-RED 5.0.12 und Aedes 1.1.1 wurde eine Veröffentlichung einmal je Eingang beobachtet. Im synthetischen Kopienlauf erhielten die beiden gemeinsam verbundenen Eingänge je zwei Nachrichten, die getrennten Eingänge je eine. Das beweist keine allgemeine Zustellgarantie und ersetzt keine Prüfung des eigenen Brokers.
 
 Hintergrund zur Node-RED-Diskussion: [Issue 5962](https://github.com/node-red/node-red/issues/5962). Die Beispiele sind eigenständig und verwenden ausschließlich erfundene Topics. Erstellt für Anesda Nord von Martin Keller, offengelegte KI-Assistenz. Rechte und Herkunft siehe [NOTICE](../NOTICE.md).
