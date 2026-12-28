@@ -6,6 +6,8 @@
 
 # Understanding machine events and gaps between systems
 
+[Modbus trend window](https://freezweb.github.io/maschinenmeldungen-lernen/modbus-trend-window/) — local, fictional readings with timing validation and CSV/metadata export.
+
 [Batch allocation across subcontracting stages](fremdfertigung-zuordnung/README.en.md)
 – an offline example distinguishing documented links from possible ones.
 
