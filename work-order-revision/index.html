@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which work-order revision applies? | Anesda Nord</title>
+<meta name="description" content="Explore fictional work-order revisions and production feedback in a local browser example.">
+<style>
+*{box-sizing:border-box}body{font:1rem/1.6 system-ui,sans-serif;color:#17252d;background:#f5f8fa;max-width:70rem;margin:auto;padding:clamp(1rem,3vw,2rem)}
+header,nav,.actions{display:flex;gap:1rem;flex-wrap:wrap}header{justify-content:space-between}a{color:#00617e;text-underline-offset:.18em}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;max-width:24ch}h2,h3{line-height:1.3}p{max-width:76ch}
+.panel,.facts section{background:white;border:1px solid #c5d5dc;border-radius:.7rem;padding:clamp(1rem,3vw,1.5rem);margin-block:1rem}
+label{display:block;font-weight:700}select,button{font:inherit;padding:.65rem;max-width:100%;border:2px solid #00617e;border-radius:.3rem}
+select{width:100%;background:white;color:inherit}button{background:#00617e;color:white;font-weight:700;cursor:pointer}.secondary{background:white;color:#00617e}
+.actions{margin-top:1rem}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.warning{border-left:4px solid #9c5c00;padding:.6rem 1rem;background:#fff2d6}:focus-visible{outline:3px solid #17252d;outline-offset:3px}
+footer{margin-top:2rem;border-top:1px solid #c5d5dc}li{overflow-wrap:anywhere}[hidden]{display:none!important}
+@media(max-width:650px){.facts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong>Anesda Nord · Understanding production data</strong><nav aria-label="Related pages"><a href="https://anesda-nord.de/en/production-software">Production software</a><a href="https://anesda-nord.de/downloads/anesda-nord-auftragsstand-beispiel.html" lang="de">Deutsch</a></nav></header>
+<main>
+<p><strong>Free browser exercise · entirely fictional data</strong></p>
+<h1>Which work-order revision applies in production?</h1>
+<p>An order changes from ten to twelve units. The new revision is approved and received at the workstation. Work so far used the old revision. Which revision should receive the quantity feedback?</p>
+<p>Order instructions go <strong>into production</strong>. Good quantities, scrap and status come <strong>back with their order reference</strong>. This example separates receipt, approval and implementation. It does not calculate a real remaining quantity.</p>
+<section class="panel" aria-labelledby="selection-title">
+<h2 id="selection-title">Try a situation</h2>
+<label for="situation">Fictional workflow</label>
+<select id="situation">
+<option value="wechsel">New revision received, old revision used</option>
+<option value="wiederholung">The same quantity message arrives twice</option>
+<option value="widerspruch">One message ID reports two quantities</option>
+<option value="unbekannt">A message refers to an unknown revision</option>
+<option value="entwurf">A received draft has not been approved</option>
+</select>
+<div class="actions"><button id="pruefen" disabled type="button">Check situation</button><button id="zuruecksetzen" disabled type="button" class="secondary">Reset example</button></div>
+<p id="status" role="status" aria-live="polite">JavaScript is required for the interactive examples.</p>
+<p id="fehler" role="alert" hidden>The selection or example could not be checked. No partial result is displayed.</p>
+<div id="ergebnis" hidden>
+<h2>DEMO-A10 · Data in both directions</h2>
+<div class="facts"><section><h3>Into production</h3><p id="freigabe"></p><p id="umsetzung"></p></section><section><h3>From production</h3><p id="eingang"></p></section></div>
+<h3>Example assessment</h3><ul id="meldungen"></ul><p id="wechsel" class="warning"></p>
+<p><strong>No real remaining quantity or completion status.</strong> Known feedback stays separate by revision. Held quantities do not mean nothing was produced.</p>
+</div>
+<noscript><p>The explanation remains readable. The five situations require JavaScript.</p></noscript>
+</section>
+<h2>What information is missing in your workflow?</h2>
+<ol><li>Which system owns the order, parts and approved revision?</li><li>How do the relevant instructions reach the workstation or agreed machine interface?</li><li>Who confirms implementation of a new revision, and how are remaining tasks under the old revision handled?</li><li>Which identifier links each quantity, quality and status message to the revision actually used?</li></ol>
+<p>These questions help identify a possible software gap while including existing applications and support. A general description or fictional data is enough for an initial discussion.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?lang=en&amp;thema=software&amp;utm_source=work-order-revision-en&amp;utm_medium=lernwerkzeug&amp;utm_campaign=auftragsstand">Discuss a software project</a> · <a href="mailto:martin.keller@anesda-nord.de">Martin’s shared mailbox</a></p>
+<details><summary>Example rules and limits</summary>
+<p>Five fixed situations, no file imports or free inputs. Calculations run locally without automatic storage, data transfer or production connection. Approval, receipt and implementation are fictional attributes. The highest approved revision is a teaching rule. Identical messages count once within the complete example; conflicting groups, unknown revisions and revisions not implemented are held for review.</p>
+<p>Real sources, complete history, cancellation, units, quality approval, persistent processing state, transactions and restart rules are not covered. No machine, ERP, safety or integration approval is implied. Quantities from different revisions are not combined into a remaining quantity.</p></details>
+</main>
+<footer><p>Anesda Nord UG (haftungsbeschränkt), Lanz. Martin Keller is the disclosed AI assistant, not a natural person. Responsible managing director Daniel Eschenlohr. No human technical author review is claimed.</p>
+<p><a href="https://anesda-nord.de/impressum">Legal notice (German)</a> · <a href="https://anesda-nord.de/datenschutz">Privacy (German)</a></p><p>© 2026 Anesda Nord. All rights reserved.</p></footer>
+<script>
+function pruefeAuftragsstand(input) {
+  if (!input || input.beispiel !== 'HYPOTHETISCH' || input.auftrag !== 'DEMO-A10' ||
+      !Array.isArray(input.staende) || !Array.isArray(input.meldungen) ||
+      input.staende.length < 1 || input.staende.length > 20 || input.meldungen.length > 100) throw Error('Beispieleingabe ungueltig');
+  const keys = (r, expected) => r && typeof r === 'object' && !Array.isArray(r) &&
+    Object.keys(r).sort().join(',') === expected.slice().sort().join(',');
+  const qty = n => Number.isSafeInteger(n) && n >= 0 && n <= 1000000;
+  const revision = n => Number.isSafeInteger(n) && n >= 1 && n <= 10000;
+  const states = new Map();
+  for (const r of input.staende) {
+    if (!keys(r,['revision','soll','freigegeben','empfangen','umgesetzt']) || !revision(r.revision) || !qty(r.soll) ||
+        !['freigegeben','empfangen','umgesetzt'].every(k => typeof r[k] === 'boolean') ||
+        (r.umgesetzt && (!r.empfangen || !r.freigegeben)) || states.has(r.revision)) throw Error('Auftragsstaende ungueltig');
+    states.set(r.revision, r);
+  }
+  const approved = [...states.values()].filter(r => r.freigegeben).sort((a,b) => a.revision-b.revision);
+  const current = approved.at(-1);
+  const groups = new Map();
+  for (const r of input.meldungen) {
+    if (!keys(r,['id','revision','gut','ausschuss']) || typeof r.id !== 'string' ||
+        !/^DEMO-M[0-9]{2}$/.test(r.id) || !revision(r.revision) || !qty(r.gut) || !qty(r.ausschuss)) throw Error('Meldung ungueltig');
+    if (!groups.has(r.id)) groups.set(r.id, []);
+    groups.get(r.id).push(r);
+  }
+  const sums = new Map(); const held = []; let repeats = 0;
+  for (const [id, rows] of [...groups.entries()].sort(([a],[b]) => a.localeCompare(b))) {
+    const r = rows[0];
+    if (rows.some(x => x.revision !== r.revision || x.gut !== r.gut || x.ausschuss !== r.ausschuss)) {
+      held.push({id,grund:'widerspruechliche_meldung'}); continue;
+    }
+    const state = states.get(r.revision);
+    if (!state) { held.push({id,grund:'auftragsstand_unbekannt'}); continue; }
+    if (!state.freigegeben || !state.umgesetzt) { held.push({id,grund:'stand_nicht_freigegeben_oder_umgesetzt'}); continue; }
+    repeats += rows.length-1;
+    if (!sums.has(r.revision)) sums.set(r.revision, {revision:r.revision,gut:0,ausschuss:0,meldungen:0});
+    const sum = sums.get(r.revision); sum.gut+=r.gut; sum.ausschuss+=r.ausschuss; sum.meldungen++;
+  }
+  return {
+    auftrag:input.auftrag,
+    aktueller_freigegebener_stand:current ? {...current} : null,
+    bekannte_rueckmeldungen_je_stand:[...sums.values()].sort((a,b) => a.revision-b.revision),
+    identische_wiederholungen:repeats,
+    klaerfaelle:held,
+    standwechsel_zu_klaeren:!!current && ([...sums.keys()].some(n => n !== current.revision) || !current.umgesetzt),
+    reale_restmengen_und_fertigstatus:'nicht_bestimmt',
+    vollstaendigkeit:'nicht_bewiesen'
+  };
+}
+
+'use strict';
+function mountOrderView(document, calculate) {
+ const choose=document.getElementById('situation'), answer=document.getElementById('ergebnis');
+ const status=document.getElementById('status'), list=document.getElementById('meldungen');
+ const base=()=>({beispiel:'HYPOTHETISCH',auftrag:'DEMO-A10',staende:[
+  {revision:1,soll:10,freigegeben:true,empfangen:true,umgesetzt:true},
+  {revision:2,soll:12,freigegeben:true,empfangen:true,umgesetzt:false}],
+  meldungen:[{id:'DEMO-M01',revision:1,gut:4,ausschuss:1}]});
+ const reasons={widerspruechliche_meldung:'Conflicting values under the same message ID. Hold the entire group.',
+  auftragsstand_unbekannt:'The revision is unknown. No assignment to the latest revision is inferred.',
+  stand_nicht_freigegeben_oder_umgesetzt:'The revision is not approved or not yet implemented. Hold the feedback for review.'};
+ function fixture(key) {
+  const x=base();
+  if(key==='wiederholung') x.meldungen.push({...x.meldungen[0]});
+  else if(key==='widerspruch') x.meldungen.push({...x.meldungen[0],gut:5});
+  else if(key==='unbekannt') x.meldungen[0].revision=9;
+  else if(key==='entwurf') {x.staende.push({revision:3,soll:20,freigegeben:false,empfangen:true,umgesetzt:false});x.meldungen[0].revision=3;}
+  else if(key!=='wechsel') throw Error('Invalid selection');
+  return x;
+ }
+ function clear() {
+  answer.hidden=true;list.replaceChildren();document.getElementById('fehler').hidden=true;
+  status.textContent='Selection changed. Check the situation.';
+ }
+ function add(text) {const li=document.createElement('li');li.textContent=text;list.append(li);}
+ function show() {
+  clear();
+  try {
+   const data=fixture(choose.value), r=calculate(data), current=r.aktueller_freigegebener_stand;
+   document.getElementById('freigabe').textContent=current?'Revision '+current.revision+' · target '+current.soll+' units · approved':'No approved revision known';
+   document.getElementById('umsetzung').textContent=current?(current.empfangen?'Received':'Not received')+' · '+(current.umgesetzt?'Implementation confirmed in example':'Implementation not yet confirmed'):'No implementation statement';
+   document.getElementById('eingang').textContent=data.meldungen.map(m=>m.id+' / revision '+m.revision+': '+m.gut+' good, '+m.ausschuss+' scrap').join(' · ');
+   for(const row of r.bekannte_rueckmeldungen_je_stand) add('Revision '+row.revision+': '+row.gut+' good, '+row.ausschuss+' scrap from '+row.meldungen+' unique message(s). Not reassigned.');
+   for(const row of r.klaerfaelle) add(row.id+': '+reasons[row.grund]);
+   if(r.identische_wiederholungen) add(r.identische_wiederholungen+' identical repeat(s) not added again.');
+   document.getElementById('wechsel').textContent=r.standwechsel_zu_klaeren?'Clarify the revision change: receipt is not implementation. Feedback stays with its stated revision.':'No additional revision-change clarification from these example attributes. This is not a real approval.';
+   status.textContent='Fictional example checked. No real remaining quantity or completion status determined.';
+   answer.hidden=false;
+  } catch {
+   document.getElementById('fehler').hidden=false;status.textContent='No result created.';
+  }
+ }
+ choose.addEventListener('change',clear);
+ document.getElementById('pruefen').addEventListener('click',show);
+ document.getElementById('zuruecksetzen').addEventListener('click',()=>{choose.value='wechsel';clear();status.textContent='Example reset. Check the situation.';});
+ choose.value='wechsel';clear();status.textContent='Example ready. Check the situation.';
+ document.getElementById('pruefen').disabled=false;document.getElementById('zuruecksetzen').disabled=false;
+}
+mountOrderView(document, pruefeAuftragsstand);
+</script>
+</body>
+</html>
