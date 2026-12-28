@@ -38,6 +38,15 @@ between older machines, ERP and inventory systems.
 or browse the [complete learning guide](LEARNING-GUIDE.en.md). Examples do not
 control machines or post transactions.
 
+## Describe a production software gap
+
+Choose a starting point for an editable English enquiry. Nothing is sent until you submit the form.
+
+- [Older machines](https://anesda-nord.de/projektanfrage?lang=en&thema=software&beispiel=altmaschine&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en)
+- [Production orders](https://anesda-nord.de/projektanfrage?lang=en&thema=software&beispiel=produktion&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en)
+- [Batch traceability](https://anesda-nord.de/projektanfrage?lang=en&thema=software&beispiel=charge&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en)
+- [Separate systems](https://anesda-nord.de/projektanfrage?lang=en&thema=software&beispiel=systeme&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en)
+
 For a real workflow, [describe your software project without obligation](https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en).
 Please omit passwords and confidential business data.
 For general technical questions, use the [public discussion](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3). English questions are welcome. Share only fictional examples.
