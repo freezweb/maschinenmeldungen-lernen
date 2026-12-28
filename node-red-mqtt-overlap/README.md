@@ -19,7 +19,7 @@ Mit Node.js 24 und npm aus diesem Verzeichnis:
 
 Der Test startet Node-RED und einen ausschließlich an Loopback gebundenen Testbroker auf einem freien Port. Er verwendet ein temporäres Benutzerverzeichnis und schließt die Instanzen anschließend. Die Debug-Knoten werden im Test durch einen Zähler ersetzt. Der erste Lauf verwendet Aedes, der zweite einen bewusst kleinen synthetischen MQTT-3.1.1-Testbroker, der je passendem Abonnement eine Kopie liefert. Dieser Testbroker unterstützt nur die hier benötigten Protokollteile und ist nicht für Produktion geeignet.
 
-Mit Node-RED 5.0.12 und Aedes 0.51.3 wurde eine Veröffentlichung einmal je Eingang beobachtet. Im synthetischen Kopienlauf erhielten die beiden gemeinsam verbundenen Eingänge je zwei Nachrichten, die getrennten Eingänge je eine. Das beweist keine allgemeine Zustellgarantie und ersetzt keine Prüfung des eigenen Brokers.
+Mit Node-RED 5.0.12 und Aedes 1.1.1 wurde eine Veröffentlichung einmal je Eingang beobachtet. Im synthetischen Kopienlauf erhielten die beiden gemeinsam verbundenen Eingänge je zwei Nachrichten, die getrennten Eingänge je eine. Das beweist keine allgemeine Zustellgarantie und ersetzt keine Prüfung des eigenen Brokers.
 
 [Beschreiben Sie Ihren konkreten Software- oder Schnittstellenbedarf unverbindlich](https://anesda-nord.de/projektanfrage?thema=software&beispiel=systeme&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=node-red-mqtt-ueberlappung)
 

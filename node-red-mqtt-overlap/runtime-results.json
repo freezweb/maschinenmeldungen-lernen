@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-27T10:18:27.933895+00:00",
+  "checked_at_utc": "2026-12-28T16:47:20.077317+00:00",
   "clean_npm_ci": true,
   "runs": [
     {
       "nodeRed": "5.0.12",
-      "broker": "aedes 0.51.3",
+      "broker": "aedes 1.1.1",
       "published": 1,
       "received": {
         "shared-debug-a": 1,

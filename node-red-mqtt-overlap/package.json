@@ -7,7 +7,7 @@
     "test": "node test-runtime.cjs && node test-runtime.cjs --split"
   },
   "dependencies": {
-    "aedes": "0.51.3",
+    "aedes": "1.1.1",
     "mqtt": "5.18.1",
     "mqtt-packet": "9.0.2",
     "node-red": "5.0.12"
