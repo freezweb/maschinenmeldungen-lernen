@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check PLC tag mappings to software fields</title>
+  <style>
+    body { font: 1rem/1.5 system-ui,sans-serif; max-width: 62rem; margin: auto; padding: 1.2rem; color: #172635; background: #f5f8fa }
+    main { background: white; padding: 1.4rem; border-radius: .6rem }
+    h1 { line-height: 1.2 } textarea { width: 100%; box-sizing: border-box; min-height: 12rem; font: .9rem/1.4 monospace }
+    button,input { font: inherit; margin: .35rem .3rem .35rem 0 } button { padding: .45rem .8rem; cursor: pointer }
+    table { border-collapse: collapse; width: 100%; overflow-wrap: anywhere } th,td { border: 1px solid #aebcc7; padding: .45rem; text-align: left; vertical-align: top }
+    .ok { color: #17613c } .bad { color: #922b17 } .note { border-left: .3rem solid #21638c; padding-left: .8rem }
+    :focus-visible { outline: 3px solid #21638c; outline-offset: 2px }
+  </style>
+  <script defer src="validate.js"></script>
+  <script defer src="messages.en.js"></script>
+  <script defer src="ui.en.js"></script>
+</head>
+<body><main>
+  <p><a href="index.html" lang="de">Deutsche Version</a></p>
+  <h1>Check PLC tag mappings to software fields</h1>
+  <p>Compare an exported mapping before handing it to production software. The check runs entirely in this browser.</p>
+  <p class="note">No connection to PLCs, ERP systems or machines. A successful structure check does not verify machine operation or safety.</p>
+  <label for="file">Open CSV file</label><br>
+  <input id="file" type="file" accept=".csv,text/csv,text/plain">
+  <p><label for="csv">Or paste CSV</label></p>
+  <textarea id="csv" spellcheck="false"></textarea>
+  <div>
+    <button id="sample" type="button">Load sample data</button>
+    <button id="check" type="button">Check mapping</button>
+    <button id="download" type="button" disabled>Save report</button>
+  </div>
+  <p id="status" role="status" aria-live="polite">Not checked yet.</p>
+  <div style="overflow-x:auto">
+    <table><thead><tr><th>Record</th><th>Source tag</th><th>Target field</th><th>Result</th></tr></thead><tbody id="results"></tbody></table>
+  </div>
+  <p>Expected columns are <code>source_tag;target_field;source_type;target_type;source_unit;target_unit</code>. Supported types are bool, int32, int64, float32, float64, string and timestamp. Units must match exactly or be empty on both sides.</p>
+  <p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=systeme&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=sps-tag-zuordnung">Describe an integration need (German inquiry form)</a>. No CSV data is included.</p>
+  <p>Created for Anesda Nord by Martin Keller, disclosed AI assistant. All sample data is fictional.</p>
+</main></body>
+</html>
