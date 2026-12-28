@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Druckspur prüfen | Anesda Nord</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;color:#142a39;background:#f3f6f8;margin:0}
+main{max-width:920px;margin:auto;padding:2rem 1rem} h1,h2{line-height:1.2}
+section,aside{background:white;border:1px solid #c8d6dd;border-radius:12px;padding:1.2rem;margin:1rem 0}
+textarea{box-sizing:border-box;width:100%;min-height:17rem;font: .9rem/1.5 monospace;padding:.7rem;border:1px solid #617986;border-radius:6px}
+button{font:inherit;padding:.5rem 1rem;margin:.5rem .3rem .5rem 0;cursor:pointer;background:#075578;color:white;border:0;border-radius:6px}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:.5rem;border-bottom:1px solid #c8d6dd;vertical-align:top}
+.scroll{overflow:auto} a{color:#075578} .muted{color:#465f6d}
+</style></head>
+<body><main>
+<p class="muted">Anesda Nord · Produktionsdaten · Offline-Lernhilfe</p>
+<h1>Doppelte Druckversuche im Datenweg eingrenzen</h1>
+<p>Vergleichen Sie Scan, Trigger und Sendeversuch anhand derselben Ereigniskennung. Das Beispiel zeigt erfundene Protokolleinträge und spricht weder Maschine noch Drucker an.</p>
+<section><h2>Protokoll prüfen</h2>
+<p>Bearbeiten Sie die JSON-Liste oder nutzen Sie das Beispiel. <code>source</code> bezeichnet die Quelle, <code>epoch</code> einen Neustartabschnitt und <code>event</code> den ursprünglichen Scanvorgang. <code>stage</code> ist <code>scan</code>, <code>trigger</code> oder <code>send</code>. Verwenden Sie keine vertraulichen Daten.</p>
+<label for="records">Lokale Beispieldaten</label><textarea id="records" spellcheck="false"></textarea>
+<button id="check">Daten auswerten</button><button id="reset">Beispiel zurücksetzen</button>
+<p id="status" role="status" aria-live="polite"></p><div class="scroll"><table><thead><tr><th>Quelle / Abschnitt / Ereignis</th><th>Scan / Trigger / Send</th><th>Hinweise</th></tr></thead><tbody id="results"></tbody></table></div>
+</section>
+<aside><h2>Für die Praxis</h2><p>Eine stabile Kennung am Ursprung vergeben und bei jedem Übergang mitführen. Produktnummern allein reichen bei wiederholten Produkten nicht. Einen Sendeversuch mit Ziel und Ergebnis separat protokollieren. Ein erfolgreicher Socket-Schreibvorgang beweist keinen physischen Ausdruck. Druckerquittung und tatsächlichen Ausdruck gesondert prüfen.</p>
+<p>Die Auswertung zählt vorhandene Einträge. Fehlende Einträge können auch außerhalb des betrachteten Zeitfensters liegen. Sie beweist weder Ursache noch Reihenfolge und verändert keine Daten.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Produktionssoftware</a></p>
+</aside><p class="muted">Martin Keller · offengelegte KI-Assistenz von Anesda Nord</p>
+<script src="trace.js"></script><script>
+const input = document.getElementById('records'), statusNode = document.getElementById('status'), results = document.getElementById('results');
+function run() {
+  results.replaceChildren();
+  try {
+    const rows = Druckspur.analyze(JSON.parse(input.value));
+    for (const r of rows) {
+      const tr = document.createElement('tr');
+      for (const v of [[r.source,r.epoch,r.event].join(' / '),[r.counts.scan,r.counts.trigger,r.counts.send].join(' / '),r.hints.join(' ')]) {
+        const td = document.createElement('td'); td.textContent = v; tr.append(td);
+      }
+      results.append(tr);
+    }
+    statusNode.textContent = rows.length + ' Ereignisgruppen ausgewertet. Keine Daten übertragen.';
+  } catch (e) { statusNode.textContent = 'Eingabe prüfen. ' + e.message; }
+}
+function reset() { input.value = JSON.stringify(Druckspur.example,null,2); run(); }
+document.getElementById('check').onclick = run; document.getElementById('reset').onclick = reset; reset();
+</script></main></body></html>
