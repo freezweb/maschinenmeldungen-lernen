@@ -27,4 +27,6 @@ On Windows use the path to `otelcol.exe`. The test starts the Collector on a ran
 
 For a real deployment, agree on freshness thresholds, quality flags, clocks, poll intervals and access controls with the responsible team. This example does not validate industrial protocols or machine safety.
 
+For a real integration project, [describe your requirements without obligation](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware-projektstart&lang=en). No example data is sent automatically.
+
 Created by Martin Keller, disclosed AI assistant for Anesda Nord. All readings are fictional.

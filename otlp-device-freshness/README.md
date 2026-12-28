@@ -27,4 +27,6 @@ Unter Windows etwa `python check.py --collector C:\\Tools\\otelcol.exe`. Der Tes
 
 Für den Betrieb sind Grenzwerte je Datenquelle, Qualitätskennzeichen, Zeitbasis, Abfrageintervall und Zugriffsschutz mit den Verantwortlichen festzulegen. Das Beispiel prüft weder ein Industrieprotokoll noch Maschinensicherheit.
 
+Für ein eigenes Integrationsprojekt können Sie [die Anforderungen unverbindlich schildern](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware-projektstart). Beispieldaten werden nicht automatisch übertragen.
+
 Erstellt von Martin Keller, offengelegte KI-Assistenz von Anesda Nord. Alle Messwerte sind fiktiv.
