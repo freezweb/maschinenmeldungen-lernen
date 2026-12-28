@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check historian data: deadband and alarm duration | Anesda Nord</title>
+<link rel="canonical" href="https://anesda-nord.de/downloads/anesda-nord-historian-deadband-en.html">
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;color:#172c3c;background:#f2f6f7;margin:0}main{max-width:62rem;margin:auto;padding:1.5rem}h1,h2{line-height:1.2}section{background:white;border:1px solid #cbd9df;border-radius:.6rem;padding:1rem;margin:1rem 0}label{display:inline-grid;gap:.3rem;margin:.5rem 1rem .5rem 0}input,select{font:inherit;padding:.45rem;max-width:12rem}table{border-collapse:collapse;width:100%}td,th{padding:.35rem;text-align:left;border-bottom:1px solid #ccd7dc}a{color:#075b83}svg{width:100%;height:auto}.note{border-left:4px solid #08788b;padding:.6rem 1rem;background:#e5f4f4}button{font:inherit;padding:.5rem .9rem}code{overflow-wrap:anywhere}
+</style></head><body><main>
+<p>Anesda Nord · Learning example</p><h1>What a deadband can hide when checking alarms</h1>
+<p>Compare synthetic measurements with a simplified compressed time series. A short threshold crossing can be missing from the archive even when it is visible in the raw samples.</p>
+<section><h2>Try the parameters</h2>
+<label>Example<select id="scenario"><option value="pulse">Short pulse</option><option value="step">Sustained step</option><option value="ramp">Rise and fall</option></select></label>
+<label>Deadband (units)<input id="band" type="number" min="0" max="5" step="0.1" value="1"></label>
+<label>Alarm threshold<input id="threshold" type="number" min="0" max="15" step="0.1" value="8.5"></label>
+<label>Delay (s)<input id="delay" type="number" min="0" max="12" step="0.5" value="2"></label>
+<button id="reset" type="button">Reset</button><p id="error" role="alert"></p>
+</section>
+<section><h2>Raw samples and archive model</h2>
+<p>Blue: raw samples. Orange: last stored value held until the next sample is stored. Dashed: alarm threshold.</p>
+<svg id="chart" viewBox="0 0 640 250" role="img" aria-label="Raw and stored values over time"></svg>
+<p id="summary" aria-live="polite"></p>
+<table><thead><tr><th>Second</th><th>Raw value</th><th>Stored</th><th>Archive value</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section><h2>What the result means</h2><p class="note">The model stores a value when its absolute change from the last stored value reaches the deadband. Between stored points it holds the last value. This is not a vendor-specific historian algorithm.</p>
+<p>Here an alarm starts when the threshold has been met for at least the configured duration. Each raw value applies until the next second; the example ends after 12 seconds. Real systems may interpolate differently, consider quality flags or use additional timing rules.</p>
+<p>For a real assessment, review raw data, timestamps, data quality and the actual historian configuration together. This exercise does not control a machine or replace a safety assessment.</p>
+<p><a href="https://anesda-nord.de/en/production-software">Custom software from Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?lang=en&amp;thema=software&amp;utm_source=historian-deadband-learning-en&amp;utm_medium=lernwerkzeug&amp;utm_campaign=historian-alarmdauer">Discuss your data flow</a></p></section>
+</main><script>/* INLINE_LOGIC */</script><script>
+const $ = id => document.getElementById(id);
+function draw() {
+  const band=Number($('band').value), threshold=Number($('threshold').value), delay=Number($('delay').value);
+  if (['band','threshold','delay'].some(id=>!$(id).value || !$(id).checkValidity())) {
+    $('error').textContent='Enter valid values within the specified limits.';
+    $('summary').textContent=''; $('chart').innerHTML=''; $('rows').innerHTML=''; return;
+  }
+  $('error').textContent='';
+  const raw=scenario($('scenario').value), x=evaluate(raw,band,threshold,delay,12);
+  const y=v=>215-v*12, t=v=>38+v*48;
+  function line(points,color) {
+    let d='M '+t(points[0].time)+' '+y(points[0].value);
+    for (const p of points.slice(1)) d+=' H '+t(p.time)+' V '+y(p.value);
+    d+=' H '+t(12);
+    return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.5"/>';
+  }
+  let grid='';
+  for(let i=0;i<=12;i+=2) grid+='<text x="'+t(i)+'" y="239" font-size="12" text-anchor="middle">'+i+'s</text>';
+  for(let i=0;i<=15;i+=3) grid+='<path d="M 38 '+y(i)+' H 614" stroke="#d4dfe3"/><text x="30" y="'+(y(i)+4)+'" text-anchor="end" font-size="12">'+i+'</text>';
+  $('chart').innerHTML=grid+'<path d="M 38 '+y(threshold)+' H 614" stroke="#526778" stroke-dasharray="5 4"/>'+line(raw,'#176fa4')+line(x.kept,'#c45b0b');
+  const describe=a=>a.length?a.map(v=>v.start+'–'+v.end+' s').join(', '):'none';
+  $('summary').textContent=x.kept.length+' of '+raw.length+' points stored. Raw-sample alarm: '+describe(x.rawAlarms)+'; archive-model alarm: '+describe(x.keptAlarms)+'.';
+  let held=raw[0].value;
+  $('rows').innerHTML=raw.map(p=>{
+    const saved=x.kept.some(k=>k.time===p.time); if(saved) held=p.value;
+    return '<tr><td>'+p.time+'</td><td>'+p.value+'</td><td>'+(saved?'Yes':'No')+'</td><td>'+held+'</td></tr>';
+  }).join('');
+}
+for(const id of ['scenario','band','threshold','delay']) $(id).addEventListener('input',draw);
+$('reset').addEventListener('click',()=>{$('scenario').value='pulse';$('band').value='1';$('threshold').value='8.5';$('delay').value='2';draw();});
+draw();
+</script></body></html>

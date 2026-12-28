@@ -2,6 +2,8 @@
 
 [Totband und Messwertspeicherung prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/totband-speicherpruefung/)
 
+[Historian: Totband und Alarmdauer offline vergleichen](historian-alarmdauer/README.md) · [Deutsch im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/historian-alarmdauer/index.html) · [English](https://freezweb.github.io/maschinenmeldungen-lernen/historian-alarmdauer/index.en.html)
+
 Ergänzend zeigt das interaktive Historian-Lernfenster, wie sich Totband und Alarmverzögerung auf kurze Ausschläge auswirken. [Deutsch](https://anesda-nord.de/downloads/anesda-nord-historian-totband.html) · [English](https://anesda-nord.de/downloads/anesda-nord-historian-deadband-en.html). Alle Werte sind erfunden; es besteht keine Verbindung zu einer Anlage.
 
 **Anesda Nord** entwickelt individuelle Software und Schnittstellen für die

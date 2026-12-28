@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historian-Daten prüfen: Totband und Alarmdauer | Anesda Nord</title>
+<link rel="canonical" href="https://anesda-nord.de/downloads/anesda-nord-historian-totband.html">
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;color:#172c3c;background:#f2f6f7;margin:0}main{max-width:62rem;margin:auto;padding:1.5rem}h1,h2{line-height:1.2}section{background:white;border:1px solid #cbd9df;border-radius:.6rem;padding:1rem;margin:1rem 0}label{display:inline-grid;gap:.3rem;margin:.5rem 1rem .5rem 0}input,select{font:inherit;padding:.45rem;max-width:12rem}table{border-collapse:collapse;width:100%}td,th{padding:.35rem;text-align:left;border-bottom:1px solid #ccd7dc}a{color:#075b83}svg{width:100%;height:auto}.note{border-left:4px solid #08788b;padding:.6rem 1rem;background:#e5f4f4}button{font:inherit;padding:.5rem .9rem}code{overflow-wrap:anywhere}
+</style></head><body><main>
+<p>Anesda Nord · Lernbeispiel</p><h1>Was ein Totband bei der Alarmprüfung verdecken kann</h1>
+<p>Vergleichen Sie synthetische Messwerte mit einer vereinfachten, verdichteten Zeitreihe. Ein kurzer Grenzwertübertritt kann im Archiv fehlen, obwohl er in den Rohwerten sichtbar ist.</p>
+<section><h2>Parameter ausprobieren</h2>
+<label>Beispiel<select id="scenario"><option value="pulse">Kurzer Ausschlag</option><option value="step">Langer Sprung</option><option value="ramp">Anstieg und Abfall</option></select></label>
+<label>Totband (Einheiten)<input id="band" type="number" min="0" max="5" step="0.1" value="1"></label>
+<label>Alarmgrenze<input id="threshold" type="number" min="0" max="15" step="0.1" value="8.5"></label>
+<label>Verzögerung (s)<input id="delay" type="number" min="0" max="12" step="0.5" value="2"></label>
+<button id="reset" type="button">Zurücksetzen</button><p id="error" role="alert"></p>
+</section>
+<section><h2>Rohwerte und Archivmodell</h2>
+<p>Blau: Rohwerte. Orange: zuletzt gespeicherter Wert bis zur nächsten Speicherung. Gestrichelt: Alarmgrenze.</p>
+<svg id="chart" viewBox="0 0 640 250" role="img" aria-label="Zeitverlauf der Rohwerte und gespeicherten Werte"></svg>
+<p id="summary" aria-live="polite"></p>
+<table><thead><tr><th>Sekunde</th><th>Rohwert</th><th>Gespeichert</th><th>Archivwert</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section><h2>Was das Ergebnis bedeutet</h2><p class="note">Das Modell speichert einen Wert, sobald seine absolute Änderung zum zuletzt gespeicherten Wert mindestens das Totband erreicht. Zwischen Speicherpunkten wird der letzte Wert gehalten. Es ist kein herstellerspezifischer Historian-Algorithmus.</p>
+<p>Ein Alarm gilt hier ab Erreichen der Grenze für mindestens die eingestellte Dauer. Rohwerte gelten jeweils bis zur nächsten Sekunde; das Beispiel endet nach 12 Sekunden. Reale Systeme können anders interpolieren, Qualitätskennzeichen berücksichtigen oder zusätzliche Zeitregeln verwenden.</p>
+<p>Für eine echte Prüfung Rohdaten, Zeitstempel, Datenqualität und die tatsächliche Historian-Konfiguration gemeinsam prüfen. Diese Lernhilfe steuert keine Maschine und ersetzt keine Sicherheitsprüfung.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=historian-totband-lernhilfe&amp;utm_medium=lernwerkzeug&amp;utm_campaign=historian-alarmdauer">Datenweg besprechen</a></p></section>
+</main><script>/* INLINE_LOGIC */</script><script>
+const $ = id => document.getElementById(id);
+function draw() {
+  const band=Number($('band').value), threshold=Number($('threshold').value), delay=Number($('delay').value);
+  if (['band','threshold','delay'].some(id=>!$(id).value || !$(id).checkValidity())) {
+    $('error').textContent='Bitte gültige Werte innerhalb der angegebenen Grenzen eingeben.';
+    $('summary').textContent=''; $('chart').innerHTML=''; $('rows').innerHTML=''; return;
+  }
+  $('error').textContent='';
+  const raw=scenario($('scenario').value), x=evaluate(raw,band,threshold,delay,12);
+  const y=v=>215-v*12, t=v=>38+v*48;
+  function line(points,color) {
+    let d='M '+t(points[0].time)+' '+y(points[0].value);
+    for (const p of points.slice(1)) d+=' H '+t(p.time)+' V '+y(p.value);
+    d+=' H '+t(12);
+    return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.5"/>';
+  }
+  let grid='';
+  for(let i=0;i<=12;i+=2) grid+='<text x="'+t(i)+'" y="239" font-size="12" text-anchor="middle">'+i+'s</text>';
+  for(let i=0;i<=15;i+=3) grid+='<path d="M 38 '+y(i)+' H 614" stroke="#d4dfe3"/><text x="30" y="'+(y(i)+4)+'" text-anchor="end" font-size="12">'+i+'</text>';
+  $('chart').innerHTML=grid+'<path d="M 38 '+y(threshold)+' H 614" stroke="#526778" stroke-dasharray="5 4"/>'+line(raw,'#176fa4')+line(x.kept,'#c45b0b');
+  const describe=a=>a.length?a.map(v=>v.start+'–'+v.end+' s').join(', '):'keiner';
+  $('summary').textContent=x.kept.length+' von '+raw.length+' Punkten gespeichert. Alarm aus Rohwerten: '+describe(x.rawAlarms)+'; aus Archivmodell: '+describe(x.keptAlarms)+'.';
+  let held=raw[0].value;
+  $('rows').innerHTML=raw.map(p=>{
+    const saved=x.kept.some(k=>k.time===p.time); if(saved) held=p.value;
+    return '<tr><td>'+p.time+'</td><td>'+p.value+'</td><td>'+(saved?'Ja':'Nein')+'</td><td>'+held+'</td></tr>';
+  }).join('');
+}
+for(const id of ['scenario','band','threshold','delay']) $(id).addEventListener('input',draw);
+$('reset').addEventListener('click',()=>{$('scenario').value='pulse';$('band').value='1';$('threshold').value='8.5';$('delay').value='2';draw();});
+draw();
+</script></body></html>
