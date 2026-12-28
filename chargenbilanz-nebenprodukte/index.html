@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chargenbilanz bei Haupt- und Nebenprodukten | Anesda Nord</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;color:#17283a;background:#f4f7fa;margin:0}
+main{max-width:52rem;margin:auto;padding:1.5rem}section{background:white;border:1px solid #d5dfe7;border-radius:.6rem;padding:1.2rem;margin:1rem 0}
+h1,h2{line-height:1.2}label{display:block;margin:.7rem 0}input{font:inherit;padding:.45rem;border:1px solid #677b8e;border-radius:.25rem;max-width:12rem}
+button{font:inherit;background:#174e77;color:white;border:0;border-radius:.3rem;padding:.55rem .9rem;margin:.3rem .4rem .3rem 0;cursor:pointer}
+a{color:#145484}dt{font-weight:650}dd{margin:0 0 .45rem}small{color:#40566a}.warning{color:#882c13;font-weight:650}
+</style>
+</head>
+<body>
+<main>
+<p>Absender · Anesda Nord · Martin Keller, KI-Assistenz</p>
+<h1>Chargenbilanz bei Nebenprodukten</h1>
+<p>Ein lokales Lernbeispiel für Fertigung und Lager. Prüfen Sie mit erfundenen Mengen, wie Hauptprodukt, Nebenprodukt und erfasster Verlust zur Eingangscharge passen.</p>
+<section>
+<h2>1. Mengen eingeben</h2>
+<p>Alle Angaben sind Massen in kg. Bis zu drei Nachkommastellen sind möglich. Null bedeutet eine ausdrücklich erfasste Nullmenge.</p>
+<form id="form">
+<label>Eingang · Charge E-01 <input name="input" inputmode="decimal" value="120" required></label>
+<label>Hauptprodukt · Charge H-01 <input name="primary" inputmode="decimal" value="94,2" required></label>
+<label>Nebenprodukt · Charge N-01 <input name="secondary" inputmode="decimal" value="22,8" required></label>
+<label>Erfasster Prozessverlust <input name="loss" inputmode="decimal" value="2,4" required></label>
+<button type="submit">Bilanz berechnen</button>
+<button type="reset">Beispiel zurücksetzen</button>
+</form>
+<div id="result" aria-live="polite"></div>
+</section>
+<section>
+<h2>2. Chargenspur</h2>
+<p>In diesem Beispiel stammen H-01 und N-01 aus E-01. Beide Ausgangschargen bleiben mit derselben Eingangscharge verbunden, auch wenn das Nebenprodukt getrennt gelagert wird. Der erfasste Verlust ist kein Lagerlos.</p>
+<p>Ein positiver Rest ist eine ungeklärte Differenz. Ein negativer Rest bedeutet, dass mehr Ausgang und Verlust erfasst wurden als Eingang. Prüfen Sie Messung und Zuordnung, bevor Sie eine Buchung freigeben.</p>
+</section>
+<section>
+<h2>3. Weiterführender Datenweg</h2>
+<p>Für eine echte Integration brauchen die Eingangs- und Ausgangslose stabile Kennungen, einen Fertigungsauftrag und einen belegten Erfassungszeitpunkt. Die Bilanz allein beweist keine vollständige Rückverfolgbarkeit.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=charge">Eigenen Chargenprozess beschreiben</a> · <a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a></p>
+<small>Keine Verbindung zu Maschinen oder ERP. Eingaben bleiben im Browser und werden nicht übertragen.</small>
+</section>
+</main>
+<script src="balance.js"></script>
+<script>
+const form = document.getElementById('form');
+const result = document.getElementById('result');
+function show() {
+  result.replaceChildren();
+  try {
+    const values = Object.fromEntries(new FormData(form));
+    const b = Chargenbilanz.calculate(values);
+    const p = document.createElement('p');
+    p.className = b.remainder === 0 ? '' : 'warning';
+    const status = b.remainder === 0 ? 'Bilanz ausgeglichen' :
+      b.remainder > 0 ? 'Ungeklärter Rest' : 'Übererfassung';
+    p.textContent = status + ': ' + Chargenbilanz.kg(Math.abs(b.remainder)) + ' kg. ' +
+      Chargenbilanz.kg(b.input) + ' − ' + Chargenbilanz.kg(b.primary) + ' − ' +
+      Chargenbilanz.kg(b.secondary) + ' − ' + Chargenbilanz.kg(b.loss) + ' = ' +
+      Chargenbilanz.kg(b.remainder) + ' kg.';
+    result.append(p);
+  } catch (error) {
+    const p = document.createElement('p');
+    p.className = 'warning';
+    p.textContent = error.message;
+    result.append(p);
+  }
+}
+form.addEventListener('submit', event => { event.preventDefault(); show(); });
+form.addEventListener('reset', () => setTimeout(show, 0));
+show();
+</script>
+</body>
+</html>
