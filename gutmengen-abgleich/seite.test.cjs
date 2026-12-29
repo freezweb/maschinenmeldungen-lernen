@@ -8,7 +8,7 @@ test('Beispiel, Vergleich und fehlerhafte Eingabe in der Seite', () => {
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   assert.equal(scripts.length,1);
   const elements = Object.fromEntries(['input','result','run','reset','machine-file','erp-file','csv-run'].map(k => [k,{}]));
-  const context = vm.createContext({document:{getElementById:k=>elements[k]}});
+  const context = vm.createContext({document:{getElementById:k=>elements[k]},GutmengenBerichtUI:{show:rows=>{elements.report=rows},clear:()=>{elements.report=null}}});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'pruefung.js'),'utf8'),context);
   vm.runInContext(scripts[0][1],context);
   assert.equal(JSON.parse(elements.result.textContent)[0].status,'Klärung');
@@ -21,7 +21,7 @@ test('Beispiel, Vergleich und fehlerhafte Eingabe in der Seite', () => {
 test('CSV-Auswahl bleibt lokal und zeigt den Vergleich', async () => {
   const html = fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   const elements = Object.fromEntries(['input','result','run','reset','machine-file','erp-file','csv-run'].map(k => [k,{}]));
-  const context = vm.createContext({document:{getElementById:k=>elements[k]}});
+  const context = vm.createContext({document:{getElementById:k=>elements[k]},GutmengenBerichtUI:{show:rows=>{elements.report=rows},clear:()=>{elements.report=null}}});
   for (const name of ['pruefung.js','csv.js']) vm.runInContext(fs.readFileSync(path.join(__dirname,name),'utf8'),context);
   vm.runInContext([...html.matchAll(/<script>([\s\S]*?)<\/script>/g)][0][1],context);
   const file = name => ({size:100,text:async()=>fs.readFileSync(path.join(__dirname,name),'utf8')});
