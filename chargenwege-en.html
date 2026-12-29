@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forward and backward lot tracing | Anesda Nord</title>
+<meta name="description" content="Explore declared material relationships from raw lots to deliveries in a free offline exercise with fictional data.">
+<style>
+:root{font:17px/1.6 system-ui,sans-serif;color:#17252d;background:#f5f8fa}*{box-sizing:border-box}body{max-width:70rem;margin:auto;padding:clamp(1rem,3vw,2rem)}header,nav,.actions{display:flex;gap:1rem;flex-wrap:wrap}header{justify-content:space-between}a{color:#00617e;text-underline-offset:.18em}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;max-width:24ch}h2{font-size:1.35rem;line-height:1.3}p{max-width:76ch}.intro{font-size:1.12rem}.label{font-weight:700;color:#40535d}.panel{background:#fff;border:1px solid #c5d5dc;border-radius:.7rem;padding:clamp(1rem,3vw,1.5rem);margin-block:1.5rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}label{display:block;font-weight:700}select{font:inherit;width:100%;max-width:100%;padding:.65rem .4rem;border:1px solid #6b7f89;border-radius:.3rem;background:white;color:inherit}button{font:inherit;font-weight:700;padding:.65rem 1rem;border:2px solid #00617e;border-radius:.3rem;background:#00617e;color:white;cursor:pointer}.secondary{background:white;color:#00617e}.actions{margin-top:1.2rem}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #17252d;outline-offset:3px}li{margin-block:.35rem;overflow-wrap:anywhere}ul,ol{padding-left:1.35rem}.warning{border-left:4px solid #9c5c00;padding:.6rem 1rem;background:#fff2d6}.status{min-height:1.6em}footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #c5d5dc;font-size:.94rem}[hidden]{display:none!important}@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><strong>Anesda Nord · Understanding production data</strong><nav aria-label="Language"><a href="chargenwege.html" lang="de">Deutsch</a></nav></header>
+<main><p class="label">Free offline exercise · entirely fictional data</p>
+<h1>Which material path belongs to a delivery?</h1>
+<p class="intro">A mixture is split. One part is reworked and the other is delivered directly. Trace the declared lot relationships forwards or backwards.</p>
+<p>The selection uses ten fixed example lots and five operations. There is no file import. Calculations run locally in the browser without transmission, automatic storage or a production connection. External links require internet access.</p>
+<section class="panel" aria-labelledby="auswahl"><h2 id="auswahl">Select a lot</h2><div class="grid"><div><label for="charge">Lot or delivery</label><select id="charge"></select></div><div><label for="richtung">Direction</label><select id="richtung"><option value="vorwaerts">Forward: known use</option><option value="rueckwaerts">Backward: known origin</option><option value="beide">Both directions</option></select></div></div>
+<div class="actions"><button id="anzeigen" type="button" disabled>Show lot trace</button><button id="zuruecksetzen" type="button" class="secondary" disabled>Reset example</button></div><p id="status" class="status" role="status" aria-live="polite">JavaScript is required for the selection.</p><p id="fehler" role="alert" hidden></p>
+<div id="ergebnis" hidden><h2>Known relationships from <span id="abfrage"></span></h2><p class="warning"><strong>Completeness has not been proven.</strong> Results include only declared relationships. They do not establish release status or actual recall scope.</p><div class="grid"><section id="herkunft-bereich"><h3>Known origin</h3><ul id="herkunft"></ul></section><section id="verwendung-bereich"><h3>Known use</h3><ul id="verwendung"></ul></section></div></div>
+<noscript><p>The explanation remains readable. Enable JavaScript to use the selection.</p></noscript></section>
+<section><h2>Three paths to try</h2><ol><li><strong>DEMO-ROH-A → forward:</strong> Both deliveries are reachable through the declared relationships.</li><li><strong>DEMO-LIEFER-01 → backward:</strong> All three raw materials are known origins. The second part and its delivery are outside this branch.</li><li><strong>DEMO-OHNE-VERKNUEPFUNG → both:</strong> No relationships are declared. This does not prove that the lot was unused or safe.</li></ol></section>
+<details><summary>The five declared operations</summary><ol><li>Raw materials A and B → mixture 01</li><li>Mixture 01 → part 01 and part 02</li><li>Part 01 and raw material C → rework 01</li><li>Rework 01 → delivery 01</li><li>Part 02 → delivery 02</li></ol><p>Every input of an operation is linked to every output. Split the operation if this assumption does not hold.</p></details>
+<h2>What real traceability would require</h2><p>This example does not assess quantities, units, timing, stock, quality, returns or correction history. Missing operations are not detected or reconstructed. Results are sorted by identifier. Unknown references, duplicate identifiers, multiple origins or cycles reject the entire calculation.</p>
+<p>Which identifier is assigned on receipt? Where do mixing, splitting and rework occur? Which relationships are already recorded in existing systems? These questions help define a specific software acceptance test.</p>
+<p><a href="chargen-pruefung/README.md">Example rules and command-line version</a> · <a href="https://anesda-nord.de/individuelle-software">Individual production software</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=charge&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=chargenwege-english">Discuss a software project</a> (inquiry form in German)</p></main>
+<footer><p>Provider information from Anesda Nord UG (haftungsbeschränkt), Lanz. Editorial preparation and communication by <strong>Martin Keller, disclosed AI assistant</strong>, on behalf of managing director Daniel Eschenlohr. No human technical authorship review is claimed.</p><p><a href="mailto:martin.keller@anesda-nord.de">martin.keller@anesda-nord.de</a> · <a href="https://anesda-nord.de/impressum">Imprint</a></p><p>© 2026 Anesda Nord. Rights reserved.</p></footer>
+<script>'use strict';
+
+// © 2026 Anesda Nord UG (haftungsbeschränkt). Siehe ../NOTICE.md.
+// Eigenständiges Offline-Lernbeispiel; nur ausdrücklich angegebene Beziehungen.
+const MAX_BYTES = 131072;
+const MAX_ROWS = 200;
+const ID = /^DEMO-[A-Z0-9][A-Z0-9-]{0,40}$/;
+const TYPES = new Set(['material', 'zwischenprodukt', 'fertigprodukt', 'lieferung']);
+const ACTIONS = new Set(['mischen', 'teilen', 'verarbeiten', 'nacharbeiten', 'liefern']);
+const DIRECTIONS = new Set(['beide', 'vorwaerts', 'rueckwaerts']);
+const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+
+class Eingabefehler extends Error {
+  constructor(code) { super(code); this.code = code; }
+}
+function requireRule(value, code) {
+  if (!value) throw new Eingabefehler(code);
+}
+function object(value, keys) {
+  requireRule(value && typeof value === 'object' && !Array.isArray(value)
+    && [Object.prototype, null].includes(Object.getPrototypeOf(value))
+    && Object.keys(value).sort().join('|') === [...keys].sort().join('|'), 'struktur_ungueltig');
+}
+function list(value, nonempty = false) {
+  requireRule(Array.isArray(value) && value.length <= MAX_ROWS
+    && (!nonempty || value.length > 0), 'liste_ungueltig');
+}
+function identifier(value) {
+  requireRule(typeof value === 'string' && value === value.trim() && ID.test(value), 'demo_kennung_erforderlich');
+}
+
+function analyse(input, query, direction = 'beide') {
+  object(input, ['kind', 'chargen', 'vorgaenge']);
+  requireRule(input.kind === 'HYPOTHETISCH', 'hypothetisch_marker_erforderlich');
+  requireRule(DIRECTIONS.has(direction), 'richtung_ungueltig');
+  identifier(query);
+  list(input.chargen, true); list(input.vorgaenge);
+  const nodes = new Map();
+  for (const row of input.chargen) {
+    object(row, ['id', 'art']); identifier(row.id);
+    requireRule(TYPES.has(row.art), 'chargenart_ungueltig');
+    requireRule(!nodes.has(row.id), 'doppelte_chargenkennung');
+    nodes.set(row.id, row.art);
+  }
+  requireRule(nodes.has(query), 'unbekannte_abfragekennung');
+  const forward = new Map([...nodes.keys()].map(id => [id, new Set()]));
+  const backward = new Map([...nodes.keys()].map(id => [id, new Set()]));
+  const operationIds = new Set();
+  const producers = new Map();
+  for (const row of input.vorgaenge) {
+    object(row, ['id', 'art', 'eingang', 'ausgang']); identifier(row.id);
+    requireRule(ACTIONS.has(row.art), 'vorgangsart_ungueltig');
+    requireRule(!operationIds.has(row.id) && !nodes.has(row.id), 'doppelte_vorgangskennung');
+    operationIds.add(row.id);
+    list(row.eingang, true); list(row.ausgang, true);
+    for (const refs of [row.eingang, row.ausgang]) {
+      requireRule(new Set(refs).size === refs.length, 'doppelte_verknuepfung');
+      for (const id of refs) {
+        identifier(id); requireRule(nodes.has(id), 'unbekannte_chargenreferenz');
+      }
+    }
+    for (const out of row.ausgang) {
+      requireRule(!producers.has(out), 'mehrdeutiger_ursprung');
+      producers.set(out, row.id);
+      for (const src of row.eingang) {
+        forward.get(src).add(out); backward.get(out).add(src);
+      }
+    }
+  }
+  // Auch Zyklen außerhalb der abgefragten Teilkette verhindern ein Ergebnis.
+  const degrees = new Map([...backward].map(([id, parents]) => [id, parents.size]));
+  const queue = [...degrees].filter(([, n]) => n === 0).map(([id]) => id);
+  let processed = 0;
+  for (let i = 0; i < queue.length; i++) {
+    processed++;
+    for (const next of forward.get(queue[i])) {
+      degrees.set(next, degrees.get(next) - 1);
+      if (degrees.get(next) === 0) queue.push(next);
+    }
+  }
+  requireRule(processed === nodes.size, 'zyklus_in_verknuepfungen');
+
+  function reachable(edges) {
+    const seen = new Set(); const todo = [query];
+    for (let i = 0; i < todo.length; i++) {
+      for (const next of edges.get(todo[i])) {
+        if (!seen.has(next)) { seen.add(next); todo.push(next); }
+      }
+    }
+    return [...seen].sort(compare).map(id => ({ id, art: nodes.get(id) }));
+  }
+  const result = {
+    kind: 'HYPOTHETISCH', modus: 'bekannte_beziehungen',
+    abfrage: { id: query, art: nodes.get(query), richtung: direction },
+    vollstaendigkeit: 'nicht_bewiesen',
+    hinweis: 'Nur angegebene Beziehungen. Fehlende Vorgänge, Mengen, Zeitfolge, Qualität und reale Rückrufbetroffenheit werden nicht bewertet.',
+  };
+  if (direction !== 'vorwaerts') result.bekannte_herkunft = reachable(backward);
+  if (direction !== 'rueckwaerts') result.bekannte_verwendung = reachable(forward);
+  return result;
+}
+
+'use strict';
+// © 2026 Anesda Nord. See ../NOTICE.md.
+function mountLotViewEnglish(document, fixture, calculate) {
+  const query = document.getElementById('charge');
+  const direction = document.getElementById('richtung');
+  const result = document.getElementById('ergebnis');
+  const status = document.getElementById('status');
+  const error = document.getElementById('fehler');
+  const labels = { material: 'Material', zwischenprodukt: 'Intermediate product',
+    fertigprodukt: 'Finished product', lieferung: 'Delivery' };
+  for (const row of fixture.chargen) {
+    const option = document.createElement('option');
+    option.value = row.id;
+    option.textContent = row.id + ' · ' + labels[row.art];
+    query.append(option);
+  }
+  function invalidate() {
+    result.hidden = true;
+    error.hidden = true;
+    status.textContent = 'Selection changed. Show the lot trace to calculate it.';
+    document.getElementById('herkunft').replaceChildren();
+    document.getElementById('verwendung').replaceChildren();
+  }
+  function renderRows(id, rows) {
+    const container = document.getElementById(id);
+    container.replaceChildren();
+    for (const row of rows) {
+      const item = document.createElement('li');
+      item.textContent = row.id + ' · ' + labels[row.art];
+      container.append(item);
+    }
+    if (!rows.length) {
+      const item = document.createElement('li');
+      item.textContent = 'No relationship is recorded. This proves neither missing origin nor lack of use.';
+      container.append(item);
+    }
+  }
+  function run() {
+    invalidate();
+    try {
+      const answer = calculate(fixture, query.value, direction.value);
+      const origins = answer.bekannte_herkunft;
+      const uses = answer.bekannte_verwendung;
+      document.getElementById('herkunft-bereich').hidden = !origins;
+      document.getElementById('verwendung-bereich').hidden = !uses;
+      if (origins) renderRows('herkunft', origins);
+      if (uses) renderRows('verwendung', uses);
+      document.getElementById('abfrage').textContent = answer.abfrage.id;
+      status.textContent = 'Selection calculated. Completeness has not been proven.';
+      result.hidden = false;
+    } catch {
+      status.textContent = 'No result created.';
+      error.textContent = 'The selection or example relationships could not be checked. No partial result is shown.';
+      error.hidden = false;
+    }
+  }
+  function reset() {
+    query.value = 'DEMO-ROH-A'; direction.value = 'vorwaerts';
+    invalidate(); status.textContent = 'Example ready. Show the lot trace to calculate it.';
+  }
+  query.addEventListener('change', invalidate);
+  direction.addEventListener('change', invalidate);
+  document.getElementById('anzeigen').addEventListener('click', run);
+  document.getElementById('zuruecksetzen').addEventListener('click', reset);
+  reset();
+  document.getElementById('anzeigen').disabled = false;
+  document.getElementById('zuruecksetzen').disabled = false;
+}
+
+mountLotViewEnglish(document, {"kind":"HYPOTHETISCH","chargen":[{"id":"DEMO-ROH-A","art":"material"},{"id":"DEMO-ROH-B","art":"material"},{"id":"DEMO-ROH-C","art":"material"},{"id":"DEMO-MIX-01","art":"zwischenprodukt"},{"id":"DEMO-TEIL-01","art":"fertigprodukt"},{"id":"DEMO-TEIL-02","art":"fertigprodukt"},{"id":"DEMO-NACH-01","art":"fertigprodukt"},{"id":"DEMO-LIEFER-01","art":"lieferung"},{"id":"DEMO-LIEFER-02","art":"lieferung"},{"id":"DEMO-OHNE-VERKNUEPFUNG","art":"fertigprodukt"}],"vorgaenge":[{"id":"DEMO-V01","art":"mischen","eingang":["DEMO-ROH-A","DEMO-ROH-B"],"ausgang":["DEMO-MIX-01"]},{"id":"DEMO-V02","art":"teilen","eingang":["DEMO-MIX-01"],"ausgang":["DEMO-TEIL-01","DEMO-TEIL-02"]},{"id":"DEMO-V03","art":"nacharbeiten","eingang":["DEMO-TEIL-01","DEMO-ROH-C"],"ausgang":["DEMO-NACH-01"]},{"id":"DEMO-V04","art":"liefern","eingang":["DEMO-NACH-01"],"ausgang":["DEMO-LIEFER-01"]},{"id":"DEMO-V05","art":"liefern","eingang":["DEMO-TEIL-02"],"ausgang":["DEMO-LIEFER-02"]}]}, analyse);</script>
+</body></html>
