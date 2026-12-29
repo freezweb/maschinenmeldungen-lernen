@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare production event booking rules</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;max-width:62rem;margin:2rem auto;padding:0 1rem;color:#172c39;background:#f5f8fa}h1,h2{line-height:1.2}section,fieldset{background:white;border:1px solid #b9c9d2;border-radius:.5rem;padding:1rem;margin:1rem 0}label{display:block;margin:.5rem 0}input[type=number]{width:5rem;padding:.3rem}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #c9d4db}caption{text-align:left;font-weight:bold}button{padding:.5rem 1rem;cursor:pointer}a{color:#07527c}small{color:#334c5c}.scroll{overflow-x:auto}
+</style></head><body>
+<header><small>Anesda Nord · AI-assisted learning example</small><h1>When is a production event a repeat?</h1>
+<p>Compare booking rules using entirely fictional movements. The exercise connects to no machines and sends no data.</p>
+<p><a href="index.html" lang="de">Deutsch</a></p></header>
+<form id="settings"><fieldset><legend>Set up the experiment</legend>
+<label>Orders (1–40) <input id="orders" type="number" min="1" max="40" value="40" required></label>
+<label>Time window per order in seconds (1–30) <input id="window" type="number" min="1" max="30" value="5" required></label>
+<label>Delayed repeat after seconds (2–30) <input id="delay" type="number" min="2" max="30" value="14" required></label>
+<label><input id="conflict" type="checkbox" checked> Add a repeat with conflicting data</label>
+<button type="reset">Reset to defaults</button></fieldset></form>
+<section><h2>Results</h2><p id="summary" aria-live="polite"></p>
+<div class="scroll"><table><caption>Booking rule comparison</caption><thead><tr><th>Rule</th><th>Booked</th><th>Conflicts</th><th>Incorrect orders</th><th>Absolute quantity difference</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<section><h2>What does this test?</h2>
+<p>Unfiltered booking counts every delivery. The time-window rule suppresses events for the same order within the window. The stable-identifier rule ignores identical repeats and flags conflicting payloads for review.</p>
+<p>The first delivery for each identifier is correct in this example. The rule alone cannot detect an incorrect first delivery. Replacement snapshots, durable storage, restart recovery and machine safety are outside the experiment.</p>
+<p><a href="README.en.md">Experiment details</a> · <a href="https://anesda-nord.de/en/production-software">Anesda Nord production software</a></p></section>
+<script src="browser-core.js"></script><script src="browser-ui.en.js"></script></body></html>
