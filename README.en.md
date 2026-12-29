@@ -78,3 +78,8 @@ For general technical questions, use the [public discussion](https://github.com/
 ## Review partial write responses
 
 [Offline learning tool](schreibstatus-pruefung/) and [guide](schreibstatus-pruefung/README.md#english). Fictional responses, no machine connection.
+
+
+## Pieces and weight per lot
+
+[Local German-language learning tool](chargenumrechnung/) checks lot-specific factors using fictional data. No machine connection.

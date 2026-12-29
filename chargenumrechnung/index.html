@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stück und Gewicht je Charge prüfen</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#17283a;background:#f6f8fb}
+main,section{background:white;border:1px solid #c9d4df;border-radius:.65rem;padding:1rem;margin:1rem 0}
+input,select,button{font:inherit;padding:.45rem;max-width:100%}label{display:block;margin:.7rem 0 .2rem}
+a{color:#07559a}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #1265ad}
+</style>
+<script defer src="pruefung.js"></script><script defer src="ui.js"></script>
+</head>
+<body><main>
+<h1>Stück und Gewicht je Charge prüfen</h1>
+<p>Fiktives Beispiel für die Übergabe zwischen Fertigung und ERP. Die Lernhilfe rechnet lokal und bucht nichts. Es werden keine Maschinen verbunden.</p>
+<section>
+<h2>Beispiel wählen</h2>
+<label for="scenario">Situation</label>
+<select id="scenario">
+<option value="normal">Freigegebener Faktor für die Charge</option>
+<option value="other">Nur Faktor einer anderen Charge</option>
+<option value="conflict">Widersprüchliche freigegebene Faktoren</option>
+<option value="draft">Faktor noch nicht freigegeben</option>
+</select>
+<label for="pieces">Stückzahl für CH-A</label>
+<input id="pieces" type="number" min="0" max="1000000" step="1" value="40">
+<p id="factors"></p>
+<button id="check" type="button">Lokal prüfen</button>
+</section>
+<section aria-live="polite">
+<h2>Ergebnis</h2><p id="result"></p>
+<p>Die Rechnung verwendet Gramm je Stück. Ein bestätigter Faktor ist eine Annahme des Beispiels. Reale Faktoren, Gültigkeitszeiträume, Toleranzen und Buchungsfreigaben müssen betrieblich geklärt werden.</p>
+</section>
+<p><a href="https://anesda-nord.de/individuelle-software">Anesda Nord · Individuelle Software</a> ·
+<a href="https://anesda-nord.de/projektanfrage?thema=software">Projektanfrage</a> ·
+<a href="README.md">Anleitung</a></p>
+<p>Martin Keller · Anesda Nord · KI-Assistenz</p>
+</main></body></html>

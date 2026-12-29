@@ -127,3 +127,8 @@ Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/in
 ## Teilweise Schreibbestätigungen prüfen
 
 [Offline-Lernhilfe](schreibstatus-pruefung/) und [Anleitung](schreibstatus-pruefung/README.md). Fiktive Einzelantworten, keine Maschinenanbindung.
+
+
+## Stück und Gewicht je Charge
+
+[Lokale Lernhilfe](chargenumrechnung/) prüft chargenbezogene Faktoren mit fiktiven Daten. Keine Maschinenanbindung.
