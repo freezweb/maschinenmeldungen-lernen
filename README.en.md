@@ -1,3 +1,5 @@
+[Compare machine timestamps](maschinenzeit-abgleich/index.en.html) - offline exercise with bounded clock offsets.
+
 [Download offline learning package 1.14.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.14.0/Anesda-Nord-Software-Lernpaket-v1.14.0.zip)
 
 [Check device availability and data freshness with OpenTelemetry](otlp-device-freshness/README.en.md)
