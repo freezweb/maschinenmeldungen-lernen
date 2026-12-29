@@ -255,3 +255,8 @@ Both examples use fictional data locally and do not post to an ERP.
 ## Review partial write responses
 
 [Offline learning tool](schreibstatus-pruefung/) and [guide](schreibstatus-pruefung/README.md#english). Fictional responses, no machine connection.
+
+
+## Pieces and weight per lot
+
+[Local German-language learning tool](chargenumrechnung/) checks lot-specific factors using fictional data. No machine connection.
