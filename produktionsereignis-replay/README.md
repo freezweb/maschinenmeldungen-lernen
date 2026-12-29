@@ -28,3 +28,6 @@ Anesda Nord entwickelt individuelle Software für Produktionsdaten und die Über
 
 
 [English interactive exercise](index.en.html)
+
+
+[Deutscher Wiederanlauf-Versuch](restart-lab/index.de.html)

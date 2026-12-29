@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produktionsbuchung nach verlorener Quittung prüfen</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#172c39;background:#f5f8fa}h1,h2{line-height:1.2}section,fieldset{background:white;border:1px solid #b9c9d2;border-radius:.5rem;padding:1rem;margin:1rem 0}label{display:block;margin:.7rem 0}select,input{font:inherit;padding:.25rem}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #c9d4db}a{color:#07527c}.scroll{overflow-x:auto}small{color:#33445c}
+</style></head><body>
+<header><small>Anesda Nord · KI-unterstütztes Lernbeispiel</small>
+<h1>Was passiert, wenn die ERP-Quittung fehlt?</h1>
+<p>Fiktive Offline-Simulation. Es werden keine Maschinen oder ERP-Systeme verbunden und keine Daten gesendet.</p></header>
+<form id="settings"><fieldset><legend>Versuch einstellen</legend>
+<label>Menge einer Bewegung <input id="quantity" type="number" min="1" max="1000" value="12" required></label>
+<label>Unterbrechung <select id="fault"><option value="after-booking">Nach der Buchung, vor dem separaten Journaleintrag</option><option value="before">Vor der Buchung</option><option value="after-commit">Nach dem Abschluss, vor der Quittung</option><option value="none">Keine Unterbrechung</option></select></label>
+<label><input id="conflict" type="checkbox" checked> Zusätzlich dieselbe Kennung mit geänderter Menge wiederholen</label>
+<button type="reset">Zurücksetzen</button></fieldset></form>
+<section><h2>Ergebnis nach dem Wiederholungsversuch</h2><p id="summary" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>Verfahren</th><th>Gebuchte Menge</th><th>Buchungen</th><th>Konflikte</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<section><h2>Die echte Systemgrenze prüfen</h2>
+<p>Beim getrennten Schreiben kann eine Buchung ohne den zugehörigen Journaleintrag bestehen bleiben. Im atomaren Modell werden beide gemeinsam abgeschlossen. Geht danach die Quittung verloren, braucht die Wiederholung weiterhin eine stabile Kennung.</p>
+<p>Für einen Pilotversuch sind die tatsächliche Transaktionsgrenze, Wiederanlauf, Kennungsstabilität und Konfliktbehandlung in einer freigegebenen Testumgebung zu prüfen. Dieses Modell setzt dauerhafte atomare Abschlüsse voraus und belegt keine Eigenschaft eines konkreten ERP-Systems.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software und Datenwege ansehen</a> · <a href="index.html" lang="en">English</a></p></section>
+<script src="restart-core.js"></script><script>
+const form=document.getElementById('settings');
+function update(){
+  if(!form.checkValidity()) return;
+  const q=Number(document.getElementById('quantity').value), f=document.getElementById('fault').value, c=document.getElementById('conflict').checked;
+  const body=document.getElementById('results'); body.replaceChildren();
+  for(const [mode,label] of [['split','Getrennte Schreibschritte'],['atomic','Atomarer Abschluss']]){
+    const r=RestartLab.run(mode,f,q,c), tr=document.createElement('tr');
+    for(const v of [label,r.booked,r.entries,r.conflicts]){const td=document.createElement('td');td.textContent=v;tr.append(td);}
+    body.append(tr);
+  }
+  document.getElementById('summary').textContent='Sollmenge der ursprünglichen Bewegung: '+q+'. Dieselbe Bewegung wird einmal wiederholt.';
+}
+form.addEventListener('input',update);form.addEventListener('reset',()=>setTimeout(update,0));form.addEventListener('submit',e=>e.preventDefault());update();
+</script></body></html>
