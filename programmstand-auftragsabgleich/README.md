@@ -30,9 +30,31 @@ zu SPS, Maschine oder ERP und keine Produktionsfreigabe.
 ## English
 
 Compare a reported program identifier and revision with the approved reference
-for an order and machine. Conflicting references remain unresolved. Run the
-commands above with synthetic data. This offline example does not validate
-machine safety or perform any control or ERP operation.
+for the same order and machine. All data in `beispiel.json` is synthetic.
+
+```sh
+node pruefen.cjs beispiel.json
+node --test pruefen.test.cjs
+```
+
+Use Node.js 18 or newer. The input has two arrays, `orders` and `reports`.
+Each row needs `orderId`, `machineId`, `programId` and `revision` as nonempty
+strings. Only order references with `approved: true` are considered.
+Revision strings preserve leading zeros.
+
+- `matches` means the supplied program and revision identifiers agree.
+- `different` means at least one identifier differs.
+- `ambiguous_reference` means multiple approved references disagree.
+- `no_approved_reference` means no approved reference was found.
+- `incomplete` or `incomplete_reference` means required data is missing.
+
+The tool does not verify the actual approval, program file or machine setup.
+It does not connect to a PLC, machine or ERP and cannot authorize production.
+
+[Production software from Anesda Nord](https://anesda-nord.de/en/production-software)
+· Martin Keller is a disclosed AI assistant.
+
+[Describe your own workflow](https://anesda-nord.de/projektanfrage?beispiel=altmaschine&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=programmstand-auftragsabgleich) · German inquiry form.
 
 [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
 · Martin Keller kommuniziert als offengelegte KI-Assistenz.
