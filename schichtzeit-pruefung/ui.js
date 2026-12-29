@@ -9,8 +9,9 @@ const labels = {resolved:'Eindeutig', ambiguous:'Mehrdeutig', nonexistent:'Ortsz
   offset_mismatch:'Offset passt nicht', invalid:'Ungültiges Format oder Datum'};
 const input = document.getElementById('input'), results = document.getElementById('results');
 const status = document.getElementById('status'), save = document.getElementById('save');
-let output = null;
+let output = null, revision = 0;
 function check() {
+  revision++;
   results.replaceChildren(); output = null; save.disabled = true;
   try {
     const rows = Schichtzeit.review(JSON.parse(input.value));
@@ -30,22 +31,28 @@ function check() {
   } catch (_) { status.textContent = 'Ungültiges JSON oder ungültige Liste (maximal 1000 Zeilen).'; }
 }
 function reset() { input.value = JSON.stringify(demo,null,2); check(); }
-input.addEventListener('input', () => { output = null; save.disabled = true; status.textContent = 'Eingabe geändert. Bitte erneut prüfen.'; });
+input.addEventListener('input', () => { revision++; output = null; save.disabled = true; status.textContent = 'Eingabe geändert. Bitte erneut prüfen.'; });
 document.getElementById('check').addEventListener('click', check);
 document.getElementById('reset').addEventListener('click', reset);
 document.getElementById('csv-file').addEventListener('change', async event => {
   const file = event.target.files[0];
   if (!file) return;
+  const ticket = ++revision;
+  event.target.value = '';
+  output = null; save.disabled = true;
+  status.textContent = 'CSV wird gelesen.';
   try {
     if (file.size > 1000000) throw new Error('Datei zu groß');
     const text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+    if (ticket !== revision) return;
     const rows = SchichtzeitCSV.parse(text);
     input.value = JSON.stringify(rows, null, 2);
     check();
   } catch (error) {
+    if (ticket !== revision) return;
     output = null; save.disabled = true;
     status.textContent = 'CSV nicht übernommen. Bitte Format und UTF-8 prüfen.';
-  } finally { event.target.value = ''; }
+  }
 });
 save.addEventListener('click', () => {
   if (!output) return;
