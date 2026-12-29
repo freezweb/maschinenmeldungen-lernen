@@ -34,6 +34,10 @@ Alle Beispiele verwenden erfundene Daten. Sie buchen nichts und steuern keine Ma
 [Seriennummern je Maschine zuordnen](https://freezweb.github.io/maschinenmeldungen-lernen/seriengenealogie/) zeigt mit erfundenen Daten den Einbau und Austausch einzelner Bauteile.
 
 
+## Programmstand je Fertigungsauftrag prüfen
+
+Das [Offline-Beispiel](programmstand-auftragsabgleich/README.md) vergleicht gemeldete Programmkennungen und Revisionen mit der freigegebenen Referenz für Auftrag und Maschine. Widersprüche bleiben zur Klärung offen. Alle Daten sind erfunden, eine Produktionsfreigabe erfolgt nicht.
+
 ## ERP-Aufträge und Fertigungsquittungen prüfen
 
 Das [Fertigungsfluss-Labor](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0) ordnet CSV-Auftragsfelder lokal zu und zeigt Empfang, Prüfung und simulierte Anwendung getrennt. Es nutzt erfundene Daten und steuert keine Maschinen. [Offline-Paket 1.1.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/fertigungsfluss-labor-v1.1.0).
