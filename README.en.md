@@ -46,6 +46,8 @@ control machines or post transactions.
 
 Use the [English project-start worksheet](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/index.en.html) to prepare a local, editable brief covering data from production, instructions to production and batch traceability. The worksheet does not send its inputs.
 
+For a company-hosted version, open the [Production software project check](https://anesda-nord.de/downloads/production-software-project-check.html). It creates an editable brief locally and can transfer it to the English enquiry form when you choose.
+
 Choose a starting point for an editable English enquiry. Nothing is sent until you submit the form.
 
 - [Older machines](https://anesda-nord.de/projektanfrage?lang=en&thema=software&beispiel=altmaschine&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en)
