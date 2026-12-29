@@ -25,7 +25,7 @@ Stand zu prüfen.
 
 ## Prüfung
 
-Mit Node.js 20 oder neuer im Verzeichnis `node --test core.test.cjs csv.test.cjs` ausführen.
+Mit Node.js 20 oder neuer im Verzeichnis `node --test core.test.cjs csv.test.cjs ui-race.test.cjs` ausführen.
 Die Tests decken die doppelte Herbststunde, die fehlende Frühlingsstunde,
 unpassende Offsets und ungültige Datumswerte ab.
 
