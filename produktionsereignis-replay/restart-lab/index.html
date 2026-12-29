@@ -19,6 +19,7 @@ body{font:1rem/1.55 system-ui,sans-serif;max-width:60rem;margin:2rem auto;paddin
 <p>The split design writes the booking and deduplication marker separately. A failure between them can leave a booking without its marker. The atomic model commits both together. A lost acknowledgement after commit still requires a stable identifier on retry.</p>
 <p>For a plant pilot, test the actual transaction boundary, restart recovery, identifier stability and conflict handling in an approved test environment. This model assumes durable atomic commits and cannot prove that a particular ERP supports them.</p>
 <p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=restart-lab&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionsmeldungen-replay&amp;lang=en">Discuss your production workflow</a> · <a href="https://anesda-nord.de/en/production-software">Production software</a></p></section>
+<p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/wiederanlauf-labor-v1.0.0/Anesda-Nord-Wiederanlauf-Labor-v1.0.0.zip">Download offline ZIP with guide and tests</a></p>
 <script src="restart-core.js"></script><script>
 const form=document.getElementById('settings');
 function update(){
