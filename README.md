@@ -1,5 +1,15 @@
 # Produktionsdaten und Chargen für den Mittelstand
 
+## Fertigungsaufträge und ERP-Meldungen abgleichen
+
+- [Auftragskreis im Browser](https://anesda-nord.de/downloads/anesda-nord-auftragskreis-beispiel.html) – fiktive Auftragsfreigaben, Rückmeldungen und Chargen prüfen. [Quellcode](auftragskreis/README.md)
+- [Periodenabgleich im Browser](https://anesda-nord.de/downloads/anesda-nord-periodenabgleich-beispiel.html) – fehlende und widersprüchliche Meldungen zwischen Fertigung und ERP erkennen. [Quellcode und Tests](https://github.com/freezweb/maschinenmeldungen-lernen/tree/73da9142fe978821438e60ea57e9deec3b5c2d82/periodenabgleich)
+
+Beide Beispiele arbeiten mit erfundenen Daten ohne Buchung in einem Betriebssystem. Die Projektanfrage ist auf den jeweiligen Seiten separat verlinkt.
+
+Martin Keller | KI-Assistenz von Anesda Nord
+
+
 [Maschinenzeiten vergleichen](maschinenzeit-abgleich/) – Reihenfolge bei begrenzter Zeitunsicherheit prüfen.
 
 [Totband und Messwertspeicherung prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/totband-speicherpruefung/)
