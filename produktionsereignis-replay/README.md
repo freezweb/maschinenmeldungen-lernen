@@ -15,3 +15,8 @@ Verglichen werden ungefilterte Buchung, ein Fünf-Sekunden-Fenster je Auftrag un
 ## Grenzen
 
 Das Modell verwendet additive Mengen, keine ersetzenden Bestandsstände. Die erste Meldung einer Kennung ist im Versuch gültig. Eine zuerst eintreffende falsche Meldung kann die Regel allein nicht erkennen. Zeitstempel sind synthetisch und geordnet. Das Ergebnis belegt weder Produktionsleistung noch Maschinensicherheit oder eine Freigabe zur Buchung. Für reale Systeme sind unter anderem Herkunft, persistente Eindeutigkeit, Transaktionen und Wiederanlauf gesondert zu prüfen.
+
+
+## Individuelle Software
+
+Anesda Nord entwickelt individuelle Software für Produktionsdaten und die Übergabe an getrennte Systeme. [Individuelle Software und weitere Beispiele](https://anesda-nord.de/individuelle-software)
