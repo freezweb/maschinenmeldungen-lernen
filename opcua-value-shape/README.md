@@ -31,6 +31,8 @@ Keine Netzwerkverbindung, keine Sicherheitsprüfung einer Maschine.
 [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
 · Martin Keller kommuniziert als offengelegte KI-Assistenz.
 
+[Eigenen Ablauf unverbindlich beschreiben](https://anesda-nord.de/projektanfrage?beispiel=altmaschine&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=opcua-value-shape)
+
 ## English
 
 This offline example reviews synthetic, normalized JSON values before a
@@ -42,3 +44,5 @@ does not connect to OPC UA or ERP and does not authorize bookings.
 
 [Production software](https://anesda-nord.de/en/production-software)
 · Martin Keller is a disclosed AI assistant.
+
+[Describe your own machine workflow](https://anesda-nord.de/projektanfrage?beispiel=altmaschine&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=opcua-value-shape) · German inquiry form.
