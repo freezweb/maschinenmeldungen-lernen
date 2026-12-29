@@ -83,3 +83,6 @@ For general technical questions, use the [public discussion](https://github.com/
 ## Pieces and weight per lot
 
 [Local German-language learning tool](chargenumrechnung/) checks lot-specific factors using fictional data. No machine connection.
+
+
+[Check pieces and weight per lot](chargenumrechnung/en.html) — fictional, local exercise.

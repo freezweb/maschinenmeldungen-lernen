@@ -132,3 +132,6 @@ Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/in
 ## Stück und Gewicht je Charge
 
 [Lokale Lernhilfe](chargenumrechnung/) prüft chargenbezogene Faktoren mit fiktiven Daten. Keine Maschinenanbindung.
+
+
+[Englische Fassung: Stück und Gewicht je Charge](chargenumrechnung/en.html).

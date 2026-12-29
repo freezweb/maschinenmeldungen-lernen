@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check pieces and weight per lot</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#17283a;background:#f6f8fb}
+main,section{background:white;border:1px solid #c9d4df;border-radius:.65rem;padding:1rem;margin:1rem 0}
+input,select,button{font:inherit;padding:.45rem;max-width:100%}label{display:block;margin:.7rem 0 .2rem}
+a{color:#07559a}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #1265ad}
+</style>
+<script defer src="pruefung.js"></script><script defer src="ui-en.js"></script>
+</head>
+<body><main>
+<h1>Check pieces and weight per lot</h1>
+<p>Fictional example for transferring manufacturing quantities to an ERP. This tool calculates locally and posts nothing. It does not connect to machines.</p>
+<section>
+<h2>Choose a scenario</h2>
+<label for="scenario">Situation</label>
+<select id="scenario">
+<option value="normal">Approved factor for this lot</option>
+<option value="other">Only a factor for another lot</option>
+<option value="conflict">Conflicting approved factors</option>
+<option value="draft">Factor not yet approved</option>
+</select>
+<label for="pieces">Number of pieces for CH-A</label>
+<input id="pieces" type="number" min="0" max="1000000" step="1" value="40">
+<p id="factors"></p>
+<button id="check" type="button">Check locally</button>
+</section>
+<section aria-live="polite">
+<h2>Result</h2><p id="result"></p>
+<p>The calculation uses grams per piece. An approved factor is an assumption of this example. In a real process, establish factor provenance, validity periods, tolerances and posting approval separately.</p>
+</section>
+<p><a href="index.html">Deutsch</a> · <a href="README.en.md">Instructions</a> ·
+<a href="https://anesda-nord.de/en/production-software">Anesda Nord · Custom production software</a></p>
+<p>Martin Keller · Anesda Nord · AI assistant</p>
+</main></body></html>
