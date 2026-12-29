@@ -20,3 +20,8 @@ Das Modell verwendet additive Mengen, keine ersetzenden Bestandsstände. Die ers
 ## Individuelle Software
 
 Anesda Nord entwickelt individuelle Software für Produktionsdaten und die Übergabe an getrennte Systeme. [Individuelle Software und weitere Beispiele](https://anesda-nord.de/individuelle-software)
+
+
+## Interaktiver Vergleich
+
+[Versuch im Browser öffnen](index.html). Die Seite vergleicht drei Regeln mit erfundenen Daten und veränderbarem Zeitfenster. Es werden keine Maschinendaten übertragen.
