@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production booking after a lost acknowledgement</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#172c39;background:#f5f8fa}h1,h2{line-height:1.2}section,fieldset{background:white;border:1px solid #b9c9d2;border-radius:.5rem;padding:1rem;margin:1rem 0}label{display:block;margin:.7rem 0}select,input{font:inherit;padding:.25rem}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #c9d4db}a{color:#07527c}.scroll{overflow-x:auto}small{color:#334c5c}
+</style></head><body>
+<header><small>Anesda Nord · AI-assisted learning example</small>
+<h1>What happens when an ERP acknowledgement is lost?</h1>
+<p>Fictional, offline simulation. No machines or ERP systems are connected and no data is sent.</p></header>
+<form id="settings"><fieldset><legend>Scenario</legend>
+<label>Quantity in one movement <input id="quantity" type="number" min="1" max="1000" value="12" required></label>
+<label>Failure point <select id="fault"><option value="after-booking">After booking, before a separate journal write</option><option value="before">Before booking</option><option value="after-commit">After commit, before acknowledgement</option><option value="none">No failure</option></select></label>
+<label><input id="conflict" type="checkbox" checked> Also send a conflicting repeat with a changed quantity</label>
+<button type="reset">Reset</button></fieldset></form>
+<section><h2>Result after retry</h2><p id="summary" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>Design</th><th>Booked quantity</th><th>Bookings</th><th>Conflicts</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<section><h2>Check the real boundary</h2>
+<p>The split design writes the booking and deduplication marker separately. A failure between them can leave a booking without its marker. The atomic model commits both together. A lost acknowledgement after commit still requires a stable identifier on retry.</p>
+<p>For a plant pilot, test the actual transaction boundary, restart recovery, identifier stability and conflict handling in an approved test environment. This model assumes durable atomic commits and cannot prove that a particular ERP supports them.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=restart-lab&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionsmeldungen-replay&amp;lang=en">Discuss your production workflow</a> · <a href="https://anesda-nord.de/en/production-software">Production software</a></p></section>
+<script src="restart-core.js"></script><script>
+const form=document.getElementById('settings');
+function update(){
+  if(!form.checkValidity()) return;
+  const q=Number(document.getElementById('quantity').value), f=document.getElementById('fault').value, c=document.getElementById('conflict').checked;
+  const body=document.getElementById('results'); body.replaceChildren();
+  for(const [mode,label] of [['split','Separate writes'],['atomic','Atomic commit']]){
+    const r=RestartLab.run(mode,f,q,c), tr=document.createElement('tr');
+    for(const v of [label,r.booked,r.entries,r.conflicts]){const td=document.createElement('td');td.textContent=v;tr.append(td);}
+    body.append(tr);
+  }
+  document.getElementById('summary').textContent='Expected quantity for the original movement: '+q+'. The same movement is retried once.';
+}
+form.addEventListener('input',update);form.addEventListener('reset',()=>setTimeout(update,0));form.addEventListener('submit',e=>e.preventDefault());update();
+</script></body></html>
