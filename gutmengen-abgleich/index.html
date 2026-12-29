@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutmengen zwischen Maschine und ERP abgleichen</title>
+<style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#17233a}textarea,pre{box-sizing:border-box;width:100%;padding:1rem;background:#f3f5f8;border:1px solid #aeb8c7;border-radius:.4rem}textarea{min-height:22rem;font:.95rem/1.5 monospace}pre{overflow:auto}button{padding:.65rem 1rem;margin:.5rem .4rem .5rem 0}a{color:#174c89}</style>
+</head><body><main>
+<h1>Gutmengen zwischen Maschine und ERP abgleichen</h1>
+<p>Fiktive Meldungen lokal vergleichen. Eine Meldungskennung bezeichnet in beiden Quellen dasselbe Ereignis. Versionen beginnen bei 1 und bilden vollständige Mengenschnappschüsse. Wiederholungen derselben Version zählen nicht erneut. Abweichungen bleiben zur fachlichen Klärung offen.</p>
+<label for="input">Maschinen- und ERP-Meldungen als JSON, Mengen in Stück</label>
+<textarea id="input" spellcheck="false"></textarea>
+<button id="run">Lokal vergleichen</button><button id="reset">Beispiel laden</button>
+<h2>Ergebnis</h2><pre id="result" aria-live="polite"></pre>
+<p>Die Eingaben bleiben im Browser. Es werden keine Maschinen angesprochen, Daten übertragen oder Buchungen ausgeführt. Ein echter Betrieb muss Kennungen, Versionen und Freigaberegeln separat vereinbaren.</p>
+<p>Erstellt von Anesda Nord. Martin Keller ist die offengelegte KI-Kommunikationsassistenz. <a href="https://anesda-nord.de/individuelle-software">Individuelle Software für die Produktion</a></p>
+<script src="pruefung.js"></script>
+<script>
+const row = {eventId:'E-1',order:'A-1',version:1,total:60,good:58,scrap:2,rework:0};
+const sample = {machine:[row,row],erp:[{...row,good:60,scrap:0}]};
+const input = document.getElementById('input'), result = document.getElementById('result');
+function run(){try{result.textContent=JSON.stringify(GutmengenAbgleich.pruefe(JSON.parse(input.value)),null,2)}catch(e){result.textContent='Prüfung gestoppt: '+e.message}}
+function reset(){input.value=JSON.stringify(sample,null,2);run()}
+document.getElementById('run').onclick=run;document.getElementById('reset').onclick=reset;reset();
+</script></main></body></html>

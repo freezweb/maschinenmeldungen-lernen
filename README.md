@@ -83,3 +83,8 @@ Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/in
 [Modbus-RTU-Leseantworten offline prüfen](modbus-rtu-antwortpruefung/README.md)
 
 [Im Browser ausprobieren](https://freezweb.github.io/maschinenmeldungen-lernen/modbus-rtu-antwortpruefung/) – die Prüfung läuft lokal mit erfundenen Hex-Frames.
+
+
+## Gutmengen zwischen Maschine und ERP vergleichen
+
+[Lokale Lernhilfe öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/gutmengen-abgleich/) · [Anleitung](gutmengen-abgleich/README.md). Fiktive Meldungen, keine Buchung.
