@@ -21,4 +21,18 @@ function run(){try{result.textContent=JSON.stringify(Pruefuebergabe.check(JSON.p
 function reset(){input.value=JSON.stringify(sample,null,2);run()}
 document.getElementById('run').onclick=run;document.getElementById('reset').onclick=reset;reset();
 </script><p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=pruefchargen-lernhilfe&amp;utm_medium=lernwerkzeug&amp;utm_campaign=pruefberichte-chargen">Eigenen Produktionsablauf besprechen</a></p>
+<section aria-labelledby="csv-title">
+<h2 id="csv-title">Eigene CSV lokal vergleichen</h2>
+<p>CSV mit Semikolon als Trennzeichen auswählen oder einfügen. UTF-8, maximal 1 MiB und 10.000 Berichte je Quelle. Die Spalten müssen genau der Vorlage entsprechen. Quellen heißen machine und erp, Ergebnisse pass, fail oder hold.</p>
+<label for="csv-file">CSV-Datei vom Gerät</label>
+<input id="csv-file" type="file" accept=".csv,text/csv">
+<label for="csv-input">CSV-Inhalt</label>
+<textarea id="csv-input" spellcheck="false" placeholder="source;report;order;lot;operation;drawing;revision;verdict"></textarea>
+<button id="csv-run" type="button">CSV lokal vergleichen</button>
+<button id="csv-example" type="button">Fiktive CSV laden</button>
+<pre id="csv-result" aria-live="polite"></pre>
+<p>Die Datei wird ausschließlich im Browser gelesen. Es werden keine Daten übertragen oder gebucht.</p>
+</section>
+<script src="pruefchargen-csv.js"></script>
+<script src="pruefchargen-csv-ui.js"></script>
 </main></body></html>
