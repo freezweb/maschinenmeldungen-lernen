@@ -14,6 +14,8 @@
 These free learning examples use fictional data to explore information flows
 between older machines, ERP and inventory systems.
 
+For a company-hosted version, open the [Production software project check](https://anesda-nord.de/downloads/production-software-project-check.html?utm_source=maschinenmeldungen-projektcheck-en&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware-briefing). It creates an editable brief locally and can transfer it to the English enquiry form when you choose.
+
 [Explore the production software service](https://anesda-nord.de/en/production-software) for machine data, work orders, batch traceability and system connections.
 
 [Download offline learning package v1.22.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.22.0/Anesda-Nord-Software-Lernpaket-v1.22.0.zip) – extract the ZIP and open START-HERE.txt.
@@ -46,7 +48,7 @@ control machines or post transactions.
 
 Use the [English project-start worksheet](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/index.en.html) to prepare a local, editable brief covering data from production, instructions to production and batch traceability. The worksheet does not send its inputs.
 
-For a company-hosted version, open the [Production software project check](https://anesda-nord.de/downloads/production-software-project-check.html?utm_source=maschinenmeldungen-projektcheck-en&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware-briefing). It creates an editable brief locally and can transfer it to the English enquiry form when you choose.
+
 
 Choose a starting point for an editable English enquiry. Nothing is sent until you submit the form.
 
