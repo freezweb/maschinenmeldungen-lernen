@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produktionsmeldungen vergleichen</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;max-width:62rem;margin:2rem auto;padding:0 1rem;color:#172c39;background:#f5f8fa}h1,h2{line-height:1.2}section,fieldset{background:white;border:1px solid #b9c9d2;border-radius:.5rem;padding:1rem;margin:1rem 0}label{display:block;margin:.5rem 0}input[type=number]{width:5rem;padding:.3rem}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #c9d4db}caption{text-align:left;font-weight:bold}button{padding:.5rem 1rem;cursor:pointer}a{color:#07527c}small{color:#334c5c}.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+</style></head><body>
+<header><small>Anesda Nord · Lernbeispiel mit KI-Unterstützung</small><h1>Wann ist eine Produktionsmeldung eine Wiederholung?</h1>
+<p>Vergleichen Sie Buchungsregeln an vollständig erfundenen, additiven Bewegungen. Es werden keine Maschinen verbunden und keine Daten übertragen.</p></header>
+<form id="settings"><fieldset><legend>Versuch einstellen</legend>
+<label>Aufträge (1–40) <input id="orders" type="number" min="1" max="40" value="40" required></label>
+<label>Zeitfenster je Auftrag in Sekunden (1–30) <input id="window" type="number" min="1" max="30" value="5" required></label>
+<label>Verzögerte Wiederholung nach Sekunden (2–30) <input id="delay" type="number" min="2" max="30" value="14" required></label>
+<label><input id="conflict" type="checkbox" checked> Widersprüchliche Wiederholung ergänzen</label>
+<button type="reset">Standardwerte</button></fieldset></form>
+<section><h2>Ergebnis</h2><p id="summary" aria-live="polite"></p><div class="scroll"><table><caption>Vergleich der Buchungsregeln</caption><thead><tr><th>Regel</th><th>Gebucht</th><th>Konflikte</th><th>Fehlerhafte Aufträge</th><th>Absolute Mengenabweichung</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<section><h2>Was wird geprüft?</h2><p>Ungefilterte Buchung zählt jede Zustellung. Das Zeitfenster unterdrückt Meldungen desselben Auftrags innerhalb des Fensters. Die Kennungsprüfung ignoriert gleiche Wiederholungen und sondert abweichende Nutzdaten zur Prüfung aus.</p>
+<p>Die erste Meldung einer Kennung ist im Beispiel richtig. Eine zuerst eintreffende falsche Meldung erkennt die Regel allein nicht. Ersetzende Bestandsstände, dauerhafte Speicherung, Wiederanlauf und Maschinensicherheit sind außerhalb des Versuchs.</p>
+<p><a href="README.md">Versuchsaufbau und Referenzprogramm</a> · <a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a></p></section>
+<script src="browser-core.js"></script><script src="browser-ui.js"></script></body></html>
