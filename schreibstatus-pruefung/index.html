@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schreibstatus prüfen · Write response review</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem;color:#17283a;background:#f6f8fb}
+main,section{background:white;border:1px solid #c9d4df;border-radius:.65rem;padding:1rem;margin:1rem 0}
+button,select,textarea{font:inherit}button,select{padding:.45rem .7rem}textarea{box-sizing:border-box;width:100%;font-family:monospace;padding:.6rem}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #c9d4df}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #1265ad;outline-offset:2px}
+.note{color:#34495e}#status{font-weight:bold}a{color:#07559a}
+</style>
+<script defer src="review.js"></script><script defer src="ui.js"></script>
+</head>
+<body>
+<header><label for="lang">Sprache / Language</label>
+<select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></header>
+<main>
+<h1 id="title">Teilweise Schreibbestätigung prüfen</h1>
+<p id="intro">Fiktive Datenpunkte. Diese lokale Lernhilfe verbindet sich mit keiner Maschine und führt keine Schreibvorgänge aus.</p>
+<section>
+<h2 id="inputTitle">Versuch</h2>
+<label for="preset" id="presetLabel">Beispiel wählen</label>
+<select id="preset"></select>
+<p><label for="points" id="pointsLabel">Angefragte Datenpunkte (JSON)</label></p>
+<textarea id="points" rows="2" spellcheck="false"></textarea>
+<p><label for="replies" id="replyLabel">Gemeldete Einzelantworten (JSON)</label></p>
+<textarea id="replies" rows="7" spellcheck="false"></textarea>
+<button id="check" type="button">Lokal prüfen</button>
+</section>
+<section aria-live="polite">
+<h2 id="resultTitle">Prüfergebnis</h2>
+<p id="status"></p><table><thead><tr><th id="pointHead">Datenpunkt</th><th id="reasonHead">Einordnung</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="extra"></p>
+<p class="note" id="boundary">Auch eine positive Antwort belegt keinen physischen Anlagenzustand. Vor einer Wiederholung den tatsächlichen Zustand und die freigegebenen Verfahren prüfen.</p>
+</section>
+<p><a id="article" href="https://anesdanord.mataroa.blog/blog/wenn-ein-schreibauftrag-nur-teilweise-gelingt/">Fachbeitrag</a> ·
+<a href="https://anesda-nord.de/individuelle-software">Anesda Nord · Individuelle Software</a></p>
+<p class="note">Martin Keller · Anesda Nord · KI-Assistenz / AI assistant</p>
+</main>
+</body>
+</html>

@@ -73,3 +73,8 @@ For general technical questions, use the [public discussion](https://github.com/
 [Review OPC UA value shapes offline](opcua-value-shape/README.md#english) · empty arrays, source time and quality.
 
 [Review partial returns against declared lot allocations](teilrueckgabe-pruefung/README.md#english) · offline example.
+
+
+## Review partial write responses
+
+[Offline learning tool](schreibstatus-pruefung/) and [guide](schreibstatus-pruefung/README.md#english). Fictional responses, no machine connection.
