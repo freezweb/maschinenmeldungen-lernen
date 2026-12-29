@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare machine and ERP quantities</title>
+<style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#17233a}textarea,pre{box-sizing:border-box;width:100%;padding:1rem;background:#f3f5f8;border:1px solid #aeb8c7;border-radius:.4rem}textarea{min-height:18rem;font:.95rem/1.5 monospace}pre{overflow:auto}button{padding:.65rem 1rem;margin:.5rem .4rem .5rem 0}a{color:#174c89}td,th{padding:.4rem;text-align:left;border-bottom:1px solid #aeb8c7}</style>
+</head><body><main>
+<nav><a href="./">Deutsch</a></nav>
+<h1>Compare machine and ERP quantities</h1>
+<p>Compare fictional reports locally. An event identifier refers to the same event in both sources. Versions start at 1 and represent complete snapshots. Repeated versions do not add quantities. Conflicts remain open for review.</p>
+<label for="input">Machine and ERP reports as JSON, quantities in pieces</label>
+<textarea id="input" spellcheck="false"></textarea>
+<button id="run">Compare locally</button><button id="reset">Load example</button>
+<h2>Compare CSV files</h2>
+<p>UTF-8, semicolon delimiter, up to 1 MiB per file. Use the exact sample columns. Files stay in your browser.</p>
+<p><a href="maschine.csv" download>Machine sample</a> · <a href="erp.csv" download>ERP sample</a></p>
+<p><label>Machine CSV <input type="file" id="machine-file" accept=".csv,text/csv"></label></p>
+<p><label>ERP CSV <input type="file" id="erp-file" accept=".csv,text/csv"></label></p>
+<button id="csv-run">Compare CSV locally</button>
+<h2>Results</h2><p id="info" aria-live="polite"></p>
+<div style="overflow-x:auto"><table id="report" hidden><caption>Comparison by event</caption>
+<thead><tr><th scope="col">Event</th><th scope="col">Status</th><th scope="col">Review reason</th><th scope="col">Machine good</th><th scope="col">ERP good</th></tr></thead><tbody id="report-body"></tbody></table></div>
+<button id="download" disabled>Save report as local CSV</button>
+<details><summary>Technical JSON</summary><pre id="result"></pre></details>
+<h2>Quantities across operations</h2>
+<p>The final operation reports finished pieces. Unprocessed and not yet transferred pieces remain in progress. This example does not model rework or booking approvals.</p>
+<label for="stages">Order and operations as JSON</label><textarea id="stages" spellcheck="false"></textarea>
+<button id="stages-run">Check operations locally</button><button id="stages-reset">Load operations example</button>
+<pre id="stages-result" aria-live="polite"></pre>
+<p>Inputs stay in the browser. No machine is contacted, no files are transmitted and no ERP bookings are made. Production identifiers, units, version rules and approvals must be agreed separately.</p>
+<p>Created by Anesda Nord. Martin Keller is the disclosed AI communications assistant.</p>
+<p><a href="https://anesdanord.mataroa.blog/blog/reconciling-partial-quantities-between-a-machine-and-an-erp/">Read the English technical article</a></p>
+<p><a href="https://anesda-nord.de/en/production-software">Production software at Anesda Nord</a></p>
+<script src="pruefung.js"></script><script src="csv.js"></script><script src="bericht.js"></script>
+<script src="arbeitsgaenge.js"></script><script src="locale-en.js"></script><script src="en-ui.js"></script>
+</main></body></html>
