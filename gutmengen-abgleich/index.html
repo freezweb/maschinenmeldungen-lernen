@@ -14,7 +14,14 @@
 <p><label>Maschinen-CSV <input type="file" id="machine-file" accept=".csv,text/csv"></label></p>
 <p><label>ERP-CSV <input type="file" id="erp-file" accept=".csv,text/csv"></label></p>
 <button id="csv-run">CSV lokal vergleichen</button>
-<h2>Ergebnis</h2><pre id="result" aria-live="polite"></pre>
+<h2>Ergebnis</h2><p id="bericht-info" aria-live="polite"></p>
+<section id="bericht" hidden aria-label="Abweichungsliste">
+<div style="overflow-x:auto"><table><caption>Vergleich je Meldung</caption>
+<thead><tr><th scope="col">Meldung</th><th scope="col">Status</th><th scope="col">Klärungsgrund</th><th scope="col">Maschine gut</th><th scope="col">ERP gut</th></tr></thead>
+<tbody id="bericht-body"></tbody></table></div>
+<button id="bericht-download" disabled>Ergebnis lokal als CSV speichern</button>
+</section>
+<details><summary>Technische Details als JSON</summary><pre id="result" aria-live="polite"></pre></details>
 <p>Die Eingaben bleiben im Browser. Es werden keine Maschinen angesprochen, Daten übertragen oder Buchungen ausgeführt. Ein echter Betrieb muss Kennungen, Versionen und Freigaberegeln separat vereinbaren.</p>
 <p>Erstellt von Anesda Nord. Martin Keller ist die offengelegte KI-Kommunikationsassistenz. <a href="https://anesda-nord.de/individuelle-software">Individuelle Software für die Produktion</a></p>
 <p>Weiterlesen für mehrere Arbeitsgänge: <a href="https://anesdanord.mataroa.blog/blog/teilmengen-zwischen-maschine-und-erp-abgleichen/">Teilmengen zwischen Maschine und ERP abgleichen</a>. Das Beispiel erläutert Zwischenbestand und Fertigware.</p>
@@ -28,26 +35,31 @@
 </section>
 <script src="arbeitsgaenge.js"></script>
 <script src="arbeitsgaenge-ui.js"></script>
+<script src="bericht.js"></script>
+<script src="bericht-ui.js"></script>
 <script src="pruefung.js"></script>
 <script src="csv.js"></script>
 <script>
 const row = {eventId:'E-1',order:'A-1',version:1,total:60,good:58,scrap:2,rework:0};
 const sample = {machine:[row,row],erp:[{...row,good:60,scrap:0}]};
 const input = document.getElementById('input'), result = document.getElementById('result');
-function run(){try{result.textContent=JSON.stringify(GutmengenAbgleich.pruefe(JSON.parse(input.value)),null,2)}catch(e){result.textContent='Prüfung gestoppt: '+e.message}}
+let csvRun = 0;
+function display(rows){result.textContent=JSON.stringify(rows,null,2);GutmengenBerichtUI.show(rows)}
+function failure(e){GutmengenBerichtUI.clear();result.textContent='Prüfung gestoppt: '+e.message}
+function run(){csvRun++;try{display(GutmengenAbgleich.pruefe(JSON.parse(input.value)))}catch(e){failure(e)}}
+input.oninput=()=>{csvRun++;GutmengenBerichtUI.clear();result.textContent=''};
 function reset(){input.value=JSON.stringify(sample,null,2);run()}
 document.getElementById('run').onclick=run;document.getElementById('reset').onclick=reset;reset();
-let csvRun = 0;
 const machineFile = document.getElementById('machine-file'), erpFile = document.getElementById('erp-file');
-machineFile.onchange = erpFile.onchange = () => { csvRun++; };
+machineFile.onchange = erpFile.onchange = () => { csvRun++; GutmengenBerichtUI.clear(); result.textContent=''; };
 document.getElementById('csv-run').onclick = async () => {
   const attempt = ++csvRun, a = machineFile.files[0], b = erpFile.files[0];
   try {
     if (!a || !b || a.size > 1048576 || b.size > 1048576) throw Error('Zwei CSV-Dateien bis je 1 MiB auswählen');
     const [m,e] = await Promise.all([a.text(), b.text()]);
     if (attempt !== csvRun) return;
-    result.textContent = JSON.stringify(GutmengenAbgleich.pruefe({machine:GutmengenCSV.parse(m),erp:GutmengenCSV.parse(e)}),null,2);
-  } catch (e) { if (attempt === csvRun) result.textContent = 'Prüfung gestoppt: '+e.message; }
+    display(GutmengenAbgleich.pruefe({machine:GutmengenCSV.parse(m),erp:GutmengenCSV.parse(e)}));
+  } catch (e) { if (attempt === csvRun) failure(e); }
 };
 </script><p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=gutmengen-lernhilfe&amp;utm_medium=lernwerkzeug&amp;utm_campaign=gutmengen-abgleich">Projektanfrage zur Produktionssoftware</a></p>
 </main></body></html>
