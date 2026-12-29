@@ -88,3 +88,5 @@ Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/in
 ## Gutmengen zwischen Maschine und ERP vergleichen
 
 [Lokale Lernhilfe öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/gutmengen-abgleich/) · [Anleitung](gutmengen-abgleich/README.md) · [English exercise](https://freezweb.github.io/maschinenmeldungen-lernen/gutmengen-abgleich/en.html). Fiktive Meldungen, keine Buchung.
+
+[OPC-UA-Werte vor der Übergabe prüfen](opcua-value-shape/README.md) · leere Arrays, Quellzeit und Qualität im Offline-Test.

@@ -1,0 +1,6 @@
+[
+  {"id":"M1-empty","type":"StringArray","quality":"Good","sourceTime":"2026-12-29T08:00:00.000Z","value":[]},
+  {"id":"M1-comma","type":"StringArray","quality":"Good","sourceTime":"2026-12-29T08:00:00.000Z","value":["A,B"]},
+  {"id":"M1-missing","type":"StringArray","quality":"Good","sourceTime":"2026-12-29T08:00:00.000Z"},
+  {"id":"M1-stale","type":"Int16Array","quality":"Good","sourceTime":"2026-12-29T07:59:58.999Z","value":[12]}
+]

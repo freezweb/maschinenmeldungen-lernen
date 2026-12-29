@@ -65,3 +65,5 @@ For general technical questions, use the [public discussion](https://github.com/
 ## Offline Modbus RTU read-response validation (German)
 
 [Offline Modbus RTU read-response validation (German)](modbus-rtu-antwortpruefung/README.md)
+
+[Review OPC UA value shapes offline](opcua-value-shape/README.md#english) · empty arrays, source time and quality.
