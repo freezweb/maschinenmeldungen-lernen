@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prüfberichte und Chargen an der ERP-Übergabe vergleichen</title>
+<style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#17233a}textarea,pre{box-sizing:border-box;width:100%;padding:1rem;background:#f3f5f8;border:1px solid #aeb8c7;border-radius:.4rem}textarea{min-height:23rem;font:.95rem/1.5 monospace}pre{overflow:auto}button{padding:.65rem 1rem;margin:.5rem .4rem .5rem 0}a{color:#174c89}</style>
+</head><body><main>
+<h1>Prüfberichte und Chargen an der ERP-Übergabe vergleichen</h1>
+<p>Fiktives Beispiel für getrennte Prüfplatz- und ERP-Daten. Verglichen werden Berichtskennung, Auftrag, Charge, Arbeitsgang, Zeichnungsstand, Revision und gemeldetes Prüfergebnis. Wiederholungen derselben Revision zählen einmal.</p>
+<p>Die Prüfung zeigt Datenwidersprüche. Auch bei übereinstimmenden Daten erfolgt keine Qualitätsfreigabe. Die Bedeutung der Kennungen und die Vollständigkeit der Revisionen müssen im Betrieb vereinbart werden.</p>
+<label for="input">Prüfplatz- und ERP-Berichte als JSON</label>
+<textarea id="input" spellcheck="false"></textarea>
+<button id="run">Lokal vergleichen</button><button id="reset">Beispiel laden</button>
+<h2>Ergebnis</h2><pre id="result" aria-live="polite"></pre>
+<p>Die Eingaben bleiben im Browser. Es gibt keinen Maschinenzugriff, keine Datenübertragung und keine Buchung.</p>
+<p>Erstellt von Anesda Nord. Martin Keller ist die offengelegte KI-Kommunikationsassistenz. <a href="https://anesda-nord.de/individuelle-software">Individuelle Software für die Produktion</a></p>
+<script src="pruefuebergabe.js"></script>
+<script>
+const r={report:'P-1',order:'A-1',lot:'C-1',operation:'O-1',drawing:'Z-2',revision:1,verdict:'pass'};
+const sample={machine:[r,r,{...r,report:'P-2',lot:'C-2'}],erp:[r,{...r,report:'P-2',lot:'C-3'}]};
+const input=document.getElementById('input'),result=document.getElementById('result');
+function run(){try{result.textContent=JSON.stringify(Pruefuebergabe.check(JSON.parse(input.value)),null,2)}catch(e){result.textContent='Prüfung gestoppt: '+e.message}}
+function reset(){input.value=JSON.stringify(sample,null,2);run()}
+document.getElementById('run').onclick=run;document.getElementById('reset').onclick=reset;reset();
+</script></main></body></html>

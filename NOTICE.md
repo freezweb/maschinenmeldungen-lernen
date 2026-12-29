@@ -45,3 +45,5 @@ Das Verzeichnis `nacharbeit-meldung/` enthält eigenständigen Lerncode, Tests u
 Das Verzeichnis `historian-alarmdauer/` enthält eigenständigen Lerncode, Tests und erfundene Daten ohne Anlagenverbindung. Die vorstehenden Rechte- und Herkunftshinweise gelten ebenfalls.
 
 Das Verzeichnis gutmengen-abgleich/ enthält eigenständig erstellten Lerncode und fiktive Daten. Die bestehenden Rechtehinweise gelten ebenfalls.
+
+Das Verzeichnis pruefchargen-uebergabe/ enthält eigenständig erstellten Lerncode und fiktive Daten. Die bestehenden Rechtehinweise gelten ebenfalls.

@@ -1,0 +1,20 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const logic=require('./pruefuebergabe.js');
+const html=fs.readFileSync(__dirname+'/index.html','utf8');
+test('Seite lädt das lokale Beispiel und zeigt die Chargenabweichung',()=>{
+  const elements=Object.fromEntries(['input','result','run','reset'].map(k=>[k,{value:'',textContent:''}]));
+  const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length,1);
+  vm.runInNewContext(scripts[0][1],{document:{getElementById:k=>elements[k]},Pruefuebergabe:logic});
+  const rows=JSON.parse(elements.result.textContent);
+  assert.equal(rows[0].status,'Daten übereinstimmend');
+  assert.equal(rows[1].status,'Klärung');
+  elements.input.value='{';elements.run.onclick();
+  assert.match(elements.result.textContent,/Prüfung gestoppt/);
+  elements.reset.onclick();
+  assert.equal(JSON.parse(elements.result.textContent).length,2);
+  assert.doesNotMatch(scripts[0][1],/fetch|XMLHttpRequest|WebSocket/);
+});
