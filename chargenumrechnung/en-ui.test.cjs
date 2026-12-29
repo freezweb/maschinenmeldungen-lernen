@@ -37,3 +37,14 @@ test('invalid quantities cannot produce a calculation', () => {
     e.pieces.value=v; e.check.events.click(); assert.match(e.result.textContent,/Invalid piece count/);
   }
 });
+
+test('English inquiry preserves the verified attribution parameters', () => {
+  const match = page.match(/href="([^"]*projektanfrage[^"]*)"/);
+  assert.ok(match);
+  const u = new URL(match[1].replaceAll('&amp;', '&'));
+  assert.equal(u.origin + u.pathname, 'https://anesda-nord.de/projektanfrage');
+  assert.equal(u.searchParams.get('thema'), 'software');
+  assert.equal(u.searchParams.get('utm_source'), 'chargenumrechnung-lernhilfe');
+  assert.equal(u.searchParams.get('utm_medium'), 'lernwerkzeug');
+  assert.equal(u.searchParams.get('utm_campaign'), 'charge-stueck-gewicht');
+});
