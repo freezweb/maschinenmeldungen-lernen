@@ -1,0 +1,14 @@
+{
+  "consumptions": [
+    {"id":"V-1","lot":"LOT-A","grams":10000,"centsPerKg":10000},
+    {"id":"V-2","lot":"LOT-B","grams":10000,"centsPerKg":20000}
+  ],
+  "manufactures": [
+    {"id":"F-1","units":5,"uniform":true,"allocations":[{"consumptionId":"V-1","grams":10000}]},
+    {"id":"F-2","units":5,"uniform":true,"allocations":[{"consumptionId":"V-2","grams":10000}]}
+  ],
+  "returns": [
+    {"id":"R-1","manufactureId":"F-1","units":2},
+    {"id":"R-2","manufactureId":"F-1","units":3}
+  ]
+}
