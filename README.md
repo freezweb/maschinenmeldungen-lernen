@@ -92,3 +92,6 @@ Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/in
 [Lokale Lernhilfe öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/gutmengen-abgleich/) · [Anleitung](gutmengen-abgleich/README.md) · [English exercise](https://freezweb.github.io/maschinenmeldungen-lernen/gutmengen-abgleich/en.html). Fiktive Meldungen, keine Buchung.
 
 [OPC-UA-Werte vor der Übergabe prüfen](opcua-value-shape/README.md) · leere Arrays, Quellzeit und Qualität im Offline-Test.
+
+
+[OPC-UA-Ereignisse nach Serverneustart prüfen](opcua-event-recovery-lab/README.md) – lokales Loopback-Labor mit ausdrücklich neuem Abonnement.

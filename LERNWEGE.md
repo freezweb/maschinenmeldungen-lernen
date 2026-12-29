@@ -481,3 +481,6 @@ Interaktive, lokale Entscheidungshilfe mit frei änderbaren Beispieldaten: [Kost
 ## Mengen im Folgegang
 
 [Lokale Mengenprüfung für aufeinanderfolgende Fertigungsschritte](https://freezweb.github.io/maschinenmeldungen-lernen/vorgangsmengen/). Fiktive Stückzahlen, keine Buchung oder Maschinenanbindung.
+
+
+[OPC-UA-Ereignisse nach Serverneustart prüfen](opcua-event-recovery-lab/README.md) – lokales Loopback-Labor mit ausdrücklich neuem Abonnement.
