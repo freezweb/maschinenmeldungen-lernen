@@ -1,3 +1,5 @@
+[Compare machine timestamps](maschinenzeit-abgleich/index.en.html) - offline exercise with bounded clock offsets.
+
 # Production data and batch traceability for small manufacturers
 
 [Check device availability and data freshness with OpenTelemetry](otlp-device-freshness/README.en.md)

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Compare machine timestamps – offline learning tool</title>
+<style>body{font:1rem/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#182538}textarea{width:100%;box-sizing:border-box;font:.95rem/1.4 monospace;min-height:22rem}button{padding:.65rem 1rem;margin:.5rem .5rem .5rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f6;padding:1rem}a{color:#174a86}</style>
+</head><body><main><p><a href="index.html" lang="de">Deutsch</a></p>
+<h1>Compare machine timestamps</h1>
+<p>Hypothetical offline learning tool from Anesda Nord. All times are milliseconds relative to the same arbitrary origin.</p>
+<p>Offset means machine time minus reference time. A negative offset means the machine clock is behind. Supply independently justified lower and upper offset bounds for each event. If unknown, set both to <code>null</code>.</p>
+<label for="input">Fictional events as JSON</label>
+<textarea id="input" maxlength="40000" spellcheck="false">[
+  {"id":"DEMO-A","machine":"DEMO-M1","localMs":1000,"offsetMinMs":0,"offsetMaxMs":10},
+  {"id":"DEMO-B","machine":"DEMO-M2","localMs":1015,"offsetMinMs":30,"offsetMaxMs":40},
+  {"id":"DEMO-C","machine":"DEMO-M3","localMs":1020,"offsetMinMs":0,"offsetMaxMs":20},
+  {"id":"DEMO-D","machine":"DEMO-M4","localMs":1050,"offsetMinMs":null,"offsetMaxMs":null}
+]</textarea>
+<button id="check" type="button">Compare locally</button><button id="reset" type="button">Reset example</button>
+<h2>Reference intervals and pairwise order</h2><pre id="result" aria-live="polite">Not checked yet.</pre>
+<p>Overlapping or touching intervals do not establish a strict order. This example does not validate clocks or causal relationships. It does not control machines or book production events.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Anesda Nord custom software</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion&amp;utm_source=maschinenzeit-lernhilfe&amp;utm_medium=lernwerkzeug&amp;utm_campaign=maschinenzeit-abgleich">Discuss a software project (German form)</a></p>
+<p>Martin Keller communicates as Anesda Nord's disclosed AI assistant.</p></main>
+<script src="pruefung.js"></script>
+<script>
+const input = document.getElementById('input'), result = document.getElementById('result');
+const initial = input.value;
+const labels = {OFFSET_UNBEKANNT:'offset unknown', A_VOR_B:'first before second',
+  B_VOR_A:'second before first', REIHENFOLGE_OFFEN:'order undetermined'};
+input.addEventListener('input', () => { result.textContent = 'Input changed. Compare again.'; });
+document.getElementById('check').addEventListener('click', () => {
+  try {
+    if (input.value.length > 40000) throw Error();
+    const r = Maschinenzeit.pruefen(JSON.parse(input.value));
+    const lines = r.intervals.map(e => e.id + ' (' + e.machine + '): ' +
+      (e.reference ? '[' + e.reference.earliest + ', ' + e.reference.latest + '] ms' : 'offset unknown'));
+    result.textContent = lines.join('\n') + '\n\n' + r.comparisons.map(p => p.a + ' / ' + p.b + ': ' + labels[p.status]).join('\n');
+  } catch (e) { result.textContent = 'Check failed. Use 2–50 fictional events with unique DEMO identifiers, safe integer times and ordered offset bounds or two null values.'; }
+});
+document.getElementById('reset').addEventListener('click', () => {
+  input.value = initial; result.textContent = 'Example reset. Compare again.';
+});
+</script></body></html>
