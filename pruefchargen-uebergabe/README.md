@@ -20,3 +20,7 @@ Die Prüfung vergleicht gemeldete Daten. Sie bewertet keine Messwerte, Toleranze
 Messmittel oder Produktqualität und erteilt keine Freigabe. Es werden keine
 Maschinen oder ERP-Systeme angesprochen. Für einen realen Anschluss müssen
 Kennungen, Revisionen, Verantwortlichkeiten und Fehlerbehandlung vereinbart werden.
+
+## Lokaler CSV-Abgleich
+
+UTF-8, Semikolon, maximal 1 MiB und 10.000 Zeilen je Quelle. Kopfzeile und Werte stehen im Beispiel der Seite. Die Datei verbleibt im Browser. Der Abgleich erteilt keine Qualitätsfreigabe.
