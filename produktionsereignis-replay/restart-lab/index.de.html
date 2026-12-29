@@ -20,6 +20,12 @@ body{font:1rem/1.55 system-ui,sans-serif;max-width:60rem;margin:2rem auto;paddin
 <p>Eine konkrete Lücke zwischen Fertigung und ERP besprechen? <a href="https://anesda-nord.de/projektanfrage?utm_source=restart-lab&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionsmeldungen-replay">Unverbindliche Projektanfrage vorbereiten</a>. Es wird erst beim Absenden des Formulars eine Anfrage versendet.</p>
 <p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software und Datenwege ansehen</a> · <a href="index.html" lang="en">English</a></p></section>
 <p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/wiederanlauf-labor-v1.0.0/Anesda-Nord-Wiederanlauf-Labor-v1.0.0.zip">Offline-ZIP mit Anleitung und Tests herunterladen</a></p>
+<section aria-labelledby="review-title"><h2 id="review-title">Prüfbericht für Fertigung und IT</h2>
+<p>Das Ergebnis und die offenen Prüfpunkte bleiben lokal. Häkchen dokumentieren nur Ihre Auswahl und bestätigen keine Systemeigenschaft.</p>
+<label><input type="checkbox" id="review-id"> Kennung über Wiederholungen stabil</label>
+<label><input type="checkbox" id="review-atomic"> Buchung und Journal gemeinsam dauerhaft</label>
+<label><input type="checkbox" id="review-conflict"> Abweichende Nutzdaten als Konflikt behandelt</label>
+<button type="button" id="review-download">Prüfbericht als Text herunterladen</button></section>
 <script src="restart-core.js"></script><script>
 const form=document.getElementById('settings');
 function update(){
@@ -34,4 +40,33 @@ function update(){
   document.getElementById('summary').textContent='Sollmenge der ursprünglichen Bewegung: '+q+'. Dieselbe Bewegung wird einmal wiederholt.';
 }
 form.addEventListener('input',update);form.addEventListener('reset',()=>setTimeout(update,0));form.addEventListener('submit',e=>e.preventDefault());update();
-</script></body></html>
+</script><script id="restart-review-export">
+(function () {
+  'use strict';
+  const de = document.documentElement.lang === 'de';
+  const el = id => document.getElementById(id);
+  const labels = de ? {
+    title:'Wiederanlauf-Labor – lokaler Prüfbericht', scenario:'Versuch', quantity:'Sollmenge', fault:'Unterbrechung', conflict:'Zusätzlicher Kennungskonflikt', split:'Getrennte Schritte', atomic:'Atomarer Abschluss', booked:'Gebuchte Menge', entries:'Buchungen', conflicts:'Konflikte', journal:'Journaleinträge', trace:'Modellfolge', checks:'Prüfpunkte (eigene Auswahl, ungeprüft)', id:'Stabile Kennung', transaction:'Dauerhafter gemeinsamer Abschluss', payload:'Konfliktbehandlung', yes:'ausgewählt', no:'offen', limit:'Fiktives Modell. Keine Anlagen-, Sicherheits- oder ERP-Abnahme. Reale Transaktionsgrenzen und Wiederholungen separat prüfen.'
+  } : {
+    title:'Restart lab – local review note', scenario:'Scenario', quantity:'Expected quantity', fault:'Interruption', conflict:'Additional key conflict', split:'Separate writes', atomic:'Atomic commit', booked:'Booked quantity', entries:'Bookings', conflicts:'Conflicts', journal:'Journal entries', trace:'Model trace', checks:'Review checks (self-selected, unverified)', id:'Stable identifier', transaction:'Durable joint commit', payload:'Conflict handling', yes:'selected', no:'open', limit:'Fictional model. No plant, safety or ERP acceptance. Verify actual transaction boundaries and retries separately.'
+  };
+  el('review-download').addEventListener('click', function () {
+    if (!el('settings').checkValidity()) return;
+    const q = Number(el('quantity').value), fault = el('fault').value, conflict = el('conflict').checked;
+    const lines = [labels.title, '', labels.scenario, labels.quantity + ': ' + q, labels.fault + ': ' + fault, labels.conflict + ': ' + (conflict ? 'true' : 'false')];
+    for (const [mode, title] of [['split', labels.split], ['atomic', labels.atomic]]) {
+      const r = RestartLab.run(mode, fault, q, conflict);
+      lines.push('', title, labels.booked + ': ' + r.booked, labels.entries + ': ' + r.entries, labels.conflicts + ': ' + r.conflicts, labels.journal + ': ' + r.journalEntries, labels.trace + ': ' + r.trace.join(' → '));
+    }
+    lines.push('', labels.checks);
+    for (const [id, label] of [['review-id', labels.id], ['review-atomic', labels.transaction], ['review-conflict', labels.payload]])
+      lines.push('- ' + label + ': ' + (el(id).checked ? labels.yes : labels.no));
+    lines.push('', labels.limit, '');
+    const url = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'}));
+    const a = document.createElement('a'); a.href = url; a.download = de ? 'wiederanlauf-pruefbericht.txt' : 'restart-review-note.txt';
+    a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+})();
+</script>
+</body></html>
+
