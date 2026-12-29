@@ -2,6 +2,8 @@
 
 # Production data and batch traceability for small manufacturers
 
+[Compare machine and ERP quantities](https://freezweb.github.io/maschinenmeldungen-lernen/gutmengen-abgleich/en.html) - local JSON and CSV examples, discrepancy reports and multi-operation balances.
+
 [Check device availability and data freshness with OpenTelemetry](otlp-device-freshness/README.en.md)
 
 [Modbus trend window](https://freezweb.github.io/maschinenmeldungen-lernen/modbus-trend-window/) — fictional readings, timing validation and CSV/metadata export.
