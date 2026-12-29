@@ -312,3 +312,8 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 ## Wiederholte Produktionsmeldungen
 
 [Lokaler Replay-Versuch](produktionsereignis-replay/README.md) mit fiktiven Bewegungen und reproduzierbaren Ergebnissen.
+
+
+## Teilweise Schreibbestätigungen prüfen
+
+[Offline-Lernhilfe](schreibstatus-pruefung/) und [Anleitung](schreibstatus-pruefung/README.md). Fiktive Einzelantworten, keine Maschinenanbindung.

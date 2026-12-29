@@ -250,3 +250,8 @@ Both examples use fictional data locally and do not post to an ERP.
 ## Offline Modbus RTU read-response validation (German)
 
 [Offline Modbus RTU read-response validation (German)](modbus-rtu-antwortpruefung/README.md)
+
+
+## Review partial write responses
+
+[Offline learning tool](schreibstatus-pruefung/) and [guide](schreibstatus-pruefung/README.md#english). Fictional responses, no machine connection.
