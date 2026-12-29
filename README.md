@@ -297,3 +297,8 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 ## Modbus-RTU-Leseantworten offline prüfen
 
 [Modbus-RTU-Leseantworten offline prüfen](modbus-rtu-antwortpruefung/README.md)
+
+
+## Gutmengen zwischen Maschine und ERP vergleichen
+
+[Lokale Lernhilfe öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/gutmengen-abgleich/) · [Anleitung](gutmengen-abgleich/README.md). Fiktive Meldungen, keine Buchung.
