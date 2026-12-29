@@ -24,4 +24,4 @@ Anesda Nord entwickelt individuelle Software für Produktionsdaten und die Über
 
 ## Interaktiver Vergleich
 
-[Versuch im Browser öffnen](index.html). Die Seite vergleicht drei Regeln mit erfundenen Daten und veränderbarem Zeitfenster. Es werden keine Maschinendaten übertragen.
+[Versuch im Browser öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/produktionsereignis-replay/). Die Seite vergleicht drei Regeln mit erfundenen Daten und veränderbarem Zeitfenster. Es werden keine Maschinendaten übertragen.
