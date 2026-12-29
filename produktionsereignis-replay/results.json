@@ -1,0 +1,36 @@
+{
+  "seed": 2912,
+  "orders": 40,
+  "canonical_events": 120,
+  "deliveries": 400,
+  "expected_quantity": 1241,
+  "results": {
+    "append": {
+      "accepted": 400,
+      "quarantined": 0,
+      "total_quantity": 4486,
+      "orders_with_wrong_total": 40,
+      "absolute_quantity_error": 3245
+    },
+    "window": {
+      "accepted": 200,
+      "quarantined": 0,
+      "total_quantity": 2387,
+      "orders_with_wrong_total": 40,
+      "absolute_quantity_error": 1146
+    },
+    "keyed": {
+      "accepted": 120,
+      "quarantined": 40,
+      "total_quantity": 1241,
+      "orders_with_wrong_total": 0,
+      "absolute_quantity_error": 0
+    }
+  },
+  "assumptions": [
+    "Quantities are additive movements, not replacement snapshots.",
+    "Canonical event arrives before its conflicting retry.",
+    "No claim of production performance or correctness with untrusted first events."
+  ],
+  "source_sha256": "b99b42e81cdbf4eb8907182bb4868c9da173bbafb4f73550e53be3fd9606ecba"
+}

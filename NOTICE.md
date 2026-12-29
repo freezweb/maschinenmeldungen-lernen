@@ -47,3 +47,5 @@ Das Verzeichnis `historian-alarmdauer/` enthält eigenständigen Lerncode, Tests
 Das Verzeichnis gutmengen-abgleich/ enthält eigenständig erstellten Lerncode und fiktive Daten. Die bestehenden Rechtehinweise gelten ebenfalls.
 
 Das Verzeichnis pruefchargen-uebergabe/ enthält eigenständig erstellten Lerncode und fiktive Daten. Die bestehenden Rechtehinweise gelten ebenfalls.
+
+Das Verzeichnis produktionsereignis-replay/ enthält eigenständig erstellten Lerncode und fiktive Daten. Die bestehenden Rechtehinweise gelten ebenfalls.
