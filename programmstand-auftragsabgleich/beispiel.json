@@ -1,0 +1,15 @@
+{
+  "orders": [
+    {"orderId":"A1","machineId":"M1","programId":"P7","revision":"03","approved":true},
+    {"orderId":"A2","machineId":"M1","programId":"P8","revision":"01","approved":true},
+    {"orderId":"A2","machineId":"M1","programId":"P8","revision":"02","approved":true},
+    {"orderId":"A3","machineId":"M2","programId":"P9","revision":"01","approved":false}
+  ],
+  "reports": [
+    {"orderId":"A1","machineId":"M1","programId":"P7","revision":"03"},
+    {"orderId":"A1","machineId":"M1","programId":"P7","revision":"02"},
+    {"orderId":"A2","machineId":"M1","programId":"P8","revision":"02"},
+    {"orderId":"A3","machineId":"M2","programId":"P9","revision":"01"},
+    {"orderId":"A4","machineId":"M2","programId":"P9"}
+  ]
+}

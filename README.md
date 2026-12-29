@@ -28,6 +28,8 @@ Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 
 [Modbus-Trendfenster im Browser](modbus-trendfenster/README.md)
 
+[Programmstand je Fertigungsauftrag vergleichen](programmstand-auftragsabgleich/README.md) – lokales Beispiel für freigegebene und gemeldete Programmkennungen.
+
 ## Womit möchten Sie beginnen?
 
 | Aufgabe | Beispiel |
