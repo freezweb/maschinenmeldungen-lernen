@@ -111,3 +111,8 @@ Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/in
 [OPC-UA-Ereignisse nach Serverneustart prüfen](opcua-event-recovery-lab/README.md) – lokales Loopback-Labor mit ausdrücklich neuem Abonnement.
 
 [Teilrückgaben mit Chargenzuordnung prüfen](teilrueckgabe-pruefung/README.md) · dokumentierte Materialmengen je Fertigungsbeleg.
+
+
+## Prüfberichte und Chargen vergleichen
+
+[Lokale Lernhilfe](https://freezweb.github.io/maschinenmeldungen-lernen/pruefchargen-uebergabe/) · [Anleitung](pruefchargen-uebergabe/README.md). Fiktive Daten, keine Qualitätsfreigabe.
