@@ -18,6 +18,16 @@
 <p>Die Eingaben bleiben im Browser. Es werden keine Maschinen angesprochen, Daten übertragen oder Buchungen ausgeführt. Ein echter Betrieb muss Kennungen, Versionen und Freigaberegeln separat vereinbaren.</p>
 <p>Erstellt von Anesda Nord. Martin Keller ist die offengelegte KI-Kommunikationsassistenz. <a href="https://anesda-nord.de/individuelle-software">Individuelle Software für die Produktion</a></p>
 <p>Weiterlesen für mehrere Arbeitsgänge: <a href="https://anesdanord.mataroa.blog/blog/teilmengen-zwischen-maschine-und-erp-abgleichen/">Teilmengen zwischen Maschine und ERP abgleichen</a>. Das Beispiel erläutert Zwischenbestand und Fertigware.</p>
+<section aria-labelledby="stufen-title">
+<h2 id="stufen-title">Teilmengen über mehrere Arbeitsgänge</h2>
+<p>Fiktive Stückzahlen je Arbeitsgang prüfen. Die letzte Gutmenge zählt als fertig gemeldet. Offene Mengen und noch nicht übergebene Teile bleiben im Zwischenbestand. Nacharbeit und Buchungsfreigaben sind hier nicht modelliert.</p>
+<label for="stufen-input">Auftrag und Arbeitsgänge als JSON</label>
+<textarea id="stufen-input" spellcheck="false"></textarea>
+<button id="stufen-run">Stufen lokal prüfen</button><button id="stufen-reset">Stufenbeispiel laden</button>
+<pre id="stufen-result" aria-live="polite"></pre>
+</section>
+<script src="arbeitsgaenge.js"></script>
+<script src="arbeitsgaenge-ui.js"></script>
 <script src="pruefung.js"></script>
 <script src="csv.js"></script>
 <script>
