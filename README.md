@@ -50,6 +50,7 @@ Mit dem [Produktionssoftware-Projektcheck](https://anesda-nord.de/downloads/prod
 | Maschinendaten erfassen | [Maschinenmeldungen vor der ERP-Übergabe prüfen](maschinenereignis-uebergabe/README.md) |
 | Aufträge in die Fertigung bringen | [Fertigungsauftrag und Rückmeldung prüfen](fertigungsauftrag-uebergabe/README.md) |
 | Fehlende ERP-Quittung prüfen | [Fünf Fälle lokal durchspielen](https://anesda-nord.de/downloads/anesda-nord-erp-quittung-pruefen.html) |
+| Wiederanlauf nach verlorener Quittung | [Deutsch im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/produktionsereignis-replay/restart-lab/index.de.html) · [English](https://freezweb.github.io/maschinenmeldungen-lernen/produktionsereignis-replay/restart-lab/index.html) |
 | Nacharbeit und Ausschuss unterscheiden | [Mengen lokal prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/nacharbeit-und-ausschuss/) |
 | Chargen bis zur Lieferung verfolgen | [Material- und Lieferchargen zuordnen](produktion-bis-lieferung/README.md) |
 | Etiketten und Teilmengen prüfen | [Code-39-Etiketten drucken und lokal erfassen](batch-label-scan-lab/README.md) |
