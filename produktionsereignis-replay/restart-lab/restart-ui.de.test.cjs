@@ -24,3 +24,5 @@ elements.fault.value='after-commit'; elements.settings.events.input();
 assert.equal(elements.results.children[0].children[1].textContent,12);
 assert.match(elements.summary.textContent,/Sollmenge.*12/);
 console.log('German restart UI: 2 scenarios passed');
+
+assert.match(html, /https:\/\/anesda-nord\.de\/projektanfrage\?utm_source=restart-lab&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionsmeldungen-replay/);
