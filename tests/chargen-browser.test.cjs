@@ -81,3 +81,13 @@ test('rebuilding the distributed browser page is reproducible', () => {
   execFileSync(process.execPath, ['tools/build-lot-browser.cjs'], { cwd: root });
   assert.equal(read('chargenwege.html'), html);
 });
+
+test('voluntary project inquiry retains exact source and campaign', () => {
+  const links = [...html.matchAll(/href="(https:\/\/anesda-nord\.de\/projektanfrage\?[^"]+)"/g)];
+  assert.equal(links.length, 1);
+  const url = new URL(links[0][1].replaceAll('&amp;', '&'));
+  assert.deepEqual([...url.searchParams], [
+    ['thema','software'], ['beispiel','charge'], ['utm_source','maschinenmeldungen-lernen'],
+    ['utm_medium','lernwerkzeug'], ['utm_campaign','chargenwege-browser']
+  ]);
+});
