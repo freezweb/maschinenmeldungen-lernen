@@ -10,6 +10,8 @@
 
 # Understanding machine events and gaps between systems
 
+[Compare machine and ERP quantities](https://freezweb.github.io/maschinenmeldungen-lernen/gutmengen-abgleich/en.html) - local JSON and CSV examples, discrepancy reports and multi-operation balances.
+
 [Modbus trend window](https://freezweb.github.io/maschinenmeldungen-lernen/modbus-trend-window/) — local, fictional readings with timing validation and CSV/metadata export.
 
 [Batch allocation across subcontracting stages](fremdfertigung-zuordnung/README.en.md)

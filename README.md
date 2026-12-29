@@ -301,4 +301,4 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 
 ## Gutmengen zwischen Maschine und ERP vergleichen
 
-[Lokale Lernhilfe öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/gutmengen-abgleich/) · [Anleitung](gutmengen-abgleich/README.md). Fiktive Meldungen, keine Buchung.
+[Lokale Lernhilfe öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/gutmengen-abgleich/) · [Anleitung](gutmengen-abgleich/README.md) · [English exercise](https://freezweb.github.io/maschinenmeldungen-lernen/gutmengen-abgleich/en.html). Fiktive Meldungen, keine Buchung.
