@@ -10,6 +10,14 @@ select{font:inherit;padding:.35rem}table{border-collapse:collapse;width:100%}td,
 <p>Anesda Nord · Lernlabor für individuelle Produktionssoftware</p>
 <h1>Chargen nach Fremdbearbeitung verfolgen</h1>
 <p>Fiktives Offline-Beispiel: Eine bearbeitete Charge wird auf zwei Lose aufgeteilt. Ein Los wird beschichtet und teilweise ausgeliefert. Eine weitere Zuordnung ist noch offen.</p>
+<section><h2>Eigene CSV lokal prüfen</h2>
+<p>Optional eine UTF-8-CSV wählen oder einfügen. Die Daten bleiben im geöffneten Browser und werden nicht übertragen oder gespeichert. Maximal 256 KiB und 2000 Beziehungen.</p>
+<p><a href="beispiel.csv" download>Fiktive Beispiel-CSV herunterladen</a></p>
+<label>CSV-Datei <input id="csv-file" type="file" accept=".csv,text/csv,text/plain"></label>
+<label>CSV mit Semikolon als Trennzeichen<br><textarea id="csv-text" rows="6" cols="55" placeholder="von;nach;menge;einheit;status;beleg"></textarea></label>
+<p>Belegte Beziehungen brauchen eine positive Menge und eine Belegkennung. Offene Beziehungen dürfen leer bleiben. Erlaubte Einheiten sind Stück, kg, m und l.</p>
+<button id="csv-apply" type="button">CSV prüfen</button> <button id="csv-reset" type="button">Fiktives Beispiel</button>
+<p id="csv-message" role="status" aria-live="polite"></p></section>
 <section><h2>Belegten Weg erkunden</h2>
 <label>Startcharge <select id="start">
 <option value="L-01">L-01 · Lieferung</option><option value="R-01">R-01 · Rohmaterial</option>
@@ -18,11 +26,11 @@ select{font:inherit;padding:.35rem}table{border-collapse:collapse;width:100%}td,
 <option value="F-01">F-01 · Fertigteil 1</option><option value="F-02">F-02 · Fertigteil 2</option></select></label>
 <label>Richtung <select id="direction"><option value="zurueck">Rückwärts zu den Eingängen</option><option value="vor">Vorwärts zu den Ausgängen</option></select></label>
 <p class="result" id="result" role="status" aria-live="polite"></p>
-<table><thead><tr><th>Von</th><th>Nach</th><th>Menge</th><th>Beziehung</th></tr></thead><tbody id="rows"></tbody></table>
+<table><thead><tr><th>Von</th><th>Nach</th><th>Menge</th><th>Beziehung</th><th>Belegkennung</th></tr></thead><tbody id="rows"></tbody></table>
 </section>
 <section><h2>Was die Schnittstelle belegen muss</h2>
 <p>Ein gemeinsamer Auftrag allein beweist keine Chargenzuordnung. Bei Teilmengen und Fremdbearbeitung müssen Eingangs- und Ausgangslose samt Belegbezug erfasst sein. Offene Beziehungen werden angezeigt und nicht als bestätigter Weg weiterverfolgt.</p>
-<p>Die Mengen sind erfunden. Das Beispiel prüft weder reale Bestände noch die Funktion eines ERP-Systems und überträgt keine Daten.</p>
+<p>Die mitgelieferten Mengen sind erfunden. Die Prüfung kontrolliert keine Originalbelege, keine realen Bestände und keine ERP-Funktion. Sie überträgt keine Daten.</p>
 <p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=chargengenealogie-lab-de&amp;utm_medium=lernwerkzeug&amp;utm_campaign=chargengenealogie">Individuelle Software für einen konkreten Datenweg anfragen</a></p>
 </section><footer>Martin Keller · KI-Assistenz von Anesda Nord</footer>
-</main><script src="model.js"></script></body></html>
+</main><script src="csv.js"></script><script src="model.js"></script></body></html>

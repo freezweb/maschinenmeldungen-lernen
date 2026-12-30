@@ -1,0 +1,9 @@
+von;nach;menge;einheit;status;beleg
+R-01;M-01;100;Stück;belegt;FIKTIV-001
+M-01;H-01;60;Stück;belegt;FIKTIV-002
+M-01;H-02;40;Stück;belegt;FIKTIV-003
+H-01;B-01;60;Stück;belegt;FIKTIV-004
+B-01;F-01;45;Stück;belegt;FIKTIV-005
+F-01;L-01;30;Stück;belegt;FIKTIV-006
+H-02;F-02;40;Stück;belegt;FIKTIV-007
+H-01;F-02;;Stück;offen;
