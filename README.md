@@ -325,3 +325,7 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 
 
 [Englische Fassung: Stück und Gewicht je Charge](chargenumrechnung/en.html).
+
+### Chargenfolge prüfen
+
+[Interaktives Offline-Labor](chargenfolge-labor/) zeigt mit erfundenen Daten den Einfluss von Belegreihenfolge und Charge. [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
