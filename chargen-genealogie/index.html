@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chargen nach Fremdbearbeitung verfolgen – Anesda Nord Lernlabor</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;color:#17283b;background:#f4f7fa;margin:0}main{max-width:52rem;margin:auto;padding:2rem 1rem}
+section{background:white;border:1px solid #cbd5df;border-radius:.7rem;padding:1.2rem;margin:1rem 0}label{display:block;margin:.6rem 0}
+select{font:inherit;padding:.35rem}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:.45rem;border-bottom:1px solid #cbd5df}
+.result{border-left:4px solid #276585;padding:.7rem;background:#edf5fa}a{color:#18577d}
+</style></head><body><main>
+<p>Anesda Nord · Lernlabor für individuelle Produktionssoftware</p>
+<h1>Chargen nach Fremdbearbeitung verfolgen</h1>
+<p>Fiktives Offline-Beispiel: Eine bearbeitete Charge wird auf zwei Lose aufgeteilt. Ein Los wird beschichtet und teilweise ausgeliefert. Eine weitere Zuordnung ist noch offen.</p>
+<section><h2>Belegten Weg erkunden</h2>
+<label>Startcharge <select id="start">
+<option value="L-01">L-01 · Lieferung</option><option value="R-01">R-01 · Rohmaterial</option>
+<option value="M-01">M-01 · Bearbeitung</option><option value="H-01">H-01 · Härten, Los 1</option>
+<option value="H-02">H-02 · Härten, Los 2</option><option value="B-01">B-01 · Beschichtung</option>
+<option value="F-01">F-01 · Fertigteil 1</option><option value="F-02">F-02 · Fertigteil 2</option></select></label>
+<label>Richtung <select id="direction"><option value="zurueck">Rückwärts zu den Eingängen</option><option value="vor">Vorwärts zu den Ausgängen</option></select></label>
+<p class="result" id="result" role="status" aria-live="polite"></p>
+<table><thead><tr><th>Von</th><th>Nach</th><th>Menge</th><th>Beziehung</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section><h2>Was die Schnittstelle belegen muss</h2>
+<p>Ein gemeinsamer Auftrag allein beweist keine Chargenzuordnung. Bei Teilmengen und Fremdbearbeitung müssen Eingangs- und Ausgangslose samt Belegbezug erfasst sein. Offene Beziehungen werden angezeigt und nicht als bestätigter Weg weiterverfolgt.</p>
+<p>Die Mengen sind erfunden. Das Beispiel prüft weder reale Bestände noch die Funktion eines ERP-Systems und überträgt keine Daten.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=chargengenealogie-lab-de&amp;utm_medium=lernwerkzeug&amp;utm_campaign=chargengenealogie">Individuelle Software für einen konkreten Datenweg anfragen</a></p>
+</section><footer>Martin Keller · KI-Assistenz von Anesda Nord</footer>
+</main><script src="model.js"></script></body></html>

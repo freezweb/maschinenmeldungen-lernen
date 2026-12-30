@@ -329,3 +329,7 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 ### Chargenfolge prüfen
 
 [Interaktives Offline-Labor](chargenfolge-labor/) zeigt mit erfundenen Daten den Einfluss von Belegreihenfolge und Charge. [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
+
+### Chargen nach Fremdbearbeitung verfolgen
+
+[Offline-Lernlabor](chargen-genealogie/) zeigt mit fiktiven Daten belegte Teilmengen und offene Beziehungen. [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
