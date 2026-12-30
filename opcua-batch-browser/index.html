@@ -13,6 +13,7 @@ body{font:1rem/1.55 system-ui,sans-serif;max-width:54rem;margin:2rem auto;paddin
 <section><h2 data-i="importTitle">Eigene bereinigte Antwort prüfen</h2><p data-i="importHelp">JSON lokal einfügen. Knoten und Ergebnisse müssen in Anfragereihenfolge stehen. Keine Zugangsdaten einfügen. Die Daten werden nicht übertragen oder gespeichert.</p>
 <label for="batch-json" data-i="jsonLabel">Antwort als JSON</label><textarea id="batch-json" rows="7" maxlength="65536" style="width:100%;box-sizing:border-box;font:inherit"></textarea>
 <button id="sample-json" type="button" data-i="sample">Beispiel einsetzen</button> <button id="check-json" type="button" data-i="check">Lokal prüfen</button>
+<button id="export-report" type="button" data-i="exportReport" disabled>Übergabe ohne Knotennamen speichern</button>
 <p id="import-result" role="status" aria-live="polite"></p><table><thead><tr><th data-i="position">Position</th><th data-i="node">Knoten</th><th data-i="status">Ergebnis</th><th data-i="decision">Einordnung</th></tr></thead><tbody id="import-rows"></tbody></table></section>
 <section><h2 data-i="takeTitle">Für die Übergabe</h2><p data-i="take">Ein guter Dienststatus bestätigt noch nicht jede angelegte Überwachung. Ergebnisse in Anfragereihenfolge prüfen und erfolgreiche Überwachungen beim Aufräumen gezielt löschen. Die Übung prüft keine laufenden Benachrichtigungen oder Maschinensicherheit.</p>
 <p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/tree/main/opcua-batch-monitoring" data-i="lab">Lokalen OPC-UA-Test mit Node.js ansehen</a></p>
@@ -43,7 +44,13 @@ const BatchCheck = (() => {
     const rows=n.map((node,i)=>({node,status:r[i],accepted:r[i]==='Good'}));
     return {state:rows.every(v=>v.accepted)?'all':'partial',rows};
   }
-  return {nodes,scenarios,evaluate,evaluateImported};
+  function anonymousReport(result) {
+    if (!result || !['all','partial'].includes(result.state) || !Array.isArray(result.rows) || !result.rows.length) return null;
+    return {format:'opcua-batch-review-v1',state:result.state,items:result.rows.map((r,i)=>({
+      position:i+1,classification:r.status==='Good'?'Good':r.status.startsWith('Uncertain')?'Uncertain':'Bad',accepted:r.status==='Good'
+    }))};
+  }
+  return {nodes,scenarios,evaluate,evaluateImported,anonymousReport};
 })();
 </script>
 <script>
@@ -54,15 +61,24 @@ const labels = {
 let lang='de';
 Object.assign(labels.de,{importTitle:'Eigene bereinigte Antwort prüfen',importHelp:'JSON lokal einfügen. Knoten und Ergebnisse müssen in Anfragereihenfolge stehen. Keine Zugangsdaten einfügen. Die Daten werden nicht übertragen oder gespeichert.',jsonLabel:'Antwort als JSON',sample:'Beispiel einsetzen',check:'Lokal prüfen',importAll:'Alle Überwachungen mit Good bestätigt.',importPartial:'Mindestens ein Ergebnis prüfen.',importInvalid:'Ungültiges JSON oder unvollständige Zuordnung. Erwartet werden serviceStatus, requestedNodes und results.',importService:'Dienststatus nicht Good. Keine Ergebnisse übernehmen.'});
 Object.assign(labels.en,{importTitle:'Review a sanitized response',importHelp:'Paste JSON locally. Nodes and results must follow request order. Do not enter credentials. Data is neither transmitted nor stored.',jsonLabel:'Response as JSON',sample:'Insert example',check:'Check locally',importAll:'All items confirmed Good.',importPartial:'Review at least one result.',importInvalid:'Invalid JSON or incomplete mapping. Expected serviceStatus, requestedNodes and results.',importService:'Service status is not Good. Do not accept results.'});
+Object.assign(labels.de,{exportReport:'Übergabe ohne Knotennamen speichern'});
+Object.assign(labels.en,{exportReport:'Save handover without node names'});
 let imported=null;
 function renderImport(){
  const t=labels[lang], rows=document.getElementById('import-rows'); rows.replaceChildren();
+ document.getElementById('export-report').disabled=!BatchCheck.anonymousReport(imported);
  document.getElementById('import-result').textContent=imported?({all:t.importAll,partial:t.importPartial,invalid:t.importInvalid,'service-error':t.importService})[imported.state]:'';
  if(imported) imported.rows.forEach((r,i)=>{const tr=document.createElement('tr');[String(i+1),r.node,r.status,r.accepted?t.yes:t.no].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});rows.append(tr)});
 }
 document.getElementById('sample-json').addEventListener('click',()=>{document.getElementById('batch-json').value=JSON.stringify({serviceStatus:'Good',requestedNodes:['Temperature','Pressure','Missing'],results:['Good','Good','BadNodeIdUnknown']},null,2);imported=null;renderImport()});
 document.getElementById('check-json').addEventListener('click',()=>{try{const raw=document.getElementById('batch-json').value;if(raw.length>65536)throw Error();imported=BatchCheck.evaluateImported(JSON.parse(raw))}catch{imported={state:'invalid',rows:[]}}renderImport()});
 document.getElementById('batch-json').addEventListener('input',()=>{imported=null;renderImport()});
+document.getElementById('export-report').addEventListener('click',()=>{
+ const report=BatchCheck.anonymousReport(imported); if(!report)return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='opcua-batch-review.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
 const select=document.getElementById('scenario');
 function render(){
  renderImport();

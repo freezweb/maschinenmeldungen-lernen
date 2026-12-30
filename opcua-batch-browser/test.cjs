@@ -24,4 +24,16 @@ assert.equal(check.evaluateImported({serviceStatus:'Good',requestedNodes:Array(2
 assert.equal(check.evaluateImported({...imported,results:['Good','Uncertain','Good']}).rows[1].accepted,false);
 assert.equal(check.evaluateImported({serviceStatus:'Good',requestedNodes:['<script>'],results:['Good']}).rows[0].node,'<script>');
 assert.ok(!/\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage)\s*[.(]/.test(html));
-console.log('21 checks passed');
+const report=check.anonymousReport(check.evaluateImported({...imported,requestedNodes:['PRIVATE-A','PRIVATE-B','PRIVATE-C']}));
+assert.equal(report.format,'opcua-batch-review-v1');
+assert.equal(report.state,'partial');
+assert.equal(report.items.length,3);
+assert.equal(report.items[1].position,2);
+assert.equal(report.items[1].classification,'Bad');
+assert.equal(report.items[1].accepted,false);
+assert.ok(!JSON.stringify(report).includes('PRIVATE'));
+assert.equal(check.anonymousReport({state:'invalid',rows:[]}),null);
+assert.equal(check.anonymousReport({state:'service-error',rows:[]}),null);
+assert.equal(check.anonymousReport(check.evaluateImported({...imported,results:['Good','UncertainSensitive','Good']})).items[1].classification,'Uncertain');
+assert.ok(!JSON.stringify(check.anonymousReport(check.evaluateImported({...imported,results:['Good','BadSensitive','Good']}))).includes('Sensitive'));
+console.log('Batch review and anonymous export checks passed');
