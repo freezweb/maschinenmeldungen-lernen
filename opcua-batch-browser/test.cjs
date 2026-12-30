@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const html = fs.readFileSync(__dirname + '/index.html','utf8');
+const logic = html.match(/<script id="logic">([\s\S]*?)<\/script>/)[1];
+for (const script of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) new vm.Script(script[1]);
+const check = vm.runInNewContext(logic + '\nBatchCheck');
+assert.equal(check.evaluate('Good',['Good','Good','BadNodeIdUnknown']).state,'partial');
+assert.equal(check.evaluate('Good',['Good','Good','Good']).state,'all');
+assert.equal(check.evaluate('BadTooManyOperations',['Good','Good','Good']).state,'service-error');
+assert.equal(check.evaluate('Good',['Good','Good']).state,'invalid');
+assert.equal(check.evaluate('Good',['Good',null,'Good']).state,'invalid');
+assert.equal(check.evaluate('Good',['Good','Uncertain','Good']).rows[1].accepted,false);
+for(const s of check.scenarios) assert.ok(check.evaluate(s.service,s.items).state);
+console.log('10 checks passed');
