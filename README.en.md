@@ -35,7 +35,7 @@ For a company-hosted version, open the [Production software project check](https
 | Review machine events | [Check events before ERP handover](maschinenereignis-uebergabe/README.en.md) |
 | Practise the receipt decision in a browser | [Five fictional ERP cases](https://freezweb.github.io/maschinenmeldungen-lernen/erp-ack-check/) |
 | Decide whether to resend after a timeout | [Missing ERP acknowledgement](maschinenereignis-uebergabe/ERP-acknowledgement.en.md) |
-| Review order revisions | [Interactive English exercise](https://freezweb.github.io/maschinenmeldungen-lernen/work-order-revision/) |
+| Review order revisions | [German guide to the local Node.js example](revisions-pruefung/README.md) |
 | Review order handover | [Check order handover and receipts](fertigungsauftrag-uebergabe/README.en.md) |
 | Trace material to shipment | [Review batch relationships](produktion-bis-lieferung/README.en.md) |
 | Review subcontracting | [Distinguish documented and possible batch paths](fremdfertigung-zuordnung/README.en.md) |
