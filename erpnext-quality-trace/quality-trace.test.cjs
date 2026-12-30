@@ -25,3 +25,19 @@ test('missing inspection does not imply rejection or release', () => {
   assert.deepEqual(linkInspections([movement], []), [{movement:'STE-1',state:'no_exact_link',inspections:[]}]);
 });
 test('inputs must be arrays', () => assert.throws(() => linkInspections(null, []), TypeError));
+
+test('same item on one stock entry stays separated by batch', () => {
+  const first = {...movement, batch_no:'B-1'};
+  const second = {...movement, batch_no:'B-2'};
+  const unknown = {...movement, batch_no:''};
+  const results = linkInspections([first, second, unknown], [
+    {...inspection, name:'QI-A', batch_no:'B-1'},
+    {...inspection, name:'QI-B', batch_no:'B-2'},
+    {...inspection, name:'QI-C', batch_no:''}
+  ]);
+  assert.deepEqual(results.map(r => [r.state, r.inspections.map(i => i.name)]), [
+    ['linked_for_review', ['QI-A']],
+    ['linked_for_review', ['QI-B']],
+    ['incomplete_reference', []]
+  ]);
+});
