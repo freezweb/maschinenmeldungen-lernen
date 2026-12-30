@@ -47,11 +47,25 @@ test('Lokale CSV-Bedienung übernimmt und verwirft ungültige Daten',()=>{
     'csv-reset','result','rows'].map(id=>[id,new Element()]));
   ids.start.value='L-01';ids.direction.value='zurueck';
   const context=vm.createContext({TextEncoder,document:{getElementById:id=>ids[id],createElement:()=>new Element()}});
-  for(const name of ['csv.js','model.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,name),'utf8'),context);
+  for(const name of ['csv.js','mengen.js','model.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,name),'utf8'),context);
   ids['csv-text'].value=h+'A;B;1;kg;belegt;X';
   ids['csv-apply'].handlers.click();assert.match(ids['csv-message'].textContent,/lokal übernommen/);
   ids.start.value='B';ids.start.handlers.change();assert.match(ids.result.textContent,/B, A/);
   ids['csv-text'].value='invalid';ids['csv-apply'].handlers.click();
   assert.match(ids['csv-message'].textContent,/Bisherige Daten bleiben aktiv/);
   ids['csv-reset'].handlers.click();assert.match(ids['csv-message'].textContent,/wiederhergestellt/);
+});
+
+const {compareDocumentedQuantities: compare}=require('./mengen.js');
+test('Teilmengen und Überschreitung werden exakt verglichen',()=>{
+  const c=compare(parseBatchCsv(h+'A;B;0,3;kg;belegt;X\nB;C;0,1;kg;belegt;Y\nB;D;0,2;kg;belegt;Z'));
+  assert.deepEqual(c,[{node:'B',status:'equal',quantity:'0',unit:'kg'}]);
+  const over=compare(parseBatchCsv(h+'A;B;1;kg;belegt;X\nB;C;1,000001;kg;belegt;Y'));
+  assert.equal(over[0].status,'exceeds');assert.equal(over[0].quantity,'0.000001');
+});
+test('Offene Beziehungen und gemischte Einheiten bleiben ungeklärt',()=>{
+  const c=compare(parseBatchCsv(h+'A;B;5;kg;belegt;X\nB;C;2;kg;belegt;Y\nB;D;;kg;offen;'));
+  assert.equal(c[0].status,'remaining');assert.equal(c[0].quantity,'3');
+  const mixed=compare(parseBatchCsv(h+'A;B;5;kg;belegt;X\nB;C;2;Stück;belegt;Y'));
+  assert.deepEqual(mixed,[{node:'B',status:'mixed'}]);
 });

@@ -10,7 +10,7 @@ Status: belegt oder offen. Für belegt sind positive Menge und Belegkennung nöt
 Einheiten: Stück, kg, m, l. Dezimalpunkt oder Dezimalkomma sind möglich.
 Die Prüfung erkennt doppelte Beziehungen und Zyklen in belegten Beziehungen.
 Belegkennungen sind Eingabeangaben und werden nicht gegen Originalbelege geprüft.
-Es gibt keine Mengenbilanz, ERP-Buchung oder Maschinenanbindung.
+Die Mengenprüfung vergleicht belegte Ein- und Ausgänge je Zwischencharge bei gleicher Einheit. Offene Beziehungen bleiben unberücksichtigt. Abweichungen können etwa durch Ausschuss oder fehlende Belege entstehen. Es gibt keine ERP-Buchung oder Maschinenanbindung.
 
 Tests: node --test test.cjs
 Produktinformationen: https://anesda-nord.de/individuelle-software

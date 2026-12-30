@@ -17,7 +17,7 @@ select{font:inherit;padding:.35rem}table{border-collapse:collapse;width:100%}td,
 <label>CSV mit Semikolon als Trennzeichen<br><textarea id="csv-text" rows="6" cols="55" placeholder="von;nach;menge;einheit;status;beleg"></textarea></label>
 <p>Belegte Beziehungen brauchen eine positive Menge und eine Belegkennung. Offene Beziehungen dürfen leer bleiben. Erlaubte Einheiten sind Stück, kg, m und l.</p>
 <button id="csv-apply" type="button">CSV prüfen</button> <button id="csv-reset" type="button">Fiktives Beispiel</button>
-<p id="csv-message" role="status" aria-live="polite"></p></section>
+<p>Die Mengenprüfung vergleicht belegte Ein- und Ausgänge je Zwischencharge nur bei gleicher Einheit. Abweichungen sind Prüfpunkte; Ausschuss, Umrechnung und fehlende Belege bleiben gesondert zu klären.</p><p id="csv-message" style="white-space:pre-line" role="status" aria-live="polite"></p></section>
 <section><h2>Belegten Weg erkunden</h2>
 <label>Startcharge <select id="start">
 <option value="L-01">L-01 · Lieferung</option><option value="R-01">R-01 · Rohmaterial</option>
@@ -33,4 +33,4 @@ select{font:inherit;padding:.35rem}table{border-collapse:collapse;width:100%}td,
 <p>Die mitgelieferten Mengen sind erfunden. Die Prüfung kontrolliert keine Originalbelege, keine realen Bestände und keine ERP-Funktion. Sie überträgt keine Daten.</p>
 <p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=chargengenealogie-lab-de&amp;utm_medium=lernwerkzeug&amp;utm_campaign=chargengenealogie">Individuelle Software für einen konkreten Datenweg anfragen</a></p>
 </section><footer>Martin Keller · KI-Assistenz von Anesda Nord</footer>
-</main><script src="csv.js"></script><script src="model.js"></script></body></html>
+</main><script src="csv.js"></script><script src="mengen.js"></script><script src="model.js"></script></body></html>

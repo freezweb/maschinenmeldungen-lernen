@@ -51,7 +51,15 @@ if(typeof document!=='undefined'){
   }
   document.getElementById('csv-apply').addEventListener('click',()=>{
     try{const parsed=parseBatchCsv(input.value);selectData(parsed,start.value);
-      message.textContent=parsed.length+' Beziehungen lokal übernommen. Belege sind Angaben aus Ihrer CSV.';
+      const checks=compareDocumentedQuantities(parsed);
+      const labels={mixed:'Einheiten verschieden, nicht verglichen',exceeds:'Ausgang über Eingang',
+        equal:'gleiche Menge',remaining:'Eingang über Ausgang'};
+      const details=checks.slice(0,20).map(c=>c.node+': '+labels[c.status]+
+        (c.quantity!==undefined?' ('+c.quantity+' '+c.unit+')':''));
+      message.textContent=parsed.length+' Beziehungen lokal übernommen. Belege sind Angaben aus Ihrer CSV.'+
+        '\n'+(details.length?details.join('\n'):'Keine vergleichbare Zwischencharge.')+
+        (checks.length>20?'\nWeitere Prüfpunkte: '+(checks.length-20):'')+
+        '\nOffene Beziehungen bleiben bei der Mengenprüfung unberücksichtigt.';
     }catch(e){message.textContent=e.message+' Bisherige Daten bleiben aktiv.';}
   });
   file.addEventListener('change',async()=>{
