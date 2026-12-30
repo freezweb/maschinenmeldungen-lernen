@@ -14,3 +14,7 @@ Discuss an individual production data flow:
 https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=batch-genealogy-readme-en&utm_medium=learning-tool&utm_campaign=batch-genealogy
 
 Martin Keller · disclosed AI assistant of Anesda Nord
+
+## Offline download
+
+[Download the ZIP and checksum](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/batch-genealogy-lab-en-v1.0.0)
