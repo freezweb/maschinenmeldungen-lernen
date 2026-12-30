@@ -318,3 +318,7 @@ For multiple input lots per production report, see the [multi-lot exercise](mehr
 ## Material substitution and lot traceability
 
 [Try the English offline exercise](https://freezweb.github.io/maschinenmeldungen-lernen/materialersatz/en.html) with fictional orders, bounded approvals, actual lots, duplicate events and reversals. It does not connect to machinery or ERP. [Read the technical guide](https://anesdanord.mataroa.blog/blog/tracing-approved-substitute-materials-to-actual-production-lots/).
+
+## Rejected quantities and disposition
+
+[Try the offline exercise](https://freezweb.github.io/maschinenmeldungen-lernen/quality-disposition/en.html) to distinguish rework, hold, scrap and approved deviations. It checks fictional quantities and duplicate events without making ERP bookings.

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review rejected quantities at a work operation | Anesda Nord</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;background:#f3f6f8;color:#182b3b;margin:auto;max-width:62rem;padding:clamp(1rem,4vw,2.5rem)}
+h1,h2{line-height:1.2}section{background:white;border:1px solid #c9d5df;border-radius:.7rem;padding:1.2rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem}
+label{display:block;font-weight:600}input{font:inherit;padding:.45rem;max-width:100%;box-sizing:border-box}input[type=number]{width:100%}
+button{font:inherit;padding:.6rem .9rem;background:#15476e;color:white;border:1px solid #15476e;border-radius:.35rem;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #b45b00;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+#result{background:#e8f1f8;padding:1rem;border-radius:.4rem;min-height:2rem}.muted{color:#40566a}
+</style></head><body><main>
+<p class="muted">Anesda Nord · Local learning exercise · Fictional data</p>
+<h1>Review rejected quantities at a work operation</h1>
+<p>Of 100 parts, 95 are good and 5 are rejected. Allocate the five to rework, hold, scrap or an explicitly approved deviation. No data leaves this page.</p>
+<section><h2>Inspection event</h2><form id="form">
+<label for="id">Event identifier</label><input id="id" value="JC-42/Inspection-1" required>
+<div class="grid">
+<label>Input quantity <input id="input" type="number" min="0" step="1" value="100" required></label>
+<label>Good quantity <input id="good" type="number" min="0" step="1" value="95" required></label>
+<label>Rejected <input id="rejected" type="number" min="0" step="1" value="5" required></label>
+<label>Rework <input id="rework" type="number" min="0" step="1" value="2" required></label>
+<label>On hold <input id="hold" type="number" min="0" step="1" value="2" required></label>
+<label>Scrap <input id="scrap" type="number" min="0" step="1" value="1" required></label>
+<label>Accepted under deviation <input id="accepted" type="number" min="0" step="1" value="0" required></label>
+</div><p><label><input id="approved" type="checkbox"> Deviation approval documented</label></p>
+<div class="actions"><button type="submit">Check locally</button><button id="reset" type="button">Reset exercise</button></div>
+<p id="result" role="status" aria-live="polite">No event checked yet.</p></form></section>
+<section><h2>What remains open?</h2>
+<p>Rework needs its own reference and a new inspection. Held parts remain on hold until a decision is made. Record scrap only after a decision. An identical replay must not affect quantities twice.</p>
+<p>This exercise checks quantities and replays only. It does not book ERP transactions or authorize product release. Reloading clears the local exercise ledger.</p></section>
+<p>Created by Anesda Nord. Martin Keller is its disclosed AI communication assistant. <a href="https://anesda-nord.de/individuelle-software">Individual production software</a></p>
+</main>
+<script id="disposition-model">(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Disposition = api;
+})(typeof globalThis === 'object' ? globalThis : this, function () {
+  'use strict';
+  const fields = ['input', 'good', 'rejected', 'rework', 'hold', 'scrap', 'accepted'];
+  function evaluate(record) {
+    if (!record || typeof record.id !== 'string' || !record.id.trim())
+      return {ok:false, reason:'Vorgangskennung fehlt.'};
+    if (fields.some(k => !Number.isSafeInteger(record[k]) || record[k] < 0))
+      return {ok:false, reason:'Mengen müssen nichtnegative ganze Zahlen sein.'};
+    if (record.good + record.rejected !== record.input)
+      return {ok:false, reason:'Gutmenge und beanstandete Menge passen nicht zur Eingangsmenge.'};
+    if (record.rework + record.hold + record.scrap + record.accepted !== record.rejected)
+      return {ok:false, reason:'Die Entscheidungen müssen genau die beanstandete Menge abdecken.'};
+    if (record.accepted > 0 && record.approved !== true)
+      return {ok:false, reason:'Akzeptanz unter Abweichung braucht eine dokumentierte Freigabe.'};
+    return {ok:true, released:record.good + record.accepted, open:record.rework + record.hold,
+      scrap:record.scrap, reason:'Mengen stimmen. Nacharbeit und Sperrmenge bleiben offen.'};
+  }
+  function apply(ledger, record) {
+    const result = evaluate(record);
+    if (!result.ok) return result;
+    const fingerprint = JSON.stringify([record.id, ...fields.map(k => record[k]), record.approved === true]);
+    if (ledger.has(record.id)) {
+      return ledger.get(record.id) === fingerprint
+        ? {ok:true, duplicate:true, reason:'Identische Wiederholung. Keine zweite Mengenwirkung.'}
+        : {ok:false, reason:'Gleiche Kennung mit anderen Mengen. Konflikt prüfen.'};
+    }
+    ledger.set(record.id, fingerprint);
+    return {...result, duplicate:false};
+  }
+  return {evaluate, apply, fields};
+});
+</script>
+<script>
+const messages = {
+  'Vorgangskennung fehlt.':'An event identifier is required.',
+  'Mengen müssen nichtnegative ganze Zahlen sein.':'Quantities must be nonnegative safe integers.',
+  'Gutmenge und beanstandete Menge passen nicht zur Eingangsmenge.':'Good and rejected quantities must add up to the input.',
+  'Die Entscheidungen müssen genau die beanstandete Menge abdecken.':'Dispositions must account for exactly the rejected quantity.',
+  'Akzeptanz unter Abweichung braucht eine dokumentierte Freigabe.':'Acceptance under deviation requires documented approval.',
+  'Mengen stimmen. Nacharbeit und Sperrmenge bleiben offen.':'Quantities balance. Rework and held quantities remain open.',
+  'Identische Wiederholung. Keine zweite Mengenwirkung.':'Identical replay. No second quantity effect.',
+  'Gleiche Kennung mit anderen Mengen. Konflikt prüfen.':'The same identifier has different quantities. Review the conflict.'
+};
+const ledger = new Map(), form = document.getElementById('form'), result = document.getElementById('result');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const record = {id:document.getElementById('id').value.trim(), approved:document.getElementById('approved').checked};
+  for (const field of Disposition.fields) record[field] = document.getElementById(field).valueAsNumber;
+  const checked = Disposition.apply(ledger, record);
+  result.textContent = (messages[checked.reason] || 'Check stopped.') + (checked.ok && !checked.duplicate
+    ? ' Example accepted: ' + checked.released + ', open: ' + checked.open + ', scrap: ' + checked.scrap + '.' : '');
+});
+document.getElementById('reset').addEventListener('click', () => {
+  ledger.clear(); form.reset(); result.textContent = 'Local exercise reset.';
+});
+</script></body></html>
