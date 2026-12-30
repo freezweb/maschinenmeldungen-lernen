@@ -77,6 +77,7 @@ Mit dem [Produktionssoftware-Projektcheck](https://anesda-nord.de/downloads/prod
 | Wiederanlauf nach verlorener Quittung | [Deutsch im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/produktionsereignis-replay/restart-lab/index.de.html) · [English](https://freezweb.github.io/maschinenmeldungen-lernen/produktionsereignis-replay/restart-lab/index.html) · [Offline-ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/wiederanlauf-labor-v1.0.0) |
 | Nacharbeit und Ausschuss unterscheiden | [Mengen lokal prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/nacharbeit-und-ausschuss/) |
 | Chargen bis zur Lieferung verfolgen | [Material- und Lieferchargen zuordnen](produktion-bis-lieferung/README.md) |
+| Ersatzmaterial und Chargenverbrauch prüfen | [Lokales Lernbeispiel](materialersatz/README.md) |
 | Etiketten und Teilmengen prüfen | [Code-39-Etiketten drucken und lokal erfassen](batch-label-scan-lab/README.md) |
 | MQTT-Filter vergleichen | [Überschneidungen im Browser prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/mqtt-filter-audit/) |
 | Fremdfertigung nachvollziehen | [Dokumentierte und mögliche Chargenwege unterscheiden](fremdfertigung-zuordnung/README.md) |
