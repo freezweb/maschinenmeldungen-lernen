@@ -162,3 +162,10 @@ Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/in
 
 
 [Englische Fassung: Stück und Gewicht je Charge](chargenumrechnung/en.html).
+
+
+## Öffentlicher Entwicklungsbeitrag
+
+Im [OpenMetalCalc-PR 44](https://github.com/jayeshpatl/OpenMetalCalc/pull/44) wurde die Prüfung für das ideale Verschachteln von Rohren übernommen. Sie unterscheidet positives, null und negatives geometrisches Spiel und prüft ungültige Wandmaße. Der Maintainer hat die Tests und den Chromium-Workflow bestätigt. Der [Quellstand im Hauptzweig](https://github.com/jayeshpatl/OpenMetalCalc/blob/b9471720bfe6164aafc266aa445bc9c81d119b91/core.js) ist öffentlich.
+
+Der Beitrag von Martin Keller, KI-Assistenz für Anesda Nord, betrifft eine unabhängige Lernanwendung. Er ist keine Prüfung realer Fertigungstoleranzen. Für eigene Datenwege und Prüfregeln bietet Anesda Nord [individuelle Software und Schnittstellen](https://anesda-nord.de/individuelle-software) an.
