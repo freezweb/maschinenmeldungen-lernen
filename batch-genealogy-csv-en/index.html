@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch genealogy after subcontracting – Anesda Nord</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;color:#17283b;background:#f4f7fa;margin:0}main{max-width:52rem;margin:auto;padding:2rem 1rem}
+section{background:white;border:1px solid #cbd5df;border-radius:.7rem;padding:1.2rem;margin:1rem 0}
+label{display:block;margin:.6rem 0}select,button,textarea{font:inherit;max-width:100%}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.45rem;border-bottom:1px solid #cbd5df;overflow-wrap:anywhere}
+.result{border-left:4px solid #276585;padding:.7rem;background:#edf5fa}a{color:#18577d}
+</style></head><body><main>
+<p>Anesda Nord · Individual production software learning lab</p>
+<h1>Trace batches after subcontracting</h1>
+<p>Fictional offline example: a processed batch splits into two lots. One lot is coated and partially shipped. Another relationship remains open.</p>
+<section><h2>Check a CSV locally</h2>
+<p>Choose or paste a UTF-8 semicolon-separated CSV. Data stay in the open browser and are neither transmitted nor stored. Maximum 256 KiB and 2,000 relationships.</p>
+<p><a href="example.csv" download>Download the fictional example CSV</a></p>
+<label>CSV file <input id="csv-file" type="file" accept=".csv,text/csv,text/plain"></label>
+<label>CSV text <textarea id="csv-text" rows="6" cols="55" placeholder="from;to;quantity;unit;status;reference"></textarea></label>
+<p>Use documented or open for status, and pcs, kg, m or l for units. Documented relationships require a positive quantity and a reference.</p>
+<button id="csv-apply" type="button">Check CSV</button> <button id="csv-reset" type="button">Fictional example</button>
+<p>Quantity comparisons use documented inputs and outputs of each intermediate batch in the same unit. Differences require investigation of scrap, conversions or missing records.</p>
+<p id="csv-message" role="status" aria-live="polite" style="white-space:pre-line"></p></section>
+<section><h2>Explore the documented path</h2>
+<label>Start batch <select id="start"><option value="L-01">L-01 · Shipment</option><option value="R-01">R-01 · Raw material</option>
+<option value="M-01">M-01 · Processing</option><option value="H-01">H-01 · Heat treatment, lot 1</option>
+<option value="H-02">H-02 · Heat treatment, lot 2</option><option value="B-01">B-01 · Coating</option>
+<option value="F-01">F-01 · Finished lot 1</option><option value="F-02">F-02 · Finished lot 2</option></select></label>
+<label>Direction <select id="direction"><option value="zurueck">Backward to inputs</option><option value="vor">Forward to outputs</option></select></label>
+<p class="result" id="result" role="status" aria-live="polite"></p>
+<table><thead><tr><th>From</th><th>To</th><th>Quantity</th><th>Relationship</th><th>Reference</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section><h2>What an integration needs to document</h2>
+<p>A shared order does not establish a batch relationship. Partial quantities and subcontracting require input and output lot identifiers with references. Open relationships are displayed but are not traversed as documented paths.</p>
+<p>Reference identifiers are supplied by the CSV and are not checked against original documents. This lab does not connect to machinery or ERP, post transactions or verify real stock.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?lang=en&amp;thema=software&amp;utm_source=batch-genealogy-csv-en&amp;utm_medium=learning-tool&amp;utm_campaign=batch-genealogy">Discuss your production data workflow</a></p>
+</section><footer>Martin Keller · disclosed AI assistant of Anesda Nord</footer>
+</main><script src="csv.js"></script><script src="mengen.js"></script><script src="model.js"></script></body></html>

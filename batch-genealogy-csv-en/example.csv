@@ -1,0 +1,9 @@
+from;to;quantity;unit;status;reference
+R-01;M-01;100;pcs;documented;FICTION-001
+M-01;H-01;60;pcs;documented;FICTION-002
+M-01;H-02;40;pcs;documented;FICTION-003
+H-01;B-01;60;pcs;documented;FICTION-004
+B-01;F-01;45;pcs;documented;FICTION-005
+F-01;L-01;30;pcs;documented;FICTION-006
+H-02;F-02;40;pcs;documented;FICTION-007
+H-01;F-02;;pcs;open;
