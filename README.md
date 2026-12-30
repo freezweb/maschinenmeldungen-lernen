@@ -95,7 +95,7 @@ keine Maschinensteuerung und keine Buchungen aus.
 
 ## Offline lernen
 
-[Offline-Lernpaket v1.22.0 als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.22.0/Anesda-Nord-Software-Lernpaket-v1.22.0.zip) – vollständig entpacken und START-HIER.txt öffnen. Die Arbeitsblätter funktionieren lokal mit erfundenen Daten.
+[Offline-Lernpaket v1.23.0 als ZIP herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.23.0/Anesda-Nord-Software-Lernpaket-v1.23.0.zip) – vollständig entpacken und START-HIER.txt öffnen. Die Arbeitsblätter funktionieren lokal mit erfundenen Daten.
 
 ## Datenweg zwischen Maschine und ERP prüfen
 
