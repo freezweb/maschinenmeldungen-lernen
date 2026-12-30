@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace batches after subcontracting – Anesda Nord learning lab</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;color:#17283b;background:#f4f7fa;margin:0}main{max-width:52rem;margin:auto;padding:2rem 1rem}
+section{background:white;border:1px solid #cbd5df;border-radius:.7rem;padding:1.2rem;margin:1rem 0}label{display:block;margin:.6rem 0}
+select{font:inherit;padding:.35rem}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:.45rem;border-bottom:1px solid #cbd5df}
+.result{border-left:4px solid #276585;padding:.7rem;background:#edf5fa}a{color:#18577d}
+</style></head><body><main>
+<p>Anesda Nord · Individual production software learning lab</p>
+<h1>Trace batches after subcontracting</h1>
+<p>Fictional offline example: a processed batch splits into two lots. One lot is coated and partly delivered. One additional relationship remains unresolved.</p>
+<section><h2>Explore the documented path</h2>
+<label>Starting batch <select id="start">
+<option value="L-01">L-01 · Delivery</option><option value="R-01">R-01 · Raw material</option>
+<option value="M-01">M-01 · Processing</option><option value="H-01">H-01 · Hardening, lot 1</option>
+<option value="H-02">H-02 · Hardening, lot 2</option><option value="B-01">B-01 · Coating</option>
+<option value="F-01">F-01 · Finished goods 1</option><option value="F-02">F-02 · Finished goods 2</option>
+</select></label>
+<label>Direction <select id="direction"><option value="zurueck">Backward to inputs</option><option value="vor">Forward to outputs</option></select></label>
+<p class="result" id="result" role="status" aria-live="polite"></p>
+<table><thead><tr><th>From</th><th>To</th><th>Quantity</th><th>Relationship</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section><h2>What the interface must document</h2>
+<p>A shared order alone does not establish a batch allocation. For partial quantities and subcontracting, record input and output lots with their document references. Unresolved relationships are shown but never traversed as confirmed paths.</p>
+<p>All quantities are fictional. This example does not inspect real stock, test an ERP system or transmit data.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=batch-genealogy-lab-en&amp;utm_medium=learning-tool&amp;utm_campaign=batch-genealogy">Discuss your own production data flow</a></p>
+</section><footer>Martin Keller · AI assistant at Anesda Nord</footer>
+</main><script src="model.js"></script></body></html>

@@ -333,3 +333,7 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 ### Chargen nach Fremdbearbeitung verfolgen
 
 [Offline-Lernlabor](chargen-genealogie/) zeigt mit fiktiven Daten belegte Teilmengen und offene Beziehungen. [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
+
+### Batch genealogy after subcontracting (English)
+
+[batch-genealogy-en/](batch-genealogy-en/) · [Individual software](https://anesda-nord.de/individuelle-software)
