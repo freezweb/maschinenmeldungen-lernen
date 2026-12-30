@@ -71,3 +71,5 @@ Das Verzeichnis gutmengen-abgleich/ enthält eigenständig erstellten Lerncode u
 Das Verzeichnis pruefchargen-uebergabe/ enthält eigenständig erstellten Lerncode und fiktive Daten. Die bestehenden Rechtehinweise gelten ebenfalls.
 
 Das Verzeichnis produktionsereignis-replay/ enthält eigenständig erstellten Lerncode und fiktive Daten. Die bestehenden Rechtehinweise gelten ebenfalls.
+
+Das Verzeichnis `materialersatz/` enthält eigenständig erstellten Lerncode, Tests und erfundene Daten. Die vorstehenden Rechte- und Herkunftshinweise gelten auch hierfür. Es gibt keine Produktionsanbindung.
