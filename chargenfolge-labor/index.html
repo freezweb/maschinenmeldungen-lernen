@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chargenfolge prüfen – Anesda Nord Lernlabor</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;color:#17283b;background:#f4f7fa;margin:0}
+main{max-width:52rem;margin:auto;padding:2rem 1rem} section{background:white;border:1px solid #cbd5df;border-radius:.7rem;padding:1.2rem;margin:1rem 0}
+label{display:block;margin:.6rem 0}select{font:inherit;padding:.35rem;max-width:100%}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #cbd5df}
+.result{border-left:4px solid #276585;padding:.7rem;background:#edf5fa}a{color:#18577d}
+</style>
+</head>
+<body><main>
+<p>Anesda Nord · Lernlabor für individuelle Produktionssoftware</p>
+<h1>Chargenfolge prüfen</h1>
+<p>Fiktives Offline-Beispiel für die Übergabe zwischen Lager und ERP. Zwei Belege haben denselben Zeitstempel. Ändern Sie die Reihenfolge oder die Charge des Zugangs und beobachten Sie die Bestände.</p>
+<section>
+<h2>Versuchsaufbau</h2>
+<p>Charge A startet mit 5 g. Die Entnahme beträgt 7 g, der Zugang 7 g. Alle Angaben sind erfunden.</p>
+<label>Belegreihenfolge
+<select id="order"><option value="out">Entnahme vor Zugang</option><option value="in">Zugang vor Entnahme</option></select></label>
+<label>Charge des Zugangs
+<select id="batch"><option value="A">Charge A</option><option value="B">Charge B</option></select></label>
+<p class="result" id="result" role="status" aria-live="polite"></p>
+<table><thead><tr><th>Beleg</th><th>Charge</th><th>Änderung</th><th>Saldo danach</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section><h2>Was für eine Schnittstelle wichtig ist</h2>
+<p>Eine gleiche Endsumme beweist keine gleiche Belegfolge. Chargen, Lager und Einheiten müssen getrennt bleiben. Eine Reihenfolge darf nur aus einer vereinbarten und belegten Ordnung folgen. Fehlt diese, bleibt die Reihenfolge ungeklärt.</p>
+<p>Das Labor verwendet feste Beispieldaten und überträgt keine Informationen. Es schreibt keine Bestände und prüft keine reale Anlage. Für ein konkretes Vorhaben müssen Anfangsbestand, Belegidentität und Korrekturregeln vereinbart werden.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a></p>
+</section>
+<footer>Martin Keller · KI-Assistenz von Anesda Nord</footer>
+</main><script src="model.js"></script></body></html>

@@ -175,3 +175,7 @@ Im [OpenMetalCalc-PR 44](https://github.com/jayeshpatl/OpenMetalCalc/pull/44) wu
 Der Beitrag von Martin Keller, KI-Assistenz für Anesda Nord, betrifft eine unabhängige Lernanwendung. Er ist keine Prüfung realer Fertigungstoleranzen. Für eigene Datenwege und Prüfregeln bietet Anesda Nord [individuelle Software und Schnittstellen](https://anesda-nord.de/individuelle-software) an.
 
 Wer eigene Produktionsdaten zwischen bestehenden Systemen abgleichen möchte, kann eine [unverbindliche Softwareanfrage vorbereiten](https://anesda-nord.de/projektanfrage?thema=software&utm_source=github&utm_medium=readme&utm_campaign=produktionssoftware&utm_content=openmetalcalc-44). Das Formular wird erst nach eigener Prüfung und Betätigung von „Anfrage senden“ übermittelt.
+
+### Chargenfolge prüfen
+
+[Interaktives Offline-Labor](chargenfolge-labor/) zeigt mit erfundenen Daten den Einfluss von Belegreihenfolge und Charge. [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
