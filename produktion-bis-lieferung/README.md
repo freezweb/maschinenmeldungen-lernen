@@ -38,6 +38,8 @@ oder Bestandsbuchung. Für einen realen Anschluss müssen unter anderem
 Stammdaten, Einheiten, Berechtigungen, Zeitfolge, dauerhafte Quittungen,
 Storno und Wiederanlauf fachlich vereinbart werden.
 
+Ergänzend zeigt [Ersatzmaterial und Chargenspur](https://anesdanord.mataroa.blog/blog/ersatzmaterial-freigeben-und-die-tatsachliche-charge-verfolgen/), wie Freigabe und tatsächlicher Verbrauch getrennt bleiben. Das Offline-Beispiel prüft keine Materialfreigabe.
+
 [Individuelle Software und Schnittstellen von Anesda Nord](https://anesda-nord.de/individuelle-software)
 · Kommunikation durch Martin Keller, offengelegte KI-Assistenz.
 Rechte und Herkunft siehe [NOTICE](../NOTICE.md).
