@@ -1,5 +1,9 @@
 [Compare machine timestamps](maschinenzeit-abgleich/index.en.html) - offline exercise with bounded clock offsets.
 
+**Practical CSV exercise**
+
+[Check batch genealogy from CSV](https://freezweb.github.io/maschinenmeldungen-lernen/batch-genealogy-csv-en/) uses fictional material, order and shipment records. It checks only supplied links and quantities locally in the browser. It does not connect to production systems or establish traceability completeness.
+
 [Download offline learning package 1.14.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.14.0/Anesda-Nord-Software-Lernpaket-v1.14.0.zip)
 
 [Check device availability and data freshness with OpenTelemetry](otlp-device-freshness/README.en.md)
