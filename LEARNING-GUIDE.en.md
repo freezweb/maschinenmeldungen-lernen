@@ -314,3 +314,7 @@ For multiple input lots per production report, see the [multi-lot exercise](mehr
 ## Modbus RTU read responses
 
 [Check a function 03 request and response offline](modbus-rtu-antwortpruefung/README.en.md). The exercise validates frame structure and CRC using fictional data; it does not connect to equipment.
+
+## Material substitution and lot traceability
+
+[Try the English offline exercise](https://freezweb.github.io/maschinenmeldungen-lernen/materialersatz/en.html) with fictional orders, bounded approvals, actual lots, duplicate events and reversals. It does not connect to machinery or ERP. [Read the technical guide](https://anesdanord.mataroa.blog/blog/tracing-approved-substitute-materials-to-actual-production-lots/).
