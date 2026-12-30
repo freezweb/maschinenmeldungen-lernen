@@ -22,6 +22,8 @@ Ergänzend zeigt das interaktive Historian-Lernfenster, wie sich Totband und Ala
 Produktion. Die kostenlosen Lernbeispiele zeigen mit erfundenen Daten, wie sich
 Informationen zwischen älteren Maschinen, ERP und Lager prüfen lassen.
 
+[Produktionsbuddy](https://anesda-nord.de/produktionsbuddy) verbindet modulare Produktionsplanung, Lager und Datenerfassung am Arbeitsplatz. Erfasste Chargen und Paletten lassen sich anhand dokumentierter Material- und Lieferbezüge verfolgen. Die Anbindung vorhandener Maschinen wird für jedes Projekt gesondert abgestimmt.
+
 Mit dem [Produktionssoftware-Projektcheck](https://anesda-nord.de/downloads/produktionssoftware-projektcheck.html?utm_source=maschinenmeldungen-projektcheck-de&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware-briefing) können Sie ein bearbeitbares Briefing lokal vorbereiten und auf Wunsch in das Projektformular übernehmen.
 
 [SPS-Tags und Softwarefelder lokal prüfen](sps-tag-zuordnung/README.md)
