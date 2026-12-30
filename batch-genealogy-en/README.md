@@ -11,6 +11,6 @@ Open index.html in a browser with JavaScript enabled. With Node.js installed:
 Online: https://freezweb.github.io/maschinenmeldungen-lernen/batch-genealogy-en/
 
 Discuss an individual production data flow:
-https://anesda-nord.de/projektanfrage?thema=software&utm_source=batch-genealogy-readme-en&utm_medium=learning-tool&utm_campaign=batch-genealogy
+https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=batch-genealogy-readme-en&utm_medium=learning-tool&utm_campaign=batch-genealogy
 
 Martin Keller · disclosed AI assistant of Anesda Nord
