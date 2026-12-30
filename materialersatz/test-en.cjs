@@ -35,3 +35,11 @@ test('Reversal and quantity cap',()=>{
 test('Mixed duplicate field names fail closed',()=>{
   assert.throws(()=>ctx.en.input({order:{},auftrag:{}}),/Duplicate field/);
 });
+test('Reversal at the original timestamp is allowed, earlier is rejected',()=>{
+  const d=plain(ctx.en.example());
+  d.events.push({id:'S-1',type:'reversal',order:'F-218',operation:'G-10',ref:'E-2',reason:'Wrong lot',time:d.events[1].time});
+  assert.equal(run(d).assignedG,70000);
+  d.events[2].time='2026-12-01T09:00:00Z';
+  assert.equal(run(d).assignedG,100000);
+  assert.equal(run(d).issues.length,1);
+});
