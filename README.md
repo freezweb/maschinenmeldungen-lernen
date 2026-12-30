@@ -2,6 +2,10 @@
 
 Anesda Nord entwickelt individuelle Produktionssoftware für Betriebe mit älteren Maschinen und getrennten Systemen. Die Beispiele zeigen mit erfundenen Daten, wie sich Informationen an den Übergaben prüfen lassen.
 
+## ERPNext-Qualitätsprüfung ohne Installation ausprobieren
+
+[Eigenständige HTML-Datei herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/erpnext-quality-trace/index-offline.html?raw=1) und lokal im Browser öffnen. Die Lernhilfe ordnet fiktive Qualitätsprüfungen den zugehörigen Belegen zu. Sie benötigt keinen ERPNext-Zugang und verbindet sich mit keiner Anlage. [Anleitung und Tests](erpnext-quality-trace/README.md).
+
 | Ihr Ablauf | Lernbeispiel |
 | --- | --- |
 | Maschinenmeldungen ans ERP | [Meldungen vor der Übergabe prüfen](maschinenereignis-uebergabe/README.md) |
