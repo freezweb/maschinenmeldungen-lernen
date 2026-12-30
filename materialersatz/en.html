@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material substitution and actual lot traceability | Anesda Nord</title>
+<meta name="description" content="Offline fictional exercise for checking material substitution approvals against actual production lots.">
+<style>
+body{margin:0;background:#f1f5f6;color:#18323d;font:16px/1.55 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:2rem 1rem}
+section{background:white;border:1px solid #c9d6db;border-radius:12px;padding:1.2rem;margin:1rem 0}
+textarea,pre{box-sizing:border-box;width:100%;font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{min-height:28rem}button{font:inherit;background:#125776;color:white;border:0;border-radius:.6rem;padding:.6rem .9rem;margin:.3rem}
+a{color:#125776}:focus-visible{outline:3px solid #b66a00;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<p>Fictional offline learning example · Anesda Nord</p>
+<h1>Material substitution and actual lot traceability</h1>
+<p>An approval permits a bounded substitution. A consumption event identifies the lot actually used. This example checks those separately.</p>
+<section>
+<h2>Edit the example</h2>
+<p>Quantities are positive whole grams and times are UTC. Use fictional data only. The page does not transmit entries.</p>
+<label for="data">JSON with order, approvals and events</label>
+<textarea id="data" spellcheck="false"></textarea>
+<button id="check" type="button">Check locally</button>
+<button id="reset" type="button">Reset example</button>
+</section>
+<section aria-live="polite"><h2>Check result</h2><pre id="result"></pre></section>
+<section>
+<h2>Try a boundary case</h2>
+<p>Repeat the second event with the same ID and content. It should count once. Change its quantity while keeping the ID and the result should require review. Remove its approval reference to see an unapproved substitution rejected.</p>
+<p>Use a reversal with a new ID, a reference to an active consumption event, a reason and a later time to remove that event. A reversal does not change the original event.</p>
+</section>
+<section>
+<h2>Model limits</h2>
+<p>This checks supplied data only. It cannot establish physical provenance, material suitability, quality approval or an ERP booking. It does not connect to machinery or an ERP system.</p>
+<p><a href="https://anesdanord.mataroa.blog/blog/tracing-approved-substitute-materials-to-actual-production-lots/">English technical guide</a> · <a href="./">German version</a> · <a href="https://anesda-nord.de/individuelle-software">Individual production software</a></p>
+<p>Martin Keller is Anesda Nord's disclosed AI communication assistant.</p>
+</section>
+</main>
+<script id="model">
+const Materialersatz = (() => {
+  const beispiel = {
+    auftrag: {id:"F-218", gang:"G-10", material:"A", planG:100000},
+    freigaben: [{id:"FREI-1", auftrag:"F-218", gang:"G-10", von:"A", nach:"B",
+      maxG:30000, ab:"2026-12-01T08:00:00Z", bis:"2026-12-01T16:00:00Z"}],
+    ereignisse: [
+      {id:"E-1", typ:"verbrauch", auftrag:"F-218", gang:"G-10", material:"A", charge:"A17", g:70000, zeit:"2026-12-01T09:00:00Z"},
+      {id:"E-2", typ:"verbrauch", auftrag:"F-218", gang:"G-10", material:"B", charge:"B09", g:30000, freigabe:"FREI-1", zeit:"2026-12-01T09:10:00Z"}
+    ]
+  };
+  const str = x => typeof x === "string" && x.trim().length > 0;
+  const menge = x => Number.isSafeInteger(x) && x > 0;
+  const zeit = x => {
+    if (typeof x !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x)) return NaN;
+    const n = Date.parse(x);
+    return Number.isFinite(n) && new Date(n).toISOString() === x.slice(0,-1)+".000Z" ? n : NaN;
+  };
+  const stabil = x => x && typeof x === "object" ?
+    (Array.isArray(x) ? x.map(stabil) : Object.fromEntries(Object.keys(x).sort().map(k=>[k,stabil(x[k])]))) : x;
+  const gleich = x => JSON.stringify(stabil(x));
+  function pruefen(d) {
+    const a = d?.auftrag;
+    if (!a || ![a.id,a.gang,a.material].every(str) || !menge(a.planG) ||
+        !Array.isArray(d.freigaben) || !Array.isArray(d.ereignisse))
+      throw Error("Auftrag, Freigaben und Ereignisse vollständig angeben.");
+    const freigaben = new Map(), gesehen = new Map(), aktiv = new Map(), fehler = [];
+    for (const f of d.freigaben) {
+      if (!f || ![f.id,f.auftrag,f.gang,f.von,f.nach].every(str) || f.von === f.nach ||
+          !menge(f.maxG) || !Number.isFinite(zeit(f.ab)) || !Number.isFinite(zeit(f.bis)) ||
+          zeit(f.ab)>zeit(f.bis) || freigaben.has(f.id))
+        throw Error("Freigaben benötigen eindeutige IDs, gültige Zeiten und positive Mengen.");
+      freigaben.set(f.id,f);
+    }
+    let wiederholungen = 0;
+    const problem = (id,grund) => fehler.push({id:str(id)?id:"unbekannt",grund});
+    for (const e of d.ereignisse) {
+      if (!e || !str(e.id)) { problem(null,"Ereignis-ID fehlt"); continue; }
+      if (gesehen.has(e.id)) {
+        if (gesehen.get(e.id) === gleich(e)) wiederholungen++;
+        else problem(e.id,"Gleiche ID mit anderem Inhalt");
+        continue;
+      }
+      gesehen.set(e.id,gleich(e));
+      if (e.auftrag !== a.id || e.gang !== a.gang || !Number.isFinite(zeit(e.zeit))) {
+        problem(e.id,"Auftrags-, Gang- oder Zeitbezug ungültig"); continue;
+      }
+      if (e.typ === "storno") {
+        const alt = aktiv.get(e.bezug);
+        if (!alt || !str(e.grund) || zeit(e.zeit)<zeit(alt.zeit)) {
+          problem(e.id,"Storno ohne aktiven Bezug, Grund oder passende Zeit"); continue;
+        }
+        aktiv.delete(e.bezug); continue;
+      }
+      if (e.typ !== "verbrauch" || !str(e.material) || !str(e.charge) || !menge(e.g)) {
+        problem(e.id,"Verbrauch braucht Material, Charge und positive ganze Gramm"); continue;
+      }
+      if (e.material !== a.material) {
+        const f = freigaben.get(e.freigabe);
+        if (!f || f.auftrag!==a.id || f.gang!==a.gang || f.von!==a.material ||
+            f.nach!==e.material || zeit(e.zeit)<zeit(f.ab) || zeit(e.zeit)>zeit(f.bis)) {
+          problem(e.id,"Keine passende zeitlich gültige Ersatzfreigabe"); continue;
+        }
+        const verbraucht = [...aktiv.values()].filter(x=>x.freigabe===f.id).reduce((n,x)=>n+x.g,0);
+        if (verbraucht + e.g > f.maxG) { problem(e.id,"Freigabemenge überschritten"); continue; }
+      } else if (e.freigabe) {
+        problem(e.id,"Originalmaterial mit unerwarteter Ersatzfreigabe"); continue;
+      }
+      aktiv.set(e.id,e);
+    }
+    const zeilen = [...aktiv.values()].map(({id,material,charge,g,freigabe})=>({id,material,charge,g,...(freigabe?{freigabe}:{})}));
+    const gesamtG = zeilen.reduce((n,x)=>n+x.g,0);
+    if (!Number.isSafeInteger(gesamtG)) throw Error("Gesamtmenge außerhalb des sicheren Zahlenbereichs.");
+    if (gesamtG > a.planG) problem(a.id,"Verbrauch über Planmenge");
+    return {status:fehler.length?"Klärung erforderlich":gesamtG===a.planG?"Beispielmenge zugeordnet":"Teilmenge zugeordnet",
+      planG:a.planG, zugeordnetG:gesamtG, offenG:Math.max(0,a.planG-gesamtG), wiederholungen, zeilen, fehler};
+  }
+  return {beispiel, pruefen};
+})();
+</script>
+<script id="english-adapter">
+const English = (() => {
+  const keys = {order:"auftrag", approvals:"freigaben", events:"ereignisse", operation:"gang",
+    plannedG:"planG", from:"von", to:"nach", fromUTC:"ab", untilUTC:"bis",
+    type:"typ", lot:"charge", grams:"g", time:"zeit", approval:"freigabe",
+    ref:"bezug", reason:"grund"};
+  const types = {consumption:"verbrauch", reversal:"storno"};
+  const reverse = o => Object.fromEntries(Object.entries(o).map(([k,v])=>[v,k]));
+  const back = reverse(keys), backTypes = reverse(types);
+  const translate = (v, map, typeMap) => {
+    if (Array.isArray(v)) return v.map(x=>translate(x,map,typeMap));
+    if (!v || typeof v !== "object") return v;
+    const result = {};
+    for (const [k,x] of Object.entries(v)) {
+      const dest = map[k] || k;
+      if (Object.hasOwn(result,dest)) throw Error("Duplicate field: "+dest);
+      result[dest] = (k==="type" || k==="typ") ? (typeMap[x] || x) : translate(x,map,typeMap);
+    }
+    return result;
+  };
+  const messages = {
+    "Klärung erforderlich":"Review required",
+    "Beispielmenge zugeordnet":"Example quantity assigned",
+    "Teilmenge zugeordnet":"Partial quantity assigned",
+    "Ereignis-ID fehlt":"Missing event ID",
+    "Gleiche ID mit anderem Inhalt":"Same ID with different content",
+    "Auftrags-, Gang- oder Zeitbezug ungültig":"Invalid order, operation or time",
+    "Storno ohne aktiven Bezug, Grund oder passende Zeit":"Reversal lacks an active reference, reason or valid time",
+    "Verbrauch braucht Material, Charge und positive ganze Gramm":"Consumption requires material, lot and positive whole grams",
+    "Keine passende zeitlich gültige Ersatzfreigabe":"No matching substitution approval valid at this time",
+    "Freigabemenge überschritten":"Approval quantity exceeded",
+    "Originalmaterial mit unerwarteter Ersatzfreigabe":"Original material has an unexpected substitution approval",
+    "Verbrauch über Planmenge":"Consumption exceeds planned quantity",
+    "Auftrag, Freigaben und Ereignisse vollständig angeben.":"Provide a complete order, approvals and events.",
+    "Freigaben benötigen eindeutige IDs, gültige Zeiten und positive Mengen.":"Approvals require unique IDs, valid times and positive quantities.",
+    "Gesamtmenge außerhalb des sicheren Zahlenbereichs.":"Total exceeds the safe integer range."
+  };
+  const input = d => translate(d,keys,types);
+  const example = () => translate(Materialersatz.beispiel,back,backTypes);
+  const result = r => ({
+    status:messages[r.status] || r.status, plannedG:r.planG, assignedG:r.zugeordnetG,
+    openG:r.offenG, duplicates:r.wiederholungen,
+    lots:r.zeilen.map(x=>({id:x.id,material:x.material,lot:x.charge,grams:x.g,
+      ...(x.freigabe?{approval:x.freigabe}:{})})),
+    issues:r.fehler.map(x=>({id:x.id,reason:messages[x.grund] || x.grund}))
+  });
+  return {input,example,result,message:x=>messages[x] || x};
+})();
+</script>
+<script>
+const field=document.getElementById("data"), result=document.getElementById("result");
+function check() {
+  try { result.textContent=JSON.stringify(English.result(Materialersatz.pruefen(English.input(JSON.parse(field.value)))),null,2); }
+  catch(e) { result.textContent="Check input: "+English.message(e.message); }
+}
+function reset() { field.value=JSON.stringify(English.example(),null,2); check(); }
+document.getElementById("check").addEventListener("click",check);
+document.getElementById("reset").addEventListener("click",reset);
+reset();
+</script>
+</body></html>
