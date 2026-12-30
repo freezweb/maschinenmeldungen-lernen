@@ -143,7 +143,7 @@ Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/in
 
 ## Prüfberichte und Chargen vergleichen
 
-[Lokale Lernhilfe](https://freezweb.github.io/maschinenmeldungen-lernen/pruefchargen-uebergabe/) · [Anleitung](pruefchargen-uebergabe/README.md). Fiktive Daten, keine Qualitätsfreigabe. [Qualitätsprüfungen in ERPNext zuordnen](erpnext-quality-trace/README.md) mit lokalem Test und fiktiven Belegen.
+[Lokale Lernhilfe](https://freezweb.github.io/maschinenmeldungen-lernen/pruefchargen-uebergabe/) · [Anleitung](pruefchargen-uebergabe/README.md). Fiktive Daten, keine Qualitätsfreigabe. [Qualitätsprüfungen in ERPNext zuordnen](erpnext-quality-trace/README.md) mit lokalem Test und fiktiven Belegen. [Eigenständige Offline-Datei herunterladen](erpnext-quality-trace/index-offline.html).
 
 
 ## Wiederholte Produktionsmeldungen
