@@ -2,6 +2,12 @@
 
 Anesda Nord entwickelt individuelle Produktionssoftware für Betriebe mit älteren Maschinen und getrennten Systemen. Die Beispiele zeigen mit erfundenen Daten, wie sich Informationen an den Übergaben prüfen lassen.
 
+## Chargenwege bis zur Lieferung prüfen
+
+[Chargen-Genealogie im Browser ausprobieren](https://freezweb.github.io/maschinenmeldungen-lernen/chargen-genealogie/) · [English batch genealogy lab](https://freezweb.github.io/maschinenmeldungen-lernen/batch-genealogy-en/)
+
+Die Lernhilfen zeigen mit erfundenen Daten, welche Teilmengen und Lieferbezüge belegt sind und wo eine Zuordnung offen bleibt. Sie verbinden sich mit keiner Maschine und buchen nichts im ERP. Für eigene Abläufe: [Individuelle Produktionssoftware und Schnittstellen](https://anesda-nord.de/individuelle-software).
+
 ## ERPNext-Qualitätsprüfung ohne Installation ausprobieren
 
 [Eigenständige HTML-Datei herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/erpnext-quality-trace/index-offline.html?raw=1) und lokal im Browser öffnen. Die Lernhilfe ordnet fiktive Qualitätsprüfungen den zugehörigen Belegen zu. Sie benötigt keinen ERPNext-Zugang und verbindet sich mit keiner Anlage. [Anleitung und Tests](erpnext-quality-trace/README.md). [Qualitätszuordnung direkt im Browser ausprobieren](https://anesda-nord.de/downloads/anesda-nord-erpnext-quality-trace.html) – fiktive Daten, keine ERP-Verbindung. [English guide: Which quality inspection belongs to which batch in ERPNext?](https://anesdanord.mataroa.blog/blog/which-quality-inspection-belongs-to-which-batch-in-erpnext/) — fictional document references and unresolved matches. [English interactive quality matching exercise](https://anesda-nord.de/downloads/anesda-nord-erpnext-quality-trace-en.html) — offline, fictional data. [Offline ZIP and checksum](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/erpnext-quality-trace-en-v1.0.0).
