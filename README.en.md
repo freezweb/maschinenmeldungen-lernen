@@ -263,3 +263,7 @@ Both examples use fictional data locally and do not post to an ERP.
 
 
 [Check pieces and weight per lot](chargenumrechnung/en.html) — fictional, local exercise.
+
+### Batch genealogy after subcontracting
+
+[Interactive lab](batch-genealogy-en/) uses fictional data to distinguish documented and unresolved batch paths. [Individual software](https://anesda-nord.de/en/production-software).

@@ -336,4 +336,4 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 
 ### Batch genealogy after subcontracting (English)
 
-[batch-genealogy-en/](batch-genealogy-en/) · [Individual software](https://anesda-nord.de/individuelle-software)
+[batch-genealogy-en/](batch-genealogy-en/) · [Individual software](https://anesda-nord.de/en/production-software)
