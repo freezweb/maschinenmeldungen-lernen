@@ -7,6 +7,7 @@ Anesda Nord entwickelt individuelle Produktionssoftware für Betriebe mit älter
 | Maschinenmeldungen ans ERP | [Meldungen vor der Übergabe prüfen](maschinenereignis-uebergabe/README.md) |
 | Aufträge in die Fertigung | [Auftrag und Rückmeldung vergleichen](fertigungsauftrag-uebergabe/README.md) |
 | Material bis zur Lieferung | [Chargenwege nachvollziehen](produktion-bis-lieferung/README.md) |
+| OPC-UA-Messpunkte | [Überwachungen im Paket prüfen](opcua-batch-monitoring/README.md) |
 
 [Produktionsbuddy](https://anesda-nord.de/produktionsbuddy) · [Individuelle Software und Schnittstellen](https://anesda-nord.de/individuelle-software) · [Eigenen Ablauf unverbindlich beschreiben](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start)
 
