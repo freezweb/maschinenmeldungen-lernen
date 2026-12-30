@@ -1,6 +1,18 @@
+# Production data and batch traceability for small manufacturers
+
+Anesda Nord develops custom production software for manufacturers with older machines and separate systems. These exercises use fictional data to check information at the handover points.
+
+| Your workflow | Learning example |
+| --- | --- |
+| Machine events to ERP | [Review events before handover](maschinenereignis-uebergabe/README.en.md) |
+| Orders to production | [Compare orders and receipts](fertigungsauftrag-uebergabe/README.en.md) |
+| Material to shipment | [Trace batch relationships](produktion-bis-lieferung/README.en.md) |
+
+[Produktionsbuddy](https://anesda-nord.de/produktionsbuddy) · [Production software and interfaces](https://anesda-nord.de/en/production-software) · [Describe your workflow](https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en)
+
 [Compare machine timestamps](maschinenzeit-abgleich/index.en.html) - offline exercise with bounded clock offsets.
 
-# Production data and batch traceability for small manufacturers
+
 
 [Compare machine and ERP quantities](https://freezweb.github.io/maschinenmeldungen-lernen/gutmengen-abgleich/en.html) - local JSON and CSV examples, discrepancy reports and multi-operation balances.
 
