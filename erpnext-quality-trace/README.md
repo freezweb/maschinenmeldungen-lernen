@@ -10,6 +10,10 @@ Eine Altmaschine meldet eine Bewegung für Auftrag und Charge. Im ERP liegt eine
 
 Mit Node.js 18 oder neuer `node --test quality-trace.test.cjs` ausführen. `quality-trace.cjs` enthält ausschließlich das isolierte Zuordnungsmodell. Das Modell berücksichtigt keine Berechtigungen, Mengenaufteilungen oder zeitlichen Freigaberegeln und ist kein produktiver ERPNext-Bericht.
 
+## Im Browser ausprobieren
+
+Die Datei `index.html` lokal öffnen. Das Beispiel prüft bearbeitbares JSON mit erfundenen Bewegungen und Prüfungen direkt im Browser. Es überträgt oder speichert keine Eingaben. Die Darstellung ist auf 10.000 Einträge je Liste und 100.000 mögliche Paarungen begrenzt. Die Tests für Modell und Oberfläche laufen mit `node --test quality-trace.test.cjs quality-trace-ui.test.cjs`.
+
 ## Quellenstand
 
 In ERPNext version-16 enthält der [Traceability-Report](https://github.com/frappe/erpnext/blob/version-16/erpnext/stock/report/serial_no_and_batch_traceability/serial_no_and_batch_traceability.py) Chargen- und Belegreferenzen. Die [Quality-Inspection-Definition](https://github.com/frappe/erpnext/blob/version-16/erpnext/stock/doctype/quality_inspection/quality_inspection.json) definiert unter anderem `reference_type`, `reference_name`, `item_code`, `batch_no` und `status`. Im geprüften Report-Quelltext wurde keine direkte Quality-Inspection-Verknüpfung gefunden. Das ist eine begrenzte Quelltextprüfung, keine Aussage über jede Installation oder Erweiterung.
