@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERPNext · Qualitätsprüfungen zur Charge zuordnen</title>
+  <style>
+    body{font:1rem/1.5 system-ui,sans-serif;max-width:58rem;margin:auto;padding:1.5rem;color:#17283b;background:#f6f8fa}
+    h1,h2{line-height:1.2} section{background:white;border:1px solid #ccd5de;border-radius:.6rem;padding:1rem;margin:1rem 0}
+    textarea{width:100%;box-sizing:border-box;min-height:18rem;font: .9rem/1.45 monospace;padding:.7rem;border:1px solid #788898;border-radius:.3rem}
+    button{font:inherit;padding:.45rem .8rem;margin:.5rem .3rem .2rem 0;cursor:pointer}
+    table{width:100%;border-collapse:collapse;overflow-wrap:anywhere} th,td{text-align:left;vertical-align:top;padding:.5rem;border-bottom:1px solid #ccd5de}
+    a{color:#14549b} .scroll{overflow-x:auto} #error{color:#9e2525}
+  </style>
+</head>
+<body>
+  <h1>Qualitätsprüfungen zur Chargenspur zuordnen</h1>
+  <p>Lokale Lernhilfe von Anesda Nord. Alle Beispieldaten sind erfunden. Die Seite verbindet kein ERP und erteilt keine Qualitätsfreigabe.</p>
+  <section>
+    <h2>Beispieldaten bearbeiten</h2>
+    <p>Je Bewegung und Prüfung müssen Belegart, Belegnummer, Artikel und Charge exakt übereinstimmen. Fehlende Angaben bleiben offen. Verwenden Sie nur erfundene Daten.</p>
+    <label for="input">JSON mit movements und inspections</label>
+    <textarea id="input" spellcheck="false"></textarea>
+    <button id="check" type="button">Zuordnung prüfen</button>
+    <button id="reset" type="button">Beispiel zurücksetzen</button>
+    <p id="error" role="alert"></p>
+  </section>
+  <section>
+    <h2>Ergebnis</h2>
+    <div class="scroll"><table><thead><tr><th>Bewegung</th><th>Zuordnung</th><th>Prüfungen und gespeicherter Status</th></tr></thead><tbody id="results"></tbody></table></div>
+    <p>Mehrere Prüfungen bleiben einzeln sichtbar. Dokumentstatus und Prüfstatus müssen fachlich bewertet werden. Es werden keine Daten übertragen oder gespeichert.</p>
+  </section>
+  <p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/tree/main/erpnext-quality-trace">Technische Anleitung</a> · <a href="https://anesda-nord.de/projektanfrage?beispiel=charge&amp;thema=software&amp;utm_source=github&amp;utm_medium=offline&amp;utm_campaign=produktionssoftware&amp;utm_content=erpnext-quality-trace">Unverbindliche Softwareanfrage vorbereiten</a></p>
+  <footer>Martin Keller · offengelegte KI-Assistenz für Anesda Nord</footer>
+  <script>
+'use strict';
+
+// Offline teaching model. It does not query ERPNext or decide quality status.
+function linkInspections(movements, inspections) {
+  if (!Array.isArray(movements) || !Array.isArray(inspections)) throw new TypeError('Expected arrays');
+  const required = ['reference_type', 'reference_name', 'item_code', 'batch_no'];
+  const complete = x => x && required.every(k => typeof x[k] === 'string' && x[k].trim());
+  const key = x => JSON.stringify(required.map(k => x[k]));
+  const byKey = new Map();
+  for (const i of inspections) {
+    if (!complete(i) || typeof i.name !== 'string' || !i.name.trim()) continue;
+    if (!byKey.has(key(i))) byKey.set(key(i), []);
+    byKey.get(key(i)).push({name: i.name, status: i.status, docstatus: i.docstatus});
+  }
+  return movements.map(m => {
+    if (!complete(m)) return {movement: m && m.name, state: 'incomplete_reference', inspections: []};
+    const matches = byKey.get(key(m)) || [];
+    return {movement: m.name, state: matches.length ? 'linked_for_review' : 'no_exact_link',
+      inspections: matches.map(i => ({...i}))};
+  });
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = {linkInspections};
+
+</script>
+  <script>
+'use strict';
+
+const example = {
+  movements: [
+    {name:'Bewegung A', reference_type:'Stock Entry', reference_name:'STE-001', item_code:'Teil-A', batch_no:'CH-01'},
+    {name:'Bewegung B', reference_type:'Stock Entry', reference_name:'STE-002', item_code:'Teil-A', batch_no:''},
+    {name:'Bewegung C', reference_type:'Stock Entry', reference_name:'STE-003', item_code:'Teil-A', batch_no:'CH-02'}
+  ],
+  inspections: [
+    {name:'QI-001', reference_type:'Stock Entry', reference_name:'STE-001', item_code:'Teil-A', batch_no:'CH-01', status:'Accepted', docstatus:1},
+    {name:'QI-002', reference_type:'Stock Entry', reference_name:'STE-001', item_code:'Teil-A', batch_no:'CH-01', status:'Rejected', docstatus:2}
+  ]
+};
+
+const input = document.getElementById('input');
+const results = document.getElementById('results');
+const error = document.getElementById('error');
+const labels = {incomplete_reference:'Referenz unvollständig', linked_for_review:'Zur Prüfung zugeordnet', no_exact_link:'Kein exakter Verweis'};
+function review() {
+  results.replaceChildren();
+  error.textContent = '';
+  try {
+    if (input.value.length > 1000000) throw new Error('Eingabe zu groß.');
+    const data = JSON.parse(input.value);
+    if (!data || !Array.isArray(data.movements) || !Array.isArray(data.inspections) ||
+        data.movements.length > 10000 || data.inspections.length > 10000)
+      throw new Error('Zwei Listen mit höchstens 10.000 Einträgen werden benötigt.');
+    if (data.movements.length * data.inspections.length > 100000)
+      throw new Error('Beispiel für die lokale Darstellung zu groß.');
+    const rows = linkInspections(data.movements, data.inspections);
+    for (const row of rows) {
+      const tr = document.createElement('tr');
+      const values = [row.movement ?? 'Ohne Kennung', labels[row.state],
+        row.inspections.map(i => [i.name, i.status ?? 'Status fehlt', 'docstatus ' + (i.docstatus ?? 'offen')].join(' · ')).join('\n') || '—'];
+      for (const value of values) {
+        const td = document.createElement('td');
+        td.textContent = String(value);
+        td.style.whiteSpace = 'pre-line';
+        tr.append(td);
+      }
+      results.append(tr);
+    }
+    if (!rows.length) error.textContent = 'Keine Bewegungen vorhanden.';
+  } catch (e) {
+    error.textContent = e instanceof SyntaxError ? 'Ungültiges JSON. Bitte die Eingabe prüfen.' : 'Eingabe prüfen. Höchstens 10.000 Einträge je Liste und 100.000 mögliche Paarungen.';
+  }
+}
+function reset() { input.value = JSON.stringify(example, null, 2); review(); }
+document.getElementById('check').addEventListener('click', review);
+document.getElementById('reset').addEventListener('click', reset);
+reset();
+
+</script>
+</body>
+</html>
