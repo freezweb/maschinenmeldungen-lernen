@@ -8,7 +8,17 @@ Anesda Nord entwickelt individuelle Produktionssoftware für Betriebe mit älter
 | Aufträge in die Fertigung | [Auftrag und Rückmeldung vergleichen](fertigungsauftrag-uebergabe/README.md) |
 | Material bis zur Lieferung | [Chargenwege nachvollziehen](produktion-bis-lieferung/README.md) |
 | OPC-UA-Messpunkte | [Überwachungen im Paket prüfen](opcua-batch-monitoring/README.md) |
-| OPC UA: Paketantwort | [Im Browser pruefen](opcua-batch-browser/index.html) |
+| OPC UA: Paketantwort | [Im Browser prüfen und anonymisiert übergeben](https://freezweb.github.io/maschinenmeldungen-lernen/opcua-batch-browser/) |
+
+## OPC-UA-Paketantwort lokal prüfen
+
+Die [Browser-Lernhilfe](https://freezweb.github.io/maschinenmeldungen-lernen/opcua-batch-browser/) zeigt, warum ein erfolgreicher Dienstaufruf einzelne fehlende Überwachungen noch nicht ausschließt.
+
+1. Ein fiktives Antwortszenario auswählen oder „Beispiel einsetzen“ wählen.
+2. Für eine eigene Prüfung nur bereinigtes JSON mit `serviceStatus`, `requestedNodes` und `results` einfügen. Knoten und Ergebnisse müssen in derselben Anfragereihenfolge stehen. Keine Zugangsdaten einfügen.
+3. „Lokal prüfen“ zeigt die Einordnung je Position. Bei gültiger Zuordnung kann „Übergabe ohne Knotennamen speichern“ eine JSON-Datei mit Positionen, Statusklassen und Annahmekennzeichen erzeugen. Knotennamen und genaue Fehlerzusätze fehlen im Export.
+
+Die Prüfung überträgt keine Eingaben und verbindet sich mit keiner Anlage. Der Export ist eine Lernhilfe und keine Freigabe für eine Produktionsanlage. Für einen konkreten Datenweg: [Individuelle Software und Schnittstellen von Anesda Nord](https://anesda-nord.de/individuelle-software).
 
 [Produktionsbuddy](https://anesda-nord.de/produktionsbuddy) · [Individuelle Software und Schnittstellen](https://anesda-nord.de/individuelle-software) · [Eigenen Ablauf unverbindlich beschreiben](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start)
 
