@@ -1,5 +1,9 @@
 # Production data and batch traceability for small manufacturers
 
+**Practical CSV exercise**
+
+[Check batch genealogy from CSV](https://freezweb.github.io/maschinenmeldungen-lernen/batch-genealogy-csv-en/) uses fictional material, order and shipment records. It checks only supplied links and quantities locally in the browser. It does not connect to production systems or establish traceability completeness.
+
 Anesda Nord develops custom production software for manufacturers with older machines and separate systems. These exercises use fictional data to check information at the handover points.
 
 | Your workflow | Learning example |
