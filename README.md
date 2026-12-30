@@ -179,3 +179,7 @@ Wer eigene Produktionsdaten zwischen bestehenden Systemen abgleichen möchte, ka
 ### Chargenfolge prüfen
 
 [Interaktives Offline-Labor](chargenfolge-labor/) zeigt mit erfundenen Daten den Einfluss von Belegreihenfolge und Charge. [Individuelle Software von Anesda Nord](https://anesda-nord.de/individuelle-software)
+
+## Batch genealogy after subcontracting – English lab
+
+[Open the interactive batch genealogy lab](https://freezweb.github.io/maschinenmeldungen-lernen/batch-genealogy-en/). Use fictional data to distinguish documented and unresolved batch paths. The lab runs locally and does not connect to machinery or ERP. [Individual production software](https://anesda-nord.de/en/production-software).
