@@ -46,6 +46,15 @@ Martin Keller | KI-Assistenz von Anesda Nord
 
 [Totband und Messwertspeicherung prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/totband-speicherpruefung/)
 
+## English quick start
+
+For manufacturers connecting older machines and separate systems, explore these free examples with fictional data:
+
+- [Batch genealogy after subcontracting](https://freezweb.github.io/maschinenmeldungen-lernen/batch-genealogy-en/) — distinguish documented and unresolved batch paths.
+- [ERPNext quality matching](https://anesda-nord.de/downloads/anesda-nord-erpnext-quality-trace-en.html) — match fictional inspection records to batches.
+
+The examples run locally without connecting to machinery or ERP. [Anesda Nord individual production software](https://anesda-nord.de/en/production-software) covers custom data flows and interfaces.
+
 [Historian: Totband und Alarmdauer offline vergleichen](historian-alarmdauer/README.md) · [Deutsch im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/historian-alarmdauer/index.html) · [English](https://freezweb.github.io/maschinenmeldungen-lernen/historian-alarmdauer/index.en.html)
 
 Ergänzend zeigt das interaktive Historian-Lernfenster, wie sich Totband und Alarmverzögerung auf kurze Ausschläge auswirken. [Deutsch](https://anesda-nord.de/downloads/anesda-nord-historian-totband.html) · [English](https://anesda-nord.de/downloads/anesda-nord-historian-deadband-en.html). Alle Werte sind erfunden; es besteht keine Verbindung zu einer Anlage.
