@@ -29,10 +29,14 @@ test('standalone distribution embeds its own files and loads no remote assets', 
   assert.equal((html.match(/<script>/g) || []).length, 1);
   assert.ok(html.includes('data:image/png;base64,'));
   assert.ok(html.includes('data-csv-download'));
-  assert.equal((html.match(/<link\b[^>]*\bhref=/g) || []).length, 1);
+  const sitemap = '<link rel="sitemap" type="application/xml" href="sitemap.xml">';
+  assert.equal((html.split(sitemap).length - 1), 1);
+  assert.ok(fs.existsSync(path.join(root, 'sitemap.xml')));
+  assert.equal((html.match(/<link\b[^>]*\bhref=/g) || []).length, 2);
   assert.ok(html.includes('<link rel="canonical" href="https://freezweb.github.io/maschinenmeldungen-lernen/">'));
   const resources = html.replace('<link rel="canonical" href="https://freezweb.github.io/maschinenmeldungen-lernen/">', '');
-  assert.ok(!/<(?:script|iframe)\b[^>]*\bsrc=|<link\b[^>]*\bhref=/.test(resources));
+  const localResources = resources.replace(sitemap, '');
+  assert.ok(!/<(?:script|iframe)\b[^>]*\bsrc=|<link\b[^>]*\bhref=/.test(localResources));
   assert.ok(!/<img\b[^>]*\bsrc="https?:/.test(html));
   assert.ok(!/\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage)\s*\(/.test(html));
 });
