@@ -4,7 +4,7 @@ Anesda Nord entwickelt individuelle Produktionssoftware für Betriebe mit älter
 
 ## ERPNext-Qualitätsprüfung ohne Installation ausprobieren
 
-[Eigenständige HTML-Datei herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/erpnext-quality-trace/index-offline.html?raw=1) und lokal im Browser öffnen. Die Lernhilfe ordnet fiktive Qualitätsprüfungen den zugehörigen Belegen zu. Sie benötigt keinen ERPNext-Zugang und verbindet sich mit keiner Anlage. [Anleitung und Tests](erpnext-quality-trace/README.md).
+[Eigenständige HTML-Datei herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/erpnext-quality-trace/index-offline.html?raw=1) und lokal im Browser öffnen. Die Lernhilfe ordnet fiktive Qualitätsprüfungen den zugehörigen Belegen zu. Sie benötigt keinen ERPNext-Zugang und verbindet sich mit keiner Anlage. [Anleitung und Tests](erpnext-quality-trace/README.md). [Qualitätszuordnung direkt im Browser ausprobieren](https://anesda-nord.de/downloads/anesda-nord-erpnext-quality-trace.html) – fiktive Daten, keine ERP-Verbindung.
 
 | Ihr Ablauf | Lernbeispiel |
 | --- | --- |
