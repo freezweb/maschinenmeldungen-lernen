@@ -115,6 +115,8 @@ Betriebsdaten. [Leistungen für individuelle Software](https://anesda-nord.de/in
 
 [Teilfertigung und offene Mengen in ERPNext prüfen](vorgangsmengen/ERPNext-Teilfertigung.md)
 
+[Mehrere Ausgangschargen vor der Fertigung planen](mehrfachchargen-45911-20261218/README.md) – lokale Node.js-Prüfung mit erfundenen Jobkarten, Gutmengen und Prozessverlusten.
+
 [Konkurrierende Chargenreservierungen im Folgegang prüfen](lot-transfer-ledger/) · [Technische Beschreibung](lot-transfer-ledger/README.md)
 
 [Node-RED: überlappende MQTT-Eingänge im lokalen Test](node-red-mqtt-overlap/) – mit zwei Broker-Konfigurationen.
