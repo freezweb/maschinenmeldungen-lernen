@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERPNext · Qualitätsprüfungen zur Charge zuordnen</title>
+  <style>
+    body{font:1rem/1.5 system-ui,sans-serif;max-width:58rem;margin:auto;padding:1.5rem;color:#17283b;background:#f6f8fa}
+    h1,h2{line-height:1.2} section{background:white;border:1px solid #ccd5de;border-radius:.6rem;padding:1rem;margin:1rem 0}
+    textarea{width:100%;box-sizing:border-box;min-height:18rem;font: .9rem/1.45 monospace;padding:.7rem;border:1px solid #788898;border-radius:.3rem}
+    button{font:inherit;padding:.45rem .8rem;margin:.5rem .3rem .2rem 0;cursor:pointer}
+    table{width:100%;border-collapse:collapse;overflow-wrap:anywhere} th,td{text-align:left;vertical-align:top;padding:.5rem;border-bottom:1px solid #ccd5de}
+    a{color:#14549b} .scroll{overflow-x:auto} #error{color:#9e2525}
+  </style>
+</head>
+<body>
+  <h1>Qualitätsprüfungen zur Chargenspur zuordnen</h1>
+  <p>Lokale Lernhilfe von Anesda Nord. Alle Beispieldaten sind erfunden. Die Seite verbindet kein ERP und erteilt keine Qualitätsfreigabe.</p>
+  <section>
+    <h2>Beispieldaten bearbeiten</h2>
+    <p>Je Bewegung und Prüfung müssen Belegart, Belegnummer, Artikel und Charge exakt übereinstimmen. Fehlende Angaben bleiben offen. Verwenden Sie nur erfundene Daten.</p>
+    <label for="input">JSON mit movements und inspections</label>
+    <textarea id="input" spellcheck="false"></textarea>
+    <button id="check" type="button">Zuordnung prüfen</button>
+    <button id="reset" type="button">Beispiel zurücksetzen</button>
+    <p id="error" role="alert"></p>
+  </section>
+  <section>
+    <h2>Ergebnis</h2>
+    <div class="scroll"><table><thead><tr><th>Bewegung</th><th>Zuordnung</th><th>Prüfungen und gespeicherter Status</th></tr></thead><tbody id="results"></tbody></table></div>
+    <p>Mehrere Prüfungen bleiben einzeln sichtbar. Dokumentstatus und Prüfstatus müssen fachlich bewertet werden. Es werden keine Daten übertragen oder gespeichert.</p>
+  </section>
+  <p><a href="README.md">Technische Anleitung</a> · <a href="https://anesda-nord.de/projektanfrage?beispiel=charge&amp;thema=software&amp;utm_source=github&amp;utm_medium=pages&amp;utm_campaign=produktionssoftware&amp;utm_content=erpnext-quality-trace">Unverbindliche Softwareanfrage vorbereiten</a></p>
+  <script src="quality-trace.js"></script>
+  <script src="quality-trace-ui.js"></script>
+</body>
+</html>
