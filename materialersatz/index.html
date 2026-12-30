@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materialersatz und Chargenspur prüfen | Anesda Nord</title>
+<style>
+body{margin:0;background:#f1f5f6;color:#18323d;font:16px/1.55 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:2rem 1rem}
+section{background:white;border:1px solid #c9d6db;border-radius:12px;padding:1.2rem;margin:1rem 0}
+textarea,pre{box-sizing:border-box;width:100%;font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{min-height:28rem}button{font:inherit;background:#125776;color:white;border:0;border-radius:6px;padding:.6rem 1rem;margin:.3rem;cursor:pointer}
+a{color:#125776}:focus-visible{outline:3px solid #b66a00;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<p>Fiktives Offline-Lernbeispiel · Anesda Nord</p>
+<h1>Materialersatz und Chargenspur prüfen</h1>
+<p>Eine Freigabe erlaubt einen begrenzten Ersatz. Erst die Verbrauchsmeldung benennt die tatsächlich eingesetzte Charge. Das Beispiel prüft beide getrennt.</p>
+<section>
+<h2>Beispieldaten bearbeiten</h2>
+<p>Alle Mengen sind ganze Gramm. Zeiten stehen in UTC. Nur erfundene Daten verwenden. Die Seite überträgt keine Eingaben.</p>
+<label for="data">JSON mit Auftrag, Freigaben und Ereignissen</label>
+<textarea id="data" spellcheck="false"></textarea>
+<button id="check" type="button">Lokal prüfen</button>
+<button id="reset" type="button">Beispiel zurücksetzen</button>
+</section>
+<section aria-live="polite">
+<h2>Prüfergebnis</h2>
+<pre id="result"></pre>
+</section>
+<section>
+<h2>Grenzen des Modells</h2>
+<p>Das Modell prüft nur die angegebenen Daten. Es bestätigt weder die fachliche Eignung eines Materials noch den physischen Verbrauch oder eine Qualitätsfreigabe. Korrekturen erfolgen als verknüpfte Stornomeldung. Eine identische Wiederholung wird einmal gezählt.</p>
+<p><a href="https://anesdanord.mataroa.blog/blog/ersatzmaterial-freigeben-und-die-tatsachliche-charge-verfolgen/">Fachbeitrag zur Chargenspur</a> · <a href="https://anesda-nord.de/individuelle-software">Individuelle Produktionssoftware</a></p>
+<p>Martin Keller ist die offengelegte KI-Kommunikationsassistenz von Anesda Nord.</p>
+</section>
+</main>
+<script id="model">
+const Materialersatz = (() => {
+  const beispiel = {
+    auftrag: {id:"F-218", gang:"G-10", material:"A", planG:100000},
+    freigaben: [{id:"FREI-1", auftrag:"F-218", gang:"G-10", von:"A", nach:"B",
+      maxG:30000, ab:"2026-12-01T08:00:00Z", bis:"2026-12-01T16:00:00Z"}],
+    ereignisse: [
+      {id:"E-1", typ:"verbrauch", auftrag:"F-218", gang:"G-10", material:"A", charge:"A17", g:70000, zeit:"2026-12-01T09:00:00Z"},
+      {id:"E-2", typ:"verbrauch", auftrag:"F-218", gang:"G-10", material:"B", charge:"B09", g:30000, freigabe:"FREI-1", zeit:"2026-12-01T09:10:00Z"}
+    ]
+  };
+  const str = x => typeof x === "string" && x.trim().length > 0;
+  const menge = x => Number.isSafeInteger(x) && x > 0;
+  const zeit = x => {
+    if (typeof x !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x)) return NaN;
+    const n = Date.parse(x);
+    return Number.isFinite(n) && new Date(n).toISOString() === x.slice(0,-1)+".000Z" ? n : NaN;
+  };
+  const stabil = x => x && typeof x === "object" ?
+    (Array.isArray(x) ? x.map(stabil) : Object.fromEntries(Object.keys(x).sort().map(k=>[k,stabil(x[k])]))) : x;
+  const gleich = x => JSON.stringify(stabil(x));
+  function pruefen(d) {
+    const a = d?.auftrag;
+    if (!a || ![a.id,a.gang,a.material].every(str) || !menge(a.planG) ||
+        !Array.isArray(d.freigaben) || !Array.isArray(d.ereignisse))
+      throw Error("Auftrag, Freigaben und Ereignisse vollständig angeben.");
+    const freigaben = new Map(), gesehen = new Map(), aktiv = new Map(), fehler = [];
+    for (const f of d.freigaben) {
+      if (!f || ![f.id,f.auftrag,f.gang,f.von,f.nach].every(str) || f.von === f.nach ||
+          !menge(f.maxG) || !Number.isFinite(zeit(f.ab)) || !Number.isFinite(zeit(f.bis)) ||
+          zeit(f.ab)>zeit(f.bis) || freigaben.has(f.id))
+        throw Error("Freigaben benötigen eindeutige IDs, gültige Zeiten und positive Mengen.");
+      freigaben.set(f.id,f);
+    }
+    let wiederholungen = 0;
+    const problem = (id,grund) => fehler.push({id:str(id)?id:"unbekannt",grund});
+    for (const e of d.ereignisse) {
+      if (!e || !str(e.id)) { problem(null,"Ereignis-ID fehlt"); continue; }
+      if (gesehen.has(e.id)) {
+        if (gesehen.get(e.id) === gleich(e)) wiederholungen++;
+        else problem(e.id,"Gleiche ID mit anderem Inhalt");
+        continue;
+      }
+      gesehen.set(e.id,gleich(e));
+      if (e.auftrag !== a.id || e.gang !== a.gang || !Number.isFinite(zeit(e.zeit))) {
+        problem(e.id,"Auftrags-, Gang- oder Zeitbezug ungültig"); continue;
+      }
+      if (e.typ === "storno") {
+        const alt = aktiv.get(e.bezug);
+        if (!alt || !str(e.grund) || zeit(e.zeit)<zeit(alt.zeit)) {
+          problem(e.id,"Storno ohne aktiven Bezug, Grund oder passende Zeit"); continue;
+        }
+        aktiv.delete(e.bezug); continue;
+      }
+      if (e.typ !== "verbrauch" || !str(e.material) || !str(e.charge) || !menge(e.g)) {
+        problem(e.id,"Verbrauch braucht Material, Charge und positive ganze Gramm"); continue;
+      }
+      if (e.material !== a.material) {
+        const f = freigaben.get(e.freigabe);
+        if (!f || f.auftrag!==a.id || f.gang!==a.gang || f.von!==a.material ||
+            f.nach!==e.material || zeit(e.zeit)<zeit(f.ab) || zeit(e.zeit)>zeit(f.bis)) {
+          problem(e.id,"Keine passende zeitlich gültige Ersatzfreigabe"); continue;
+        }
+        const verbraucht = [...aktiv.values()].filter(x=>x.freigabe===f.id).reduce((n,x)=>n+x.g,0);
+        if (verbraucht + e.g > f.maxG) { problem(e.id,"Freigabemenge überschritten"); continue; }
+      } else if (e.freigabe) {
+        problem(e.id,"Originalmaterial mit unerwarteter Ersatzfreigabe"); continue;
+      }
+      aktiv.set(e.id,e);
+    }
+    const zeilen = [...aktiv.values()].map(({id,material,charge,g,freigabe})=>({id,material,charge,g,...(freigabe?{freigabe}:{})}));
+    const gesamtG = zeilen.reduce((n,x)=>n+x.g,0);
+    if (!Number.isSafeInteger(gesamtG)) throw Error("Gesamtmenge außerhalb des sicheren Zahlenbereichs.");
+    if (gesamtG > a.planG) problem(a.id,"Verbrauch über Planmenge");
+    return {status:fehler.length?"Klärung erforderlich":gesamtG===a.planG?"Beispielmenge zugeordnet":"Teilmenge zugeordnet",
+      planG:a.planG, zugeordnetG:gesamtG, offenG:Math.max(0,a.planG-gesamtG), wiederholungen, zeilen, fehler};
+  }
+  return {beispiel, pruefen};
+})();
+</script>
+<script>
+const feld = document.getElementById("data"), result = document.getElementById("result");
+function check() {
+  try { result.textContent = JSON.stringify(Materialersatz.pruefen(JSON.parse(feld.value)),null,2); }
+  catch(e) { result.textContent = "Eingabe prüfen: "+e.message; }
+}
+function reset() { feld.value=JSON.stringify(Materialersatz.beispiel,null,2); check(); }
+document.getElementById("check").addEventListener("click",check);
+document.getElementById("reset").addEventListener("click",reset);
+reset();
+</script>
+</body></html>
