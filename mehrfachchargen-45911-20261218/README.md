@@ -28,3 +28,5 @@ transaktionale Buchung im ERP.
 
 Erstellt von Anesda Nord. Weitere Informationen zu
 [individueller Software](https://anesda-nord.de/individuelle-software).
+
+Für einen eigenen Ablauf mit mehreren Ausgangschargen können Sie [eine Software-Schnittstelle unverbindlich anfragen](https://anesda-nord.de/projektanfrage?beispiel=charge&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=mehrfachchargen-45911). Bitte keine vertraulichen Betriebsdaten mitsenden.
