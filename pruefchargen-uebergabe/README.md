@@ -28,3 +28,7 @@ UTF-8, Semikolon, maximal 1 MiB und 10.000 Zeilen je Quelle. Kopfzeile und Werte
 ## Nacharbeit und Ausschuss unterscheiden
 
 Die [Mengenübung zu Nacharbeit und Ausschuss](https://freezweb.github.io/maschinenmeldungen-lernen/nacharbeit-und-ausschuss/) zeigt mit erfundenen Daten, wie gesperrte Mengen, Nacharbeit und dokumentierte Entscheidungen getrennt bleiben. Ein Prüfbericht allein ist keine Qualitätsfreigabe. Die Übung bucht nichts im ERP.
+
+## Prüfverweise in ERPNext
+
+Die [ERPNext-Lernhilfe zur Qualitätsprüfung](../erpnext-quality-trace/README.md) zeigt mit fiktiven Daten, wie Belegart, Belegnummer, Artikel und Charge gemeinsam geprüft werden. Ein Prüfverweis erteilt keine Qualitätsfreigabe.
