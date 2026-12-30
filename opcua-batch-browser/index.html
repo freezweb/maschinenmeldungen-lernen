@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPC UA · Überwachungen im Paket prüfen</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;max-width:54rem;margin:2rem auto;padding:0 1rem;color:#17283a;background:#f7f9fc}h1,h2{line-height:1.2}section{background:white;border:1px solid #cbd5e1;border-radius:.6rem;padding:1rem;margin:1rem 0}button,select{font:inherit;padding:.45rem .7rem}button:focus-visible,select:focus-visible{outline:3px solid #2463a5}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #cbd5e1;overflow-wrap:anywhere}code{font-size:.92em}a{color:#154f91}.muted{color:#475569}#result{font-weight:600}label{display:block;margin:.5rem 0}
+</style>
+<body><header><p><button id="language" type="button">English</button></p><h1 data-i="title">OPC UA: Überwachungen im Paket prüfen</h1><p data-i="intro">Ein lokaler Lerncheck mit erfundenen Knoten und Antworten. Es wird keine Anlage kontaktiert.</p></header>
+<section><label for="scenario" data-i="choose">Antwortszenario auswählen</label><select id="scenario"></select><p id="description"></p>
+<h2 data-i="request">Angeforderte Knoten</h2><p><code>Temperature · Pressure · Missing</code></p>
+<p><span data-i="service">Dienststatus</span> <code id="service"></code></p>
+<table><thead><tr><th data-i="position">Position</th><th data-i="node">Knoten</th><th data-i="status">Ergebnis</th><th data-i="decision">Einordnung</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="result" role="status" aria-live="polite"></p></section>
+<section><h2 data-i="takeTitle">Für die Übergabe</h2><p data-i="take">Ein guter Dienststatus bestätigt noch nicht jede angelegte Überwachung. Ergebnisse in Anfragereihenfolge prüfen und erfolgreiche Überwachungen beim Aufräumen gezielt löschen. Die Übung prüft keine laufenden Benachrichtigungen oder Maschinensicherheit.</p>
+<p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/tree/main/opcua-batch-monitoring" data-i="lab">Lokalen OPC-UA-Test mit Node.js ansehen</a></p>
+<p><a href="https://anesda-nord.de/individuelle-software" data-i="software">Individuelle Software und Schnittstellen</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=opcua-batch-browser&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware" data-i="contact">Eigenen Ablauf unverbindlich beschreiben</a></p>
+<p class="muted">Martin Keller | KI-Assistenz von Anesda Nord</p></section>
+<script id="logic">
+const BatchCheck = (() => {
+  const nodes = ['Temperature','Pressure','Missing'];
+  const scenarios = [
+    {name:['Teilweise erfolgreich','Partially successful'],service:'Good',items:['Good','Good','BadNodeIdUnknown'],description:['Der Dienst antwortet erfolgreich, ein Knoten fehlt.','The service succeeds, but one node is missing.']},
+    {name:['Alle Knoten vorhanden','All nodes present'],service:'Good',items:['Good','Good','Good'],description:['In diesem erfundenen Szenario existieren alle drei Knoten.','In this fictional scenario all three nodes exist.']},
+    {name:['Dienst abgewiesen','Service rejected'],service:'BadTooManyOperations',items:[],description:['Es liegt keine verwertbare Ergebnisliste vor.','There is no usable result list.']},
+    {name:['Unvollständige Antwort','Incomplete response'],service:'Good',items:['Good','Good'],description:['Die Ergebniszahl passt nicht zur Anfrage. Die Zuordnung wird zur Prüfung zurückgestellt.','The result count differs from the request. Mapping is held for review.']}
+  ];
+  function evaluate(service, items) {
+    if (service !== 'Good') return {state:'service-error',rows:[]};
+    if (!Array.isArray(items) || items.length !== nodes.length || items.some(x => typeof x !== 'string')) return {state:'invalid',rows:[]};
+    const rows = nodes.map((node,i) => ({node,status:items[i],accepted:items[i] === 'Good'}));
+    return {state:rows.every(r => r.accepted) ? 'all' : 'partial',rows};
+  }
+  return {nodes,scenarios,evaluate};
+})();
+</script>
+<script>
+const labels = {
+ de:{title:'OPC UA: Überwachungen im Paket prüfen',intro:'Ein lokaler Lerncheck mit erfundenen Knoten und Antworten. Es wird keine Anlage kontaktiert.',choose:'Antwortszenario auswählen',request:'Angeforderte Knoten',service:'Dienststatus',position:'Position',node:'Knoten',status:'Ergebnis',decision:'Einordnung',takeTitle:'Für die Übergabe',take:'Ein guter Dienststatus bestätigt noch nicht jede angelegte Überwachung. Ergebnisse in Anfragereihenfolge prüfen und erfolgreiche Überwachungen beim Aufräumen gezielt löschen. Die Übung prüft keine laufenden Benachrichtigungen oder Maschinensicherheit.',lab:'Lokalen OPC-UA-Test mit Node.js ansehen',software:'Individuelle Software und Schnittstellen',contact:'Eigenen Ablauf unverbindlich beschreiben',yes:'Angelegt',no:'Prüfen',all:'Alle drei Überwachungen wurden angelegt.',partial:'Teilweise angelegt. Fehlende Überwachungen einzeln prüfen.',invalid:'Ergebnisliste unvollständig. Keine sichere Zuordnung.',serviceError:'Dienstfehler. Keine einzelnen Ergebnisse übernehmen.'},
+ en:{title:'OPC UA: Review a batch of monitored items',intro:'A local learning exercise using fictional nodes and responses. No machine is contacted.',choose:'Choose a response scenario',request:'Requested nodes',service:'Service status',position:'Position',node:'Node',status:'Result',decision:'Assessment',takeTitle:'For the handover',take:'A good service status does not confirm every monitored item was created. Check results in request order and delete successfully created items during cleanup. This exercise does not test live notifications or machine safety.',lab:'View the local Node.js OPC UA test',software:'Custom software and interfaces',contact:'Describe your workflow without obligation',yes:'Created',no:'Review',all:'All three monitored items were created.',partial:'Partially created. Review missing items individually.',invalid:'Incomplete result list. Mapping is unsafe.',serviceError:'Service error. Do not accept individual results.'}
+};
+let lang='de';
+const select=document.getElementById('scenario');
+function render(){
+ const t=labels[lang], idx=Number(select.value)||0, s=BatchCheck.scenarios[idx];
+ document.documentElement.lang=lang; document.title=t.title;
+ document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t[el.dataset.i]});
+ document.getElementById('language').textContent=lang==='de'?'English':'Deutsch';
+ select.replaceChildren(...BatchCheck.scenarios.map((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name[lang==='de'?0:1];return o}));select.value=idx;
+ document.getElementById('description').textContent=s.description[lang==='de'?0:1];
+ document.getElementById('service').textContent=s.service;
+ const result=BatchCheck.evaluate(s.service,s.items), rows=document.getElementById('rows');rows.replaceChildren();
+ result.rows.forEach((r,i)=>{const tr=document.createElement('tr');[String(i+1),r.node,r.status,r.accepted?t.yes:t.no].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});rows.append(tr)});
+ document.getElementById('result').textContent=({all:t.all,partial:t.partial,invalid:t.invalid,'service-error':t.serviceError})[result.state];
+}
+select.addEventListener('change',render);document.getElementById('language').addEventListener('click',()=>{lang=lang==='de'?'en':'de';render()});render();
+</script></body></html>
