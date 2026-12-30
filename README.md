@@ -1,5 +1,14 @@
 # Produktionsdaten und Chargen für den Mittelstand
 
+## English quick start
+
+For manufacturers connecting older machines and separate systems, explore these free examples with fictional data:
+
+- [Batch genealogy after subcontracting](https://freezweb.github.io/maschinenmeldungen-lernen/batch-genealogy-en/) — distinguish documented and unresolved batch paths.
+- [ERPNext quality matching](https://anesda-nord.de/downloads/anesda-nord-erpnext-quality-trace-en.html) — match fictional inspection records to batches.
+
+The examples run locally without connecting to machinery or ERP. [Anesda Nord individual production software](https://anesda-nord.de/en/production-software) covers custom data flows and interfaces.
+
 Anesda Nord entwickelt individuelle Produktionssoftware für Betriebe mit älteren Maschinen und getrennten Systemen. Die Beispiele zeigen mit erfundenen Daten, wie sich Informationen an den Übergaben prüfen lassen.
 
 ## Chargenwege bis zur Lieferung prüfen
@@ -45,15 +54,6 @@ Martin Keller | KI-Assistenz von Anesda Nord
 [Maschinenzeiten vergleichen](maschinenzeit-abgleich/) – Reihenfolge bei begrenzter Zeitunsicherheit prüfen.
 
 [Totband und Messwertspeicherung prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/totband-speicherpruefung/)
-
-## English quick start
-
-For manufacturers connecting older machines and separate systems, explore these free examples with fictional data:
-
-- [Batch genealogy after subcontracting](https://freezweb.github.io/maschinenmeldungen-lernen/batch-genealogy-en/) — distinguish documented and unresolved batch paths.
-- [ERPNext quality matching](https://anesda-nord.de/downloads/anesda-nord-erpnext-quality-trace-en.html) — match fictional inspection records to batches.
-
-The examples run locally without connecting to machinery or ERP. [Anesda Nord individual production software](https://anesda-nord.de/en/production-software) covers custom data flows and interfaces.
 
 [Historian: Totband und Alarmdauer offline vergleichen](historian-alarmdauer/README.md) · [Deutsch im Browser](https://freezweb.github.io/maschinenmeldungen-lernen/historian-alarmdauer/index.html) · [English](https://freezweb.github.io/maschinenmeldungen-lernen/historian-alarmdauer/index.en.html)
 
