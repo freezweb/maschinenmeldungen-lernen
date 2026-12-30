@@ -17,7 +17,7 @@ body{font:1rem/1.55 system-ui,sans-serif;max-width:54rem;margin:2rem auto;paddin
 <p id="import-result" role="status" aria-live="polite"></p><table><thead><tr><th data-i="position">Position</th><th data-i="node">Knoten</th><th data-i="status">Ergebnis</th><th data-i="decision">Einordnung</th></tr></thead><tbody id="import-rows"></tbody></table></section>
 <section><h2 data-i="takeTitle">Für die Übergabe</h2><p data-i="take">Ein guter Dienststatus bestätigt noch nicht jede angelegte Überwachung. Ergebnisse in Anfragereihenfolge prüfen und erfolgreiche Überwachungen beim Aufräumen gezielt löschen. Die Übung prüft keine laufenden Benachrichtigungen oder Maschinensicherheit.</p>
 <p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/tree/main/opcua-batch-monitoring" data-i="lab">Lokalen OPC-UA-Test mit Node.js ansehen</a></p>
-<p><a href="https://anesda-nord.de/individuelle-software" data-i="software">Individuelle Software und Schnittstellen</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=opcua-batch-browser&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware" data-i="contact">Eigenen Ablauf unverbindlich beschreiben</a></p>
+<p><a href="https://anesda-nord.de/individuelle-software" data-i="software">Individuelle Software und Schnittstellen</a> · <a id="contact-link" href="https://anesda-nord.de/projektanfrage?thema=software&amp;utm_source=opcua-batch-browser&amp;utm_medium=lernwerkzeug&amp;utm_campaign=produktionssoftware" data-i="contact">Eigenen Ablauf unverbindlich beschreiben</a></p>
 <p class="muted">Martin Keller | KI-Assistenz von Anesda Nord</p></section>
 <script id="logic">
 const BatchCheck = (() => {
@@ -83,6 +83,7 @@ const select=document.getElementById('scenario');
 function render(){
  renderImport();
  const t=labels[lang], idx=Number(select.value)||0, s=BatchCheck.scenarios[idx];
+ document.getElementById('contact-link').href='https://anesda-nord.de/projektanfrage?thema=software&utm_source=opcua-batch-browser&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware'+(lang==='en'?'&lang=en':'');
  document.documentElement.lang=lang; document.title=t.title;
  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t[el.dataset.i]});
  document.getElementById('language').textContent=lang==='de'?'English':'Deutsch';
