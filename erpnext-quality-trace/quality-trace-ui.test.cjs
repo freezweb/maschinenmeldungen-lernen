@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 
-function setup() {
+function setup(offline = false) {
   class Element {
     constructor() { this.children = []; this.style = {}; this.value = ''; this.textContent = ''; this.events = {}; }
     replaceChildren() { this.children = []; }
@@ -15,8 +15,11 @@ function setup() {
   const elements = Object.fromEntries(['input','results','error','check','reset'].map(k => [k, new Element()]));
   const document = {getElementById: k => elements[k], createElement: () => new Element()};
   const context = vm.createContext({document});
-  for (const file of ['quality-trace.js','quality-trace-ui.js'])
-    vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), context, {filename:file});
+  const scripts = offline
+    ? [...fs.readFileSync(path.join(__dirname, 'index-offline.html'), 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1])
+    : ['quality-trace.js','quality-trace-ui.js'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8'));
+  assert.equal(scripts.length, 2);
+  for (const script of scripts) vm.runInContext(script, context);
   return elements;
 }
 test('example shows exact, incomplete and missing links', () => {
@@ -39,4 +42,14 @@ test('markup is rendered as text and large input is rejected', () => {
   assert.equal(e.results.children[0].children[0].textContent, '<img src=x>');
   e.input.value = JSON.stringify({movements:Array(1000).fill({}), inspections:Array(101).fill({})});
   e.check.events.click(); assert.match(e.error.textContent, /100.000/);
+});
+test('standalone HTML executes the same example without external scripts', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'index-offline.html'), 'utf8');
+  assert(!/<script\s+src=/i.test(html));
+  assert.match(html, /connect-src 'none'/);
+  const e = setup(true);
+  assert.equal(e.results.children.length, 3);
+  assert.equal(e.results.children[0].children[1].textContent, 'Zur Prüfung zugeordnet');
+  e.input.value = '{'; e.check.events.click();
+  assert.match(e.error.textContent, /Ungültiges JSON/);
 });
