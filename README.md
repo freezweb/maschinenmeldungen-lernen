@@ -35,6 +35,7 @@ Die Lernhilfen zeigen mit erfundenen Daten, welche Teilmengen und Lieferbezüge 
 | Ihr Ablauf | Lernbeispiel |
 | --- | --- |
 | Maschinenmeldungen ans ERP | [Meldungen vor der Übergabe prüfen](maschinenereignis-uebergabe/README.md) |
+| Zählerüberlauf und Neustart | [Offline-Labor](https://freezweb.github.io/maschinenmeldungen-lernen/zaehlerueberlauf-beleg/) · [Praxisartikel](https://anesdanord.mataroa.blog/blog/wenn-der-maschinenzahler-von-990-auf-7-fallt/) |
 | Aufträge in die Fertigung | [Auftrag und Rückmeldung vergleichen](fertigungsauftrag-uebergabe/README.md) |
 | Material bis zur Lieferung | [Chargenwege nachvollziehen](produktion-bis-lieferung/README.md) |
 | OPC-UA-Messpunkte | [Überwachungen im Paket prüfen](opcua-batch-monitoring/README.md) |
