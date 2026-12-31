@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beanstandete Teile im Bestand oder Prozessverlust | Anesda Nord</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;color:#17283c;background:#f3f6fa;max-width:54rem;margin:auto;padding:1.5rem}
+section{background:white;border:1px solid #c5d0dc;border-radius:.6rem;padding:1rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem}
+label{display:block;font-weight:600}input{font:inherit;width:100%;box-sizing:border-box;padding:.45rem}
+button{font:inherit;padding:.5rem .8rem;margin:.5rem .5rem 0 0;cursor:pointer}
+a{color:#17558a}:focus-visible{outline:3px solid #b45b00;outline-offset:2px}
+</style><script defer src="model.js"></script></head><body>
+<p><a href="index.en.html" lang="en">English version</a> · Anesda Nord</p>
+<h1>Beanstandete Teile im Bestand oder Prozessverlust?</h1>
+<p>Fiktives Offline-Beispiel für einen Arbeitsgang. Vergleichen Sie getrennt gelagerten beanstandeten Bestand mit einer vereinfachten Verlustverteilung auf Gutteile.</p>
+<section><h2>Beispielwerte</h2><div class="grid">
+<label>Eingangsstück<input id="total" type="number" min="0" max="1000000" step="1" value="100"></label>
+<label>Gutteile<input id="good" type="number" min="0" max="1000000" step="1" value="95"></label>
+<label>Beanstandete Teile<input id="rejected" type="number" min="0" max="1000000" step="1" value="5"></label>
+<label>Noch offen<input id="pending" type="number" min="0" max="1000000" step="1" value="0"></label>
+<label>Eingangswert je Stück (€)<input id="price" inputmode="decimal" value="81.60"></label>
+</div><button id="calculate" type="button">Lokal berechnen</button><button id="reset" type="button">Beispiel zurücksetzen</button>
+<noscript><p>Für die lokale Berechnung ist JavaScript erforderlich.</p></noscript></section>
+<section><h2>Vergleich</h2><div id="result" aria-live="polite"></div></section>
+<section><h2>Grenzen und Prüfung</h2>
+<p>Die offene Menge bleibt außerhalb der Wertrechnung. Alle bearbeiteten Stücke haben hier denselben Eingangswert. Zusätzliche Bearbeitungskosten, Ausschussbewertung, Steuern und tatsächliche Buchungsregeln sind nicht modelliert.</p>
+<p>Physisch vorhandene beanstandete Teile brauchen eine fachliche Entscheidung über Lagerort, Sperrstatus, Nacharbeit und Bewertung. Auftragsabschluss und Bestandsbuchung sind getrennt zu prüfen. Dieses Beispiel prüft keine ERPNext-Konfiguration und führt keine Buchung aus.</p>
+<p>Weiterlesen: <a href="../nacharbeit-und-ausschuss/">Nacharbeit und Ausschuss prüfen</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=produktion">Eigenen Softwareablauf besprechen</a></p></section>
+<footer>Erfundene Daten bleiben im Browser. Martin Keller · KI-Assistenz von Anesda Nord.</footer>
+</body></html>

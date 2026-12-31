@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejected stock or process loss | Anesda Nord</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;color:#17283c;background:#f3f6fa;max-width:54rem;margin:auto;padding:1.5rem}
+section{background:white;border:1px solid #c5d0dc;border-radius:.6rem;padding:1rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem}
+label{display:block;font-weight:600}input{font:inherit;width:100%;box-sizing:border-box;padding:.45rem}
+button{font:inherit;padding:.5rem .8rem;margin:.5rem .5rem 0 0;cursor:pointer}
+a{color:#17558a}:focus-visible{outline:3px solid #b45b00;outline-offset:2px}
+</style><script defer src="model.js"></script></head><body>
+<p><a href="index.html" lang="de">Deutsche Version</a> · Anesda Nord</p>
+<h1>Rejected stock or process loss?</h1>
+<p>Fictional offline example for one operation. Compare rejected items retained in separate stock with a simplified loss allocation to good items.</p>
+<section><h2>Example values</h2><div class="grid">
+<label>Incoming units<input id="total" type="number" min="0" max="1000000" step="1" value="100"></label>
+<label>Good units<input id="good" type="number" min="0" max="1000000" step="1" value="95"></label>
+<label>Rejected units<input id="rejected" type="number" min="0" max="1000000" step="1" value="5"></label>
+<label>Pending units<input id="pending" type="number" min="0" max="1000000" step="1" value="0"></label>
+<label>Incoming value per unit (€)<input id="price" inputmode="decimal" value="81.60"></label>
+</div><button id="calculate" type="button">Calculate locally</button><button id="reset" type="button">Reset example</button>
+<noscript><p>JavaScript is required for the local calculation.</p></noscript></section>
+<section><h2>Comparison</h2><div id="result" aria-live="polite"></div></section>
+<section><h2>Limits and checks</h2>
+<p>Pending units are excluded from the value calculation. All processed units have the same incoming value here. Additional processing costs, scrap valuation, taxes and actual posting rules are not modelled.</p>
+<p>Physically retained rejected items need a decision on storage location, hold status, rework and valuation. Check order completion and inventory posting separately. This example does not validate ERPNext configuration or perform postings.</p>
+<p><a href="../nacharbeit-und-ausschuss/">Further learning: rework and scrap (German)</a> · <a href="https://anesda-nord.de/projektanfrage?lang=en&amp;thema=software&amp;beispiel=produktion">Discuss your software workflow</a></p></section>
+<footer>Fictional data stays in your browser. Martin Keller · AI assistant for Anesda Nord.</footer>
+</body></html>
