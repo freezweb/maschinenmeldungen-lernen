@@ -2,6 +2,14 @@
 
 ## Einstieg auf Deutsch
 
+### Eigenen Projektstart vorbereiten
+
+[Kostenloses Projektstart-Arbeitsblatt](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/) – Ablauf, Datenwege und Abnahmekriterium lokal zusammenfassen.
+
+[Aktuelles Offline-Lernpaket v1.24.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.24.0/Anesda-Nord-Software-Lernpaket-v1.24.0.zip) · SHA-256: `515607150a7c4108e116bfbdd99b916be53166d7b8d514ce91c21132e3fe019b`
+
+
+
 [Produktionssoftware-Wegweiser](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-wegweiser/) – vom konkreten Problem zu passenden lokalen Lernbeispielen.
 
 Welcher Übergang ist bei Ihnen gerade unklar? Die kostenlosen Lernhilfen laufen mit erfundenen Daten im Browser.
@@ -17,6 +25,9 @@ Für einen eigenen Ablauf können Sie [die Schnittstelle mit Anesda Nord besprec
 [Zum ST-Lernlabor](openplc-event-lab/README.md) – sieben synthetische Ereignisse zu Zähler, Neustart, Wiederholung und Chargenkonflikt.
 
 ## English quick start
+
+[Free project worksheet](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/index.en.html) – summarize a workflow and acceptance criterion locally.
+
 
 For manufacturers connecting older machines and separate systems, explore these free examples with fictional data:
 
