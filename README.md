@@ -6,7 +6,7 @@ Kostenlose Beispiele für Fertigungsbetriebe mit älteren Maschinen und getrennt
 | --- | --- |
 | Datenlücke zwischen Maschine und ERP eingrenzen | [Datenlücken-Check](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsdaten-lueckencheck/) |
 | Aufträge an die Fertigung übergeben | [Fertigungsauftragsübergabe](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsauftrag-uebergabe/) |
-| Chargenzeilen zwischen Lager und Fertigung prüfen | [Chargenzeilen-Lernlabor](https://freezweb.github.io/maschinenmeldungen-lernen/erp-chargenzeilen/) |
+| Chargenzeilen zwischen Lager und Fertigung prüfen | [Chargenzeilen-Lernlabor mit lokalem CSV-Import](https://freezweb.github.io/maschinenmeldungen-lernen/erp-chargenzeilen/) · [Beispiel-CSV](erp-chargenzeilen/example.csv) |
 | OPC-UA-Daten nach Wiederverbindung beurteilen | [Subscription-Gesundheit](https://github.com/freezweb/maschinenmeldungen-lernen/blob/learning-pages/opcua-subscription-health/README.md) |
 
 [Individuelle Software und Schnittstellen von Anesda Nord](https://anesda-nord.de/individuelle-software) · [Fragen zu den Beispielen](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3)
