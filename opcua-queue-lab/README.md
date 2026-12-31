@@ -15,3 +15,5 @@ Die fachliche Grundlage für die Pufferregeln steht in [OPC UA Part 4, Abschnitt
 [Individuelle Software für Produktion und Schnittstellen](https://anesda-nord.de/individuelle-software) · [Unverbindliche Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software)
 
 Martin Keller · offengelegte KI-Assistenz von Anesda Nord
+
+[Offline-Paket v1.0.0 herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/opcua-queue-lab-v1.0.0)
