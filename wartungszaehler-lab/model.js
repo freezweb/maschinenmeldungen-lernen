@@ -18,7 +18,15 @@ function simulate(interval, variant) {
   });
   return {rows,high,suggestions};
 }
-if (typeof module !== 'undefined') module.exports = {simulate};
+function toCsv(result, interval, variant) {
+  // All fields originate in the fixed simulation, never in user-supplied text.
+  if (![50,100,150].includes(interval) || !['duplicate','late','conflict'].includes(variant)) throw Error('Ungültige Variante');
+  const quote = value => '"' + String(value).replace(/"/g, '""') + '"';
+  return [['datenart','intervall_stunden','variante','meldung','stunden','pruefung','neue_vorschlaege'],
+    ...result.rows.map(r => ['fiktiv',interval,variant,r.id,r.hours,r.status,r.added])]
+    .map(row => row.map(quote).join(';')).join('\r\n') + '\r\n';
+}
+if (typeof module !== 'undefined') module.exports = {simulate,toCsv};
 if (typeof document !== 'undefined') {
   const interval=document.getElementById('interval'), variant=document.getElementById('variant');
   const render=() => {
@@ -30,5 +38,14 @@ if (typeof document !== 'undefined') {
       return tr;
     }));
   };
+  const button=document.getElementById('export');
+  button.addEventListener('click',() => {
+    const n=Number(interval.value), v=variant.value;
+    const blob=new Blob(['\ufeff',toCsv(simulate(n,v),n,v)],{type:'text/csv;charset=utf-8'});
+    const url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url;a.download='wartungszaehler-beispiel.csv';document.body.append(a);a.click();a.remove();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  });
+  button.disabled=false;
   interval.addEventListener('change',render);variant.addEventListener('change',render);render();
 }
