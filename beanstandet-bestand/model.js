@@ -59,7 +59,7 @@
   }
   el('calculate').addEventListener('click', run);
   el('reset').addEventListener('click', () => {
-    for (const [id, value] of Object.entries({total:100, good:95, rejected:5, pending:0, price:'81.60'})) el(id).value = String(value);
+    for (const [id, value] of Object.entries({total:120, good:108, rejected:8, pending:4, price:'42.50'})) el(id).value = String(value);
     run();
   });
   run();
