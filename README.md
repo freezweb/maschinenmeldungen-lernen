@@ -24,6 +24,7 @@ Anesda Nord entwickelt individuelle Produktionssoftware für Betriebe mit älter
 ## Chargenwege bis zur Lieferung prüfen
 
 [Chargen-Genealogie im Browser ausprobieren](https://freezweb.github.io/maschinenmeldungen-lernen/chargen-genealogie/) · [English batch genealogy lab](https://freezweb.github.io/maschinenmeldungen-lernen/batch-genealogy-en/)
+- [Chargengenealogie mit CSV und JSON-Bericht](https://freezweb.github.io/maschinenmeldungen-lernen/chargengenealogie-csv/) — fiktive oder eigene CSV lokal prüfen, belegte Wege und Mengen vergleichen.
 
 Die Lernhilfen zeigen mit erfundenen Daten, welche Teilmengen und Lieferbezüge belegt sind und wo eine Zuordnung offen bleibt. Sie verbinden sich mit keiner Maschine und buchen nichts im ERP. Für eigene Abläufe: [Individuelle Produktionssoftware und Schnittstellen](https://anesda-nord.de/individuelle-software).
 
