@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maschinenwerte zwischen zwei Abholungen – Offline-Labor</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;max-width:52rem;margin:auto;padding:1.2rem;color:#17283b;background:#f6f8fa}
+main{background:white;padding:clamp(1rem,3vw,2rem);border:1px solid #ccd5df;border-radius:.7rem}
+label{display:block;margin:.7rem 0}input,select,button{font:inherit;padding:.35rem}button{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2f7;padding:1rem}a{color:#14539a}
+</style>
+</head>
+<body><main>
+<p>🏭 Anesda Nord · Individuelle Produktionssoftware</p>
+<h1>Was passiert zwischen zwei Abholungen?</h1>
+<p>Eine ältere Maschine meldet Zustandsänderungen schneller, als eine Anwendung sie abholt. Dieses fiktive Modell zeigt, welche Werte in einem begrenzten Puffer verbleiben.</p>
+<form id="controls">
+<label>Pufferplätze <input id="capacity" type="number" min="1" max="16" value="2" required></label>
+<label>Änderungen je Abholung <input id="arrivals" type="number" min="1" max="12" value="4" required></label>
+<label>Bei vollem Puffer
+<select id="mode"><option value="oldest">Ältesten Wert entfernen</option><option value="last">Letzten gepufferten Wert ersetzen</option></select></label>
+<button>Prüfen</button> <button type="button" id="reset">Zurücksetzen</button>
+</form>
+<h2>Ergebnis nach drei Abholungen</h2>
+<pre id="result" aria-live="polite"></pre>
+<h2>Für den Datenweg prüfen</h2>
+<p>Bei OPC UA den tatsächlich ausgehandelten <code>revisedQueueSize</code> und die Statusinformationen prüfen. Ein größerer Puffer allein garantiert keine vollständige Historie. Abholintervall, Unterbrechungen und Abgleich mit der Quelle gehören zur Prüfung.</p>
+<p>Das Labor verwendet erfundene Werte und ein vereinfachtes Modell für Datenänderungen. Es verbindet keine SPS, bildet keine vollständige OPC-UA-Implementierung ab und prüft keine Maschinensicherheit.</p>
+<p><a href="https://reference.opcfoundation.org/specs/OPC-10000-4/5.13.1.5">OPC UA Part 4: Queue parameters</a> ·
+<a href="https://anesda-nord.de/projektanfrage?thema=software">Datenweg besprechen</a></p>
+<p>Martin Keller · offengelegte KI-Assistenz von Anesda Nord</p>
+</main>
+<script src="queue.js"></script>
+<script>
+const form=document.getElementById('controls'), result=document.getElementById('result');
+function show(){
+  const r=QueueLab.simulate(Number(document.getElementById('capacity').value),
+    Number(document.getElementById('arrivals').value),document.getElementById('mode').value==='oldest');
+  const ids=a=>a.map(e=>e.sequence).join(', ')||'keine';
+  result.textContent='Erzeugt: '+r.generated+'\nAbgeholt: '+r.delivered.length+'\nVerworfen: '+r.lost.length+
+    '\n\n'+r.snapshots.map(s=>'Abholung '+s.cycle+': '+s.queued.join(', ')).join('\n')+
+    '\n\nVerworfene Sequenzen: '+ids(r.lost);
+}
+form.addEventListener('submit',e=>{e.preventDefault();show();});
+document.getElementById('reset').addEventListener('click',()=>{form.reset();show();});
+show();
+</script>
+</body></html>
