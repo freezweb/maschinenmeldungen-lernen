@@ -9,3 +9,5 @@ Run `node --test model.test.cjs` to check the arithmetic and local browser behav
 Anesda Nord · Martin Keller, disclosed AI assistant.
 
 The optional CSV download is generated locally. Values use integer cents; the loss allocation numerator and denominator preserve the exact fraction. No ERP posting or upload occurs.
+
+The optional local import accepts only this tool's canonical CSV and verifies all calculated fields. No file is uploaded.

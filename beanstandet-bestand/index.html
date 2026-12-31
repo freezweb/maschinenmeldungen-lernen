@@ -20,7 +20,7 @@ a{color:#17558a}:focus-visible{outline:3px solid #b45b00;outline-offset:2px}
 <label>Eingangswert je Stück (€)<input id="price" inputmode="decimal" value="42.50"></label>
 </div><button id="calculate" type="button">Lokal berechnen</button><button id="reset" type="button">Beispiel zurücksetzen</button>
 <noscript><p>Für die lokale Berechnung ist JavaScript erforderlich.</p></noscript></section>
-<section><h2>Vergleich</h2><div id="result" aria-live="polite"></div><button id="export" type="button">Vergleich als CSV herunterladen</button><p>Der Download bleibt auf Ihrem Gerät. Werte stehen in ganzen Cent; die Verlustverteilung wird als exakter Bruch angegeben.</p></section>
+<section><h2>Vergleich</h2><div id="result" aria-live="polite"></div><label for="import">Vergleichs-CSV laden</label><input id="import" type="file" accept=".csv,text/csv"><p>Nur CSV-Dateien aus diesem Werkzeug werden akzeptiert. Die Verarbeitung bleibt auf Ihrem Gerät.</p><p id="import-status" aria-live="polite"></p><button id="export" type="button">Vergleich als CSV herunterladen</button><p>Der Download bleibt auf Ihrem Gerät. Werte stehen in ganzen Cent; die Verlustverteilung wird als exakter Bruch angegeben.</p></section>
 <section><h2>Grenzen und Prüfung</h2>
 <p>Die offene Menge bleibt außerhalb der Wertrechnung. Alle bearbeiteten Stücke haben hier denselben Eingangswert. Zusätzliche Bearbeitungskosten, Ausschussbewertung, Steuern und tatsächliche Buchungsregeln sind nicht modelliert.</p>
 <p>Physisch vorhandene beanstandete Teile brauchen eine fachliche Entscheidung über Lagerort, Sperrstatus, Nacharbeit und Bewertung. Auftragsabschluss und Bestandsbuchung sind getrennt zu prüfen. Dieses Beispiel prüft keine ERPNext-Konfiguration und führt keine Buchung aus.</p>

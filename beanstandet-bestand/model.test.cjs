@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {calculate, cents, csv} = require('./model.js');
+const {calculate, cents, csv, parseCsv} = require('./model.js');
 
 test('CSV preserves integer cents and exact loss allocation fraction', () => {
   const lines = csv({total:120,good:108,rejected:8,pending:4,unitCents:4250}).split('\r\n');
@@ -68,4 +68,41 @@ test('CSV download uses current validated inputs and a local blob', () => {
   assert.equal(blobs.length,1); assert.deepEqual(revoked,['blob:local']);
   node('good').value='107'; node('export').events.click();
   assert.equal(blobs.length,1); assert.equal(node('export').disabled,true);
+});
+
+test('CSV round trips including zero good units and UTF-8 BOM', () => {
+  for (const v of [
+    {total:120,good:108,rejected:8,pending:4,unitCents:4250},
+    {total:10,good:0,rejected:4,pending:6,unitCents:100}
+  ]) {
+    assert.deepEqual(parseCsv(csv(v)),v);
+    assert.deepEqual(parseCsv('\uFEFF'+csv(v).replace(/\r\n/g,'\n')),v);
+  }
+});
+
+test('CSV import rejects altered calculations, formulas, extra rows and oversized input', () => {
+  const data=csv({total:120,good:108,rejected:8,pending:4,unitCents:4250});
+  for (const bad of [data.replace('459000','459001'), data.replace('120,','=1+1,'),
+    data+'1,2,3\r\n', data.replace('120,','0120,'), data+' '.repeat(4097), '']) {
+    assert.throws(() => parseCsv(bad));
+  }
+});
+
+test('browser imports locally and preserves inputs on invalid files', async () => {
+  const fs=require('node:fs'), vm=require('node:vm'), nodes=new Map();
+  function node(id) {
+    if(!nodes.has(id)) nodes.set(id,{value:'',events:{},replaceChildren(){},append(){},
+      addEventListener(k,f){this.events[k]=f;}});
+    return nodes.get(id);
+  }
+  for(const [k,v] of Object.entries({total:120,good:108,rejected:8,pending:4,price:'42.50'})) node(k).value=String(v);
+  const document={documentElement:{lang:'de'},getElementById:node,createElement:node};
+  vm.runInNewContext(fs.readFileSync(require.resolve('./model.js'),'utf8'),{document,Intl});
+  const v={total:10,good:0,rejected:4,pending:6,unitCents:100}, data=csv(v);
+  node('import').files=[{size:data.length,text:async()=>data}];
+  await node('import').events.change();
+  assert.equal(node('total').value,'10'); assert.equal(node('price').value,'1.00');
+  node('import').files=[{size:3,text:async()=>'bad'}];
+  await node('import').events.change();
+  assert.equal(node('total').value,'10'); assert.match(node('import-status').textContent,/unverändert/);
 });

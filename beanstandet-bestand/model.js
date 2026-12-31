@@ -27,7 +27,19 @@
       r.lossScenarioUnitCents === null ? '' : v.good];
     return header.join(',') + '\r\n' + values.join(',') + '\r\n';
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = {calculate, cents, csv};
+  function parseCsv(text) {
+    if (typeof text !== 'string' || text.length > 4096) throw new Error('csv');
+    const lines = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n');
+    if (lines.length !== 2 || lines[0] !== csv({total:1,good:1,rejected:0,pending:0,unitCents:0}).split('\r\n')[0])
+      throw new Error('csv');
+    const cells = lines[1].split(',');
+    if (cells.length !== 10 || !cells.slice(0,5).every(s => /^(0|[1-9]\d{0,6})$/.test(s))) throw new Error('csv');
+    const [total,good,rejected,pending,unitCents] = cells.slice(0,5).map(Number);
+    const value = {total,good,rejected,pending,unitCents};
+    if (csv(value).split('\r\n')[1] !== lines[1]) throw new Error('csv');
+    return value;
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = {calculate, cents, csv, parseCsv};
   if (typeof document === 'undefined') return;
   const en = document.documentElement.lang === 'en';
   const el = id => document.getElementById(id);
@@ -72,7 +84,26 @@
         'Bitte ganze nichtnegative Mengen, Preis und Mengensumme prüfen.';
     }
   }
+  let importGeneration = 0;
   el('calculate').addEventListener('click', run);
+  el('import').addEventListener('change', async () => {
+    const generation = ++importGeneration;
+    const input = el('import'), file = input.files && input.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 4096) throw new Error('csv');
+      const v = parseCsv(await file.text());
+      if (generation !== importGeneration) return;
+      for (const k of ['total','good','rejected','pending']) el(k).value = String(v[k]);
+      el('price').value = Math.floor(v.unitCents / 100) + '.' + String(v.unitCents % 100).padStart(2,'0');
+      run();
+      el('import-status').textContent = en ? 'CSV loaded locally.' : 'CSV lokal geladen.';
+    } catch (e) {
+      if (generation !== importGeneration) return;
+      el('import-status').textContent = en ? 'Invalid comparison CSV; inputs unchanged.' :
+        'Ungültige Vergleichs-CSV. Eingaben unverändert.';
+    } finally { if (generation === importGeneration) input.value = ''; }
+  });
   el('export').addEventListener('click', () => {
     try {
       const data = csv(readValues());
@@ -83,6 +114,9 @@
     } catch (e) { run(); }
   });
   el('reset').addEventListener('click', () => {
+    ++importGeneration;
+    el('import').value = '';
+    el('import-status').textContent = '';
     for (const [id, value] of Object.entries({total:120, good:108, rejected:8, pending:4, price:'42.50'})) el(id).value = String(value);
     run();
   });
