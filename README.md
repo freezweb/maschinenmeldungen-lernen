@@ -38,6 +38,7 @@ Die Lernhilfen zeigen mit erfundenen Daten, welche Teilmengen und Lieferbezüge 
 | OPC-UA-Messpunkte | [Überwachungen im Paket prüfen](opcua-batch-monitoring/README.md) |
 | OPC UA: Paketantwort | [Im Browser prüfen und anonymisiert übergeben](https://freezweb.github.io/maschinenmeldungen-lernen/opcua-batch-browser/) |
 | OPC UA: Maschinenwerte puffern | [Offline-Labor](opcua-queue-lab/README.md) · [Praxisbeitrag](https://anesdanord.mataroa.blog/blog/opc-ua-puffer-im-praxistest-welche-maschinenwerte-fehlen-zwischen-zwei-abholungen/) |
+| OPC UA: zusammengehörige Ergebnisse | [Offline-Labor](opcua-result-handshake/README.md) |
 
 ## OPC-UA-Paketantwort lokal prüfen
 
