@@ -4,7 +4,7 @@
 
 ### Eigenen Projektstart vorbereiten
 
-[Kostenloses Projektstart-Arbeitsblatt](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/) – Ablauf, Datenwege und Abnahmekriterium lokal zusammenfassen.
+[Kostenloses Projektstart-Arbeitsblatt](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/) – Ablauf, Datenwege und Abnahmekriterium lokal zusammenfassen. Auf Wunsch lokal als JSON exportieren.
 
 [Aktuelles Offline-Lernpaket v1.24.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.24.0/Anesda-Nord-Software-Lernpaket-v1.24.0.zip) · SHA-256: `515607150a7c4108e116bfbdd99b916be53166d7b8d514ce91c21132e3fe019b`
 
@@ -26,7 +26,7 @@ Für einen eigenen Ablauf können Sie [die Schnittstelle mit Anesda Nord besprec
 
 ## English quick start
 
-[Free project worksheet](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/index.en.html) – summarize a workflow and acceptance criterion locally.
+[Free project worksheet](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-projektstart/index.en.html) – summarize a workflow and acceptance criterion locally. Optionally export the summary as local JSON.
 
 
 For manufacturers connecting older machines and separate systems, explore these free examples with fictional data:
