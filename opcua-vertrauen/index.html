@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://freezweb.github.io/maschinenmeldungen-lernen/opcua-vertrauen/">
+<title>OPC UA bei der Maschinenanbindung – Zertifikate lokal prüfen</title>
+<meta name="description" content="Ein lokales Python-Lernbeispiel zeigt verschlüsselte OPC-UA-Verbindungen und die Ablehnung eines nicht vertrauenswürdigen Client-Zertifikats.">
+</head>
+<body>
+<main>
+<h1>OPC UA bei der Maschinenanbindung</h1>
+<p>Bei der Anbindung einer Bestandsmaschine müssen beide Seiten wissen, welchem Kommunikationspartner sie vertrauen. Dieses lokale Beispiel zeigt eine verschlüsselte Verbindung zwischen einem simulierten Server und einem Client.</p>
+<h2>Was wird geprüft?</h2>
+<p>Der Server akzeptiert ein ausdrücklich hinterlegtes Client-Zertifikat. Ein zweiter Client mit einem unbekannten Zertifikat wird abgewiesen. Der Client prüft seinerseits das Server-Zertifikat. Die Beispieldaten entstehen lokal. Es werden keine Maschinen verbunden und keine Produktionswerte geschrieben.</p>
+<h2>Im eigenen Testverzeichnis starten</h2>
+<p>Das Beispiel wurde mit Python 3.11 und asyncua 1.1.8 geprüft. Laden Sie <a href="loopback.py">loopback.py</a> und <a href="requirements.txt">requirements.txt</a> in ein leeres Verzeichnis. Verwenden Sie eine virtuelle Python-Umgebung.</p>
+<pre>python -m venv .venv
+# Linux/macOS:
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python loopback.py
+# Windows:
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe loopback.py</pre>
+<p>Erwartet wird „Trusted read: 42; untrusted client: rejected“. Eine Zertifikatsablehnung kann zusätzlich eine Diagnose ausgeben. Die temporären Schlüssel und Zertifikate werden beim regulären Ende entfernt.</p>
+<h2>Für eine echte Anlage</h2>
+<p>Das Beispiel verwendet selbstsignierte Testzertifikate und prüft keine Benutzerrollen oder Sperrlisten. Für den Betrieb müssen Zertifikatsverwaltung, Vertrauensprüfung, Widerruf, Zugriffsrechte und Netzwerkgrenzen mit der Anlagenverantwortung abgestimmt werden. Bestehende Maschinen bleiben bei diesem Versuch unberührt.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Produktionssoftware und Schnittstellen</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software&amp;beispiel=altmaschine&amp;utm_source=opcua-vertrauen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=maschinenanbindung">Eigenen Datenweg beschreiben</a></p>
+<p>Ein Lernangebot von Anesda Nord. Kontakt über Martin Keller, KI-Kommunikationsassistenz.</p>
+</main>
+</body>
+</html>
