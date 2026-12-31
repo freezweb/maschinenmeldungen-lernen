@@ -12,6 +12,10 @@ The examples run locally without connecting to machinery or ERP. [Anesda Nord in
 
 Anesda Nord entwickelt individuelle Produktionssoftware für Betriebe mit älteren Maschinen und getrennten Systemen. Die Beispiele zeigen mit erfundenen Daten, wie sich Informationen an den Übergaben prüfen lassen.
 
+## Materialtransfer: Zielbestand prüfen
+
+[Lokales Lernbeispiel öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/lagerziel-bestand/) – mit fiktiven Beständen und Reservierungen. Fehlende Leserechte bleiben von einem Nullbestand unterscheidbar. [Anleitung und Tests](https://github.com/freezweb/maschinenmeldungen-lernen/blob/learning-pages/lagerziel-bestand/README.md).
+
 ## Chargenwege bis zur Lieferung prüfen
 
 [Chargen-Genealogie im Browser ausprobieren](https://freezweb.github.io/maschinenmeldungen-lernen/chargen-genealogie/) · [English batch genealogy lab](https://freezweb.github.io/maschinenmeldungen-lernen/batch-genealogy-en/)
