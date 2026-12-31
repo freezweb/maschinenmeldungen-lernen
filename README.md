@@ -1,5 +1,15 @@
 # Produktionsdaten und Chargen für den Mittelstand
 
+## Einstieg auf Deutsch
+
+Welcher Übergang ist bei Ihnen gerade unklar? Die kostenlosen Lernhilfen laufen mit erfundenen Daten im Browser.
+
+- [Zähler springt nach Neustart zurück](https://freezweb.github.io/maschinenmeldungen-lernen/zaehlerueberlauf-beleg/) – Ereignisse vor der ERP-Übergabe prüfen.
+- [Lager- und Fertigungszeilen passen nicht zusammen](https://freezweb.github.io/maschinenmeldungen-lernen/erp-chargenzeilen/) – CSV-Zeilen lokal vergleichen.
+- [Charge bis zur Lieferung verfolgen](https://freezweb.github.io/maschinenmeldungen-lernen/chargengenealogie-csv/) – belegte Teilmengen und offene Wege prüfen.
+
+Für einen eigenen Ablauf können Sie [die Schnittstelle mit Anesda Nord besprechen](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware-projektstart). Die Beispiele greifen auf keine Maschinen oder ERP-Systeme zu.
+
 ## Offline-Labor: Maschinenereignisse mit OpenPLC prüfen
 
 [Zum ST-Lernlabor](openplc-event-lab/README.md) – sieben synthetische Ereignisse zu Zähler, Neustart, Wiederholung und Chargenkonflikt.
