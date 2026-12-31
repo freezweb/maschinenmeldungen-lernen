@@ -1,3 +1,16 @@
+# Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
+
+Kostenlose Beispiele für Fertigungsbetriebe mit älteren Maschinen und getrennten Systemen. Alle Beispiele verwenden erfundene Daten und führen keine produktiven Buchungen aus.
+
+| Ihre Aufgabe | Direkt zum Beispiel |
+| --- | --- |
+| Datenlücke zwischen Maschine und ERP eingrenzen | [Datenlücken-Check](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsdaten-lueckencheck/) |
+| Aufträge an die Fertigung übergeben | [Fertigungsauftragsübergabe](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsauftrag-uebergabe/) |
+| Chargenzeilen zwischen Lager und Fertigung prüfen | [Chargenzeilen-Lernlabor](https://freezweb.github.io/maschinenmeldungen-lernen/erp-chargenzeilen/) |
+| OPC-UA-Daten nach Wiederverbindung beurteilen | [Subscription-Gesundheit](https://github.com/freezweb/maschinenmeldungen-lernen/blob/learning-pages/opcua-subscription-health/README.md) |
+
+[Individuelle Software und Schnittstellen von Anesda Nord](https://anesda-nord.de/individuelle-software) · [Fragen zu den Beispielen](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3)
+
 [Offline-Lernpaket 1.14.0 direkt herunterladen](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.14.0/Anesda-Nord-Software-Lernpaket-v1.14.0.zip)
 
 [Geräteverfügbarkeit und Datenfrische mit OpenTelemetry prüfen](otlp-device-freshness/README.md)
@@ -15,7 +28,6 @@
 
 [Verspätete Maschinenmeldungen und Auftragsfenster prüfen](auftragszeitfenster/README.md) – mit erfundenen Daten und lokalen Zuordnungskandidaten.
 
-# Produktionsdaten verstehen – kostenlose Offline-Lernbeispiele
 
 **Schnelleinstieg für Produktionsbetriebe mit älteren Maschinen**
 
