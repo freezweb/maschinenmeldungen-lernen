@@ -364,3 +364,5 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 ### Lagerziel und Bestand
 
 [Interaktives Lernlabor](lagerziel-bestand/) · [Offline-ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/lagerziel-bestand-v1.0.0/Anesda-Nord-Lagerziel-Bestand-v1.0.0.zip) · [Prüfsumme](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/lagerziel-bestand-v1.0.0/Anesda-Nord-Lagerziel-Bestand-v1.0.0.zip.sha256)
+
+[Target stock and material transfer (English)](lagerziel-bestand-en/)

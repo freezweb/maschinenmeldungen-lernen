@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material transfer: check target stock · Anesda Nord</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem;color:#193044;background:#f5f8fa}
+section{background:white;border:1px solid #c8d6df;border-radius:.6rem;padding:1rem;margin:1rem 0}
+label{display:block;margin:.6rem 0}input[type=number]{font:inherit;width:7rem}button{font:inherit;padding:.4rem}output{display:block;font-weight:650}
+</style>
+<h1>Material transfer: check target stock</h1>
+<p>Local learning example using fictional quantities. It does not read an ERP system or post a transfer.</p>
+<section><h2>Fictional warehouse case</h2>
+<label><input id="readable" type="checkbox" checked> Target stock may be displayed</label>
+<label>Actual target stock <input id="actual" type="number" min="0" step="1" value="120"></label>
+<label>Open target reservations <input id="reserved" type="number" min="0" step="1" value="20"></label>
+<label>Desired free target quantity <input id="minimum" type="number" min="0" step="1" value="200"></label>
+<label>Available source quantity <input id="source" type="number" min="0" step="1" value="70"></label>
+<button id="reset" type="button">Reset example</button></section>
+<section aria-live="polite"><h2>Indicative calculation</h2><output id="result"></output></section>
+<p>All quantities use the same unit. Incoming receipts and other warehouse rules are excluded. Missing read access is not zero stock. A production application must enforce permissions on the server and revalidate stock and reservations before posting.</p>
+<p><a href="../lagerziel-bestand/">German version</a> · <a href="https://anesda-nord.de/individuelle-software">Custom production software and interfaces</a></p>
+<p><a href="https://anesda-nord.de/projektanfrage?beispiel=beide&amp;thema=software&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=lagerziel-bestand">Discuss your own workflow</a> – opens the German inquiry form. Nothing is sent automatically.</p>
+<script src="model.js"></script>
+<script>
+const el = id => document.getElementById(id);
+function update() {
+ const n = id => el(id).value === '' ? NaN : Number(el(id).value);
+ const visible = el('readable').checked;
+ el('actual').disabled = el('reserved').disabled = !visible;
+ const r = Lagerziel.evaluate({targetReadable:visible,targetActual:n('actual'),targetReserved:n('reserved'),targetMinimum:n('minimum'),sourceAvailable:n('source')});
+ el('result').textContent = r.state === 'unavailable' ? 'Target stock unavailable. No quantity recommendation.' :
+ r.state === 'invalid' ? 'Enter whole, non-negative quantities.' :
+ 'Free target stock: '+r.free+' · Shortage: '+r.shortage+' · Estimated transfer: '+r.candidate+' · Uncovered: '+r.uncovered;
+}
+document.addEventListener('input',update);
+el('reset').addEventListener('click',()=>{el('readable').checked=true;for(const [id,n] of Object.entries({actual:120,reserved:20,minimum:200,source:70}))el(id).value=n;update();});
+update();
+</script></html>
