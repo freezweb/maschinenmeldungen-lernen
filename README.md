@@ -42,6 +42,9 @@
 
 ## Nach Aufgabe auswählen
 
+[OPC-UA-Datenstrom nach Wiederverbindung prüfen](opcua-subscription-health/README.md) trennt Verbindungsstatus und Lebenszeichen der aktuellen Subscription mit erfundenen Daten.
+
+
 | Ihre Frage | Lokale Lernhilfe |
 | --- | --- |
 | Welche Daten gehen an die Fertigung und welche kommen zurück? | [Auftragsübergabe](fertigungsauftrag-uebergabe/README.md) und [Auftragskreis](auftragskreis/README.md) |
