@@ -341,3 +341,7 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 ### Batch genealogy CSV lab (English)
 
 [batch-genealogy-csv-en/](batch-genealogy-csv-en/)
+
+### Chargenzeilen zwischen Lager und Fertigung
+
+[erp-chargenzeilen/](erp-chargenzeilen/)

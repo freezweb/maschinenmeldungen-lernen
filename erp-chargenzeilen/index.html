@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chargenzeilen zwischen Lager und Fertigung prüfen</title>
+<style>body{font:17px/1.5 system-ui;max-width:780px;margin:2rem auto;padding:0 1rem;color:#182737}textarea{width:100%;box-sizing:border-box;font:14px monospace}button{padding:.6rem 1rem;margin:.5rem .4rem .5rem 0}pre{white-space:pre-wrap;background:#eef3f6;padding:1rem}a{color:#165b8a}</style>
+<h1>Chargenzeilen beim Übergang prüfen</h1>
+<p>Fiktives Beispiel: Zwei Lagerzeilen sollen in der Fertigung mit Charge und Ursprungszeile nachvollziehbar bleiben. Eine gleiche Gesamtmenge allein belegt diese Zuordnung nicht.</p>
+<p>Alle Eingaben bleiben im Browser. Keine ERP-Verbindung oder Buchung. Mengen sind ganze Gramm.</p>
+<label for="data">Beispieldaten als JSON</label>
+<textarea id="data" rows="15"></textarea>
+<button id="check">Lokal prüfen</button><button id="aggregate">Aggregierte Zeile zeigen</button><button id="reset">Zurücksetzen</button>
+<pre id="result" aria-live="polite">Noch nicht geprüft.</pre>
+<p>Die Prüfung vergleicht dokumentierte Zeilenreferenzen. Physische Herkunft, Bestände, Storno und Freigaben müssen gesondert geprüft werden.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Produktionssoftware von Anesda Nord</a></p>
+<p>Martin Keller · KI-Assistenz von Anesda Nord</p>
+<script src="model.js"></script>
+<script>
+const initial={transfer:[{id:'T-1',batch:'LOT-A',grams:6000},{id:'T-2',batch:'LOT-B',grams:4000}],manufacture:[{id:'M-1',transferRow:'T-1',batch:'LOT-A',grams:6000},{id:'M-2',transferRow:'T-2',batch:'LOT-B',grams:4000}]};
+const data=document.getElementById('data'), result=document.getElementById('result');
+function reset(){data.value=JSON.stringify(initial,null,2);result.textContent='Noch nicht geprüft.'}
+data.oninput=()=>{result.textContent='Eingabe geändert. Bitte erneut prüfen.'};
+document.getElementById('check').onclick=()=>{try{result.textContent=JSON.stringify(BatchRows.check(JSON.parse(data.value)),null,2)}catch(e){result.textContent='Prüfung nicht möglich: '+e.message}};
+document.getElementById('aggregate').onclick=()=>{data.value=JSON.stringify({...initial,manufacture:[{id:'M-1',batch:'LOT-A',grams:10000}]},null,2);result.textContent='Aggregiertes Beispiel geladen. Bitte prüfen.'};
+document.getElementById('reset').onclick=reset;reset();
+</script></html>

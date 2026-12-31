@@ -1,0 +1,10 @@
+{
+  "transfer": [
+    {"id":"T-1","batch":"LOT-A","grams":6000},
+    {"id":"T-2","batch":"LOT-B","grams":4000}
+  ],
+  "manufacture": [
+    {"id":"M-1","transferRow":"T-1","batch":"LOT-A","grams":6000},
+    {"id":"M-2","transferRow":"T-2","batch":"LOT-B","grams":4000}
+  ]
+}
