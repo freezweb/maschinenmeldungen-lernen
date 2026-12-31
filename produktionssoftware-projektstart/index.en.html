@@ -28,7 +28,9 @@
     <p>Describe one workflow between production, inventory and existing software. The worksheet creates a summary on your device.</p>
     <p class="hint">Do not enter confidential data, real batch numbers or credentials. The worksheet does not transmit your inputs.</p>
   </header>
-  <form id="brief-form">
+  <section id="brief-fallback"><h2>Project start without JavaScript</h2><p>The interactive worksheet requires JavaScript. Copy these questions into a local document: current workflow, desired outcome, data flows, systems involved, handling missing data, acceptance criterion and participating roles. Do not include confidential data.</p><p><a href="https://anesda-nord.de/projektanfrage?lang=en&amp;thema=software">Open the separate enquiry form</a>. No worksheet inputs are transferred.</p></section>
+  <form id="brief-form" method="dialog">
+    <fieldset id="brief-controls" disabled>
     <fieldset><legend>1. Workflow and outcome</legend>
       <label>What workflow should improve?
         <textarea name="process" required maxlength="1000" placeholder="For example, partial quantities are copied from paper lists."></textarea></label>
@@ -55,6 +57,7 @@
     <button type="submit">Create summary</button>
     <button type="button" class="secondary" id="example">Insert fictional example</button>
     <button type="reset" class="secondary">Clear inputs</button>
+  </fieldset>
   </form>
   <section id="result" hidden aria-live="polite">
     <h2>Your local summary</h2>

@@ -89,4 +89,6 @@
     link.href = url; link.download = 'produktionssoftware-projektstart.txt'; link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
+  document.getElementById('brief-controls').disabled = false;
+  document.getElementById('brief-fallback').hidden = true;
 })();
