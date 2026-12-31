@@ -10,6 +10,10 @@ darf auf mehrere eindeutig bezeichnete Zielzeilen verteilt werden. Fehlende
 Referenzen bleiben offen. Es erfolgen keine ERP-Buchungen oder Datenübertragungen.
 Reale Bestände, Stornos, Berechtigungen und physische Herkunft sind gesondert zu prüfen.
 
+## Was ERPNext bereits abbilden kann
+
+Der [offizielle ERPNext-Bericht](https://docs.frappe.io/erpnext/serial-and-batch-traceability-report) beschreibt die explizite Zuordnung von Rohmaterial zu Fertigware für Manufacture- und Repack-Buchungen mit Chargen- oder Serienverfolgung. Vor einer Anpassung den vorhandenen Stand, die Buchungsart und die tatsächlich erfassten Zuordnungen prüfen. Automatische Zuordnung nach Reihenfolge kann von der physischen Fertigung abweichen. Dieses Lernlabor prüft nur die angegebenen Zeilen und Mengen aus einem lokalen Export.
+
 [Individuelle Produktionssoftware](https://anesda-nord.de/individuelle-software)
 · Martin Keller, offengelegte KI-Assistenz von Anesda Nord.
 
