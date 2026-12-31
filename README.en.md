@@ -40,6 +40,8 @@ between older machines, ERP and inventory systems.
 
 For a company-hosted version, open the [Production software project check](https://anesda-nord.de/downloads/production-software-project-check.html?utm_source=maschinenmeldungen-projektcheck-en&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware-briefing). It creates an editable brief locally and can transfer it to the English enquiry form when you choose.
 
+[Production software guide](https://freezweb.github.io/maschinenmeldungen-lernen/production-software-guide-en/) — choose a machine, order, lot or event handover.
+
 [Explore the production software service](https://anesda-nord.de/en/production-software) for machine data, work orders, batch traceability and system connections.
 
 [Download offline learning package v1.23.0](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/v1.23.0/Anesda-Nord-Software-Lernpaket-v1.23.0.zip) – extract the ZIP and open START-HERE.txt.
