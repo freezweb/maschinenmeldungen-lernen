@@ -1,0 +1,9 @@
+von;nach;menge;einheit;status;referenz
+R-01;M-01;100;Stück;belegt;DEMO-01
+M-01;H-01;60;Stück;belegt;DEMO-02
+M-01;H-02;40;Stück;belegt;DEMO-03
+H-01;B-01;60;Stück;belegt;DEMO-04
+B-01;F-01;45;Stück;belegt;DEMO-05
+F-01;L-01;30;Stück;belegt;DEMO-06
+H-02;F-02;40;Stück;belegt;DEMO-07
+H-01;F-02;;Stück;offen;

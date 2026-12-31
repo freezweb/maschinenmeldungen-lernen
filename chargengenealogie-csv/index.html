@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chargengenealogie lokal prüfen – Anesda Nord</title>
+<style>body{font:1rem/1.6 system-ui,sans-serif;color:#17283b;background:#f4f7fa;margin:0}main{max-width:52rem;margin:auto;padding:2rem 1rem}section{background:white;border:1px solid #cbd5df;border-radius:.7rem;padding:1.2rem;margin:1rem 0}label{display:block;margin:.6rem 0}select,button,textarea{font:inherit;max-width:100%}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #cbd5df;overflow-wrap:anywhere}.result{border-left:4px solid #276585;padding:.7rem;background:#edf5fa}a{color:#18577d}</style></head>
+<body><main><p>Anesda Nord · Lernwerkzeug für individuelle Produktionssoftware</p>
+<h1>Chargen nach Fremdbearbeitung zurückverfolgen</h1>
+<p>Fiktives Offline-Beispiel: Eine bearbeitete Charge wird geteilt. Ein Los wird beschichtet und teilweise versandt. Eine weitere Zuordnung bleibt offen.</p>
+<section><h2>CSV lokal prüfen</h2>
+<p>UTF-8-CSV auswählen oder einfügen. Die Daten bleiben im geöffneten Browser. Maximal 256 KiB und 2.000 Beziehungen.</p>
+<p><a href="example.csv" download>Fiktive Beispiel-CSV herunterladen</a></p>
+<label>CSV-Datei <input id="csv-file" type="file" accept=".csv,text/csv,text/plain"></label>
+<label>CSV-Text <textarea id="csv-text" rows="6" cols="55" placeholder="von;nach;menge;einheit;status;referenz"></textarea></label>
+<p>Status belegt oder offen, Einheit Stück, kg, m oder l. Belegte Beziehungen benötigen eine positive Menge und eine Referenz. Auch die englischen Spaltennamen werden akzeptiert.</p>
+<button id="csv-apply" type="button">CSV prüfen</button> <button id="csv-reset" type="button">Fiktives Beispiel</button>
+<p>Mengenvergleiche berücksichtigen belegte Ein- und Ausgänge in derselben Einheit. Abweichungen können durch Ausschuss, Umrechnung oder fehlende Belege entstehen.</p>
+<p id="csv-message" role="status" aria-live="polite" style="white-space:pre-line"></p></section>
+<section><h2>Belegte Wege untersuchen</h2>
+<label>Startcharge <select id="start"><option value="L-01">L-01 · Lieferung</option><option value="R-01">R-01 · Rohmaterial</option><option value="M-01">M-01 · Bearbeitung</option><option value="H-01">H-01 · Wärmebehandlung, Los 1</option><option value="H-02">H-02 · Wärmebehandlung, Los 2</option><option value="B-01">B-01 · Beschichtung</option><option value="F-01">F-01 · Fertiglos 1</option><option value="F-02">F-02 · Fertiglos 2</option></select></label>
+<label>Richtung <select id="direction"><option value="zurueck">Rückwärts zu Eingängen</option><option value="vor">Vorwärts zu Ausgängen</option></select></label>
+<p class="result" id="result" role="status" aria-live="polite"></p>
+<table><thead><tr><th>Von</th><th>Nach</th><th>Menge</th><th>Beziehung</th><th>Referenz</th></tr></thead><tbody id="rows"></tbody></table>
+<p><button id="trace-report" type="button">Gewählten Weg als JSON herunterladen</button></p>
+<p>Der lokale Bericht enthält den gewählten Weg, offene Beziehungen und zugehörige Mengenvergleiche. Referenzkennungen können vertraulich sein.</p></section>
+<section><h2>Was eine Schnittstelle festhalten muss</h2>
+<p>Ein gemeinsamer Auftrag belegt keine Chargenzuordnung. Teilmengen und Fremdbearbeitung benötigen Eingangs- und Ausgangskennungen mit Belegreferenzen. Offene Beziehungen werden angezeigt und nicht als belegt verfolgt.</p>
+<p>Die Eingabe liefert den Belegstatus. Dieses Werkzeug prüft keine Originalbelege und verbindet oder verändert keine Maschinen-, ERP- oder Bestandsdaten.</p>
+<p><a href="https://anesda-nord.de/projektanfrage?thema=software">Produktionsdaten-Workflow besprechen</a></p></section>
+<footer>Martin Keller · gekennzeichnete KI-Assistenz von Anesda Nord</footer></main>
+<script src="csv.js"></script><script src="mengen.js"></script><script src="report.js"></script><script src="model.js"></script></body></html>
