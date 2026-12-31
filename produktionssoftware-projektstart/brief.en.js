@@ -25,6 +25,17 @@
       'Scope, technical access and costs need to be clarified before a quotation.'
     ].join('\n');
   }
+  function buildStructured(values) {
+    buildBrief(values); // Apply the same required-field and flow validation.
+    const clean = key => String(values[key] || '').trim();
+    return {
+      schemaVersion: 1,
+      workflow: clean('process'), outcome: clean('outcome'),
+      flows: Object.keys(labels).filter(key => (values.flow || []).includes(key)),
+      systems: clean('systems'), exception: clean('exception'),
+      acceptance: clean('acceptance'), owner: clean('owner')
+    };
+  }
   function inquiryUrl(flows) {
     const production = flows.includes('from') || flows.includes('to');
     const batch = flows.includes('batch');
@@ -33,13 +44,15 @@
       (example ? '&beispiel=' + example : '') +
       '&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware-projektstart';
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = {buildBrief, inquiryUrl};
+  if (typeof module !== 'undefined' && module.exports) module.exports = {buildBrief, buildStructured, inquiryUrl};
   if (typeof document === 'undefined') return;
   const form = document.getElementById('brief-form');
   const result = document.getElementById('result');
   const preview = document.getElementById('preview');
   const error = document.getElementById('flow-error');
+  let currentValues = null;
   function clearResult() {
+    currentValues = null;
     result.hidden = true; preview.value = ''; error.hidden = true;
     document.body.classList.remove('printing-brief'); document.getElementById('print-brief').textContent = '';
   }
@@ -63,6 +76,7 @@
     try { preview.value = buildBrief(values); } catch (problem) {
       error.textContent = problem.message; error.hidden = false; return;
     }
+    currentValues = values;
     document.getElementById('inquiry').href = inquiryUrl(values.flow);
     result.hidden = false;
     result.scrollIntoView({block:'nearest'});
@@ -77,6 +91,14 @@
     printBrief.textContent = preview.value;
     document.body.classList.add('printing-brief');
     try { window.print(); } catch (error) { finishPrint(); throw error; }
+  });
+  document.getElementById('download-json').addEventListener('click', () => {
+    if (result.hidden || !currentValues) return;
+    const json = JSON.stringify(buildStructured(currentValues), null, 2) + '\n';
+    const url = URL.createObjectURL(new Blob([json], {type:'application/json;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url; link.download = 'production-software-project-start.json'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   document.getElementById('download').addEventListener('click', () => {
     if (result.hidden || !preview.value) return;
