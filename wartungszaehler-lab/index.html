@@ -14,7 +14,10 @@ select{font:inherit;padding:.35rem;max-width:100%}table{border-collapse:collapse
 <label>Wartungsintervall <select id="interval"><option value="50">50 Stunden</option><option value="100" selected>100 Stunden</option><option value="150">150 Stunden</option></select></label>
 <label>Zusatzmeldung <select id="variant"><option value="duplicate">Wiederholung</option><option value="late">Verspäteter Zählerstand</option><option value="conflict">Widersprüchliche Wiederholung</option></select></label>
 <p class="result" id="result" role="status" aria-live="polite"></p>
-<table><thead><tr><th>Meldung</th><th>Stunden</th><th>Prüfung</th><th>Neue Vorschläge</th></tr></thead><tbody id="rows"></tbody></table></section>
+<table><thead><tr><th>Meldung</th><th>Stunden</th><th>Prüfung</th><th>Neue Vorschläge</th></tr></thead><tbody id="rows"></tbody></table>
+<p><button id="export" type="button" disabled>Beispiel als CSV speichern</button></p>
+<noscript>Für die Simulation und den lokalen CSV-Export ist JavaScript erforderlich.</noscript>
+<p>Die CSV enthält nur die fiktiven Zeilen der gewählten Variante. Es werden keine Daten übertragen.</p></section>
 <section><h2>Was die Schnittstelle klären muss</h2>
 <p>Eine stabile Meldungskennung verhindert doppelte Wartungsvorschläge. Ein älterer kumulativer Stand darf den höchsten belegten Stand nicht zurücksetzen. Widersprüchliche Wiederholungen benötigen Prüfung.</p>
 <p>Das Beispiel behandelt keine Zählerrücksetzung, keine Freigabe und keine ERP-Buchung. In einem realen Projekt müssen diese Regeln, Speicherung und Verantwortlichkeiten vereinbart werden. Das Labor verbindet sich mit keiner Maschine.</p>
