@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Production software: a practical starting point | Anesda Nord</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #172a39; background: #f3f6f8; }
+    main { max-width: 46rem; margin: auto; padding: 1.5rem; }
+    p, li { line-height: 1.55; }
+    section { background: white; border: 1px solid #aebdc8; border-radius: .6rem; padding: 1rem; margin: 1rem 0; }
+    a { color: #07538b; } :focus-visible { outline: 3px solid #12639a; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+<main>
+  <p>Anesda Nord · Individual production software</p>
+  <h1>Where does your production data get stuck?</h1>
+  <p>Choose the handover that needs a closer look. These offline exercises use fictional data. They do not connect to machines or business systems.</p>
+  <section>
+    <h2>Older machines and measurement values</h2>
+    <p>A shared timestamp can hide a stale register. Check freshness and quality for each point.</p>
+    <a href="https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/modbus-cache-frische/README.en.md">Read the Modbus freshness exercise</a>
+  </section>
+  <section>
+    <h2>Orders passed from ERP to production</h2>
+    <p>Compare order ID and revision before accepting a handover. Review missing acknowledgements and conflicting revisions.</p>
+    <a href="https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/fertigungsauftrag-uebergabe/README.en.md">Read the production order handover exercise</a>
+  </section>
+  <section>
+    <h2>Lots and partial quantities</h2>
+    <p>Check whether a conversion factor is approved for the requested lot before converting pieces to weight.</p>
+    <a href="https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/chargenumrechnung/README.en.md">Read the lot conversion exercise</a>
+  </section>
+  <section>
+    <h2>Repeated or delayed machine events</h2>
+    <p>Compare an event with the simulated target receipt before deciding how to handle a repeat.</p>
+    <a href="https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/maschinenereignis-uebergabe/README.en.md">Read the machine event handover exercise</a>
+  </section>
+  <p><a href="https://anesda-nord.de/en/production-software">Explore production software from Anesda Nord</a></p>
+  <p>For a real integration, describe the systems and the handover you want to examine on the software page.</p>
+</main>
+</body>
+</html>
