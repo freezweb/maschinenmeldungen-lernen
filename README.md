@@ -8,7 +8,8 @@
 
 For manufacturers connecting older machines and separate systems, explore these free examples with fictional data:
 
-- [Batch genealogy after subcontracting](https://freezweb.github.io/maschinenmeldungen-lernen/batch-genealogy-en/) — distinguish documented and unresolved batch paths.
+- [Batch genealogy CSV and JSON report](https://freezweb.github.io/maschinenmeldungen-lernen/batch-genealogy-csv-en/) — check fictional or locally supplied CSV, then download the selected trace and quantity comparisons as JSON.
+- [Original English lab and offline ZIP](https://freezweb.github.io/maschinenmeldungen-lernen/batch-genealogy-en/) — explore the fictional path without importing CSV.
 - [ERPNext quality matching](https://anesda-nord.de/downloads/anesda-nord-erpnext-quality-trace-en.html) — match fictional inspection records to batches.
 - [Batch row matching (German interface)](https://freezweb.github.io/maschinenmeldungen-lernen/erp-chargenzeilen/) — import a fictional semicolon-delimited CSV locally and compare warehouse and production rows. [Example CSV](https://github.com/freezweb/maschinenmeldungen-lernen/blob/learning-pages/erp-chargenzeilen/example.csv).
 
