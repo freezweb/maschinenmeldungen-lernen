@@ -17,23 +17,37 @@
     if (!match) throw new Error('price');
     return Number(match[1]) * 100 + Number((match[2] || '').padEnd(2, '0'));
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = {calculate, cents};
+  function csv(v) {
+    const r = calculate(v);
+    const header = ['total_units','good_units','rejected_units','pending_units','unit_incoming_cents',
+      'good_value_cents','rejected_value_cents','processed_value_cents',
+      'loss_scenario_numerator_cents','loss_scenario_denominator_units'];
+    const values = [v.total,v.good,v.rejected,v.pending,v.unitCents,r.goodValue,r.rejectedValue,
+      r.processedValue,r.lossScenarioUnitCents === null ? '' : r.processedValue,
+      r.lossScenarioUnitCents === null ? '' : v.good];
+    return header.join(',') + '\r\n' + values.join(',') + '\r\n';
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = {calculate, cents, csv};
   if (typeof document === 'undefined') return;
   const en = document.documentElement.lang === 'en';
   const el = id => document.getElementById(id);
   const money = n => new Intl.NumberFormat(en ? 'en-IE' : 'de-DE',
     {style:'currency', currency:'EUR', minimumFractionDigits:2, maximumFractionDigits:4}).format(n / 100);
-  function run() {
-    const result = el('result'); result.replaceChildren();
-    try {
+  function readValues() {
       const integer = id => {
         const s = el(id).value.trim();
         if (!/^\d+$/.test(s)) throw new Error('range');
         return Number(s);
       };
-      const v = {total:integer('total'), good:integer('good'), rejected:integer('rejected'),
+      return {total:integer('total'), good:integer('good'), rejected:integer('rejected'),
         pending:integer('pending'), unitCents:cents(el('price').value)};
+  }
+  function run() {
+    const result = el('result'); result.replaceChildren();
+    try {
+      const v = readValues();
       const r = calculate(v);
+      el('export').disabled = false;
       const lines = en ? [
         'Completed quantity including rejected: ' + r.processed,
         'Good items at incoming value: ' + money(r.goodValue),
@@ -53,11 +67,21 @@
       for (const line of lines) { const li = document.createElement('li'); li.textContent = line; list.append(li); }
       result.append(list);
     } catch (e) {
+      el('export').disabled = true;
       result.textContent = en ? 'Check nonnegative whole quantities, price and the quantity balance.' :
         'Bitte ganze nichtnegative Mengen, Preis und Mengensumme prüfen.';
     }
   }
   el('calculate').addEventListener('click', run);
+  el('export').addEventListener('click', () => {
+    try {
+      const data = csv(readValues());
+      const url = URL.createObjectURL(new Blob([data], {type:'text/csv;charset=utf-8'}));
+      const link = document.createElement('a');
+      link.href = url; link.download = 'rejected-stock-comparison.csv'; link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (e) { run(); }
+  });
   el('reset').addEventListener('click', () => {
     for (const [id, value] of Object.entries({total:120, good:108, rejected:8, pending:4, price:'42.50'})) el(id).value = String(value);
     run();

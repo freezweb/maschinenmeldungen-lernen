@@ -1,6 +1,15 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {calculate, cents} = require('./model.js');
+const {calculate, cents, csv} = require('./model.js');
+
+test('CSV preserves integer cents and exact loss allocation fraction', () => {
+  const lines = csv({total:120,good:108,rejected:8,pending:4,unitCents:4250}).split('\r\n');
+  assert.equal(lines.length, 3);
+  assert.equal(lines[1], '120,108,8,4,4250,459000,34000,493000,493000,108');
+  assert.equal(csv({total:10,good:0,rejected:4,pending:6,unitCents:100}).split('\r\n')[1],
+    '10,0,4,6,100,0,400,400,,');
+  assert.throws(() => csv({total:10,good:8,rejected:1,pending:0,unitCents:100}));
+});
 test('retained rejected stock preserves incoming value', () => {
   const r = calculate({total:120, good:108, rejected:8, pending:4, unitCents:4250});
   assert.equal(r.goodValue, 459000); assert.equal(r.rejectedValue, 34000);
@@ -37,4 +46,26 @@ test('browser initializes and renders locally, including invalid input', () => {
   assert.match(node('result').textContent, /Mengensumme/);
   node('reset').events.click();
   assert.equal(node('good').value, '108'); assert.equal(node('result').children.length, 1);
+  node('good').value='107'; node('calculate').events.click();
+  assert.equal(node('export').disabled, true);
+});
+
+test('CSV download uses current validated inputs and a local blob', () => {
+  const fs = require('node:fs'), vm = require('node:vm');
+  const nodes = new Map(), downloads = [], blobs = [], revoked = [];
+  function node(id) {
+    if (!nodes.has(id)) nodes.set(id, {value:'', events:{}, replaceChildren(){}, append(){},
+      addEventListener(k,f){this.events[k]=f;}, click(){downloads.push(this.download);}});
+    return nodes.get(id);
+  }
+  for (const [k,v] of Object.entries({total:'120',good:'108',rejected:'8',pending:'4',price:'42.50'})) node(k).value=v;
+  const document={documentElement:{lang:'en'},getElementById:node,createElement:node};
+  const URL={createObjectURL(b){blobs.push(b);return 'blob:local';},revokeObjectURL(u){revoked.push(u);}};
+  vm.runInNewContext(fs.readFileSync(require.resolve('./model.js'),'utf8'),
+    {document,Intl,URL,Blob,setTimeout:f=>f()});
+  node('export').events.click();
+  assert.deepEqual(downloads,['rejected-stock-comparison.csv']);
+  assert.equal(blobs.length,1); assert.deepEqual(revoked,['blob:local']);
+  node('good').value='107'; node('export').events.click();
+  assert.equal(blobs.length,1); assert.equal(node('export').disabled,true);
 });

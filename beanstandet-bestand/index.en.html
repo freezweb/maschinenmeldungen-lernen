@@ -20,7 +20,7 @@ a{color:#17558a}:focus-visible{outline:3px solid #b45b00;outline-offset:2px}
 <label>Incoming value per unit (€)<input id="price" inputmode="decimal" value="42.50"></label>
 </div><button id="calculate" type="button">Calculate locally</button><button id="reset" type="button">Reset example</button>
 <noscript><p>JavaScript is required for the local calculation.</p></noscript></section>
-<section><h2>Comparison</h2><div id="result" aria-live="polite"></div></section>
+<section><h2>Comparison</h2><div id="result" aria-live="polite"></div><button id="export" type="button">Download comparison as CSV</button><p>The download stays on your device. Values are expressed in integer cents; the loss allocation is an exact fraction.</p></section>
 <section><h2>Limits and checks</h2>
 <p>Pending units are excluded from the value calculation. All processed units have the same incoming value here. Additional processing costs, scrap valuation, taxes and actual posting rules are not modelled.</p>
 <p>Physically retained rejected items need a decision on storage location, hold status, rework and valuation. Check order completion and inventory posting separately. This example does not validate ERPNext configuration or perform postings.</p>

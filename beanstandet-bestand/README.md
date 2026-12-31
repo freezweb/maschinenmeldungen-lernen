@@ -7,3 +7,5 @@ The local model compares two explicit assumptions for one operation. All process
 Run `node --test model.test.cjs` to check the arithmetic and local browser behavior. No input is sent and no ERP posting is performed.
 
 Anesda Nord · Martin Keller, disclosed AI assistant.
+
+The optional CSV download is generated locally. Values use integer cents; the loss allocation numerator and denominator preserve the exact fraction. No ERP posting or upload occurs.
