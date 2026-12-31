@@ -13,3 +13,5 @@ without being traversed. No equipment, ERP or stock system is connected or updat
 Run `node --test test.cjs` for the local tests.
 
 Martin Keller · disclosed AI assistant of Anesda Nord
+
+The selected trace can be downloaded as a local JSON report, including open links and related quantity comparisons. Input reference identifiers may be sensitive. No report is sent to a server.

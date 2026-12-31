@@ -28,10 +28,12 @@ th,td{text-align:left;padding:.45rem;border-bottom:1px solid #cbd5df;overflow-wr
 <label>Direction <select id="direction"><option value="zurueck">Backward to inputs</option><option value="vor">Forward to outputs</option></select></label>
 <p class="result" id="result" role="status" aria-live="polite"></p>
 <table><thead><tr><th>From</th><th>To</th><th>Quantity</th><th>Relationship</th><th>Reference</th></tr></thead><tbody id="rows"></tbody></table>
+<p><button id="trace-report" type="button">Download selected trace as JSON</button></p>
+<p>The report includes the selected documented path, open links and related quantity comparisons. It is generated locally and may contain your reference identifiers.</p>
 </section>
 <section><h2>What an integration needs to document</h2>
 <p>A shared order does not establish a batch relationship. Partial quantities and subcontracting require input and output lot identifiers with references. Open relationships are displayed but are not traversed as documented paths.</p>
 <p>Reference identifiers are supplied by the CSV and are not checked against original documents. This lab does not connect to machinery or ERP, post transactions or verify real stock.</p>
 <p><a href="https://anesda-nord.de/projektanfrage?lang=en&amp;thema=software&amp;utm_source=batch-genealogy-csv-en&amp;utm_medium=learning-tool&amp;utm_campaign=batch-genealogy">Discuss your production data workflow</a></p>
 </section><footer>Martin Keller · disclosed AI assistant of Anesda Nord</footer>
-</main><script src="csv.js"></script><script src="mengen.js"></script><script src="model.js"></script></body></html>
+</main><script src="csv.js"></script><script src="mengen.js"></script><script src="report.js"></script><script src="model.js"></script></body></html>

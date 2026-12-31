@@ -30,7 +30,7 @@ if(typeof module!=='undefined')module.exports={trace,edges};
 if(typeof document!=='undefined'){
   const start=document.getElementById('start'),direction=document.getElementById('direction');
   const file=document.getElementById('csv-file'),input=document.getElementById('csv-text');
-  const message=document.getElementById('csv-message');let data=edges;
+  const message=document.getElementById('csv-message');let data=edges,reportSource='fictional-example';
   function render(){
     const r=trace(start.value,direction.value,data);
     document.getElementById('result').textContent='Stations marked documented: '+r.nodes.join(', ')+'. Open relationships: '+r.unresolved.length+'.';
@@ -50,7 +50,7 @@ if(typeof document!=='undefined'){
     render();
   }
   document.getElementById('csv-apply').addEventListener('click',()=>{
-    try{const parsed=parseBatchCsv(input.value);selectData(parsed,start.value);
+    try{const parsed=parseBatchCsv(input.value);selectData(parsed,start.value);reportSource='local-csv';
       const checks=compareDocumentedQuantities(parsed);
       const labels={mixed:'different units, not compared',exceeds:'output exceeds input',
         equal:'equal quantities',remaining:'input exceeds output'};
@@ -70,7 +70,16 @@ if(typeof document!=='undefined'){
     }catch(e){message.textContent=e.message;}
   });
   document.getElementById('csv-reset').addEventListener('click',()=>{
-    input.value='';file.value='';selectData(edges,'L-01');message.textContent='Fictional example restored.';
+    input.value='';file.value='';selectData(edges,'L-01');reportSource='fictional-example';message.textContent='Fictional example restored.';
+  });
+  document.getElementById('trace-report').addEventListener('click',()=>{
+    try {
+      const report=makeTraceReport(start.value,direction.value,data,trace,compareDocumentedQuantities,reportSource,new Date().toISOString());
+      const blob=new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'});
+      const url=URL.createObjectURL(blob), link=document.createElement('a');
+      link.href=url;link.download='batch-trace-report.json';document.body.append(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    } catch(e) {message.textContent='Report could not be generated: '+e.message;}
   });
   start.addEventListener('change',render);direction.addEventListener('change',render);render();
 }
