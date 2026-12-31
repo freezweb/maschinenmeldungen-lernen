@@ -1,0 +1,5 @@
+kind;id;batch;grams;transferRow
+transfer;T-1;LOT-A;6000;
+transfer;T-2;LOT-B;4000;
+manufacture;M-1;LOT-A;6000;T-1
+manufacture;M-2;LOT-B;4000;T-2
