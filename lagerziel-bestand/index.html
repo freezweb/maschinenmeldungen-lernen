@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materialtransfer: Zielbestand prüfen · Anesda Nord</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem;color:#193044;background:#f5f8fa}
+section{background:white;border:1px solid #c8d6df;border-radius:.6rem;padding:1rem;margin:1rem 0}
+label{display:block;margin:.6rem 0}input[type=number]{font:inherit;width:7rem}button{font:inherit;padding:.4rem}output{display:block;font-weight:650}
+</style>
+<h1>Materialtransfer: Zielbestand prüfen</h1>
+<p>Lokales Lernbeispiel mit erfundenen Stückzahlen. Es liest kein ERP und bucht keinen Transfer.</p>
+<section><h2>Fiktiver Lagerfall</h2>
+<label><input id="readable" type="checkbox" checked> Zielbestand darf angezeigt werden</label>
+<label>Istbestand Ziel <input id="actual" type="number" min="0" step="1" value="120"></label>
+<label>Offene Reservierungen Ziel <input id="reserved" type="number" min="0" step="1" value="20"></label>
+<label>Angestrebte freie Menge <input id="minimum" type="number" min="0" step="1" value="200"></label>
+<label>Verfügbare Menge Quelle <input id="source" type="number" min="0" step="1" value="70"></label>
+<button id="reset" type="button">Beispiel zurücksetzen</button></section>
+<section aria-live="polite"><h2>Unverbindliche Rechnung</h2><output id="result"></output></section>
+<p>Alle Mengen verwenden dieselbe Einheit. Offene Zugänge und weitere Lagerregeln bleiben unberücksichtigt. Fehlende Leserechte sind kein Nullbestand. In einer echten Anwendung müssen Rechte serverseitig geprüft und Bestände vor einer Buchung erneut validiert werden.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Produktionssoftware und Schnittstellen</a></p>
+<script src="model.js"></script>
+<script>
+const el = id => document.getElementById(id);
+function update() {
+ const n = id => el(id).value === '' ? NaN : Number(el(id).value);
+ const visible = el('readable').checked;
+ el('actual').disabled = el('reserved').disabled = !visible;
+ const r = Lagerziel.evaluate({targetReadable:visible,targetActual:n('actual'),targetReserved:n('reserved'),targetMinimum:n('minimum'),sourceAvailable:n('source')});
+ el('result').textContent = r.state === 'unavailable' ? 'Zielbestand nicht verfügbar. Keine Mengenempfehlung.' :
+ r.state === 'invalid' ? 'Bitte ganze, nicht negative Mengen eingeben.' :
+ 'Frei im Ziel: '+r.free+' · Fehlmenge: '+r.shortage+' · Rechnerischer Transfer: '+r.candidate+' · Offen: '+r.uncovered;
+}
+document.addEventListener('input',update);
+el('reset').addEventListener('click',()=>{el('readable').checked=true;for(const [id,n] of Object.entries({actual:120,reserved:20,minimum:200,source:70}))el(id).value=n;update();});
+update();
+</script></html>
