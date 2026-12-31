@@ -2,6 +2,8 @@
 
 ## Start with a production task
 
+- [Review batch rows between warehouse and manufacturing](https://freezweb.github.io/maschinenmeldungen-lernen/erp-chargenzeilen/index.en.html) — check documented row references and quantities locally using fictional data. No ERP posting takes place.
+
 - [Review batch allocation across subcontracting stages](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/fremdfertigung-zuordnung/README.en.md)
 
 - [Check machine events before an ERP handover](https://github.com/freezweb/maschinenmeldungen-lernen/blob/main/node-red-machine-events/README.md)
