@@ -36,6 +36,22 @@
       acceptance: clean('acceptance'), owner: clean('owner')
     };
   }
+
+  function parseStructured(text) {
+    if (typeof text !== 'string' || text.length > 65536) throw new Error('Ungültige Arbeitsblattdatei.');
+    const data = JSON.parse(text);
+    if (!data || Array.isArray(data) || data.schemaVersion !== 1 ||
+        !Array.isArray(data.flows) || !data.flows.length ||
+        data.flows.some(x => typeof x !== 'string' || !Object.hasOwn(labels, x)) ||
+        new Set(data.flows).size !== data.flows.length) throw new Error('Ungültiges Arbeitsblattformat.');
+    const fields = ['workflow','outcome','systems','exception','acceptance','owner'];
+    if (fields.some(k => typeof data[k] !== 'string' || data[k].length > (k === 'owner' ? 120 : 1000)))
+      throw new Error('Ungültige Arbeitsblattfelder.');
+    const values = {process:data.workflow, outcome:data.outcome, flow:data.flows.slice(),
+      systems:data.systems, exception:data.exception, acceptance:data.acceptance, owner:data.owner};
+    buildBrief(values);
+    return values;
+  }
   function inquiryUrl(flows) {
     const production = flows.includes('from') || flows.includes('to');
     const batch = flows.includes('batch');
@@ -43,7 +59,7 @@
     return 'https://anesda-nord.de/projektanfrage?thema=software' + (example ? '&beispiel=' + example : '') +
       '&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware-projektstart';
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = {buildBrief, buildStructured, inquiryUrl};
+  if (typeof module !== 'undefined' && module.exports) module.exports = {buildBrief, buildStructured, parseStructured, inquiryUrl};
   if (typeof document === 'undefined') return;
   const form = document.getElementById('brief-form');
   const result = document.getElementById('result');
@@ -67,6 +83,25 @@
     form.elements.owner.value = 'Produktionsleitung und Lager';
     form.querySelectorAll('[name="flow"]').forEach(el => { el.checked = ['from','to','batch'].includes(el.value); });
     clearResult();
+  });
+
+  const importFile = document.getElementById('import-json');
+  if (importFile) importFile.addEventListener('change', async () => {
+    const file = importFile.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 65536) throw new Error('size');
+      const values = parseStructured(await file.text());
+      const fields = ['process','outcome','systems','exception','acceptance','owner'];
+      const checks = Array.from(form.querySelectorAll('[name="flow"]'));
+      const hasInput = fields.some(k => form.elements[k].value.trim()) || checks.some(el => el.checked);
+      if (hasInput && !window.confirm('Aktuelles Arbeitsblatt ersetzen?')) return;
+      fields.forEach(k => { form.elements[k].value = values[k]; });
+      checks.forEach(el => { el.checked = values.flow.includes(el.value); });
+      clearResult();
+    } catch (problem) {
+      error.textContent = 'Arbeitsblatt konnte nicht gelesen werden. Format und Größe prüfen.'; error.hidden = false;
+    } finally { importFile.value = ''; }
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
