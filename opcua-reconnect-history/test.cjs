@@ -12,11 +12,13 @@ test('recover retained messages', () => {
 test('expired history stays missing', () => {
   const s = new Server(1), c = new Client();
   c.receive(s.notify('A')); s.notify('B'); s.notify('C');
+  c.observeKeepAlive(s.keepAlive());
   assert.equal(c.recover(s).stoppedAt, 2);
   assert.equal(c.snapshot, 'C'); assert.equal(c.received.has(2), false);
 });
 test('keepalive does not consume sequence', () => {
-  const c = new Client(); assert.equal(c.keepAlive(), 1);
+  const s = new Server(4), c = new Client(); s.notify('A');
+  assert.equal(s.keepAlive(), 2); c.observeKeepAlive(s.keepAlive()); assert.equal(c.next, 1);
   assert.equal(c.received.size, 0);
 });
 test('out of order and duplicate', () => {

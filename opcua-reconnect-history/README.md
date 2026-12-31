@@ -15,7 +15,7 @@ node test.cjs
 Der erste Lauf vergleicht zwei Puffergrößen. Bei ausreichender Aufbewahrung
 lassen sich die fehlenden Meldungen im Modell erneut holen. Ist die erste
 fehlende Meldung schon verworfen, bleibt die Lücke offen. Ein aktueller Wert
-füllt sie nicht rückwirkend. Ein Keep-Alive erzeugt im Modell keinen
+füllt sie nicht rückwirkend. Ein Keep-Alive meldet die nächste Sequenznummer des Servers und erzeugt im Modell keinen
 Verlaufseintrag. Die Tests prüfen außerdem Reihenfolge und doppelte Meldungen.
 
 ## Einordnung für die Schnittstellenplanung
