@@ -14,7 +14,7 @@ Anesda Nord entwickelt individuelle Produktionssoftware für Betriebe mit älter
 
 ## Materialtransfer: Zielbestand prüfen
 
-[Lokales Lernbeispiel öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/lagerziel-bestand/) – mit fiktiven Beständen und Reservierungen. Fehlende Leserechte bleiben von einem Nullbestand unterscheidbar. [Anleitung und Tests](https://github.com/freezweb/maschinenmeldungen-lernen/blob/learning-pages/lagerziel-bestand/README.md).
+[Lokales Lernbeispiel öffnen](https://freezweb.github.io/maschinenmeldungen-lernen/lagerziel-bestand/) – mit fiktiven Beständen und Reservierungen. Fehlende Leserechte bleiben von einem Nullbestand unterscheidbar. [Anleitung und Tests](https://github.com/freezweb/maschinenmeldungen-lernen/blob/learning-pages/lagerziel-bestand/README.md). · [Offline-ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/lagerziel-bestand-v1.0.0/Anesda-Nord-Lagerziel-Bestand-v1.0.0.zip) · [SHA-256](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/lagerziel-bestand-v1.0.0/Anesda-Nord-Lagerziel-Bestand-v1.0.0.zip.sha256)
 
 ## Chargenwege bis zur Lieferung prüfen
 
