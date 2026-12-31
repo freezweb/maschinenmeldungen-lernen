@@ -370,3 +370,7 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 ### Chargengenealogie CSV
 
 [Interaktives Lernlabor](https://freezweb.github.io/maschinenmeldungen-lernen/chargengenealogie-csv/) · [Offline-ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/chargengenealogie-csv-de-v1.0.0/Anesda-Nord-Chargengenealogie-CSV-DE-v1.0.0.zip) · [SHA-256](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/chargengenealogie-csv-de-v1.0.0/Anesda-Nord-Chargengenealogie-CSV-DE-v1.0.0.zip.sha256)
+
+### Wartung aus Zählerständen
+
+[Interaktives Offline-Lernlabor](wartungszaehler-lab/) · [Individuelle Software](https://anesda-nord.de/individuelle-software)

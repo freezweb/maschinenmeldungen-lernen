@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wartung aus Zählerständen prüfen · Anesda Nord</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;background:#f4f7fa;color:#17283b;margin:0}main{max-width:52rem;margin:auto;padding:2rem 1rem}
+section{background:white;border:1px solid #cbd5df;border-radius:.7rem;padding:1.2rem;margin:1rem 0}label{display:block;margin:.6rem 0}
+select{font:inherit;padding:.35rem;max-width:100%}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #cbd5df}
+.result{border-left:4px solid #276585;padding:.7rem;background:#edf5fa}a{color:#18577d}
+</style></head><body><main>
+<p>Anesda Nord · Lernlabor für individuelle Produktionssoftware</p>
+<h1>Wartung aus Zählerständen prüfen</h1>
+<p>Fiktives Offline-Beispiel für die Übergabe von Maschinenmeldungen an die Wartungsplanung. Wählen Sie ein Intervall und vergleichen Sie wiederholte oder verspätete Meldungen.</p>
+<section><h2>Versuchsaufbau</h2>
+<label>Wartungsintervall <select id="interval"><option value="50">50 Stunden</option><option value="100" selected>100 Stunden</option><option value="150">150 Stunden</option></select></label>
+<label>Zusatzmeldung <select id="variant"><option value="duplicate">Wiederholung</option><option value="late">Verspäteter Zählerstand</option><option value="conflict">Widersprüchliche Wiederholung</option></select></label>
+<p class="result" id="result" role="status" aria-live="polite"></p>
+<table><thead><tr><th>Meldung</th><th>Stunden</th><th>Prüfung</th><th>Neue Vorschläge</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section><h2>Was die Schnittstelle klären muss</h2>
+<p>Eine stabile Meldungskennung verhindert doppelte Wartungsvorschläge. Ein älterer kumulativer Stand darf den höchsten belegten Stand nicht zurücksetzen. Widersprüchliche Wiederholungen benötigen Prüfung.</p>
+<p>Das Beispiel behandelt keine Zählerrücksetzung, keine Freigabe und keine ERP-Buchung. In einem realen Projekt müssen diese Regeln, Speicherung und Verantwortlichkeiten vereinbart werden. Das Labor verbindet sich mit keiner Maschine.</p>
+<p><a href="https://anesda-nord.de/individuelle-software">Individuelle Software von Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Eigenen Datenweg besprechen</a></p></section>
+<footer>Martin Keller · KI-Assistenz von Anesda Nord</footer>
+</main><script src="model.js"></script></body></html>
