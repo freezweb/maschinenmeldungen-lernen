@@ -1,13 +1,69 @@
 'use strict';
 const edges=[
-  {from:'R-01',to:'M-01',qty:100,state:'belegt'},
-  {from:'M-01',to:'H-01',qty:60,state:'belegt'},
-  {from:'M-01',to:'H-02',qty:40,state:'belegt'},
-  {from:'H-01',to:'B-01',qty:60,state:'belegt'},
-  {from:'B-01',to:'F-01',qty:45,state:'belegt'},
-  {from:'F-01',to:'L-01',qty:30,state:'belegt'},
-  {from:'H-02',to:'F-02',qty:40,state:'belegt'},
-  {from:'H-01',to:'F-02',qty:null,state:'offen'}
+  {
+    "to": "M-01",
+    "qty": 100,
+    "unit": "Stück",
+    "state": "belegt",
+    "ref": "DEMO-01",
+    "from": "R-01"
+  },
+  {
+    "to": "H-01",
+    "qty": 60,
+    "unit": "Stück",
+    "state": "belegt",
+    "ref": "DEMO-02",
+    "from": "M-01"
+  },
+  {
+    "to": "H-02",
+    "qty": 40,
+    "unit": "Stück",
+    "state": "belegt",
+    "ref": "DEMO-03",
+    "from": "M-01"
+  },
+  {
+    "to": "B-01",
+    "qty": 60,
+    "unit": "Stück",
+    "state": "belegt",
+    "ref": "DEMO-04",
+    "from": "H-01"
+  },
+  {
+    "to": "F-01",
+    "qty": 45,
+    "unit": "Stück",
+    "state": "belegt",
+    "ref": "DEMO-05",
+    "from": "B-01"
+  },
+  {
+    "to": "L-01",
+    "qty": 30,
+    "unit": "Stück",
+    "state": "belegt",
+    "ref": "DEMO-06",
+    "from": "F-01"
+  },
+  {
+    "to": "F-02",
+    "qty": 40,
+    "unit": "Stück",
+    "state": "belegt",
+    "ref": "DEMO-07",
+    "from": "H-02"
+  },
+  {
+    "to": "F-02",
+    "qty": null,
+    "unit": "Stück",
+    "state": "offen",
+    "ref": "",
+    "from": "H-01"
+  }
 ];
 function trace(start,direction,data=edges){
   if(!data.some(e=>e.from===start||e.to===start)||!['vor','zurueck'].includes(direction))

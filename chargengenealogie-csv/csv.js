@@ -27,6 +27,7 @@ function parseBatchCsv(input) {
   const edges=[], pairs=new Set(), adjacency=new Map(), indegree=new Map();
   for(let i=1;i<rows.length;i++){
     const r=rows[i].map(v=>v.trim()), [from,to,amount,unitRaw,stateRaw,ref]=r;
+    if(r.length!==6)throw Error('Zeile '+(i+1)+': Sechs Spalten erforderlich.');
     const unitInput=({'stück':'pcs','stueck':'pcs'}[unitRaw.toLowerCase()]||unitRaw.toLowerCase());
     const stateInput=({belegt:'documented',offen:'open'}[stateRaw.toLowerCase()]||stateRaw.toLowerCase());
     const unit=unitInput==='pcs'?'Stück':unitInput;
