@@ -8,6 +8,10 @@ fehlen. Alle Prüfungen verwenden erfundene Daten und lösen keine Buchung aus.
 
 Für einen eigenen Ablauf [unverbindlich Software anfragen](https://anesda-nord.de/projektanfrage?thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-einstieg). Bitte keine vertraulichen Betriebsdaten mitsenden.
 
+## Chargenzeilen zwischen Lager und Fertigung prüfen
+
+[Chargenzeilen im Browser prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/erp-chargenzeilen/) zeigt mit fiktiven Gramm-Mengen, wie Lagerzeilen den Fertigungszeilen zugeordnet bleiben. Eine gleiche Gesamtmenge allein belegt die Zuordnung nicht. Die Prüfung läuft lokal und bucht nichts. [Quellcode und Tests](https://github.com/freezweb/maschinenmeldungen-lernen/tree/learning-pages/erp-chargenzeilen).
+
 ## Welchen Ablauf möchten Sie prüfen?
 
 Wählen Sie ein kostenloses Lernbeispiel. Alle Beispiele verwenden erfundene Daten und führen keine Buchungen oder Maschinensteuerung aus.
