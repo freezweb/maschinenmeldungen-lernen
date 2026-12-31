@@ -1,5 +1,9 @@
 # Produktionsdaten und Chargen für den Mittelstand
 
+## Offline-Labor: Maschinenereignisse mit OpenPLC prüfen
+
+[Zum ST-Lernlabor](openplc-event-lab/README.md) – sieben synthetische Ereignisse zu Zähler, Neustart, Wiederholung und Chargenkonflikt.
+
 ## English quick start
 
 For manufacturers connecting older machines and separate systems, explore these free examples with fictional data:
