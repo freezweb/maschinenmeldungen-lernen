@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Maschinenmeldungen im Scan / Machine events by scan</title>
+  <script defer src="lab.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edf3ee; color: #172d28; font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 52rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    header { border-top: .4rem solid #216756; padding-top: 1rem; }
+    h1 { font-size: clamp(1.75rem, 5vw, 3rem); line-height: 1.15; margin: 0; }
+    h2 { font-size: 1.25rem; }
+    section { border: 1px solid #718a81; background: #fff; padding: 1rem; margin-block: 1rem; border-radius: .65rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: .75rem; }
+    button { font: inherit; font-weight: 650; color: #fff; background: #174e42; border: 2px solid #174e42; border-radius: .35rem; padding: .55rem .85rem; min-height: 44px; cursor: pointer; }
+    button:disabled { background: #e4ebe7; color: #445952; cursor: default; }
+    button:focus-visible { outline: 3px solid #123b9e; outline-offset: 3px; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    th, td { padding: .4rem .25rem; border-bottom: 1px solid #718a81; text-align: left; }
+    caption { font-weight: 650; text-align: left; margin-bottom: .35rem; }
+    dt { font-weight: 650; }
+    dd { margin: 0 0 .65rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Maschinenmeldungen im Scan<br><span lang="en">Machine events by scan</span></h1>
+    <p>Sieben synthetische Scans zeigen, wie Startkennung und Zähler gemeinsam eine Meldung identifizieren. Die erste gespeicherte Charge bleibt erhalten.</p>
+    <p lang="en">Seven synthetic scans show how the boot ID and counter identify an event together. The first stored batch stays assigned to that event.</p>
+  </header>
+  <noscript><p>Für die Lernschritte ist JavaScript nötig. <span lang="en">JavaScript is required for the interactive steps.</span></p></noscript>
+  <section aria-labelledby="scan-heading">
+    <h2 id="scan-heading">Scan für Scan <span lang="en">/ One scan at a time</span></h2>
+    <div class="controls">
+      <button id="step" type="button" disabled>Nächster Scan <span lang="en">/ Next scan</span></button>
+      <button id="reset" type="button" disabled>Zurücksetzen <span lang="en">/ Reset</span></button>
+    </div>
+    <p id="status" role="status" aria-atomic="true"><span id="status-de">Scan 0 von 7. Bereit.</span><br><span id="status-en" lang="en">Scan 0 of 7. Ready.</span></p>
+  </section>
+  <section aria-labelledby="ledger-heading">
+    <h2 id="ledger-heading">Belegung <span lang="en">/ Stored assignments</span></h2>
+    <table>
+      <caption>Drei Plätze <span lang="en">/ Three slots</span></caption>
+      <thead><tr><th scope="col">Platz <span lang="en">/ Slot</span></th><th scope="col">Start-ID <span lang="en">/ Boot ID</span></th><th scope="col">Zähler <span lang="en">/ Counter</span></th><th scope="col">Charge <span lang="en">/ Batch</span></th></tr></thead>
+      <tbody id="ledger"></tbody>
+    </table>
+  </section>
+  <section aria-labelledby="codes">
+    <h2 id="codes">Ergebnisse <span lang="en">/ Outcomes</span></h2>
+    <dl>
+      <dt>1 · Neu <span lang="en">/ New</span></dt><dd>Ein freier Platz übernimmt die Zuordnung. <span lang="en">A free slot stores the assignment.</span></dd>
+      <dt>2 · Wiederholung <span lang="en">/ Repeat</span></dt><dd>Schlüssel und Charge stimmen mit dem gespeicherten Eintrag überein. <span lang="en">The key and batch match the stored entry.</span></dd>
+      <dt>3 · Konflikt <span lang="en">/ Conflict</span></dt><dd>Zum bekannten Schlüssel kommt eine andere Charge. Die erste bleibt gespeichert. <span lang="en">A known key arrives with a different batch. The first remains stored.</span></dd>
+      <dt>4 · Voll <span lang="en">/ Full</span></dt><dd>Ein neuer Schlüssel findet keinen freien Platz. Bekannte Schlüssel werden weiterhin geprüft. <span lang="en">A new key has no free slot. Known keys are still checked.</span></dd>
+    </dl>
+  </section>
+  <footer>
+    <p><a href="https://github.com/freezweb/maschinenmeldungen-lernen/blob/v1.24.0/openplc-event-lab/EventLab.st">EventLab.st · IEC-ST source</a></p>
+    <p>JavaScript bildet die Testfälle aus EventLab.st nach. Der Browser führt kein Structured Text aus. Alles bleibt lokal und wird beim Neuladen verworfen. Für Übungen, ohne SPS-, ERP- oder Sicherheitsfunktion.</p>
+    <p lang="en">JavaScript models the fixtures from EventLab.st. The browser does not execute Structured Text. Everything stays local and is cleared by reloading. For learning only, with no PLC, ERP, or safety function.</p>
+  </footer>
+</main>
+</body>
+</html>
