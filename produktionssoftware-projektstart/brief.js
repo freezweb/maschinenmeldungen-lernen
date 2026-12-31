@@ -67,6 +67,8 @@
   const error = document.getElementById('flow-error');
   let currentValues = null;
   function clearResult() {
+    const copyStatus = document.getElementById('copy-status');
+    if (copyStatus) copyStatus.textContent = '';
     currentValues = null;
     result.hidden = true; preview.value = ''; error.hidden = true;
     document.body.classList.remove('printing-brief'); document.getElementById('print-brief').textContent = '';
@@ -119,6 +121,19 @@
     document.getElementById('inquiry').href = inquiryUrl(values.flow);
     result.hidden = false;
     result.scrollIntoView({block:'nearest'});
+  });
+
+  const copyButton = document.getElementById('copy-summary');
+  if (copyButton) copyButton.addEventListener('click', async () => {
+    if (result.hidden || !preview.value) return;
+    const status = document.getElementById('copy-status');
+    try {
+      await navigator.clipboard.writeText(preview.value);
+      status.textContent = 'Zusammenfassung kopiert. Sie können sie in das separate Anfrageformular einfügen.';
+    } catch (problem) {
+      preview.focus(); preview.select();
+      status.textContent = 'Text markiert. Bitte mit der Kopierfunktion Ihres Geräts kopieren.';
+    }
   });
   const printBrief = document.getElementById('print-brief');
   function finishPrint() {
