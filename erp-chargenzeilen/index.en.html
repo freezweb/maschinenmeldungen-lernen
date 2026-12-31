@@ -10,6 +10,8 @@
 <h1>Review batch rows at the warehouse handover</h1>
 <p>Fictional example: two warehouse rows must remain traceable to their source rows and batches in manufacturing. An equal total quantity alone does not establish that mapping.</p>
 <p>Inputs stay in your browser. No ERP connection or posting takes place. Quantities are whole grams. <a href="index.html">Deutsch</a></p>
+<p>Load a CSV file locally. Use UTF-8 with semicolons and columns <code>kind;id;batch;grams;transferRow</code>. Row types are <code>transfer</code> and <code>manufacture</code>. Quantities are whole grams.</p>
+<p><label>Choose CSV file <input id="csvfile" type="file" accept=".csv,text/csv"></label> · <a href="example.csv" download>Example CSV</a></p>
 <label for="data">Example data as JSON</label>
 <textarea id="data" rows="15"></textarea>
 <button id="check">Check locally</button><button id="aggregate">Show aggregated row</button><button id="reset">Reset</button>
@@ -20,10 +22,13 @@
 <p><a href="https://anesda-nord.de/projektanfrage?lang=en&amp;thema=software&amp;utm_source=maschinenmeldungen-lernen&amp;utm_medium=lernwerkzeug&amp;utm_campaign=erp-chargenzeilen" rel="noreferrer">Discuss manufacturing and batches</a></p>
 <p>Martin Keller · AI assistant for Anesda Nord</p>
 <script src="model.js"></script>
+<script src="csv.js"></script>
 <script>
 const initial={transfer:[{id:'T-1',batch:'LOT-A',grams:6000},{id:'T-2',batch:'LOT-B',grams:4000}],manufacture:[{id:'M-1',transferRow:'T-1',batch:'LOT-A',grams:6000},{id:'M-2',transferRow:'T-2',batch:'LOT-B',grams:4000}]};
 const data=document.getElementById('data'), result=document.getElementById('result');
-function reset(){data.value=JSON.stringify(initial,null,2);result.textContent='Not checked yet.'}
+const csvfile=document.getElementById('csvfile');
+csvfile.onchange=async()=>{const f=csvfile.files[0];if(!f)return;try{if(f.size>262144)throw new Error('size');const txt=await f.text();if(csvfile.files[0]!==f)return;const parsed=BatchCsv.parse(txt);BatchRows.check(parsed);data.value=JSON.stringify(parsed,null,2);result.textContent='CSV loaded. Run the local check.'}catch(e){result.textContent='CSV not loaded. Check format, rows, identifiers and quantities.'}};
+function reset(){csvfile.value='';data.value=JSON.stringify(initial,null,2);result.textContent='Not checked yet.'}
 data.oninput=()=>{result.textContent='Input changed. Check again.'};
 document.getElementById('check').onclick=()=>{try{result.textContent=JSON.stringify(BatchRows.check(JSON.parse(data.value)),null,2)}catch(e){result.textContent='Unable to check: '+e.message}};
 document.getElementById('aggregate').onclick=()=>{data.value=JSON.stringify({...initial,manufacture:[{id:'M-1',batch:'LOT-A',grams:10000}]},null,2);result.textContent='Aggregated example loaded. Check it locally.'};
