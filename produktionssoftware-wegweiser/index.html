@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produktionssoftware – Einstieg für den Mittelstand | Anesda Nord</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172a39; background: #f3f6f8; }
+    main { max-width: 46rem; margin: auto; padding: 1.5rem; }
+    h1 { line-height: 1.18; } p, li { line-height: 1.55; }
+    fieldset, section { background: white; border: 1px solid #aebdc8; border-radius: .6rem; padding: 1rem; margin: 1rem 0; }
+    legend { font-weight: 700; } label { display: block; padding: .6rem; cursor: pointer; }
+    a { color: #07538b; } :focus-visible { outline: 3px solid #12639a; outline-offset: 3px; }
+    .small { font-size: .92rem; color: #334e60; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="small">Anesda Nord · Individuelle Software für die Produktion</p>
+  <h1>Welcher Übergang bereitet Ihnen Schwierigkeiten?</h1>
+  <p>Wählen Sie Ihren Ausgangspunkt. Die Lernbeispiele arbeiten mit erfundenen Daten und verbinden sich mit keiner Maschine und keinem ERP.</p>
+  <fieldset>
+    <legend>Problem auswählen</legend>
+    <label><input type="radio" name="problem" value="machine"> Alte Maschine oder unklare Messwerte</label>
+    <label><input type="radio" name="problem" value="order"> Auftrag oder ERP-Quittung fehlt</label>
+    <label><input type="radio" name="problem" value="batch"> Charge oder Teilmenge ist unklar</label>
+    <label><input type="radio" name="problem" value="events"> Meldungen kommen doppelt oder verspätet</label>
+  </fieldset>
+  <section id="result" aria-live="polite">
+    <h2 id="title">Lernbeispiele</h2>
+    <p id="explanation">Nach der Auswahl erscheinen passende Prüfwege.</p>
+    <ul id="links"></ul>
+    <p id="inquiry" hidden><a id="contact">Eigenen Schnittstellenbedarf mit Anesda Nord besprechen</a></p>
+  </section>
+  <noscript><p>JavaScript ist deaktiviert. <a href="../">Zum Lernportal</a></p></noscript>
+  <p class="small">Die Auswahl bleibt in diesem Browser. Es werden keine Produktionsdaten abgefragt oder übertragen.</p>
+</main>
+<script src="routes.js"></script>
+<script>
+  document.querySelectorAll('input[name="problem"]').forEach(input => {
+    input.addEventListener("change", () => {
+      const route = ProductionGuide.get(input.value);
+      if (!route) return;
+      document.getElementById("title").textContent = route.title;
+      document.getElementById("explanation").textContent = route.explanation;
+      const list = document.getElementById("links");
+      list.replaceChildren();
+      route.links.forEach(link => {
+        const li = document.createElement("li"), a = document.createElement("a");
+        a.href = link.url; a.textContent = link.label; li.append(a); list.append(li);
+      });
+      document.getElementById("contact").href = route.inquiry;
+      document.getElementById("inquiry").hidden = false;
+    });
+  });
+</script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 ## Einstieg auf Deutsch
 
+[Produktionssoftware-Wegweiser](https://freezweb.github.io/maschinenmeldungen-lernen/produktionssoftware-wegweiser/) – vom konkreten Problem zu passenden lokalen Lernbeispielen.
+
 Welcher Übergang ist bei Ihnen gerade unklar? Die kostenlosen Lernhilfen laufen mit erfundenen Daten im Browser.
 
 - [Zähler springt nach Neustart zurück](https://freezweb.github.io/maschinenmeldungen-lernen/zaehlerueberlauf-beleg/) – Ereignisse vor der ERP-Übergabe prüfen.
