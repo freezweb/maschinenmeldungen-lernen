@@ -39,6 +39,7 @@ if (typeof document !== 'undefined') {
     }));
   };
   const button=document.getElementById('export');
+  if (button) {
   button.addEventListener('click',() => {
     const n=Number(interval.value), v=variant.value;
     const blob=new Blob(['\ufeff',toCsv(simulate(n,v),n,v)],{type:'text/csv;charset=utf-8'});
@@ -47,5 +48,6 @@ if (typeof document !== 'undefined') {
     setTimeout(() => URL.revokeObjectURL(url),1000);
   });
   button.disabled=false;
+  }
   interval.addEventListener('change',render);variant.addEventListener('change',render);render();
 }
