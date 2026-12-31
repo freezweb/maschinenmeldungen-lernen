@@ -17,6 +17,7 @@ Anesda Nord develops custom production software for manufacturers with older mac
 | Material to shipment | [Trace batch relationships](produktion-bis-lieferung/README.en.md) |
 | Quality inspection to batch | [Try the offline quality matching exercise](https://anesda-nord.de/downloads/anesda-nord-erpnext-quality-trace-en.html) · [Read the ERPNext walkthrough](https://anesdanord.mataroa.blog/blog/which-quality-inspection-belongs-to-which-batch-in-erpnext/) |
 | OPC UA measurement points | [Check a batch of monitored items](opcua-batch-monitoring/README.en.md) · [Browser exercise](https://freezweb.github.io/maschinenmeldungen-lernen/opcua-batch-browser/#english) |
+| OPC UA result consistency | [Offline result handshake](opcua-result-handshake/README.en.md) |
 | OPC UA queue capacity | [Offline queue exercise (German interface)](opcua-queue-lab/README.md) · [Offline ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/releases/tag/opcua-queue-lab-v1.0.0) |
 
 [Produktionsbuddy](https://anesda-nord.de/produktionsbuddy) · [Production software and interfaces](https://anesda-nord.de/en/production-software) · [Describe your workflow](https://anesda-nord.de/projektanfrage?lang=en&thema=software&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en)
