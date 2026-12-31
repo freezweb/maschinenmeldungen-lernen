@@ -2,7 +2,7 @@
 
 **Target stock and material transfers**
 
-[Try the target-stock exercise in English](https://freezweb.github.io/maschinenmeldungen-lernen/lagerziel-bestand-en/) with fictional stock and reservation data. It compares supplied quantities locally and does not post inventory or connect to an ERP. [Offline ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/target-stock-en-v1.0.0/Anesda-Nord-Target-Stock-EN-v1.0.0.zip) · [SHA-256](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/target-stock-en-v1.0.0/Anesda-Nord-Target-Stock-EN-v1.0.0.zip.sha256).
+[Try the target-stock exercise in English](https://freezweb.github.io/maschinenmeldungen-lernen/lagerziel-bestand-en/) with fictional stock and reservation data. It compares supplied quantities locally and does not post inventory or connect to an ERP. [Offline ZIP](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/target-stock-en-v1.0.0/Anesda-Nord-Target-Stock-EN-v1.0.0.zip) · [SHA-256](https://github.com/freezweb/maschinenmeldungen-lernen/releases/download/target-stock-en-v1.0.0/Anesda-Nord-Target-Stock-EN-v1.0.0.zip.sha256). [Discuss a stock and production handoff](https://anesda-nord.de/projektanfrage?lang=en&thema=software&beispiel=beide&utm_source=maschinenmeldungen-lernen&utm_medium=lernwerkzeug&utm_campaign=produktionssoftware&utm_content=readme-start-en).
 
 **Practical CSV exercise**
 
