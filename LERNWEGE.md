@@ -151,6 +151,7 @@ Die Beispiele von Anesda Nord verwenden erfundene Daten und prüfen lokal im Bro
 
 [Mehrere Ausgangschargen planen](mehrfachchargen-45911-20261218/README.en.md)
 
+[OPC-UA-Puffer und Abholintervalle vergleichen](opcua-queue-lab/README.md) – fiktives Schubmodell ohne Geräteverbindung oder OPC-UA-Implementierung.
 [OPC-UA-Wiederverbindung und Statusanzeige vergleichen](opcua-reconnect-status/README.md) – lokaler Versuch mit zwei Node-RED-Modulversionen.
 
 **Einstieg nach Aufgabe**

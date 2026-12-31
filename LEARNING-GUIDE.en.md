@@ -68,6 +68,7 @@ For a real business workflow, use the [non-binding software project enquiry](htt
 
 [Plan multiple output batches](mehrfachchargen-45911-20261218/README.en.md)
 
+[Explore OPC UA queue capacity and polling intervals](opcua-queue-lab/README.md) – fictional burst model, German interface; no device connection or OPC UA implementation.
 [Compare OPC UA reconnect and status reporting](opcua-reconnect-status/README.md) – local experiment with two Node-RED module versions.
 
 [Production data checker in English](https://freezweb.github.io/maschinenmeldungen-lernen/produktionsdaten-pruefer/index.en.html)
