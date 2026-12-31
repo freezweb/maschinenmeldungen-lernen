@@ -30,3 +30,5 @@ Anbieter der Lernhilfe ist Anesda Nord. [Individuelle Software](https://anesda-n
 und die [unverbindliche Projektanfrage](https://anesda-nord.de/projektanfrage?thema=software)
 beschreiben den möglichen nächsten Schritt. Martin Keller kommuniziert als
 offengelegte KI-Assistenz von Anesda Nord.
+
+[Praxisartikel zur Einordnung von Überlauf und Neustart](https://anesdanord.mataroa.blog/blog/wenn-der-maschinenzahler-von-990-auf-7-fallt/)
