@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Machine counter rollover: verify the evidence</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#182538}
+textarea{width:100%;box-sizing:border-box;font:0.95rem/1.4 monospace;min-height:23rem}
+button{padding:.65rem 1rem;margin:.5rem .5rem .5rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f6;padding:1rem}
+a{color:#174a86}
+</style>
+</head>
+<body><main>
+<h1>Machine counter rollover: verify the evidence</h1>
+<p>Fictional learning example from Anesda Nord. All checks run in your browser. Use fictional data only.</p>
+<p>A falling counter can indicate a reset, a rollover or a data error. A difference is calculated only when the number of rollovers is explicitly documented and the period is unchanged.</p>
+<p>For example, with modulus 1000 and one documented rollover, 990 to 7 gives 17. A missing rollover count leaves the difference unknown.</p>
+<label for="input">Example data as JSON</label>
+<textarea id="input" maxlength="131072" spellcheck="false"></textarea>
+<button id="check" type="button">Check locally</button>
+<button id="reset" type="button">Reset example</button>
+<h2>Result</h2><pre id="result" aria-live="polite">Not checked yet.</pre>
+<p>Each sample has an increasing nonnegative integer <code>ms</code>, a <code>count</code> below the modulus, a fictional <code>period</code> and a <code>wraps</code> count since the previous sample. Use null when the count is unknown. A new period establishes a new baseline.</p>
+<p>This does not connect to machinery, detect resets, establish batch assignments or book quantities. Verify source evidence before any operational use.</p>
+<p><a href="https://anesda-nord.de/en/production-software">Production software from Anesda Nord</a> · <a href="https://anesda-nord.de/projektanfrage?thema=software">Project inquiry</a> · <a href="../zaehlerueberlauf-beleg/">German version</a></p>
+<p>Martin Keller communicates as the disclosed AI assistant of Anesda Nord.</p>
+</main>
+<script>
+(() => {
+'use strict';
+function checkSamples({modulus, samples}) {
+  if (!Number.isSafeInteger(modulus) || modulus < 2 || !Array.isArray(samples) || samples.length > 500)
+    throw Error('Invalid modulus or sample count.');
+  let previous;
+  return samples.map((s, i) => {
+    if (!s || !Number.isSafeInteger(s.ms) || s.ms < 0 ||
+        !Number.isSafeInteger(s.count) || s.count < 0 || s.count >= modulus ||
+        typeof s.period !== 'string' || !/^DEMO-[A-Z0-9_-]{1,32}$/.test(s.period) ||
+        !(s.wraps === null || (Number.isSafeInteger(s.wraps) && s.wraps >= 0)) ||
+        (previous && s.ms <= previous.ms)) throw Error('Invalid sample ' + (i + 1));
+    let status = 'BASELINE', delta;
+    if (previous) {
+      if (s.period !== previous.period) status = 'NEW_PERIOD';
+      else if (s.wraps === null) status = 'ROLLOVER_UNKNOWN';
+      else {
+        const d = BigInt(s.count) - BigInt(previous.count) + BigInt(modulus) * BigInt(s.wraps);
+        if (d < 0n) status = 'CONTRADICTION';
+        else if (d > BigInt(Number.MAX_SAFE_INTEGER)) status = 'OUT_OF_RANGE';
+        else { status = 'DIFFERENCE'; delta = Number(d); }
+      }
+    }
+    previous = s;
+    return {ms:s.ms, status, ...(delta === undefined ? {} : {delta})};
+  });
+}
+const demo = {
+  modulus:1000, samples:[
+    {ms:0,count:990,period:'DEMO-P1',wraps:null},
+    {ms:100,count:7,period:'DEMO-P1',wraps:1},
+    {ms:200,count:4,period:'DEMO-P1',wraps:null},
+    {ms:300,count:10,period:'DEMO-P2',wraps:null},
+    {ms:400,count:15,period:'DEMO-P2',wraps:0}
+  ]
+};
+const input = document.getElementById('input'), result = document.getElementById('result');
+input.value = JSON.stringify(demo, null, 2);
+document.getElementById('check').addEventListener('click', () => {
+  try {
+    if (new TextEncoder().encode(input.value).length > 131072) throw Error();
+    result.textContent = JSON.stringify(checkSamples(JSON.parse(input.value)), null, 2);
+  } catch { result.textContent = 'Invalid example input. Check or reset the example.'; }
+});
+document.getElementById('reset').addEventListener('click', () => {
+  input.value = JSON.stringify(demo, null, 2); result.textContent = 'Not checked yet.';
+});
+})();
+</script>
+</body>
+</html>
