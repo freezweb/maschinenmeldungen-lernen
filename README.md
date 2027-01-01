@@ -378,3 +378,6 @@ Mehrere Eingangslose je Fertigungsrückmeldung: [Mehrchargen-Beispiel](mehrcharg
 ### Wartung aus Zählerständen
 
 [Interaktives Offline-Lernlabor](wartungszaehler-lab/) · [Individuelle Software](https://anesda-nord.de/individuelle-software)
+
+
+[Stücklisten für ERP prüfen](https://freezweb.github.io/maschinenmeldungen-lernen/stueckliste-erp-mapping/) zeigt wiederholte Positionspfade, Einheitenumrechnung und fehlende Artikelzuordnungen mit erfundenen Daten. Keine ERP-Buchung.
