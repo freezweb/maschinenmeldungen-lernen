@@ -2,12 +2,16 @@
 
 Kostenlose Beispiele für Fertigungsbetriebe mit älteren Maschinen und getrennten Systemen. Alle Beispiele verwenden erfundene Daten und führen keine produktiven Buchungen aus.
 
-| Ihre Aufgabe | Direkt zum Beispiel |
+## Einstieg für Fertigungsbetriebe
+
+Wählen Sie den Datenweg, den Sie zuerst prüfen möchten. Die Lernhilfen verwenden erfundene Daten und führen keine produktiven Buchungen aus.
+
+| Ausgangslage | Lokal prüfen |
 | --- | --- |
-| Datenlücke zwischen Maschine und ERP eingrenzen | [Datenlücken-Check](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsdaten-lueckencheck/) |
-| Aufträge an die Fertigung übergeben | [Fertigungsauftragsübergabe](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsauftrag-uebergabe/) |
-| Chargenzeilen zwischen Lager und Fertigung prüfen | [Chargenzeilen-Lernlabor mit lokalem CSV-Import](https://freezweb.github.io/maschinenmeldungen-lernen/erp-chargenzeilen/) · [Beispiel-CSV](erp-chargenzeilen/example.csv) |
-| OPC-UA-Daten nach Wiederverbindung beurteilen | [Subscription-Gesundheit](https://github.com/freezweb/maschinenmeldungen-lernen/blob/learning-pages/opcua-subscription-health/README.md) |
+| Zwischen älterer Maschine und ERP fehlen Angaben | [Datenlücken-Check](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsdaten-lueckencheck/) · Prüffragen zu Auftrag, Zähler und Charge |
+| Ein Fertigungsauftrag muss an die Werkstatt übergeben werden | [Auftragsübergabe](https://freezweb.github.io/maschinenmeldungen-lernen/fertigungsauftrag-uebergabe/) · Übergabeschritte mit Beispieldaten |
+| Chargenzeilen müssen zwischen Systemen zusammenpassen | [Chargengenealogie CSV](https://freezweb.github.io/maschinenmeldungen-lernen/chargengenealogie-csv/) · Offline-Prüfung mit Beispieldateien |
+
 
 [Individuelle Software und Schnittstellen von Anesda Nord](https://anesda-nord.de/individuelle-software) · [Fragen zu den Beispielen](https://github.com/freezweb/maschinenmeldungen-lernen/discussions/3)
 
